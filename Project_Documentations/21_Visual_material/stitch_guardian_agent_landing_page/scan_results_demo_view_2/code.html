@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardian Agent - Scan Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f0ff","secondary": "#ffa500","tron-bg": "#0a1014",
+                        "tron-panel": "#0f1c23",
+                        "tron-border": "#1a3c40",
+                        "tron-text": "#dcf9ff",
+                        "tron-text-muted": "#6b8c96"
+                    },
+                    fontFamily: {
+                        "display": ["Orbitron", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["Share Tech Mono", "monospace"]},
+                    boxShadow: {
+                        "neon": "0 0 5px theme('colors.primary'), 0 0 10px theme('colors.primary')",
+                        "neon-orange": "0 0 5px theme('colors.secondary'), 0 0 10px theme('colors.secondary')",
+                        "neon-red": "0 0 5px #ef4444, 0 0 10px #ef4444",
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 5px rgba(0, 240, 255, 0.7);
+            }
+            .border-glow {
+                box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+            }
+        }body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05080a;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .panel-tron {
+            @apply bg-tron-panel border border-primary/30 relative overflow-hidden;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.05), inset 0 0 20px rgba(0, 240, 255, 0.02);
+        }
+        .panel-tron::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+            opacity: 0.5;
+        }
+        .panel-tron::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid #00f0ff;
+            border-right: 2px solid #00f0ff;
+        }
+        .btn-tron {
+            @apply px-4 py-2 border border-primary/50 text-primary uppercase font-bold tracking-wider text-xs transition-all duration-300 relative overflow-hidden;
+            background: rgba(0, 240, 255, 0.05);
+        }
+        .btn-tron:hover {
+            @apply bg-primary/20 border-primary shadow-neon text-white;
+        }
+        .btn-tron-orange {
+            @apply px-4 py-2 border border-secondary/50 text-secondary uppercase font-bold tracking-wider text-xs transition-all duration-300 relative overflow-hidden;
+            background: rgba(255, 165, 0, 0.05);
+        }
+        .btn-tron-orange:hover {
+            @apply bg-secondary/20 border-secondary shadow-neon-orange text-white;
+        }.scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+            opacity: 0.3;
+            animation: scan 4s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: -10%; opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { top: 110%; opacity: 0; }
+        }::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1014; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a3c40; 
+            border-radius: 0;
+            border: 1px solid #00f0ff;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff; 
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-tron-bg text-tron-text overflow-hidden selection:bg-primary selection:text-black">
+<div class="scan-line"></div>
+<div class="flex h-screen w-full relative z-10">
+<aside class="w-64 flex-shrink-0 flex flex-col border-r border-primary/20 bg-tron-panel backdrop-blur-sm z-20">
+<div class="p-6 flex items-center gap-3 border-b border-primary/10">
+<div class="size-10 flex items-center justify-center text-primary relative">
+<div class="absolute inset-0 border border-primary/50 rounded-sm rotate-45"></div>
+<div class="absolute inset-0 border border-primary/30 rounded-sm"></div>
+<svg class="relative z-10 drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]" fill="none" height="24" viewBox="0 0 48 48" width="24" xmlns="http://www.w3.org/2000/svg">
+<path class="text-primary" d="M24 4L6 12V22C6 33 13 43 24 46C35 43 42 33 42 22V12L24 4Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-orbitron font-bold tracking-wider text-glow">GUARDIAN</h1>
+<p class="text-primary/70 text-[10px] uppercase tracking-[0.2em]">System Active</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3 py-4 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-3 text-tron-text-muted hover:text-primary hover:bg-primary/5 transition-all border-l-2 border-transparent hover:border-primary group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">grid_view</span>
+<span class="text-sm font-medium tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 bg-primary/10 text-primary border-l-2 border-primary relative overflow-hidden" href="#">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent"></div>
+<span class="material-symbols-outlined relative z-10 drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">radar</span>
+<span class="text-sm font-bold tracking-wide uppercase relative z-10">Scans</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-tron-text-muted hover:text-primary hover:bg-primary/5 transition-all border-l-2 border-transparent hover:border-primary group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">settings</span>
+<span class="text-sm font-medium tracking-wide uppercase">Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-tron-text-muted hover:text-primary hover:bg-primary/5 transition-all border-l-2 border-transparent hover:border-primary group" href="#">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">description</span>
+<span class="text-sm font-medium tracking-wide uppercase">Logs</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/20 bg-black/20">
+<div class="flex items-center gap-3 px-2 py-2 border border-primary/10 bg-primary/5">
+<div class="relative">
+<div class="bg-center bg-no-repeat bg-cover size-8 border border-primary/50" data-alt="User profile picture placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDhdfr-stLF_nhJIAaf9KbxbbxgLxRWEVaynIPZuHb95COB2ThdvG4FW3AyIgrajAJaBZRTjL85sdKpQOKgVn32v_JzNwveyM0Yagzdtcse-dFRorU-Mm0I74U_G7qxoyS2F6wbShfBmAn9UlL13-gs6r--YtwKdQbOnU_EnQQ0KbA5DJzY2AZMwIZGO0NVA1DxO_1iyRHS7mFdGg2rzkfG39Ka_0CPb1mSrdtWIz4oYaTSoXb70sHWT5AyERD5k2aGHcaw5udWpmMa"); filter: grayscale(100%) sepia(100%) hue-rotate(130deg) saturate(200%) brightness(0.8);'></div>
+<div class="absolute -bottom-1 -right-1 size-2 bg-primary shadow-[0_0_5px_#00f0ff]"></div>
+</div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-primary text-xs font-bold uppercase tracking-wider truncate">CMD_User</p>
+<p class="text-tron-text-muted text-[10px] truncate">Lvl 4 Access</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="h-16 flex items-center justify-between px-8 border-b border-primary/20 bg-tron-panel/90 backdrop-blur z-20 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-orbitron font-bold text-white tracking-widest text-glow uppercase">Scan Results</h2>
+<span class="px-2 py-0.5 text-[10px] font-mono text-primary border border-primary/30 bg-primary/5 tracking-wider">ID: SCN-2948-ALPHA</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary/10 border border-secondary/40 relative group">
+<div class="absolute inset-0 bg-secondary/5 animate-pulse"></div>
+<span class="material-symbols-outlined text-secondary text-[16px] relative z-10">science</span>
+<span class="text-secondary text-[10px] font-bold uppercase tracking-widest relative z-10">Simulation Mode</span>
+</div>
+<button class="relative p-2 text-primary hover:text-white transition-colors group">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,1)]">notifications</span>
+<span class="absolute top-2 right-2 size-1.5 bg-red-500 shadow-[0_0_5px_#ef4444]"></span>
+</button>
+<button class="flex items-center gap-2 bg-secondary/10 hover:bg-secondary/20 text-secondary border border-secondary hover:border-secondary/80 px-4 py-2 text-xs font-bold uppercase tracking-widest transition-all shadow-[0_0_10px_rgba(255,165,0,0.2)] hover:shadow-[0_0_15px_rgba(255,165,0,0.6)] group">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-180 transition-transform duration-500">upgrade</span>
+<span class="text-shadow-orange">Upgrade Access</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 relative">
+<div class="fixed inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%); z-index: -1;"></div>
+<div class="max-w-7xl mx-auto flex flex-col gap-8 pb-20">
+<div class="flex flex-wrap items-end justify-between gap-4 border-b border-primary/20 pb-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-orbitron font-black text-white tracking-wider uppercase text-glow">Environment Scan: Demo_01</h1>
+<div class="flex items-center gap-4 text-tron-text-muted text-xs font-mono">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+<span>T-MINUS 02:00</span>
+</div>
+<span class="text-primary/30">|</span>
+<div>DURATION: 45.00s</div>
+<span class="text-primary/30">|</span>
+<div class="text-primary">STATUS: COMPLETE</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="btn-tron flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+                                Export Data
+                            </button>
+<button class="btn-tron flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                                Re-Initialize
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="panel-tron p-6 border-red-500/30 group">
+<div class="absolute right-0 top-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-red-500 text-6xl drop-shadow-[0_0_10px_#ef4444]">gpp_maybe</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-red-400 font-bold uppercase tracking-widest text-xs">
+<span class="size-2 bg-red-500 shadow-[0_0_8px_#ef4444] animate-pulse"></span>
+                                    Critical Instability
+                                </div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-orbitron font-bold text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]">12</span>
+<span class="text-xs font-mono text-red-400 flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+                                        +2 DETECTED
+                                    </span>
+</div>
+<p class="text-tron-text-muted text-xs font-mono leading-relaxed border-l-2 border-red-500/30 pl-2">
+                                    IMMEDIATE ACTION REQUIRED. SYSTEM VULNERABILITY CRITICAL.
+                                </p>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-0.5 bg-red-900/50">
+<div class="h-full bg-red-500 w-[60%] shadow-[0_0_10px_#ef4444]"></div>
+</div>
+</div>
+<div class="panel-tron p-6 border-secondary/30 group">
+<div class="absolute right-0 top-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-secondary text-6xl drop-shadow-[0_0_10px_#ffa500]">warning</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-secondary font-bold uppercase tracking-widest text-xs">
+<span class="size-2 bg-secondary shadow-[0_0_8px_#ffa500]"></span>
+                                    High Risk Vectors
+                                </div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-orbitron font-bold text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]">24</span>
+<span class="text-xs font-mono text-secondary flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+                                        +5 DETECTED
+                                    </span>
+</div>
+<p class="text-tron-text-muted text-xs font-mono leading-relaxed border-l-2 border-secondary/30 pl-2">
+                                    SIGNIFICANT COMPROMISE POTENTIAL DETECTED IN SECTOR 7.
+                                </p>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-0.5 bg-yellow-900/50">
+<div class="h-full bg-secondary w-[45%] shadow-[0_0_10px_#ffa500]"></div>
+</div>
+</div>
+<div class="panel-tron p-6 border-blue-400/30 group">
+<div class="absolute right-0 top-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-blue-400 text-6xl drop-shadow-[0_0_10px_#60a5fa]">info</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-blue-400 font-bold uppercase tracking-widest text-xs">
+<span class="size-2 bg-blue-400 shadow-[0_0_8px_#60a5fa]"></span>
+                                    Medium Anomalies
+                                </div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-orbitron font-bold text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]">05</span>
+<span class="text-xs font-mono text-primary flex items-center">
+<span class="material-symbols-outlined text-xs">arrow_downward</span>
+                                        -1 RESOLVED
+                                    </span>
+</div>
+<p class="text-tron-text-muted text-xs font-mono leading-relaxed border-l-2 border-blue-400/30 pl-2">
+                                    CONFIGURATION OPTIMIZATION RECOMMENDED.
+                                </p>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-900/50">
+<div class="h-full bg-blue-400 w-[15%] shadow-[0_0_10px_#60a5fa]"></div>
+</div>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-none border border-secondary/50 bg-[#161205] p-1 flex flex-col md:flex-row items-stretch gap-0 group shadow-[0_0_20px_rgba(255,165,0,0.1)]">
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-secondary"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-secondary"></div>
+<div class="flex-1 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+<div class="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-secondary/5 to-transparent pointer-events-none"></div>
+<div class="flex flex-col gap-4 max-w-xl relative z-10">
+<h2 class="text-2xl font-orbitron font-bold text-white leading-tight uppercase tracking-wide">
+<span class="text-secondary drop-shadow-[0_0_8px_rgba(255,165,0,0.8)]">Unlock</span> Real-Time Security Protocols
+                                </h2>
+<p class="text-tron-text-muted text-sm leading-relaxed font-mono">
+                                    // SYSTEM NOTICE: You are viewing simulation data. <br/>
+                                    Connect actual AWS infrastructure to visualize attack paths and enable <span class="text-secondary font-bold">AUTOMATED DEFENSE COUNTERMEASURES</span>.
+                                </p>
+</div>
+<div class="flex flex-col gap-3 min-w-[240px] relative z-10">
+<button class="w-full h-12 border-2 border-secondary bg-secondary/10 hover:bg-secondary/20 text-secondary hover:text-white font-orbitron font-bold uppercase tracking-widest text-sm transition-all shadow-[0_0_15px_rgba(255,165,0,0.3)] hover:shadow-[0_0_25px_rgba(255,165,0,0.6)] flex items-center justify-center gap-2 group/btn">
+<span>Connect AWS Node</span>
+<span class="material-symbols-outlined group-hover/btn:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+<p class="text-[10px] text-center text-secondary/70 uppercase tracking-widest font-mono">14-Cycle Trial Period Active</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<h3 class="text-lg font-orbitron font-bold text-white uppercase tracking-widest flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">manage_search</span>
+                                Detected Anomalies
+                            </h3>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/50 group-focus-within:text-primary transition-colors text-[18px]">search</span>
+<input class="h-9 pl-10 pr-4 bg-black/40 border border-primary/30 rounded-none text-white placeholder-primary/30 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 text-xs font-mono uppercase tracking-wide transition-all" placeholder="Search resources..." type="text"/>
+</div>
+<button class="h-9 px-4 flex items-center gap-2 bg-black/40 border border-primary/30 text-primary hover:bg-primary/10 hover:text-white transition-colors text-xs font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+                                    Filter
+                                </button>
+</div>
+</div>
+<div class="panel-tron">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary/10 text-primary text-[10px] uppercase font-bold tracking-[0.15em] font-orbitron">
+<tr>
+<th class="px-6 py-4 border-b border-primary/20">Severity Level</th>
+<th class="px-6 py-4 border-b border-primary/20">Resource ID</th>
+<th class="px-6 py-4 border-b border-primary/20">Risk Vector</th>
+<th class="px-6 py-4 border-b border-primary/20">Time Detected</th>
+<th class="px-6 py-4 border-b border-primary/20 text-right">Countermeasures</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/10 text-sm font-mono">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-red-500/10 text-red-500 text-[10px] font-bold uppercase border border-red-500/30 tracking-wider shadow-[0_0_5px_rgba(239,68,68,0.2)]">
+<span class="material-symbols-outlined text-[14px]">dangerous</span>
+                                                Critical
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">prod-db-cluster</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">RDS instance publicly accessible (0.0.0.0/0)</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.14 // 08:00</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-red-500/10 text-red-500 text-[10px] font-bold uppercase border border-red-500/30 tracking-wider shadow-[0_0_5px_rgba(239,68,68,0.2)]">
+<span class="material-symbols-outlined text-[14px]">dangerous</span>
+                                                Critical
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">iam-admin-role</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">Role allows full administrative privileges</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.14 // 08:02</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold uppercase border border-secondary/30 tracking-wider shadow-[0_0_5px_rgba(255,165,0,0.2)]">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                                High
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">finance-s3-backup</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">Bucket is missing default encryption</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.14 // 07:45</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold uppercase border border-secondary/30 tracking-wider shadow-[0_0_5px_rgba(255,165,0,0.2)]">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                                High
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">app-server-group</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">Security Group allows all traffic on port 22</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.13 // 14:20</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase border border-blue-500/30 tracking-wider shadow-[0_0_5px_rgba(96,165,250,0.2)]">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                                                Medium
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">bastion-host-01</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">Unpatched AMI version in use</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.12 // 09:15</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-2 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase border border-blue-500/30 tracking-wider shadow-[0_0_5px_rgba(96,165,250,0.2)]">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                                                Medium
+                                            </span>
+</td>
+<td class="px-6 py-4 font-bold text-white tracking-wide">vpc-flow-logs</td>
+<td class="px-6 py-4 text-tron-text-muted text-xs">VPC Flow Logs are disabled in us-east-1</td>
+<td class="px-6 py-4 text-primary/70 text-xs">2024.05.10 // 11:30</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="btn-tron border-none bg-transparent hover:bg-transparent hover:shadow-none hover:text-primary underline decoration-primary/30 hover:decoration-primary underline-offset-4">Details</button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-secondary/30 bg-secondary/5 text-secondary/50 font-bold text-[10px] uppercase tracking-wider cursor-not-allowed opacity-80 group/lock hover:border-secondary/60 hover:text-secondary hover:shadow-[0_0_10px_rgba(255,165,0,0.2)] transition-all">
+<span class="material-symbols-outlined text-[14px] group-hover/lock:animate-pulse">lock</span>
+<span>Remediate <span class="text-[8px] ml-1 bg-secondary text-black px-1 font-bold">PRO</span></span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="flex items-center justify-between px-6 py-4 bg-primary/5 border-t border-primary/20">
+<span class="text-xs text-tron-text-muted font-mono">DISPLAYING 1-6 OF 41 RECORDS</span>
+<div class="flex items-center gap-2">
+<button class="size-8 flex items-center justify-center border border-primary/30 text-primary hover:bg-primary/20 hover:text-white transition-colors disabled:opacity-50 hover:shadow-[0_0_5px_rgba(0,240,255,0.5)]">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center bg-primary text-black font-bold text-sm shadow-[0_0_10px_rgba(0,240,255,0.5)]">1</button>
+<button class="size-8 flex items-center justify-center border border-primary/30 text-primary hover:bg-primary/20 hover:text-white transition-colors hover:shadow-[0_0_5px_rgba(0,240,255,0.5)]">2</button>
+<button class="size-8 flex items-center justify-center border border-primary/30 text-primary hover:bg-primary/20 hover:text-white transition-colors hover:shadow-[0_0_5px_rgba(0,240,255,0.5)]">3</button>
+<span class="text-primary/50 font-mono">...</span>
+<button class="size-8 flex items-center justify-center border border-primary/30 text-primary hover:bg-primary/20 hover:text-white transition-colors hover:shadow-[0_0_5px_rgba(0,240,255,0.5)]">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,173 @@
+{
+  "operation": "CreateResourceDataSync",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SyncName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "S3Destination": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "BucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2048
+              }
+            },
+            "Prefix": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 256
+              }
+            },
+            "SyncFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "JsonSerDe"
+                ]
+              }
+            },
+            "Region": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "AWSKMSKeyARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*"
+              }
+            },
+            "DestinationDataSharing": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DestinationDataSharingType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 64
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SyncType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "SyncSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SourceType": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "AwsOrganizationsSource": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "OrganizationSourceType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 64
+                    }
+                  },
+                  "OrganizationalUnits": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "OrganizationalUnitId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "SourceRegions": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              }
+            },
+            "IncludeFutureRegions": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EnableAllOpsDataSources": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerError",
+    "ResourceDataSyncCountExceededException",
+    "ResourceDataSyncAlreadyExistsException",
+    "ResourceDataSyncInvalidConfigurationException"
+  ]
+}

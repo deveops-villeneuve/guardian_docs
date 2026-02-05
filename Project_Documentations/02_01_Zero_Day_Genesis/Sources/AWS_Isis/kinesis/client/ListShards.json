@@ -1,0 +1,188 @@
+{
+  "operation": "ListShards",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      },
+      "ExclusiveStartShardId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "StreamCreationTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ShardFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AFTER_SHARD_ID",
+                  "AT_TRIM_HORIZON",
+                  "FROM_TRIM_HORIZON",
+                  "AT_LATEST",
+                  "AT_TIMESTAMP",
+                  "FROM_TIMESTAMP"
+                ]
+              }
+            },
+            "ShardId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "Timestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Shards": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ShardId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "ParentShardId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "AdjacentParentShardId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "HashKeyRange": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartingHashKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,38})"
+                      }
+                    },
+                    "EndingHashKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,38})"
+                      }
+                    }
+                  }
+                }
+              },
+              "SequenceNumberRange": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartingSequenceNumber": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,128})"
+                      }
+                    },
+                    "EndingSequenceNumber": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,128})"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "LimitExceededException",
+    "ExpiredNextTokenException",
+    "ResourceInUseException",
+    "AccessDeniedException"
+  ]
+}

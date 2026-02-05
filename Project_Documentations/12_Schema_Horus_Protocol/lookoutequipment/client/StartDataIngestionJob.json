@@ -1,0 +1,105 @@
+{
+  "operation": "StartDataIngestionJob",
+  "service": "lookoutequipment",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DatasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "IngestionInputConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3InputConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  },
+                  "KeyPattern": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "ClientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{1,256}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Fa-f0-9]{0,32}"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "SUCCESS",
+            "FAILED",
+            "IMPORT_IN_PROGRESS"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

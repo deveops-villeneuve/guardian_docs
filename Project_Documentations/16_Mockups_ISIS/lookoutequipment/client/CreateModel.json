@@ -1,0 +1,255 @@
+{
+  "operation": "CreateModel",
+  "service": "lookoutequipment",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "DatasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "DatasetSchema": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InlineDataSchema": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000000
+              }
+            }
+          }
+        }
+      },
+      "LabelsInputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3InputConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  }
+                }
+              }
+            },
+            "LabelGroupName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{1,256}"
+        }
+      },
+      "TrainingDataStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "TrainingDataEndTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EvaluationDataStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EvaluationDataEndTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "DataPreProcessingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TargetSamplingRate": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PT1S",
+                  "PT5S",
+                  "PT10S",
+                  "PT15S",
+                  "PT30S",
+                  "PT1M",
+                  "PT5M",
+                  "PT10M",
+                  "PT15M",
+                  "PT30M",
+                  "PT1H"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ServerSideKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\w+-=\\.:/@]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "OffCondition": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "ModelDiagnosticsOutputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3OutputConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  }
+                }
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ModelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:model\\/.+"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "SUCCESS",
+            "FAILED",
+            "IMPORT_IN_PROGRESS"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

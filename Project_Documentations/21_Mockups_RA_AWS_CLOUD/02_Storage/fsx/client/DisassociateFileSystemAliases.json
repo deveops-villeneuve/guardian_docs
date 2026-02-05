@@ -1,0 +1,78 @@
+{
+  "operation": "DisassociateFileSystemAliases",
+  "service": "fsx",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-za-z0-9_.-]{0,63}$"
+        }
+      },
+      "FileSystemId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(fs-[0-9a-f]{8,})$"
+        }
+      },
+      "Aliases": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{4,253}$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Aliases": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{4,253}$"
+                }
+              },
+              "Lifecycle": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AVAILABLE",
+                    "CREATING",
+                    "DELETING",
+                    "CREATE_FAILED",
+                    "DELETE_FAILED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequest",
+    "FileSystemNotFound",
+    "InternalServerError"
+  ]
+}

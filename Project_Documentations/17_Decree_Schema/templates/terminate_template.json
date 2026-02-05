@@ -1,0 +1,54 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "$comment": "Template: Terminate - Isola ou termina recursos críticos de risco",
+    "name": "[CUSTOMIZE] Terminate/Quarantine Policy",
+    "description": "Terminates or quarantines resources that pose critical security risks",
+    "category": "SECURITY",
+    "target_resource": "ec2_instance",
+    "trigger_condition": {
+        "$comment": "CUSTOMIZE: MongoDB query para trigger",
+        "$or": [
+            {
+                "SecurityIssues": {
+                    "$in": [
+                        "PUBLIC_ACCESS",
+                        "OPEN_SSH"
+                    ]
+                }
+            },
+            {
+                "ComplianceScore": {
+                    "$lt": 20
+                }
+            }
+        ]
+    },
+    "action": "TERMINATE",
+    "priority": "EMERGENCY",
+    "status": "DRAFT",
+    "tier_required": "PLATINUM",
+    "remediation": {
+        "operation": "StopInstances",
+        "parameters": {
+            "Force": false,
+            "Hibernate": false
+        }
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack",
+            "sns"
+        ],
+        "recipients": [
+            "security@company.com",
+            "soc@company.com"
+        ]
+    },
+    "schedule": {
+        "cron": "*/15 * * * *",
+        "timezone": "UTC"
+    },
+    "is_demo": false
+}

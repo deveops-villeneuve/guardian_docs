@@ -1,0 +1,167 @@
+{
+  "operation": "ListAudienceExportJobs",
+  "service": "cleanroomsml",
+  "http": {
+    "method": "GET",
+    "requestUri": "/audience-export-job",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 10240
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "audienceGenerationJobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:audience-generation-job/[-a-zA-Z0-9_/.]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 10240
+        }
+      },
+      "audienceExportJobs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "createTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updateTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*"
+                }
+              },
+              "audienceGenerationJobArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:audience-generation-job/[-a-zA-Z0-9_/.]+"
+                }
+              },
+              "audienceSize": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ABSOLUTE",
+                          "PERCENTAGE"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 20000000
+                      }
+                    }
+                  }
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATE_PENDING",
+                    "CREATE_IN_PROGRESS",
+                    "CREATE_FAILED",
+                    "ACTIVE"
+                  ]
+                }
+              },
+              "statusDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "statusCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "message": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "outputLocation": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://.+"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

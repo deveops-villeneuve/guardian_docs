@@ -1,0 +1,131 @@
+{
+  "operation": "ListRelatedItems",
+  "service": "ssm-incidents",
+  "http": {
+    "method": "POST",
+    "requestUri": "/listRelatedItems",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "incidentRecordArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      },
+      "relatedItems": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "generatedId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^related-item/(ANALYSIS|INCIDENT|METRIC|PARENT|ATTACHMENT|OTHER|AUTOMATION|INVOLVED_RESOURCE|TASK)/([0-9]|[A-F]){32}$"
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ANALYSIS",
+                          "INCIDENT",
+                          "METRIC",
+                          "PARENT",
+                          "ATTACHMENT",
+                          "OTHER",
+                          "AUTOMATION",
+                          "INVOLVED_RESOURCE",
+                          "TASK"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "metricDefinition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pagerDutyIncidentDetail": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "url": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "title": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

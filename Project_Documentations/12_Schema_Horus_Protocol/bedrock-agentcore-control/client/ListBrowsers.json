@@ -1,0 +1,123 @@
+{
+  "operation": "ListBrowsers",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/browsers",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "type": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SYSTEM",
+            "CUSTOM"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "browserSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "browserId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(aws\\.browser\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+                }
+              },
+              "browserArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:(aws|[0-9]{12}):browser(-custom)?/(aws\\.browser\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 4096
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "CREATE_FAILED",
+                    "READY",
+                    "DELETING",
+                    "DELETE_FAILED",
+                    "DELETED"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

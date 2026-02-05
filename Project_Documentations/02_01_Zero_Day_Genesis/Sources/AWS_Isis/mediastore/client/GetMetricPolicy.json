@@ -1,0 +1,74 @@
+{
+  "operation": "GetMetricPolicy",
+  "service": "mediastore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ContainerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MetricPolicy": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ContainerLevelMetrics": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "DISABLED"
+                ]
+              }
+            },
+            "MetricPolicyRules": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ObjectGroup": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "/?(?:[A-Za-z0-9_=:\\.\\-\\~\\*]+/){0,10}(?:[A-Za-z0-9_=:\\.\\-\\~\\*]+)?/?"
+                      }
+                    },
+                    "ObjectGroupName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ContainerNotFoundException",
+    "PolicyNotFoundException",
+    "ContainerInUseException",
+    "InternalServerError"
+  ]
+}

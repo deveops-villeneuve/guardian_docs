@@ -1,0 +1,268 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describeclustersnapshots",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.724288",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "available",
+        "after": "300s"
+      },
+      {
+        "from": "available",
+        "to": "modifying",
+        "trigger": "modify"
+      },
+      {
+        "from": "modifying",
+        "to": "available",
+        "after": "60s"
+      },
+      {
+        "from": "available",
+        "to": "stopping",
+        "trigger": "stop"
+      },
+      {
+        "from": "stopping",
+        "to": "stopped",
+        "after": "60s"
+      },
+      {
+        "from": "stopped",
+        "to": "starting",
+        "trigger": "start"
+      },
+      {
+        "from": "starting",
+        "to": "available",
+        "after": "120s"
+      },
+      {
+        "from": "available",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "60s"
+      }
+    ]
+  },
+  "template": {
+    "describeclustersnapshotsId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describeclustersnapshots/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describeclustersnapshots",
+    "title": "DescribeClusterSnapshots",
+    "type": "object",
+    "properties": {
+      "Marker": {
+        "type": "string"
+      },
+      "Snapshots": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "SnapshotIdentifier": {
+              "type": "string"
+            },
+            "ClusterIdentifier": {
+              "type": "string"
+            },
+            "SnapshotCreateTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "Status": {
+              "type": "string"
+            },
+            "Port": {
+              "type": "integer"
+            },
+            "AvailabilityZone": {
+              "type": "string"
+            },
+            "ClusterCreateTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "MasterUsername": {
+              "type": "string"
+            },
+            "ClusterVersion": {
+              "type": "string"
+            },
+            "EngineFullVersion": {
+              "type": "string"
+            },
+            "SnapshotType": {
+              "type": "string"
+            },
+            "NodeType": {
+              "type": "string"
+            },
+            "NumberOfNodes": {
+              "type": "integer"
+            },
+            "DBName": {
+              "type": "string"
+            },
+            "VpcId": {
+              "type": "string"
+            },
+            "Encrypted": {
+              "type": "boolean"
+            },
+            "KmsKeyId": {
+              "type": "string"
+            },
+            "EncryptedWithHSM": {
+              "type": "boolean"
+            },
+            "AccountsWithRestoreAccess": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "AccountId": {
+                    "type": "string"
+                  },
+                  "AccountAlias": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "OwnerAccount": {
+              "type": "string"
+            },
+            "TotalBackupSizeInMegaBytes": {
+              "type": "number"
+            },
+            "ActualIncrementalBackupSizeInMegaBytes": {
+              "type": "number"
+            },
+            "BackupProgressInMegaBytes": {
+              "type": "number"
+            },
+            "CurrentBackupRateInMegaBytesPerSecond": {
+              "type": "number"
+            },
+            "EstimatedSecondsToCompletion": {
+              "type": "integer"
+            },
+            "ElapsedTimeInSeconds": {
+              "type": "integer"
+            },
+            "SourceRegion": {
+              "type": "string"
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "RestorableNodeTypes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "EnhancedVpcRouting": {
+              "type": "boolean"
+            },
+            "MaintenanceTrackName": {
+              "type": "string"
+            },
+            "ManualSnapshotRetentionPeriod": {
+              "type": "integer"
+            },
+            "ManualSnapshotRemainingDays": {
+              "type": "integer"
+            },
+            "SnapshotRetentionStartTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "MasterPasswordSecretArn": {
+              "type": "string"
+            },
+            "MasterPasswordSecretKmsKeyId": {
+              "type": "string"
+            },
+            "SnapshotArn": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeclustersnapshotss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeclustersnapshots": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

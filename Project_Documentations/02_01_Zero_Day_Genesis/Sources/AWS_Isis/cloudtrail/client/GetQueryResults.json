@@ -1,0 +1,141 @@
+{
+  "operation": "GetQueryResults",
+  "service": "cloudtrail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "EventDataStore": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9._/\\-:]+$"
+        }
+      },
+      "QueryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9\\-]+$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "MaxQueryResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "EventDataStoreOwnerAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "QueryStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "QUEUED",
+            "RUNNING",
+            "FINISHED",
+            "FAILED",
+            "CANCELLED",
+            "TIMED_OUT"
+          ]
+        }
+      },
+      "QueryStatistics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResultsCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "TotalResultsCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "BytesScanned": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "QueryResultRows": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "list",
+            "$member": {
+              "$type": "map",
+              "$key": "QueryResultKey",
+              "$value": "QueryResultValue"
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ErrorMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "EventDataStoreARNInvalidException",
+    "EventDataStoreNotFoundException",
+    "InactiveEventDataStoreException",
+    "InvalidMaxResultsException",
+    "InvalidNextTokenException",
+    "InvalidParameterException",
+    "QueryIdNotFoundException",
+    "InsufficientEncryptionPolicyException",
+    "OperationNotPermittedException",
+    "UnsupportedOperationException",
+    "NoManagementAccountSLRExistsException"
+  ]
+}

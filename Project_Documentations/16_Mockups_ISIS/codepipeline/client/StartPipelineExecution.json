@@ -1,0 +1,108 @@
+{
+  "operation": "StartPipelineExecution",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9.@\\-_]+"
+        }
+      },
+      "variables": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9@\\-_]+"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "sourceRevisions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "actionName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9.@\\-_]+"
+                }
+              },
+              "revisionType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COMMIT_ID",
+                    "IMAGE_DIGEST",
+                    "S3_OBJECT_VERSION_ID",
+                    "S3_OBJECT_KEY"
+                  ]
+                }
+              },
+              "revisionValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1500
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "pipelineExecutionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "PipelineNotFoundException",
+    "ConcurrentPipelineExecutionsLimitExceededException"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "operation": "ListTransactions",
+  "service": "managedblockchain-query",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-transactions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "address": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-A-Za-z0-9]{13,74}"
+        }
+      },
+      "network": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ETHEREUM_MAINNET",
+            "ETHEREUM_SEPOLIA_TESTNET",
+            "BITCOIN_MAINNET",
+            "BITCOIN_TESTNET"
+          ]
+        }
+      },
+      "fromBlockchainInstant": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "time": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "toBlockchainInstant": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "time": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sortBy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TRANSACTION_TIMESTAMP"
+                ]
+              }
+            },
+            "sortOrder": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131070
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      },
+      "confirmationStatusFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "include": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "FINAL",
+                    "NONFINAL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "transactions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "transactionHash": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(0x[A-Fa-f0-9]{64}|[A-Fa-f0-9]{64})"
+                }
+              },
+              "transactionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(0x[A-Fa-f0-9]{64}|[A-Fa-f0-9]{64})"
+                }
+              },
+              "network": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ETHEREUM_MAINNET",
+                    "ETHEREUM_SEPOLIA_TESTNET",
+                    "BITCOIN_MAINNET",
+                    "BITCOIN_TESTNET"
+                  ]
+                }
+              },
+              "transactionTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "confirmationStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FINAL",
+                    "NONFINAL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131070
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceQuotaExceededException"
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "operation": "UpdateSlotType",
+  "service": "lexv2-models",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "slotTypeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "slotTypeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      },
+      "slotTypeValues": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sampleValue": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 140
+                      }
+                    }
+                  }
+                }
+              },
+              "synonyms": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "valueSelectionSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resolutionStrategy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OriginalValue",
+                  "TopResolution",
+                  "Concatenation"
+                ]
+              }
+            },
+            "regexFilter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "pattern": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 300
+                    }
+                  }
+                }
+              }
+            },
+            "advancedRecognitionSetting": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "audioRecognitionStrategy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UseSlotValuesAsCustomVocabulary"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "parentSlotTypeSignature": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "botId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^DRAFT$"
+        }
+      },
+      "localeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "externalSourceSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "grammarSlotTypeSetting": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "source": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3ObjectKey": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        },
+                        "kmsKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:[\\w\\-]+:kms:[\\w\\-]+:[\\d]{12}:(?:key\\/[\\w\\-]+|alias\\/[a-zA-Z0-9:\\/_\\-]{1,256})$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "compositeSlotTypeSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "subSlots": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                      }
+                    },
+                    "slotTypeId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^((AMAZON\\.)[a-zA-Z_]+?|[0-9a-zA-Z]+)$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "slotTypeId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "slotTypeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      },
+      "slotTypeValues": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sampleValue": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 140
+                      }
+                    }
+                  }
+                }
+              },
+              "synonyms": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "valueSelectionSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resolutionStrategy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OriginalValue",
+                  "TopResolution",
+                  "Concatenation"
+                ]
+              }
+            },
+            "regexFilter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "pattern": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 300
+                    }
+                  }
+                }
+              }
+            },
+            "advancedRecognitionSetting": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "audioRecognitionStrategy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UseSlotValuesAsCustomVocabulary"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "parentSlotTypeSignature": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "botId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^DRAFT$"
+        }
+      },
+      "localeId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "creationDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "lastUpdatedDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "externalSourceSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "grammarSlotTypeSetting": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "source": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3ObjectKey": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        },
+                        "kmsKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:[\\w\\-]+:kms:[\\w\\-]+:[\\d]{12}:(?:key\\/[\\w\\-]+|alias\\/[a-zA-Z0-9:\\/_\\-]{1,256})$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "compositeSlotTypeSetting": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "subSlots": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                      }
+                    },
+                    "slotTypeId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^((AMAZON\\.)[a-zA-Z_]+?|[0-9a-zA-Z]+)$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "PreconditionFailedException",
+    "ConflictException",
+    "InternalServerException"
+  ]
+}

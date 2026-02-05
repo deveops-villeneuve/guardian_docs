@@ -1,0 +1,121 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "stepfunctions",
+    "resource": "liststatemachines",
+    "cantor_set": "stepfunctions",
+    "generated_at": "2026-01-02T01:26:58.887086",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "liststatemachinesId": "{{random_id:ste-}}",
+    "Arn": "arn:aws:stepfunctions:{{region}}:{{account}}:liststatemachines/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/stepfunctions/liststatemachines",
+    "title": "ListStateMachines",
+    "type": "object",
+    "properties": {
+      "stateMachines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "stateMachineArn": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "STANDARD",
+                "EXPRESS"
+              ]
+            },
+            "creationDate": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "stateMachineArn",
+            "name",
+            "type",
+            "creationDate"
+          ]
+        }
+      },
+      "nextToken": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "stateMachines"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "liststatemachiness": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "liststatemachines": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

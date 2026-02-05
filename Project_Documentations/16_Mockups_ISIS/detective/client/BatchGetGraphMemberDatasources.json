@@ -1,0 +1,100 @@
+{
+  "operation": "BatchGetGraphMemberDatasources",
+  "service": "detective",
+  "http": {
+    "method": "POST",
+    "requestUri": "/graph/datasources/get"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "GraphArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[-\\w]{0,10}?:detective:[-\\w]{2,20}?:\\d{12}?:graph:[abcdef\\d]{32}?$"
+        }
+      },
+      "AccountIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[0-9]+$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MemberDatasources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "GraphArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws[-\\w]{0,10}?:detective:[-\\w]{2,20}?:\\d{12}?:graph:[abcdef\\d]{32}?$"
+                }
+              },
+              "DatasourcePackageIngestHistory": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "DatasourcePackage",
+                  "$value": "LastIngestStateChangeDates"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnprocessedAccounts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "Reason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException"
+  ]
+}

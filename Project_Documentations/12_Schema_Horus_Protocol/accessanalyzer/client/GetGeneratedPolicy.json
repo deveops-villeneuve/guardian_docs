@@ -1,0 +1,188 @@
+{
+  "operation": "GetGeneratedPolicy",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "GET",
+    "requestUri": "/policy/generation/{jobId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "includeResourcePlaceholders": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "includeServiceLevelTemplate": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jobId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "FAILED",
+                  "CANCELED"
+                ]
+              }
+            },
+            "startedOn": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "completedOn": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "jobError": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AUTHORIZATION_ERROR",
+                        "RESOURCE_NOT_FOUND_ERROR",
+                        "SERVICE_QUOTA_EXCEEDED_ERROR",
+                        "SERVICE_ERROR"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "generatedPolicyResult": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "properties": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "isComplete": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "principalArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[^:]*:iam::[^:]*:(role|user)/.{1,576}"
+                    }
+                  },
+                  "cloudTrailProperties": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "trailProperties": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "startTime": {
+                          "required": true,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "endTime": {
+                          "required": true,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "generatedPolicies": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "policy": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

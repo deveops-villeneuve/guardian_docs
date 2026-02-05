@@ -1,0 +1,582 @@
+{
+  "operation": "CreateTable",
+  "service": "keyspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "keyspaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "tableName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "schemaDefinition": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "allColumns": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "partitionKeys": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "clusteringKeys": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "orderBy": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ASC",
+                          "DESC"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "staticColumns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "comment": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "message": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "capacitySpecification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "throughputMode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PAY_PER_REQUEST",
+                  "PROVISIONED"
+                ]
+              }
+            },
+            "readCapacityUnits": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "writeCapacityUnits": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "encryptionSpecification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CUSTOMER_MANAGED_KMS_KEY",
+                  "AWS_OWNED_KMS_KEY"
+                ]
+              }
+            },
+            "kmsKeyIdentifier": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 5096
+              }
+            }
+          }
+        }
+      },
+      "pointInTimeRecovery": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "DISABLED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ttl": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "defaultTimeToLive": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 630720000
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientSideTimestamps": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "autoScalingSpecification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "writeCapacityAutoScaling": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "autoScalingDisabled": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "minimumUnits": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "maximumUnits": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "scalingPolicy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "targetTrackingScalingPolicyConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "disableScaleIn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "scaleInCooldown": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "scaleOutCooldown": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "targetValue": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "readCapacityAutoScaling": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "autoScalingDisabled": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "minimumUnits": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "maximumUnits": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "scalingPolicy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "targetTrackingScalingPolicyConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "disableScaleIn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "scaleInCooldown": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "scaleOutCooldown": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "targetValue": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "replicaSpecifications": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "region": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 2,
+                  "$max": 25
+                }
+              },
+              "readCapacityUnits": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "readCapacityAutoScaling": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "autoScalingDisabled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "minimumUnits": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "maximumUnits": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "scalingPolicy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetTrackingScalingPolicyConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cdcSpecification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "ENABLING",
+                  "DISABLED",
+                  "DISABLING"
+                ]
+              }
+            },
+            "viewType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NEW_IMAGE",
+                  "OLD_IMAGE",
+                  "KEYS_ONLY",
+                  "NEW_AND_OLD_IMAGES"
+                ]
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "propagateTags": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TABLE",
+                  "NONE"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "resourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z0-9-]*):cassandra:.+.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

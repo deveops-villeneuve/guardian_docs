@@ -1,0 +1,126 @@
+{
+  "operation": "ListFlowExecutions",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "GET",
+    "requestUri": "/flows/{flowIdentifier}/executions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "flowAliasIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10})|(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+        }
+      },
+      "flowIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10})|([0-9a-zA-Z]{10})$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "flowExecutionSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "executionArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9-]{1,36}$|^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10}/execution/[a-zA-Z0-9-]{1,36})$"
+                }
+              },
+              "flowAliasIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10})|(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+                }
+              },
+              "flowIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10})|([0-9a-zA-Z]{10})$"
+                }
+              },
+              "flowVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})$"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Running",
+                    "Succeeded",
+                    "Failed",
+                    "TimedOut",
+                    "Aborted"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

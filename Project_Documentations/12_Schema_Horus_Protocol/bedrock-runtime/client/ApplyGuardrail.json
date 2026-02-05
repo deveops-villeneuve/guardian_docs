@@ -1,0 +1,536 @@
+{
+  "operation": "ApplyGuardrail",
+  "service": "bedrock-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/guardrail/{guardrailIdentifier}/version/{guardrailVersion}/apply",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "guardrailIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(|([a-z0-9]+)|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail/[a-z0-9]+))"
+        }
+      },
+      "guardrailVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(|([1-9][0-9]{0,7})|(DRAFT))"
+        }
+      },
+      "source": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INPUT",
+            "OUTPUT"
+          ]
+        }
+      },
+      "content": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "text": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "text": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "qualifiers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "image": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "format": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "png",
+                          "jpeg"
+                        ]
+                      }
+                    },
+                    "source": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "bytes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputScope": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INTERVENTIONS",
+            "FULL"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "usage": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "topicPolicyUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "contentPolicyUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "wordPolicyUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "sensitiveInformationPolicyUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "sensitiveInformationPolicyFreeUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "contextualGroundingPolicyUnits": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "contentPolicyImageUnits": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "automatedReasoningPolicyUnits": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "automatedReasoningPolicies": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "action": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "GUARDRAIL_INTERVENED"
+          ]
+        }
+      },
+      "actionReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "outputs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "text": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "assessments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "topicPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "topics": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "contentPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "filters": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "wordPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "customWords": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "managedWordLists": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "sensitiveInformationPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "piiEntities": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "regexes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "contextualGroundingPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "filters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "automatedReasoningPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "findings": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "invocationMetrics": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "guardrailProcessingLatency": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "usage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "topicPolicyUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "contentPolicyUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "wordPolicyUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "sensitiveInformationPolicyUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "sensitiveInformationPolicyFreeUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "contextualGroundingPolicyUnits": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "contentPolicyImageUnits": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "automatedReasoningPolicyUnits": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "automatedReasoningPolicies": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "guardrailCoverage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "textCharacters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "images": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "appliedGuardrailDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "guardrailId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([a-z0-9]+)"
+                      }
+                    },
+                    "guardrailVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(|([1-9][0-9]{0,7})|(DRAFT))"
+                      }
+                    },
+                    "guardrailArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail/[a-z0-9]+)"
+                      }
+                    },
+                    "guardrailOrigin": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "guardrailOwnership": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SELF",
+                          "CROSS_ACCOUNT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "guardrailCoverage": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "textCharacters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "guarded": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "total": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "images": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "guarded": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "total": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException",
+    "ServiceUnavailableException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

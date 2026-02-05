@@ -1,0 +1,213 @@
+{
+  "operation": "ListEnabledBaselines",
+  "service": "controltower",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-enabled-baselines",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "targetIdentifiers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[0-9a-zA-Z_\\-:\\/]+"
+                }
+              }
+            },
+            "baselineIdentifiers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[0-9a-zA-Z_\\-:\\/]+"
+                }
+              }
+            },
+            "parentIdentifiers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[0-9a-zA-Z_\\-:\\/]+"
+                }
+              }
+            },
+            "statuses": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUCCEEDED",
+                    "FAILED",
+                    "UNDER_CHANGE"
+                  ]
+                }
+              }
+            },
+            "inheritanceDriftStatuses": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_SYNC",
+                    "DRIFTED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S+.*"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 5,
+          "$max": 100
+        }
+      },
+      "includeChildren": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "enabledBaselines": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[0-9a-zA-Z_\\-:\\/]+"
+                }
+              },
+              "baselineIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "baselineVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "driftStatusSummary": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "types": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "inheritance": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "targetIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "parentIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[0-9a-zA-Z_\\-:\\/]+"
+                }
+              },
+              "statusSummary": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SUCCEEDED",
+                          "FAILED",
+                          "UNDER_CHANGE"
+                        ]
+                      }
+                    },
+                    "lastOperationIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S+.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

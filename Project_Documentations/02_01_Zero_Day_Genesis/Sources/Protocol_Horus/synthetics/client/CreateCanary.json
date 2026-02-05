@@ -1,0 +1,891 @@
+{
+  "operation": "CreateCanary",
+  "service": "synthetics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/canary"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_\\-]+$"
+        }
+      },
+      "Code": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "S3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "S3Version": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "ZipFile": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "Handler": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(([0-9a-zA-Z_-]+(\\/|\\.))*[0-9A-Za-z_\\\\-]+(\\.|::)[A-Za-z_][A-Za-z0-9_]*)?$"
+              }
+            },
+            "BlueprintTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z_\\-\\.]+"
+                }
+              }
+            },
+            "Dependencies": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "LambdaLayer"
+                        ]
+                      }
+                    },
+                    "Reference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ArtifactS3Location": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "ExecutionRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "Schedule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Expression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "DurationInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 31622400
+              }
+            },
+            "RetryConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MaxRetries": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RunConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TimeoutInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 3,
+                "$max": 840
+              }
+            },
+            "MemoryInMB": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 960,
+                "$max": 3008
+              }
+            },
+            "ActiveTracing": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EnvironmentVariables": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "EnvironmentVariableName",
+                "$value": "EnvironmentVariableValue"
+              }
+            },
+            "EphemeralStorage": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1024,
+                "$max": 10240
+              }
+            }
+          }
+        }
+      },
+      "SuccessRetentionPeriodInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "FailureRetentionPeriodInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "RuntimeVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "VpcConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SubnetIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "SecurityGroupIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "Ipv6AllowedForDualStack": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "ResourcesToReplicateTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "lambda-function"
+            ]
+          }
+        }
+      },
+      "ProvisionedResourceCleanup": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AUTOMATIC",
+            "OFF"
+          ]
+        }
+      },
+      "BrowserConfigs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BrowserType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CHROME",
+                    "FIREFOX"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "ArtifactConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Encryption": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EncryptionMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SSE_S3",
+                        "SSE_KMS"
+                      ]
+                    }
+                  },
+                  "KmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws[a-zA-Z-]*)?:kms:[a-z]{2,4}(-[a-z]{2,4})?-[a-z]+-\\d{1}:\\d{12}:key/[\\w\\-\\/]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Canary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-z_\\-]+$"
+              }
+            },
+            "Code": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SourceLocationArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Handler": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "BlueprintTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-zA-Z_\\-\\.]+"
+                      }
+                    }
+                  },
+                  "Dependencies": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Reference": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ExecutionRoleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+              }
+            },
+            "Schedule": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Expression": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "DurationInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 31622400
+                    }
+                  },
+                  "RetryConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MaxRetries": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RunConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TimeoutInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 3,
+                      "$max": 840
+                    }
+                  },
+                  "MemoryInMB": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 960,
+                      "$max": 3008
+                    }
+                  },
+                  "ActiveTracing": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "EphemeralStorage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1024,
+                      "$max": 10240
+                    }
+                  }
+                }
+              }
+            },
+            "SuccessRetentionPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "FailureRetentionPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "State": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CREATING",
+                        "READY",
+                        "STARTING",
+                        "RUNNING",
+                        "UPDATING",
+                        "STOPPING",
+                        "STOPPED",
+                        "ERROR",
+                        "DELETING"
+                      ]
+                    }
+                  },
+                  "StateReason": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "StateReasonCode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "INVALID_PERMISSIONS",
+                        "CREATE_PENDING",
+                        "CREATE_IN_PROGRESS",
+                        "CREATE_FAILED",
+                        "UPDATE_PENDING",
+                        "UPDATE_IN_PROGRESS",
+                        "UPDATE_COMPLETE",
+                        "ROLLBACK_COMPLETE",
+                        "ROLLBACK_FAILED",
+                        "DELETE_IN_PROGRESS",
+                        "DELETE_FAILED",
+                        "SYNC_DELETE_IN_PROGRESS"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Timeline": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Created": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "LastModified": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "LastStarted": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "LastStopped": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "ArtifactS3Location": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "EngineArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2,4}(-[a-z]{2,4})?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?"
+              }
+            },
+            "RuntimeVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "VpcConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VpcId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "SubnetIds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "SecurityGroupIds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "Ipv6AllowedForDualStack": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "VisualReference": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "BaseScreenshots": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ScreenshotName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "IgnoreCoordinates": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "BaseCanaryRunId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "BrowserType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CHROME",
+                        "FIREFOX"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ProvisionedResourceCleanup": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AUTOMATIC",
+                  "OFF"
+                ]
+              }
+            },
+            "BrowserConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "BrowserType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CHROME",
+                          "FIREFOX"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EngineConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "EngineArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2,4}(-[a-z]{2,4})?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?"
+                      }
+                    },
+                    "BrowserType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CHROME",
+                          "FIREFOX"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "VisualReferences": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "BaseScreenshots": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "BaseCanaryRunId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "BrowserType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CHROME",
+                          "FIREFOX"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "ArtifactConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Encryption": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EncryptionMode": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SSE_S3",
+                              "SSE_KMS"
+                            ]
+                          }
+                        },
+                        "KmsKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:(aws[a-zA-Z-]*)?:kms:[a-z]{2,4}(-[a-z]{2,4})?-[a-z]+-\\d{1}:\\d{12}:key/[\\w\\-\\/]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DryRunConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DryRunId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    }
+                  },
+                  "LastDryRunExecutionStatus": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "RequestEntityTooLargeException"
+  ]
+}

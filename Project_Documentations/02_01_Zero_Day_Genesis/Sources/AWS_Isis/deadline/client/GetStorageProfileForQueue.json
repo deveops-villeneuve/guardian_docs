@@ -1,0 +1,109 @@
+{
+  "operation": "GetStorageProfileForQueue",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles/{storageProfileId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "storageProfileId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sp-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "storageProfileId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sp-[0-9a-f]{32}"
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "osFamily": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "WINDOWS",
+            "LINUX",
+            "MACOS"
+          ]
+        }
+      },
+      "fileSystemLocations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z ]*"
+                }
+              },
+              "path": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SHARED",
+                    "LOCAL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

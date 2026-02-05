@@ -1,0 +1,107 @@
+{
+  "operation": "DescribeWorkspaceConfiguration",
+  "service": "amp",
+  "http": {
+    "method": "GET",
+    "requestUri": "/workspaces/{workspaceId}/configuration",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9A-Za-z][-.0-9A-Z_a-z]*.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "workspaceConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ACTIVE",
+                        "UPDATING",
+                        "UPDATE_FAILED"
+                      ]
+                    }
+                  },
+                  "statusReason": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "limitsPerLabelSet": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "limits": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "maxSeries": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "labelSet": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "LabelName",
+                        "$value": "LabelValue"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "retentionPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

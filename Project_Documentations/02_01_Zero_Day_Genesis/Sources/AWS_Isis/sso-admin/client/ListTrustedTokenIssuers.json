@@ -1,0 +1,87 @@
+{
+  "operation": "ListTrustedTokenIssuers",
+  "service": "sso-admin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-a-zA-Z0-9+=/_]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TrustedTokenIssuers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TrustedTokenIssuerArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:trustedTokenIssuer/(sso)?ins-[a-zA-Z0-9-.]{16}/tti-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w+=,.@-]+"
+                }
+              },
+              "TrustedTokenIssuerType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OIDC_JWT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-a-zA-Z0-9+=/_]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ValidationException"
+  ]
+}

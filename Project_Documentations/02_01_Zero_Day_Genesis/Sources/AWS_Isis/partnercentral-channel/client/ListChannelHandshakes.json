@@ -1,0 +1,442 @@
+{
+  "operation": "ListChannelHandshakes",
+  "service": "partnercentral-channel",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "handshakeType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "START_SERVICE_PERIOD",
+            "REVOKE_SERVICE_PERIOD",
+            "PROGRAM_MANAGEMENT_ACCOUNT"
+          ]
+        }
+      },
+      "catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]*"
+        }
+      },
+      "participantType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SENDER",
+            "RECEIVER"
+          ]
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "statuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "PENDING",
+              "ACCEPTED",
+              "REJECTED",
+              "CANCELED",
+              "EXPIRED"
+            ]
+          }
+        }
+      },
+      "associatedResourceIdentifiers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "((arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?)|(pma|rs)-[a-z0-9]{13})"
+          }
+        }
+      },
+      "handshakeTypeFilters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "startServicePeriodTypeFilters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "servicePeriodTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "MINIMUM_NOTICE_PERIOD",
+                          "FIXED_COMMITMENT_PERIOD"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "revokeServicePeriodTypeFilters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "servicePeriodTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "MINIMUM_NOTICE_PERIOD",
+                          "FIXED_COMMITMENT_PERIOD"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "programManagementAccountTypeFilters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "programs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "SOLUTION_PROVIDER",
+                          "DISTRIBUTION",
+                          "DISTRIBUTION_SELLER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "handshakeTypeSort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "startServicePeriodTypeSort": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sortOrder": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Ascending",
+                        "Descending"
+                      ]
+                    }
+                  },
+                  "sortBy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UpdatedAt"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "revokeServicePeriodTypeSort": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sortOrder": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Ascending",
+                        "Descending"
+                      ]
+                    }
+                  },
+                  "sortBy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UpdatedAt"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "programManagementAccountTypeSort": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sortOrder": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Ascending",
+                        "Descending"
+                      ]
+                    }
+                  },
+                  "sortBy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UpdatedAt"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00-\\x1F\\x7F\\x20]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "ch-[a-z0-9]{13}"
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1011
+                }
+              },
+              "catalog": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z]*"
+                }
+              },
+              "handshakeType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "START_SERVICE_PERIOD",
+                    "REVOKE_SERVICE_PERIOD",
+                    "PROGRAM_MANAGEMENT_ACCOUNT"
+                  ]
+                }
+              },
+              "ownerAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]*"
+                }
+              },
+              "senderAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]*"
+                }
+              },
+              "senderDisplayName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\x00-\\x7E\\xA9\\xAE\\xA2-\\xA5\\u202F]+"
+                }
+              },
+              "receiverAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]*"
+                }
+              },
+              "associatedResourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(pma|rs)-[a-z0-9]{13}"
+                }
+              },
+              "detail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "startServicePeriodHandshakeDetail": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "note": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "servicePeriodType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "minimumNoticeDays": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "startDate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "endDate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "revokeServicePeriodHandshakeDetail": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "note": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "servicePeriodType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "minimumNoticeDays": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "startDate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "endDate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "programManagementAccountHandshakeDetail": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "program": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "ACCEPTED",
+                    "REJECTED",
+                    "CANCELED",
+                    "EXPIRED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00-\\x1F\\x7F\\x20]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

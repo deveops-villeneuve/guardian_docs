@@ -1,0 +1,123 @@
+{
+  "operation": "ListRoute53HealthChecks",
+  "service": "arc-region-switch",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})"
+        }
+      },
+      "hostedZoneId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      },
+      "recordName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 10,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "healthChecks": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "hostedZoneId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 32
+                }
+              },
+              "recordName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "healthCheckId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "healthy",
+                    "unhealthy",
+                    "unknown"
+                  ]
+                }
+              },
+              "region": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-z]{2}-[a-z-]+-\\d+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

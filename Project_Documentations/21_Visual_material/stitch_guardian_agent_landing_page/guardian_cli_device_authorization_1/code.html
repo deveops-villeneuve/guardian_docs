@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardian CLI Device Authorization</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1dd3a2",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211d",
+                        "surface-dark": "#1b2e28",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="w-full border-b border-gray-200 dark:border-[#25463d] bg-surface-light dark:bg-background-dark z-20 relative">
+<div class="px-6 md:px-10 py-4 flex items-center justify-between max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Guardian Agent Enterprise</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-9 w-9 hover:bg-gray-100 dark:hover:bg-[#25463d] transition-colors text-slate-500 dark:text-gray-300">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-9 w-9 hover:bg-gray-100 dark:hover:bg-[#25463d] transition-colors text-slate-500 dark:text-gray-300">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="h-8 w-px bg-gray-200 dark:bg-[#25463d] hidden md:block"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-medium text-slate-900 dark:text-white">Admin User</p>
+<p class="text-[10px] text-slate-500 dark:text-gray-400">Organization Owner</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-gray-100 dark:ring-[#25463d]" data-alt="User profile avatar gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnvxi8KWqogj9osSjUf7FUhEy_nvNojUnM5AWHdk2xyFwwah-4ixgcayEjxiDgQBr-NPfDAruBUFGee9lzezK-J_3fXL4XA78wddiS0dfvsFVq2Nyzgcem7Nb_iBsztKIfRObLks3ARGCEkBnnEJUIEmiQfi3-H18yHuNELglRUtfEzeYvpVL-UH1v2JUeOPLgK7Z9PVs3GqmHpQTX9pIsbvZMy1tJmVdAzr24-aBN_3pvS03UwDcvZQ7z52SPQWSmTAjJPvN1ge_4");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center justify-center p-4 md:p-8 relative overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[128px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-[128px]"></div>
+</div>
+<div class="layout-content-container flex flex-col w-full max-w-[640px] z-10">
+<!-- Central Authorization Card -->
+<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-[#366357] rounded-xl shadow-2xl dark:shadow-[0_0_40px_-10px_rgba(29,211,162,0.15)] overflow-hidden">
+<!-- Card Header -->
+<div class="p-8 pb-0 flex flex-col gap-2 text-center">
+<div class="mx-auto bg-primary/10 rounded-full p-4 mb-2 inline-flex">
+<span class="material-symbols-outlined text-primary text-[32px]">lock_person</span>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">CLI Device Authorization</h1>
+<p class="text-slate-500 dark:text-[#95c6b9] text-base">
+                        To log in to the Guardian CLI, complete the steps below to authorize this device.
+                    </p>
+</div>
+<!-- Steps Container -->
+<div class="p-8 flex flex-col gap-8">
+<!-- Step 1 -->
+<div class="flex gap-4">
+<div class="flex-none flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm ring-1 ring-primary/30 mt-0.5">1</div>
+<div class="flex flex-col gap-3 flex-1">
+<div>
+<h3 class="text-slate-900 dark:text-white font-semibold">Visit the verification URL</h3>
+<p class="text-sm text-slate-500 dark:text-[#95c6b9] mt-1">Navigate to the link below in your browser.</p>
+</div>
+<a class="flex items-center justify-between p-3 rounded-lg border border-gray-200 dark:border-[#366357] bg-gray-50 dark:bg-[#12211d] group hover:border-primary/50 transition-all cursor-pointer text-left" href="#">
+<span class="text-primary font-medium text-sm truncate font-mono">https://guardian.io/device</span>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[20px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-gray-100 dark:bg-[#25463d]"></div>
+<!-- Step 2 -->
+<div class="flex gap-4">
+<div class="flex-none flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm ring-1 ring-primary/30 mt-0.5">2</div>
+<div class="flex flex-col gap-3 flex-1">
+<div>
+<h3 class="text-slate-900 dark:text-white font-semibold">Enter the device code</h3>
+<p class="text-sm text-slate-500 dark:text-[#95c6b9] mt-1">Enter the code displayed below to verify your identity.</p>
+</div>
+<!-- Code Display Area -->
+<div class="relative group">
+<div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-[#11211d] border border-gray-200 dark:border-[#366357] group-hover:border-primary/50 transition-colors">
+<div class="flex gap-3 font-mono text-2xl md:text-3xl font-bold tracking-widest text-slate-900 dark:text-white select-all">
+<span>HK92</span>
+<span class="text-gray-300 dark:text-gray-600">-</span>
+<span>B4M7</span>
+</div>
+<button class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-primary text-surface-dark font-bold text-xs uppercase tracking-wide hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                        Copy
+                                    </button>
+</div>
+<button aria-label="Copy Code" class="sm:hidden absolute inset-0 w-full h-full opacity-0 cursor-pointer"></button>
+</div>
+<div class="sm:hidden mt-2">
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-surface-dark font-bold text-sm uppercase tracking-wide hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+                                    Copy Code
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Status Bar -->
+<div class="bg-gray-50 dark:bg-[#162622] px-8 py-5 border-t border-gray-200 dark:border-[#25463d]">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between text-sm">
+<span class="flex items-center gap-2 text-slate-700 dark:text-white font-medium animate-pulse-slow">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+                                Waiting for authorization...
+                            </span>
+<span class="text-slate-500 dark:text-[#95c6b9] font-mono text-xs">Expires in 14:59</span>
+</div>
+<!-- Progress Bar -->
+<div class="h-1.5 w-full bg-gray-200 dark:bg-[#25463d] rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-1/3 animate-[shimmer_2s_infinite] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_1.5s_infinite]"></div>
+</div>
+</div>
+<p class="text-xs text-center text-slate-400 dark:text-[#5d7c74]">Do not close this window until the process is complete.</p>
+</div>
+</div>
+</div>
+<div class="mt-6 text-center">
+<a class="text-sm text-slate-500 dark:text-[#95c6b9] hover:text-primary transition-colors" href="#">Need help signing in?</a>
+</div>
+</div>
+</main>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</body></html>

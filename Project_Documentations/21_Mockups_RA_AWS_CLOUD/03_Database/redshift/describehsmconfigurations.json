@@ -1,0 +1,124 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describehsmconfigurations",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.838381",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describehsmconfigurationsId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describehsmconfigurations/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describehsmconfigurations",
+    "title": "DescribeHsmConfigurations",
+    "type": "object",
+    "properties": {
+      "Marker": {
+        "type": "string"
+      },
+      "HsmConfigurations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "HsmConfigurationIdentifier": {
+              "type": "string"
+            },
+            "Description": {
+              "type": "string"
+            },
+            "HsmIpAddress": {
+              "type": "string"
+            },
+            "HsmPartitionName": {
+              "type": "string"
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describehsmconfigurationss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describehsmconfigurations": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

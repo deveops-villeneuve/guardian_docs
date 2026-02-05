@@ -1,0 +1,215 @@
+{
+  "operation": "DescribeSessions",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "State": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Active",
+            "History"
+          ]
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InvokedAfter",
+                    "InvokedBefore",
+                    "Target",
+                    "Owner",
+                    "Status",
+                    "SessionId",
+                    "AccessType"
+                  ]
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 400
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Sessions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "SessionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 96
+                }
+              },
+              "Target": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 400
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Connected",
+                    "Connecting",
+                    "Disconnected",
+                    "Terminated",
+                    "Terminating",
+                    "Failed"
+                  ]
+                }
+              },
+              "StartDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "EndDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DocumentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+                }
+              },
+              "Owner": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "Reason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^.{1,256}$"
+                }
+              },
+              "Details": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "OutputUrl": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "S3OutputUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2083
+                      }
+                    },
+                    "CloudWatchOutputUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2083
+                      }
+                    }
+                  }
+                }
+              },
+              "MaxSessionDuration": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([1-9]|[1-9][0-9]|[1-9][0-9][0-9]|1[0-4][0-3][0-9]|1440)$"
+                }
+              },
+              "AccessType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Standard",
+                    "JustInTime"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidFilterKey",
+    "InvalidNextToken"
+  ]
+}

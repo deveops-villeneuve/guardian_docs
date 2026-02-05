@@ -1,0 +1,302 @@
+{
+  "operation": "SubscribeToShard",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ConsumerARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+"
+        }
+      },
+      "ShardId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StartingPosition": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AT_SEQUENCE_NUMBER",
+                  "AFTER_SEQUENCE_NUMBER",
+                  "TRIM_HORIZON",
+                  "LATEST",
+                  "AT_TIMESTAMP"
+                ]
+              }
+            },
+            "SequenceNumber": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "0|([1-9]\\d{0,128})"
+              }
+            },
+            "Timestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "EventStream": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SubscribeToShardEvent": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Records": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "SequenceNumber": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ApproximateArrivalTimestamp": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Data": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "PartitionKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EncryptionType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ContinuationSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "0|([1-9]\\d{0,128})"
+                    }
+                  },
+                  "MillisBehindLatest": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "ChildShards": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ShardId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ParentShards": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "HashKeyRange": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ResourceNotFoundException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ResourceInUseException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSDisabledException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSInvalidStateException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSAccessDeniedException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSNotFoundException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSOptInRequired": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "KMSThrottlingException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "InternalFailureException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "ResourceInUseException",
+    "LimitExceededException",
+    "AccessDeniedException"
+  ]
+}

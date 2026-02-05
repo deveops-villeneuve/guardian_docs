@@ -1,0 +1,77 @@
+{
+  "operation": "StartContentUpload",
+  "service": "qconnect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/knowledgeBases/{knowledgeBaseId}/upload",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+        }
+      },
+      "contentType": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(text/(plain|html|csv))|(application/(pdf|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document))|(application/x\\.wisdom-json;source=(salesforce|servicenow|zendesk))"
+        }
+      },
+      "presignedUrlTimeToLive": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 60
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "uploadId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1200
+        }
+      },
+      "url": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "urlExpiry": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "headersToInclude": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "NonEmptyString",
+          "$value": "NonEmptyString"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "UnauthorizedException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

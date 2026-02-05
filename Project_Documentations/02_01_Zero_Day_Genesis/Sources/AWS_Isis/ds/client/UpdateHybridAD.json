@@ -1,0 +1,90 @@
+{
+  "operation": "UpdateHybridAD",
+  "service": "ds",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DirectoryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^d-[0-9a-f]{10}$"
+        }
+      },
+      "HybridAdministratorAccountUpdate": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SecretArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws:secretsmanager:[a-z0-9-]+:\\d{12}:secret:[a-zA-Z0-9/_+=.@-]+-[a-zA-Z0-9]{6}$"
+              }
+            }
+          }
+        }
+      },
+      "SelfManagedInstancesSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CustomerDnsIps": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                }
+              }
+            },
+            "InstanceIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(i-[0-9a-f]{8}|i-[0-9a-f]{17}|mi-[0-9a-f]{8}|mi-[0-9a-f]{17})$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DirectoryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^d-[0-9a-f]{10}$"
+        }
+      },
+      "AssessmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^da-[0-9a-f]{18}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ClientException",
+    "ServiceException",
+    "UnsupportedOperationException",
+    "InvalidParameterException",
+    "DirectoryDoesNotExistException",
+    "ADAssessmentLimitExceededException"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describeredshiftidcapplications",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.805212",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describeredshiftidcapplicationsId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describeredshiftidcapplications/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describeredshiftidcapplications",
+    "title": "DescribeRedshiftIdcApplications",
+    "type": "object",
+    "properties": {
+      "RedshiftIdcApplications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "IdcInstanceArn": {
+              "type": "string"
+            },
+            "RedshiftIdcApplicationName": {
+              "type": "string"
+            },
+            "RedshiftIdcApplicationArn": {
+              "type": "string"
+            },
+            "IdentityNamespace": {
+              "type": "string"
+            },
+            "IdcDisplayName": {
+              "type": "string"
+            },
+            "IamRoleArn": {
+              "type": "string"
+            },
+            "IdcManagedApplicationArn": {
+              "type": "string"
+            },
+            "IdcOnboardStatus": {
+              "type": "string"
+            },
+            "AuthorizedTokenIssuerList": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "TrustedTokenIssuerArn": {
+                    "type": "string"
+                  },
+                  "AuthorizedAudiencesList": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to String"
+                    }
+                  }
+                },
+                "required": []
+              }
+            },
+            "ServiceIntegrations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "LakeFormation": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to LakeFormationScopeUnion"
+                    }
+                  },
+                  "S3AccessGrants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to S3AccessGrantsScopeUnion"
+                    }
+                  },
+                  "Redshift": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to RedshiftScopeUnion"
+                    }
+                  }
+                },
+                "required": []
+              }
+            },
+            "ApplicationType": {
+              "type": "string",
+              "enum": [
+                "None",
+                "Lakehouse"
+              ]
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "SsoTagKeys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": []
+        }
+      },
+      "Marker": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeredshiftidcapplicationss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeredshiftidcapplications": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

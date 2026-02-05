@@ -1,0 +1,544 @@
+{
+  "operation": "PutScalingPolicy",
+  "service": "application-autoscaling",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PolicyName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{Print}+"
+        }
+      },
+      "ServiceNamespace": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ecs",
+            "elasticmapreduce",
+            "ec2",
+            "appstream",
+            "dynamodb",
+            "rds",
+            "sagemaker",
+            "custom-resource",
+            "comprehend",
+            "lambda",
+            "cassandra",
+            "kafka",
+            "elasticache",
+            "neptune",
+            "workspaces"
+          ]
+        }
+      },
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "ScalableDimension": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ecs:service:DesiredCount",
+            "ec2:spot-fleet-request:TargetCapacity",
+            "elasticmapreduce:instancegroup:InstanceCount",
+            "appstream:fleet:DesiredCapacity",
+            "dynamodb:table:ReadCapacityUnits",
+            "dynamodb:table:WriteCapacityUnits",
+            "dynamodb:index:ReadCapacityUnits",
+            "dynamodb:index:WriteCapacityUnits",
+            "rds:cluster:ReadReplicaCount",
+            "sagemaker:variant:DesiredInstanceCount",
+            "custom-resource:ResourceType:Property",
+            "comprehend:document-classifier-endpoint:DesiredInferenceUnits",
+            "comprehend:entity-recognizer-endpoint:DesiredInferenceUnits",
+            "lambda:function:ProvisionedConcurrency",
+            "cassandra:table:ReadCapacityUnits",
+            "cassandra:table:WriteCapacityUnits",
+            "kafka:broker-storage:VolumeSize",
+            "elasticache:cache-cluster:Nodes",
+            "elasticache:replication-group:NodeGroups",
+            "elasticache:replication-group:Replicas",
+            "neptune:cluster:ReadReplicaCount",
+            "sagemaker:variant:DesiredProvisionedConcurrency",
+            "sagemaker:inference-component:DesiredCopyCount",
+            "workspaces:workspacespool:DesiredUserSessions"
+          ]
+        }
+      },
+      "PolicyType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "StepScaling",
+            "TargetTrackingScaling",
+            "PredictiveScaling"
+          ]
+        }
+      },
+      "StepScalingPolicyConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AdjustmentType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ChangeInCapacity",
+                  "PercentChangeInCapacity",
+                  "ExactCapacity"
+                ]
+              }
+            },
+            "StepAdjustments": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "MetricIntervalLowerBound": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "MetricIntervalUpperBound": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "ScalingAdjustment": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MinAdjustmentMagnitude": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "Cooldown": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "MetricAggregationType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Average",
+                  "Minimum",
+                  "Maximum"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "TargetTrackingScalingPolicyConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TargetValue": {
+              "required": true,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "PredefinedMetricSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PredefinedMetricType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DynamoDBReadCapacityUtilization",
+                        "DynamoDBWriteCapacityUtilization",
+                        "ALBRequestCountPerTarget",
+                        "RDSReaderAverageCPUUtilization",
+                        "RDSReaderAverageDatabaseConnections",
+                        "EC2SpotFleetRequestAverageCPUUtilization",
+                        "EC2SpotFleetRequestAverageNetworkIn",
+                        "EC2SpotFleetRequestAverageNetworkOut",
+                        "SageMakerVariantInvocationsPerInstance",
+                        "ECSServiceAverageCPUUtilization",
+                        "ECSServiceAverageMemoryUtilization",
+                        "AppStreamAverageCapacityUtilization",
+                        "ComprehendInferenceUtilization",
+                        "LambdaProvisionedConcurrencyUtilization",
+                        "CassandraReadCapacityUtilization",
+                        "CassandraWriteCapacityUtilization",
+                        "KafkaBrokerStorageUtilization",
+                        "ElastiCacheEngineCPUUtilization",
+                        "ElastiCacheDatabaseMemoryUsagePercentage",
+                        "ElastiCachePrimaryEngineCPUUtilization",
+                        "ElastiCacheReplicaEngineCPUUtilization",
+                        "ElastiCacheDatabaseMemoryUsageCountedForEvictPercentage",
+                        "NeptuneReaderAverageCPUUtilization",
+                        "SageMakerVariantProvisionedConcurrencyUtilization",
+                        "ElastiCacheDatabaseCapacityUsageCountedForEvictPercentage",
+                        "SageMakerInferenceComponentInvocationsPerCopy",
+                        "WorkSpacesAverageUserSessionsCapacityUtilization",
+                        "SageMakerInferenceComponentConcurrentRequestsPerCopyHighResolution",
+                        "SageMakerVariantConcurrentRequestsPerModelHighResolution"
+                      ]
+                    }
+                  },
+                  "ResourceLabel": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1023
+                    }
+                  }
+                }
+              }
+            },
+            "CustomizedMetricSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MetricName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "Namespace": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "Dimensions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Statistic": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Average",
+                        "Minimum",
+                        "Maximum",
+                        "SampleCount",
+                        "Sum"
+                      ]
+                    }
+                  },
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "Metrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Expression": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Label": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MetricStat": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ReturnData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ScaleOutCooldown": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ScaleInCooldown": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "DisableScaleIn": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "PredictiveScalingPolicyConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MetricSpecifications": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "TargetValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "PredefinedMetricPairSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "PredefinedScalingMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "PredefinedLoadMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedScalingMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedLoadMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedCapacityMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Mode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ForecastOnly",
+                  "ForecastAndScale"
+                ]
+              }
+            },
+            "SchedulingBufferTime": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 3600
+              }
+            },
+            "MaxCapacityBreachBehavior": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "HonorMaxCapacity",
+                  "IncreaseMaxCapacity"
+                ]
+              }
+            },
+            "MaxCapacityBuffer": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 100
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PolicyARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "Alarms": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AlarmName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                }
+              },
+              "AlarmARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "LimitExceededException",
+    "ObjectNotFoundException",
+    "ConcurrentUpdateException",
+    "FailedResourceAccessException",
+    "InternalServiceException"
+  ]
+}

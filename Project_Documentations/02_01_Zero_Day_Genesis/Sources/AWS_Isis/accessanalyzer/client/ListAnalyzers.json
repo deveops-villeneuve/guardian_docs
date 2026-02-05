@@ -1,0 +1,198 @@
+{
+  "operation": "ListAnalyzers",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "GET",
+    "requestUri": "/analyzer",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "type": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACCOUNT",
+            "ORGANIZATION",
+            "ACCOUNT_UNUSED_ACCESS",
+            "ORGANIZATION_UNUSED_ACCESS",
+            "ACCOUNT_INTERNAL_ACCESS",
+            "ORGANIZATION_INTERNAL_ACCESS"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "analyzers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z][A-Za-z0-9_.-]*"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACCOUNT",
+                    "ORGANIZATION",
+                    "ACCOUNT_UNUSED_ACCESS",
+                    "ORGANIZATION_UNUSED_ACCESS",
+                    "ACCOUNT_INTERNAL_ACCESS",
+                    "ORGANIZATION_INTERNAL_ACCESS"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastResourceAnalyzed": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "lastResourceAnalyzedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "CREATING",
+                    "DISABLED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "statusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "code": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AWS_SERVICE_ACCESS_DISABLED",
+                          "DELEGATED_ADMINISTRATOR_DEREGISTERED",
+                          "ORGANIZATION_DELETED",
+                          "SERVICE_LINKED_ROLE_CREATION_FAILED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "configuration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "unusedAccess": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "unusedAccessAge": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "analysisRule": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "internalAccess": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "analysisRule": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

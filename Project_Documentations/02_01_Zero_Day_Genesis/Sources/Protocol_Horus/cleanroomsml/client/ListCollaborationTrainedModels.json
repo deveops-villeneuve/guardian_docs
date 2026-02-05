@@ -1,0 +1,176 @@
+{
+  "operation": "ListCollaborationTrainedModels",
+  "service": "cleanroomsml",
+  "http": {
+    "method": "GET",
+    "requestUri": "/collaborations/{collaborationIdentifier}/trained-models",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 10240
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "collaborationIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 10240
+        }
+      },
+      "collaborationTrainedModels": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "createTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updateTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "trainedModelArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:membership/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/trained-model/[-a-zA-Z0-9_/.]+"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*"
+                }
+              },
+              "versionIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "incrementalTrainingDataChannels": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "channelName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "versionIdentifier": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "modelName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*"
+                }
+              },
+              "membershipIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "collaborationIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATE_PENDING",
+                    "CREATE_IN_PROGRESS",
+                    "CREATE_FAILED",
+                    "ACTIVE",
+                    "DELETE_PENDING",
+                    "DELETE_IN_PROGRESS",
+                    "DELETE_FAILED",
+                    "INACTIVE",
+                    "CANCEL_PENDING",
+                    "CANCEL_IN_PROGRESS",
+                    "CANCEL_FAILED"
+                  ]
+                }
+              },
+              "configuredModelAlgorithmAssociationArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:membership/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/configured-model-algorithm-association/[-a-zA-Z0-9_/.]+"
+                }
+              },
+              "creatorAccountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

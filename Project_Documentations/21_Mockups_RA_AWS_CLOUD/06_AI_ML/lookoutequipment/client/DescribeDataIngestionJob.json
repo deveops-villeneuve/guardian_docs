@@ -1,0 +1,327 @@
+{
+  "operation": "DescribeDataIngestionJob",
+  "service": "lookoutequipment",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Fa-f0-9]{0,32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Fa-f0-9]{0,32}"
+        }
+      },
+      "DatasetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:dataset\\/[0-9a-zA-Z_-]{1,200}\\/.+"
+        }
+      },
+      "IngestionInputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3InputConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  },
+                  "KeyPattern": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "CreatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "SUCCESS",
+            "FAILED",
+            "IMPORT_IN_PROGRESS"
+          ]
+        }
+      },
+      "FailedReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\P{M}\\p{M}]{1,5000}"
+        }
+      },
+      "DataQualitySummary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InsufficientSensorData": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MissingCompleteSensorData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AffectedSensorCount": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SensorsWithShortDateRange": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AffectedSensorCount": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MissingSensorData": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AffectedSensorCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "TotalNumberOfMissingValues": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "InvalidSensorData": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AffectedSensorCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "TotalNumberOfInvalidValues": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "UnsupportedTimestamps": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TotalNumberOfUnsupportedTimestamps": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "DuplicateTimestamps": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TotalNumberOfDuplicateTimestamps": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "IngestedFilesSummary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TotalNumberOfFiles": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "IngestedNumberOfFiles": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "DiscardedFiles": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Bucket": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                      }
+                    },
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\P{M}\\p{M}]{1,1024}[^/]$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "StatusDetail": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\P{M}\\p{M}]{1,5000}"
+        }
+      },
+      "IngestedDataSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "DataStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "DataEndTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "SourceDatasetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:dataset\\/[0-9a-zA-Z_-]{1,200}\\/.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

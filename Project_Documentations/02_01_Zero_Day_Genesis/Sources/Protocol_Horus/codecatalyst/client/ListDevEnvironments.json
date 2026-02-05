@@ -1,0 +1,262 @@
+{
+  "operation": "ListDevEnvironments",
+  "service": "codecatalyst",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/spaces/{spaceName}/devEnvironments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "spaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "projectName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "comparisonOperator": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "spaceName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+                }
+              },
+              "projectName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+                }
+              },
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                }
+              },
+              "lastUpdatedTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "creatorId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "RUNNING",
+                    "STARTING",
+                    "STOPPING",
+                    "STOPPED",
+                    "FAILED",
+                    "DELETING",
+                    "DELETED"
+                  ]
+                }
+              },
+              "statusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "repositories": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "repositoryName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "branchName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "alias": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "ides": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "runtime": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "instanceType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "dev.standard1.small",
+                    "dev.standard1.medium",
+                    "dev.standard1.large",
+                    "dev.standard1.xlarge"
+                  ]
+                }
+              },
+              "inactivityTimeoutMinutes": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 1200
+                }
+              },
+              "persistentStorage": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sizeInGiB": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 64
+                      }
+                    }
+                  }
+                }
+              },
+              "vpcConnectionName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+    "mock_template": {
+        "version": "1.0",
+        "description": "Base structure for specific resource mocks",
+        "meta": {
+            "service": "{{service_name}}",
+            "resource": "{{resource_name}}",
+            "cantor_set": "{{set_id}}"
+        },
+        "state_machine": {
+            "initial_state": "pending",
+            "transitions": [
+                {
+                    "from": "pending",
+                    "to": "available",
+                    "after": "2s"
+                },
+                {
+                    "from": "available",
+                    "to": "terminating",
+                    "trigger": "delete"
+                },
+                {
+                    "from": "terminating",
+                    "to": "terminated",
+                    "after": "5s"
+                }
+            ]
+        },
+        "response_templates": {
+            "basic": {
+                "id": "{{resource_id}}",
+                "arn": "arn:aws:{{service}}:{{region}}:{{account}}:{{resource}}/{{resource_id}}",
+                "tags": []
+            }
+        },
+        "chaos_rules": {
+            "latency": "0ms",
+            "error_rate": "0%"
+        }
+    }
+}

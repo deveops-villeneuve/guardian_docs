@@ -1,0 +1,131 @@
+{
+  "operation": "ListStreams",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "ExclusiveStartStreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "StreamNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9_.-]+"
+          }
+        }
+      },
+      "HasMoreStreams": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      },
+      "StreamSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "StreamName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "StreamARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+                }
+              },
+              "StreamStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "DELETING",
+                    "ACTIVE",
+                    "UPDATING"
+                  ]
+                }
+              },
+              "StreamModeDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StreamMode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PROVISIONED",
+                          "ON_DEMAND"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "StreamCreationTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "ExpiredNextTokenException",
+    "InvalidArgumentException"
+  ]
+}

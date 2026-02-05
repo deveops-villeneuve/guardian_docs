@@ -1,0 +1,275 @@
+{
+  "operation": "CreateAnnotationStore",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/annotationStore",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "reference": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "referenceArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            }
+          }
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 500
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "versionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "sseConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KMS"
+                ]
+              }
+            },
+            "keyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*).*"
+              }
+            }
+          }
+        }
+      },
+      "storeFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "GFF",
+            "TSV",
+            "VCF"
+          ]
+        }
+      },
+      "storeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tsvStoreOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "annotationType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GENERIC",
+                        "CHR_POS",
+                        "CHR_POS_REF_ALT",
+                        "CHR_START_END_ONE_BASE",
+                        "CHR_START_END_REF_ALT_ONE_BASE",
+                        "CHR_START_END_ZERO_BASE",
+                        "CHR_START_END_REF_ALT_ZERO_BASE"
+                      ]
+                    }
+                  },
+                  "formatToHeader": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "FormatToHeaderKey",
+                      "$value": "FormatToHeaderValueString"
+                    }
+                  },
+                  "schema": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "map",
+                        "$key": "SchemaItemKeyString",
+                        "$value": "SchemaValueType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "reference": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "referenceArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            }
+          }
+        }
+      },
+      "storeFormat": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "GFF",
+            "TSV",
+            "VCF"
+          ]
+        }
+      },
+      "storeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tsvStoreOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "annotationType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GENERIC",
+                        "CHR_POS",
+                        "CHR_POS_REF_ALT",
+                        "CHR_START_END_ONE_BASE",
+                        "CHR_START_END_REF_ALT_ONE_BASE",
+                        "CHR_START_END_ZERO_BASE",
+                        "CHR_START_END_REF_ALT_ZERO_BASE"
+                      ]
+                    }
+                  },
+                  "formatToHeader": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "FormatToHeaderKey",
+                      "$value": "FormatToHeaderValueString"
+                    }
+                  },
+                  "schema": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "map",
+                        "$key": "SchemaItemKeyString",
+                        "$value": "SchemaValueType"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "ACTIVE",
+            "FAILED"
+          ]
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "versionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

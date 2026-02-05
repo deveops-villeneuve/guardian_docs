@@ -1,0 +1,264 @@
+{
+  "operation": "CreateUnreferencedMergeCommit",
+  "service": "codecommit",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "repositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w\\.-]+"
+        }
+      },
+      "sourceCommitSpecifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "destinationCommitSpecifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "mergeOption": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FAST_FORWARD_MERGE",
+            "SQUASH_MERGE",
+            "THREE_WAY_MERGE"
+          ]
+        }
+      },
+      "conflictDetailLevel": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FILE_LEVEL",
+            "LINE_LEVEL"
+          ]
+        }
+      },
+      "conflictResolutionStrategy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "ACCEPT_SOURCE",
+            "ACCEPT_DESTINATION",
+            "AUTOMERGE"
+          ]
+        }
+      },
+      "authorName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "email": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "commitMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "keepEmptyFolders": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "conflictResolution": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "replaceContents": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "filePath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "replacementType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "KEEP_BASE",
+                          "KEEP_SOURCE",
+                          "KEEP_DESTINATION",
+                          "USE_NEW_CONTENT"
+                        ]
+                      }
+                    },
+                    "content": {
+                      "required": false,
+                      "shape": {
+                        "$type": "blob",
+                        "$streaming": false
+                      }
+                    },
+                    "fileMode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EXECUTABLE",
+                          "NORMAL",
+                          "SYMLINK"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "deleteFiles": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "filePath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "setFileModes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "filePath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "fileMode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EXECUTABLE",
+                          "NORMAL",
+                          "SYMLINK"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "commitId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "treeId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "RepositoryNameRequiredException",
+    "InvalidRepositoryNameException",
+    "RepositoryDoesNotExistException",
+    "TipsDivergenceExceededException",
+    "CommitRequiredException",
+    "InvalidCommitException",
+    "CommitDoesNotExistException",
+    "MergeOptionRequiredException",
+    "InvalidMergeOptionException",
+    "InvalidConflictDetailLevelException",
+    "InvalidConflictResolutionStrategyException",
+    "InvalidConflictResolutionException",
+    "ManualMergeRequiredException",
+    "MaximumConflictResolutionEntriesExceededException",
+    "MultipleConflictResolutionEntriesException",
+    "ReplacementTypeRequiredException",
+    "InvalidReplacementTypeException",
+    "ReplacementContentRequiredException",
+    "InvalidReplacementContentException",
+    "PathRequiredException",
+    "InvalidPathException",
+    "FileContentSizeLimitExceededException",
+    "FolderContentSizeLimitExceededException",
+    "MaximumFileContentToLoadExceededException",
+    "MaximumItemsToCompareExceededException",
+    "ConcurrentReferenceUpdateException",
+    "FileModeRequiredException",
+    "InvalidFileModeException",
+    "NameLengthExceededException",
+    "InvalidEmailException",
+    "CommitMessageLengthExceededException",
+    "EncryptionIntegrityChecksFailedException",
+    "EncryptionKeyAccessDeniedException",
+    "EncryptionKeyDisabledException",
+    "EncryptionKeyNotFoundException",
+    "EncryptionKeyUnavailableException"
+  ]
+}

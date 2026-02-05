@@ -1,0 +1,171 @@
+{
+  "operation": "ListCatalogItems",
+  "service": "outposts",
+  "http": {
+    "method": "GET",
+    "requestUri": "/catalog/items"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "ItemClassFilter": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "RACK",
+              "SERVER"
+            ]
+          }
+        }
+      },
+      "SupportedStorageFilter": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "EBS",
+              "S3"
+            ]
+          }
+        }
+      },
+      "EC2FamilyFilter": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-z0-9]+"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CatalogItems": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "CatalogItemId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "OR-[A-Z0-9]{7}"
+                }
+              },
+              "ItemStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AVAILABLE",
+                    "DISCONTINUED"
+                  ]
+                }
+              },
+              "EC2Capacities": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Family": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "MaxSize": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Quantity": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "PowerKva": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "WeightLbs": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "SupportedUplinkGbps": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "integer",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "SupportedStorage": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "EBS",
+                      "S3"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

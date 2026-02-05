@@ -1,0 +1,21 @@
+{
+  "waiter": "WorkspaceDeleted",
+  "service": "amp",
+  "description": "Wait until a workspace reaches DELETED status",
+  "delay": 2,
+  "maxAttempts": 60,
+  "operation": "DescribeWorkspace",
+  "acceptors": [
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "workspace.status.statusCode",
+      "state": "retry",
+      "expected": "DELETING"
+    }
+  ]
+}

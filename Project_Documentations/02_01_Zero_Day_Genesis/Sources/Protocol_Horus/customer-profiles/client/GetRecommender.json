@@ -1,0 +1,263 @@
+{
+  "operation": "GetRecommender",
+  "service": "customer-profiles",
+  "http": {
+    "method": "GET",
+    "requestUri": "/domains/{DomainName}/recommenders/{RecommenderName}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "RecommenderName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "TrainingMetricsCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 5
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "RecommenderName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "RecommenderRecipeName": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "recommended-for-you",
+            "similar-items",
+            "frequently-paired-items",
+            "popular-items",
+            "trending-now"
+          ]
+        }
+      },
+      "RecommenderConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EventsConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EventParametersList": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "EventType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EventValueThreshold": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TrainingFrequency": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 7,
+                "$max": 7
+              }
+            }
+          }
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "IN_PROGRESS",
+            "ACTIVE",
+            "FAILED",
+            "STOPPING",
+            "INACTIVE",
+            "STARTING",
+            "DELETING"
+          ]
+        }
+      },
+      "LastUpdatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CreatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "FailureReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "LatestRecommenderUpdate": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RecommenderConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EventsConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EventParametersList": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TrainingFrequency": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 7,
+                      "$max": 7
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "IN_PROGRESS",
+                  "ACTIVE",
+                  "FAILED",
+                  "STOPPING",
+                  "INACTIVE",
+                  "STARTING",
+                  "DELETING"
+                ]
+              }
+            },
+            "CreatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "FailureReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "TrainingMetrics": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Time": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Metrics": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TrainingMetricName",
+                  "$value": "Double"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "BadRequestException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "operation": "GetEventStream",
+  "service": "customer-profiles",
+  "http": {
+    "method": "GET",
+    "requestUri": "/domains/{DomainName}/event-streams/{EventStreamName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "EventStreamName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "EventStreamArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "CreatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "State": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RUNNING",
+            "STOPPED"
+          ]
+        }
+      },
+      "StoppedSince": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "DestinationDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            },
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "HEALTHY",
+                  "UNHEALTHY"
+                ]
+              }
+            },
+            "UnhealthySince": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

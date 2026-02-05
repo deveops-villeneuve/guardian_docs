@@ -1,0 +1,131 @@
+{
+  "operation": "StartReferenceImportJob",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/referencestore/{referenceStoreId}/importjob",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "referenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sourceFile": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "referenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "CANCELLING",
+            "CANCELLED",
+            "FAILED",
+            "COMPLETED",
+            "COMPLETED_WITH_FAILURES"
+          ]
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "RequestTimeoutException"
+  ]
+}

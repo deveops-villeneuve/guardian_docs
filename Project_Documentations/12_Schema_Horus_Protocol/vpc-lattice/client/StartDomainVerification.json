@@ -1,0 +1,107 @@
+{
+  "operation": "StartDomainVerification",
+  "service": "vpc-lattice",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domainverifications",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[!-~]+.*"
+        }
+      },
+      "domainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 255
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "dv-[a-fA-F0-9]{17}"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9f\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:domainverification/dv-[a-fA-F0-9]{17}"
+        }
+      },
+      "domainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 255
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "VERIFIED",
+            "PENDING",
+            "VERIFICATION_TIMED_OUT"
+          ]
+        }
+      },
+      "txtMethodConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "value": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException"
+  ]
+}

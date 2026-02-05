@@ -1,0 +1,95 @@
+{
+  "operation": "StartAccessRequest",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Reason": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "Targets": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$|resource-groups:ResourceTypeFilters|resource-groups:Name"
+                }
+              },
+              "Values": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AccessRequestId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(oi)-[0-9a-f]{12}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

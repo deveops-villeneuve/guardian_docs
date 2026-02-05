@@ -1,0 +1,169 @@
+{
+  "operation": "StartExport",
+  "service": "mgn",
+  "http": {
+    "method": "POST",
+    "requestUri": "/StartExport",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "s3Bucket": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9.\\-_]{1,255}"
+        }
+      },
+      "s3Key": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00]{1,1020}\\.csv"
+        }
+      },
+      "s3BucketOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9]{12,}.*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "exportTask": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "exportID": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "export-[0-9a-zA-Z]{17}"
+              }
+            },
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 20,
+                "$max": 2048
+              }
+            },
+            "s3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9.\\-_]{1,255}"
+              }
+            },
+            "s3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\x00]{1,1020}\\.csv"
+              }
+            },
+            "s3BucketOwner": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*[0-9]{12,}.*"
+              }
+            },
+            "creationDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "endDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "STARTED",
+                  "FAILED",
+                  "SUCCEEDED"
+                ]
+              }
+            },
+            "progressPercentage": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "summary": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "serversCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "applicationsCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "wavesCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "UninitializedAccountException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

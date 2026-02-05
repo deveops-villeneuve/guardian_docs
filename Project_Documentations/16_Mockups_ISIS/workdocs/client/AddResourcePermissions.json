@@ -1,0 +1,168 @@
+{
+  "operation": "AddResourcePermissions",
+  "service": "workdocs",
+  "http": {
+    "method": "POST",
+    "requestUri": "/api/v1/resources/{ResourceId}/permissions",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AuthenticationToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8199
+        }
+      },
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+-.@]+"
+        }
+      },
+      "Principals": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[&\\w+-.@]+"
+                }
+              },
+              "Type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "USER",
+                    "GROUP",
+                    "INVITE",
+                    "ANONYMOUS",
+                    "ORGANIZATION"
+                  ]
+                }
+              },
+              "Role": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VIEWER",
+                    "CONTRIBUTOR",
+                    "OWNER",
+                    "COOWNER"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NotificationOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SendEmail": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EmailMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 2048
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ShareResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PrincipalId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[&\\w+-.@]+"
+                }
+              },
+              "InviteePrincipalId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[&\\w+-.@]+"
+                }
+              },
+              "Role": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VIEWER",
+                    "CONTRIBUTOR",
+                    "OWNER",
+                    "COOWNER"
+                  ]
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUCCESS",
+                    "FAILURE"
+                  ]
+                }
+              },
+              "ShareId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w+-.@]+"
+                }
+              },
+              "StatusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnauthorizedOperationException",
+    "UnauthorizedResourceAccessException",
+    "FailedDependencyException",
+    "ServiceUnavailableException",
+    "ProhibitedStateException"
+  ]
+}

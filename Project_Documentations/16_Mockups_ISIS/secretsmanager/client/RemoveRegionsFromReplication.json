@@ -1,0 +1,101 @@
+{
+  "operation": "RemoveRegionsFromReplication",
+  "service": "secretsmanager",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SecretId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "RemoveReplicaRegions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^([a-z]+-)+\\d+$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 2048
+        }
+      },
+      "ReplicationStatus": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Region": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([a-z]+-)+\\d+$"
+                }
+              },
+              "KmsKeyId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InSync",
+                    "Failed",
+                    "InProgress"
+                  ]
+                }
+              },
+              "StatusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 4096
+                }
+              },
+              "LastAccessedDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InvalidParameterException",
+    "InternalServiceError"
+  ]
+}

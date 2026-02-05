@@ -1,0 +1,220 @@
+{
+  "operation": "BatchGetFindingDetails",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/findings/details/batch/get",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "findingArns": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:finding/[a-f0-9]{32}"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "findingDetails": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "findingArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:finding/[a-f0-9]{32}"
+                }
+              },
+              "cisaData": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dateAdded": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "dateDue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "action": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "riskScore": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "evidences": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "evidenceRule": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "evidenceDetail": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "severity": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ttps": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": 30
+                  }
+                }
+              },
+              "tools": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": null
+                  }
+                }
+              },
+              "exploitObserved": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "lastSeen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "firstSeen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "referenceUrls": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": null
+                  }
+                }
+              },
+              "cwes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": null
+                  }
+                }
+              },
+              "epssScore": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "findingArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:finding/[a-f0-9]{32}"
+                }
+              },
+              "errorCode": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INTERNAL_ERROR",
+                    "ACCESS_DENIED",
+                    "FINDING_DETAILS_NOT_FOUND",
+                    "INVALID_INPUT"
+                  ]
+                }
+              },
+              "errorMessage": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

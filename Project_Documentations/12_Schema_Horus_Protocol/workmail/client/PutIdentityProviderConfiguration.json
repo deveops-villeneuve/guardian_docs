@@ -1,0 +1,88 @@
+{
+  "operation": "PutIdentityProviderConfiguration",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      },
+      "AuthenticationMode": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IDENTITY_PROVIDER_ONLY",
+            "IDENTITY_PROVIDER_AND_DIRECTORY"
+          ]
+        }
+      },
+      "IdentityCenterConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InstanceArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$"
+              }
+            },
+            "ApplicationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}$"
+              }
+            }
+          }
+        }
+      },
+      "PersonalAccessTokenConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "INACTIVE"
+                ]
+              }
+            },
+            "LifetimeInDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 3653
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InvalidParameterException",
+    "OrganizationNotFoundException",
+    "OrganizationStateException",
+    "ResourceNotFoundException"
+  ]
+}

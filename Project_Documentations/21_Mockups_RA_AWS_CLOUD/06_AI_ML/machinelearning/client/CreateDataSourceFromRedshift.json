@@ -1,0 +1,150 @@
+{
+  "operation": "CreateDataSourceFromRedshift",
+  "service": "machinelearning",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DataSourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "DataSourceName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*|^$"
+        }
+      },
+      "DataSpec": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DatabaseInformation": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DatabaseName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9]+"
+                    }
+                  },
+                  "ClusterIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "SelectSqlQuery": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 16777216
+              }
+            },
+            "DatabaseCredentials": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Username": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  },
+                  "Password": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 8,
+                      "$max": 64
+                    }
+                  }
+                }
+              }
+            },
+            "S3StagingLocation": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://([^/]+)(/.*)?"
+              }
+            },
+            "DataRearrangement": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "DataSchema": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 131071
+              }
+            },
+            "DataSchemaUri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://([^/]+)(/.*)?"
+              }
+            }
+          }
+        }
+      },
+      "RoleARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 110
+        }
+      },
+      "ComputeStatistics": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DataSourceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "InternalServerException",
+    "IdempotentParameterMismatchException"
+  ]
+}

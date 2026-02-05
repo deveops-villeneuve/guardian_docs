@@ -1,0 +1,110 @@
+{
+  "operation": "ImportWorkspaceImage",
+  "service": "workspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Ec2ImageId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^ami\\-([a-f0-9]{8}|[a-f0-9]{17})$"
+        }
+      },
+      "IngestionProcess": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BYOL_REGULAR",
+            "BYOL_GRAPHICS",
+            "BYOL_GRAPHICSPRO",
+            "BYOL_GRAPHICS_G4DN",
+            "BYOL_REGULAR_WSP",
+            "BYOL_GRAPHICS_G4DN_WSP",
+            "BYOL_REGULAR_BYOP",
+            "BYOL_GRAPHICS_G4DN_BYOP"
+          ]
+        }
+      },
+      "ImageName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_./()\\\\-]+$"
+        }
+      },
+      "ImageDescription": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_./() -]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 127
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 255
+                }
+              }
+            }
+          }
+        }
+      },
+      "Applications": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "Microsoft_Office_2016",
+              "Microsoft_Office_2019"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ImageId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "wsi-[0-9a-z]{9,63}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceLimitExceededException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "OperationNotSupportedException",
+    "AccessDeniedException",
+    "InvalidParameterValuesException"
+  ]
+}

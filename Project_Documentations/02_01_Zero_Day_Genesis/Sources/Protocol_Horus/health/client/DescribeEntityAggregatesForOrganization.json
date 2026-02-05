@@ -1,0 +1,96 @@
+{
+  "operation": "DescribeEntityAggregatesForOrganization",
+  "service": "health",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "eventArns": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:/[\\w-]+){3}"
+          }
+        }
+      },
+      "awsAccountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^\\S+$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "organizationEntityAggregates": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "eventArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:/[\\w-]+){3}"
+                }
+              },
+              "count": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "statuses": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "entityStatusCode",
+                  "$value": "count"
+                }
+              },
+              "accounts": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "accountId": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "count": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "statuses": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

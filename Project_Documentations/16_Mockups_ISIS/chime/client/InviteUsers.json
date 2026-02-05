@@ -1,0 +1,103 @@
+{
+  "operation": "InviteUsers",
+  "service": "chime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/accounts/{accountId}/users?operation=add",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "UserEmailList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": ".+@.+\\..+"
+          }
+        }
+      },
+      "UserType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PrivateUser",
+            "SharedDevice"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Invites": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "InviteId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Pending",
+                    "Accepted",
+                    "Failed"
+                  ]
+                }
+              },
+              "EmailAddress": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".+@.+\\..+"
+                }
+              },
+              "EmailStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NotSent",
+                    "Sent",
+                    "Failed"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnauthorizedClientException",
+    "NotFoundException",
+    "ForbiddenException",
+    "BadRequestException",
+    "ThrottledClientException",
+    "ServiceUnavailableException",
+    "ServiceFailureException"
+  ]
+}

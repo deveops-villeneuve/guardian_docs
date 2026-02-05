@@ -1,0 +1,501 @@
+{
+  "operation": "CreateWorkflow",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w- ]*"
+        }
+      },
+      "Steps": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COPY",
+                    "CUSTOM",
+                    "TAG",
+                    "DELETE",
+                    "DECRYPT"
+                  ]
+                }
+              },
+              "CopyStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "DestinationFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3FileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EfsFileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "OverwriteExisting": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TRUE",
+                          "FALSE"
+                        ]
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CustomStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Target": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[a-z-]+:lambda:.*"
+                      }
+                    },
+                    "TimeoutSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 1800
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DeleteStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "TagStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DecryptStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PGP"
+                        ]
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    },
+                    "OverwriteExisting": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TRUE",
+                          "FALSE"
+                        ]
+                      }
+                    },
+                    "DestinationFileLocation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3FileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EfsFileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OnExceptionSteps": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COPY",
+                    "CUSTOM",
+                    "TAG",
+                    "DELETE",
+                    "DECRYPT"
+                  ]
+                }
+              },
+              "CopyStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "DestinationFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3FileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EfsFileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "OverwriteExisting": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TRUE",
+                          "FALSE"
+                        ]
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CustomStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Target": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[a-z-]+:lambda:.*"
+                      }
+                    },
+                    "TimeoutSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 1800
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DeleteStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "TagStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DecryptStepDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w-]*"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PGP"
+                        ]
+                      }
+                    },
+                    "SourceFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\$\\{(\\w+.)+\\w+\\}"
+                      }
+                    },
+                    "OverwriteExisting": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TRUE",
+                          "FALSE"
+                        ]
+                      }
+                    },
+                    "DestinationFileLocation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3FileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EfsFileLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "w-([a-z0-9]{17})"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "ResourceExistsException",
+    "AccessDeniedException"
+  ]
+}

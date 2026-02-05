@@ -1,0 +1,168 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describereservednodes",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.778766",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "pending",
+    "transitions": [
+      {
+        "from": "pending",
+        "to": "running",
+        "after": "30s"
+      },
+      {
+        "from": "running",
+        "to": "stopping",
+        "trigger": "stop"
+      },
+      {
+        "from": "stopping",
+        "to": "stopped",
+        "after": "15s"
+      },
+      {
+        "from": "stopped",
+        "to": "pending",
+        "trigger": "start"
+      },
+      {
+        "from": "running",
+        "to": "shutting-down",
+        "trigger": "terminate"
+      },
+      {
+        "from": "shutting-down",
+        "to": "terminated",
+        "after": "30s"
+      }
+    ]
+  },
+  "template": {
+    "describereservednodesId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describereservednodes/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describereservednodes",
+    "title": "DescribeReservedNodes",
+    "type": "object",
+    "properties": {
+      "Marker": {
+        "type": "string"
+      },
+      "ReservedNodes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ReservedNodeId": {
+              "type": "string"
+            },
+            "ReservedNodeOfferingId": {
+              "type": "string"
+            },
+            "NodeType": {
+              "type": "string"
+            },
+            "StartTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "Duration": {
+              "type": "integer"
+            },
+            "FixedPrice": {
+              "type": "number"
+            },
+            "UsagePrice": {
+              "type": "number"
+            },
+            "CurrencyCode": {
+              "type": "string"
+            },
+            "NodeCount": {
+              "type": "integer"
+            },
+            "State": {
+              "type": "string"
+            },
+            "OfferingType": {
+              "type": "string"
+            },
+            "RecurringCharges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "RecurringChargeAmount": {
+                    "type": "number"
+                  },
+                  "RecurringChargeFrequency": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "ReservedNodeOfferingType": {
+              "type": "string",
+              "enum": [
+                "Regular",
+                "Upgradable"
+              ]
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describereservednodess": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describereservednodes": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

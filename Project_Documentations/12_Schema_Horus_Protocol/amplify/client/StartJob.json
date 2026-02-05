@@ -1,0 +1,185 @@
+{
+  "operation": "StartJob",
+  "service": "amplify",
+  "http": {
+    "method": "POST",
+    "requestUri": "/apps/{appId}/branches/{branchName}/jobs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "appId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "d[a-z0-9]+"
+        }
+      },
+      "branchName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).+"
+        }
+      },
+      "jobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "jobType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RELEASE",
+            "RETRY",
+            "MANUAL",
+            "WEB_HOOK"
+          ]
+        }
+      },
+      "jobReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).*"
+        }
+      },
+      "commitId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).*"
+        }
+      },
+      "commitMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).*"
+        }
+      },
+      "commitTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobSummary": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jobArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "jobId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+"
+              }
+            },
+            "commitId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(?s).*"
+              }
+            },
+            "commitMessage": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(?s).*"
+              }
+            },
+            "commitTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "startTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATED",
+                  "PENDING",
+                  "PROVISIONING",
+                  "RUNNING",
+                  "FAILED",
+                  "SUCCEED",
+                  "CANCELLING",
+                  "CANCELLED"
+                ]
+              }
+            },
+            "endTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "jobType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RELEASE",
+                  "RETRY",
+                  "MANUAL",
+                  "WEB_HOOK"
+                ]
+              }
+            },
+            "sourceUrl": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(s3|https|http)://.*"
+              }
+            },
+            "sourceUrlType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ZIP",
+                  "BUCKET_PREFIX"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "UnauthorizedException",
+    "InternalFailureException",
+    "NotFoundException",
+    "LimitExceededException"
+  ]
+}

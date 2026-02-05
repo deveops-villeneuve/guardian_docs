@@ -1,0 +1,348 @@
+{
+  "operation": "DescribeModelVersions",
+  "service": "frauddetector",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "modelId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_]+$"
+        }
+      },
+      "modelVersionNumber": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[1-9][0-9]{0,3}\\.[0-9]{1,2}$"
+        }
+      },
+      "modelType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ONLINE_FRAUD_INSIGHTS",
+            "TRANSACTION_FRAUD_INSIGHTS",
+            "ACCOUNT_TAKEOVER_INSIGHTS"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "modelVersionDetails": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "modelId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-z_]+$"
+                }
+              },
+              "modelType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ONLINE_FRAUD_INSIGHTS",
+                    "TRANSACTION_FRAUD_INSIGHTS",
+                    "ACCOUNT_TAKEOVER_INSIGHTS"
+                  ]
+                }
+              },
+              "modelVersionNumber": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[1-9][0-9]{0,3}\\.[0-9]{1,2}$"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "trainingDataSource": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EXTERNAL_EVENTS",
+                    "INGESTED_EVENTS"
+                  ]
+                }
+              },
+              "trainingDataSchema": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "modelVariables": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "labelSchema": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "labelMapper": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "unlabeledEventsTreatment": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "externalEventsDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataLocation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^s3:\\/\\/(.+)$"
+                      }
+                    },
+                    "dataAccessRoleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^arn\\:aws[a-z-]{0,15}\\:iam\\:\\:[0-9]{12}\\:role\\/[^\\s]{2,64}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "ingestedEventsDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ingestedEventsTimeWindow": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "startTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "endTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "trainingResult": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataValidationMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fileLevelMessages": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "fieldLevelMessages": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "trainingMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "auc": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "metricDataPoints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "variableImportanceMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "logOddsMetrics": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "lastUpdatedTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 11,
+                  "$max": 30
+                }
+              },
+              "createdTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 11,
+                  "$max": 30
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn\\:aws[a-z-]{0,15}\\:frauddetector\\:[a-z0-9-]{3,20}\\:[0-9]{12}\\:[^\\s]{2,128}$"
+                }
+              },
+              "trainingResultV2": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataValidationMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fileLevelMessages": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "fieldLevelMessages": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "trainingMetricsV2": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ofi": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tfi": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ati": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "variableImportanceMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "logOddsMetrics": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "aggregatedVariablesImportanceMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "logOddsMetrics": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

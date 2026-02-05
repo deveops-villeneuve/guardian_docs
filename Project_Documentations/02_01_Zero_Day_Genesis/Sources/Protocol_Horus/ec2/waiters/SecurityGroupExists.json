@@ -1,0 +1,20 @@
+{
+  "waiter": "SecurityGroupExists",
+  "service": "ec2",
+  "operation": "DescribeSecurityGroups",
+  "delay": 5,
+  "maxAttempts": 6,
+  "acceptors": [
+    {
+      "expected": true,
+      "matcher": "path",
+      "state": "success",
+      "argument": "length(SecurityGroups[].GroupId) > `0`"
+    },
+    {
+      "expected": "InvalidGroup.NotFound",
+      "matcher": "error",
+      "state": "retry"
+    }
+  ]
+}

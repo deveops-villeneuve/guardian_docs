@@ -1,0 +1,141 @@
+{
+  "operation": "StartFHIRImportJob",
+  "service": "healthlake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "JobName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "InputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            }
+          }
+        }
+      },
+      "JobOutputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Configuration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                    }
+                  },
+                  "KmsKeyId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:kms:)?([a-z]{2}-[a-z]+(-[a-z]+)?-\\d:)?(\\d{12}:)?(((key/)?[a-zA-Z0-9-_]+)|(alias/[a-zA-Z0-9:/_-]+))"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DatastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "DataAccessRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "ValidationLevel": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "strict",
+            "structure-only",
+            "minimal"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "JobStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "QUEUED",
+            "IN_PROGRESS",
+            "COMPLETED_WITH_ERRORS",
+            "COMPLETED",
+            "FAILED",
+            "CANCEL_SUBMITTED",
+            "CANCEL_IN_PROGRESS",
+            "CANCEL_COMPLETED",
+            "CANCEL_FAILED"
+          ]
+        }
+      },
+      "DatastoreId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

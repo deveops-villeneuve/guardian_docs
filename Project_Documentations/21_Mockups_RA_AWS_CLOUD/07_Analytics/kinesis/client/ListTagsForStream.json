@@ -1,0 +1,87 @@
+{
+  "operation": "ListTagsForStream",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "ExclusiveStartTagKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Tags": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "HasMoreTags": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "LimitExceededException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "operation": "ListDatabases",
+  "service": "ssm-sap",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-databases",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w\\d\\.-]+"
+        }
+      },
+      "ComponentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w\\d-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".{16,2048}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Databases": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ApplicationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\d\\.-]+"
+                }
+              },
+              "ComponentId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\d-]+"
+                }
+              },
+              "DatabaseId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*[\\w\\d]+"
+                }
+              },
+              "DatabaseType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SYSTEM",
+                    "TENANT"
+                  ]
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(.+:){2,4}.+$|^arn:(.+:){1,3}.+\\/.+"
+                }
+              },
+              "Tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".{16,2048}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

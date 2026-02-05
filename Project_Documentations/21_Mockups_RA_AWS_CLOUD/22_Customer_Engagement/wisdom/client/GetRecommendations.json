@@ -1,0 +1,232 @@
+{
+  "operation": "GetRecommendations",
+  "service": "wisdom",
+  "http": {
+    "method": "GET",
+    "requestUri": "/assistants/{assistantId}/sessions/{sessionId}/recommendations",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assistantId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})?$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})?$"
+        }
+      },
+      "waitTimeSeconds": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "recommendations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "document": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "contentReference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "contentArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "knowledgeBaseArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "knowledgeBaseId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "excerpt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "title": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "recommendationId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "relevanceLevel": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "HIGH",
+                    "MEDIUM",
+                    "LOW"
+                  ]
+                }
+              },
+              "relevanceScore": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "KNOWLEDGE_CONTENT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "triggers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "data": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "query": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              },
+              "recommendationIds": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "source": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ISSUE_DETECTION",
+                    "RULE_EVALUATION",
+                    "OTHER"
+                  ]
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "QUERY"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

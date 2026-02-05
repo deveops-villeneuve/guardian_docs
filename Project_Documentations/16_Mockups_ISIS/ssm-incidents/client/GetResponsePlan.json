@@ -1,0 +1,271 @@
+{
+  "operation": "GetResponsePlan",
+  "service": "ssm-incidents",
+  "http": {
+    "method": "GET",
+    "requestUri": "/getResponsePlan",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "actions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ssmAutomation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "documentName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_\\-.:/]{3,128}$"
+                      }
+                    },
+                    "documentVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 128
+                      }
+                    },
+                    "dynamicParameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "DynamicSsmParametersKeyString",
+                        "$value": "DynamicSsmParameterValue"
+                      }
+                    },
+                    "parameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "SsmParametersKeyString",
+                        "$value": "SsmParameterValues"
+                      }
+                    },
+                    "roleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^arn:aws(-cn|-us-gov)?:iam::([0-9]{12})?:role/.+$"
+                      }
+                    },
+                    "targetAccount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RESPONSE_PLAN_OWNER_ACCOUNT",
+                          "IMPACTED_ACCOUNT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      },
+      "chatChannel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "chatbotSns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              }
+            },
+            "empty": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {}
+              }
+            }
+          }
+        }
+      },
+      "displayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 200
+        }
+      },
+      "engagements": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:aws(-cn|-us-gov)?:ssm-contacts:[a-z0-9-]*:([0-9]{12}):contact/[a-z0-9_-]+$"
+          }
+        }
+      },
+      "incidentTemplate": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dedupeString": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1000
+              }
+            },
+            "impact": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 5
+              }
+            },
+            "incidentTags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "notificationTargets": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "snsTopicArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "summary": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 8000
+              }
+            },
+            "title": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 200
+              }
+            }
+          }
+        }
+      },
+      "integrations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "pagerDutyConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 200
+                      }
+                    },
+                    "pagerDutyIncidentConfiguration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "serviceId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "secretId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 512
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

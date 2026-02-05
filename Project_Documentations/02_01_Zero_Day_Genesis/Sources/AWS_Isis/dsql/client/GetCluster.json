@@ -1,0 +1,156 @@
+{
+  "operation": "GetCluster",
+  "service": "dsql",
+  "http": {
+    "method": "GET",
+    "requestUri": "/cluster/{identifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{26}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{26}"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "ACTIVE",
+            "IDLE",
+            "INACTIVE",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "FAILED",
+            "PENDING_SETUP",
+            "PENDING_DELETE"
+          ]
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "deletionProtectionEnabled": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "multiRegionProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "witnessRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "clusters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "encryptionDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "encryptionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS_OWNED_KMS_KEY",
+                  "CUSTOMER_MANAGED_KMS_KEY"
+                ]
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "encryptionStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "UPDATING",
+                  "KMS_KEY_INACCESSIBLE",
+                  "ENABLING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "endpoint": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9.-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

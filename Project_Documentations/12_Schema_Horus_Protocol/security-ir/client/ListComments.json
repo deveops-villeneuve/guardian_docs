@@ -1,0 +1,121 @@
+{
+  "operation": "ListComments",
+  "service": "security-ir",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/cases/{caseId}/list-comments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{10,32}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "commentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{6}"
+                }
+              },
+              "createdDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdatedDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "creator": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*((^AWS Responder)|(^\\d{12}$)|(^arn:([^:]*aws[^:]*):(?:(?:iam)::\\d{12}:(?:user|role|group|root)(?:(?:/[^/]+)+)?|(?:sts)::\\d{12}:assumed-role/[^/]+/[^/]+)$)|(^security-ir.amazonaws.com)).*"
+                }
+              },
+              "lastUpdatedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*((^AWS Responder)|(^\\d{12}$)|(^arn:([^:]*aws[^:]*):(?:(?:iam)::\\d{12}:(?:user|role|group|root)(?:(?:/[^/]+)+)?|(?:sts)::\\d{12}:assumed-role/[^/]+/[^/]+)$)|(^security-ir.amazonaws.com)).*"
+                }
+              },
+              "body": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 12000
+                }
+              }
+            }
+          }
+        }
+      },
+      "total": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

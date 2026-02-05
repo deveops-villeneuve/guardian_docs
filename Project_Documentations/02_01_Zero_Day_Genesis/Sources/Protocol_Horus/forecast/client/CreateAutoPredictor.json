@@ -1,0 +1,288 @@
+{
+  "operation": "CreateAutoPredictor",
+  "service": "forecast",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PredictorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+        }
+      },
+      "ForecastHorizon": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ForecastTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(^0?\\.\\d\\d?$|^mean$)"
+          }
+        }
+      },
+      "ForecastDimensions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+          }
+        }
+      },
+      "ForecastFrequency": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^Y|M|W|D|H|30min|15min|10min|5min|1min$"
+        }
+      },
+      "DataConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DatasetGroupArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+              }
+            },
+            "AttributeConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "AttributeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+                      }
+                    },
+                    "Transformations": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "Name",
+                        "$value": "Value"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AdditionalDatasets": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+                      }
+                    },
+                    "Configuration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "Name",
+                        "$value": "Values"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "EncryptionConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+              }
+            },
+            "KMSKeyArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:kms:.*:key/.*"
+              }
+            }
+          }
+        }
+      },
+      "ReferencePredictorArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      },
+      "OptimizationMetric": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "WAPE",
+            "RMSE",
+            "AverageWeightedQuantileLoss",
+            "MASE",
+            "MAPE"
+          ]
+        }
+      },
+      "ExplainPredictor": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MonitorConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MonitorName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+              }
+            }
+          }
+        }
+      },
+      "TimeAlignmentBoundary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Month": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "JANUARY",
+                  "FEBRUARY",
+                  "MARCH",
+                  "APRIL",
+                  "MAY",
+                  "JUNE",
+                  "JULY",
+                  "AUGUST",
+                  "SEPTEMBER",
+                  "OCTOBER",
+                  "NOVEMBER",
+                  "DECEMBER"
+                ]
+              }
+            },
+            "DayOfMonth": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 28
+              }
+            },
+            "DayOfWeek": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MONDAY",
+                  "TUESDAY",
+                  "WEDNESDAY",
+                  "THURSDAY",
+                  "FRIDAY",
+                  "SATURDAY",
+                  "SUNDAY"
+                ]
+              }
+            },
+            "Hour": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 23
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PredictorArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "LimitExceededException"
+  ]
+}

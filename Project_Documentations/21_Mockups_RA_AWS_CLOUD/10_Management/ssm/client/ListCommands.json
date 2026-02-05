@@ -1,0 +1,390 @@
+{
+  "operation": "ListCommands",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CommandId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 36,
+          "$max": 36
+        }
+      },
+      "InstanceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InvokedAfter",
+                    "InvokedBefore",
+                    "Status",
+                    "ExecutionStage",
+                    "DocumentName"
+                  ]
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Commands": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "CommandId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 36,
+                  "$max": 36
+                }
+              },
+              "DocumentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+                }
+              },
+              "DocumentVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)"
+                }
+              },
+              "Comment": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 100
+                }
+              },
+              "ExpiresAfter": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Parameters": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "ParameterName",
+                  "$value": "ParameterValueList"
+                }
+              },
+              "InstanceIds": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+                  }
+                }
+              },
+              "Targets": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Key": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Values": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "RequestedDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Pending",
+                    "InProgress",
+                    "Success",
+                    "Cancelled",
+                    "Failed",
+                    "TimedOut",
+                    "Cancelling"
+                  ]
+                }
+              },
+              "StatusDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 100
+                }
+              },
+              "OutputS3Region": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 20
+                }
+              },
+              "OutputS3BucketName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 63
+                }
+              },
+              "OutputS3KeyPrefix": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 500
+                }
+              },
+              "MaxConcurrency": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([1-9][0-9]*|[1-9][0-9]%|[1-9]%|100%)$"
+                }
+              },
+              "MaxErrors": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([1-9][0-9]*|[0]|[1-9][0-9]%|[0-9]%|100%)$"
+                }
+              },
+              "TargetCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "CompletedCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ErrorCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "DeliveryTimedOutCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ServiceRole": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "NotificationConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "NotificationArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "NotificationEvents": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "NotificationType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Command",
+                          "Invocation"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "CloudWatchOutputConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudWatchLogGroupName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 512
+                      }
+                    },
+                    "CloudWatchOutputEnabled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "TimeoutSeconds": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 30,
+                  "$max": 2592000
+                }
+              },
+              "AlarmConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IgnorePollAlarmFailure": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "Alarms": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "TriggeredAlarms": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "State": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidCommandId",
+    "InvalidInstanceId",
+    "InvalidFilterKey",
+    "InvalidNextToken"
+  ]
+}

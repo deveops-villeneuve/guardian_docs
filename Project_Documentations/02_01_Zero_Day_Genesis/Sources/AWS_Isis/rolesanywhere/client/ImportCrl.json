@@ -1,0 +1,139 @@
+{
+  "operation": "ImportCrl",
+  "service": "rolesanywhere",
+  "http": {
+    "method": "POST",
+    "requestUri": "/crls",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[ a-zA-Z0-9-_]*"
+        }
+      },
+      "crlData": {
+        "required": true,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "enabled": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_.:/=+@-]*"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_.:/=+@-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "trustAnchorArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:rolesanywhere(:.*){2}(:trust-anchor.*)"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "crl": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "crlId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}.*"
+              }
+            },
+            "crlArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "crlData": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "trustAnchorArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "createdAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

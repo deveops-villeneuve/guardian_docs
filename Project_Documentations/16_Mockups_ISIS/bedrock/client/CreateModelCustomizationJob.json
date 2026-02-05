@@ -1,0 +1,440 @@
+{
+  "operation": "CreateModelCustomizationJob",
+  "service": "bedrock",
+  "http": {
+    "method": "POST",
+    "requestUri": "/model-customization-jobs",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9\\+\\-\\.])*"
+        }
+      },
+      "customModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?){1,63}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "clientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([-a-zA-Z0-9]{0,254}[a-zA-Z0-9])?"
+        }
+      },
+      "baseModelIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.]?[a-z0-9-]{1,63})([:][a-z0-9-]{1,63}){0,2})/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2})))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.]?[a-z0-9-]{1,63})([:][a-z0-9-]{1,63}){0,2})|(([0-9a-zA-Z][_-]?)+)"
+        }
+      },
+      "customizationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FINE_TUNING",
+            "CONTINUED_PRE_TRAINING",
+            "DISTILLATION",
+            "REINFORCEMENT_FINE_TUNING",
+            "IMPORTED"
+          ]
+        }
+      },
+      "customModelKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)"
+        }
+      },
+      "jobTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "customModelTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "trainingDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+              }
+            },
+            "invocationLogsConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "usePromptResponse": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "invocationLogSource": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3Uri": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "requestMetadataFilters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "equals": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "RequestMetadataMapKeyString",
+                            "$value": "RequestMetadataMapValueString"
+                          }
+                        },
+                        "notEquals": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "RequestMetadataMapKeyString",
+                            "$value": "RequestMetadataMapValueString"
+                          }
+                        },
+                        "andAll": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "orAll": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "validationDataConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "validators": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+              }
+            }
+          }
+        }
+      },
+      "hyperParameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      },
+      "vpcConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "subnetIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            },
+            "securityGroupIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "customizationConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "distillationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "teacherModelConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "teacherModelIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:((:foundation-model/([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.]?[a-z0-9-]{1,63})([:][a-z0-9-]{1,63}){0,2})|(([0-9a-zA-Z][_-]?)+)$)|([0-9]{12}:inference-profile/[a-zA-Z0-9-:.]+$)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.]?[a-z0-9-]{1,63})([:][a-z0-9-]{1,63}){0,2})"
+                          }
+                        },
+                        "maxResponseLengthForInference": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "rftConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "graderConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "lambdaGrader": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "lambdaArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "hyperParameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "epochCount": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 50
+                          }
+                        },
+                        "batchSize": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 16,
+                            "$max": 512
+                          }
+                        },
+                        "learningRate": {
+                          "required": false,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "maxPromptLength": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "trainingSamplePerPrompt": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 2,
+                            "$max": 16
+                          }
+                        },
+                        "inferenceMaxTokens": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "reasoningEffort": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "low",
+                              "medium",
+                              "high"
+                            ]
+                          }
+                        },
+                        "evalInterval": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 100
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:model-customization-job/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}/[a-z0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "TooManyTagsException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException"
+  ]
+}

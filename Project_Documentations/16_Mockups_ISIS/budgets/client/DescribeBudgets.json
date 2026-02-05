@@ -1,0 +1,501 @@
+{
+  "operation": "DescribeBudgets",
+  "service": "budgets",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ShowFilterExpression": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Budgets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BudgetName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+                }
+              },
+              "BudgetLimit": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Amount": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([0-9]*\\.)?[0-9]+"
+                      }
+                    },
+                    "Unit": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              },
+              "PlannedBudgetLimits": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "GenericString",
+                  "$value": "Spend"
+                }
+              },
+              "CostFilters": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "GenericString",
+                  "$value": "DimensionValues"
+                }
+              },
+              "CostTypes": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IncludeTax": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeSubscription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "UseBlended": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeRefund": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeCredit": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeUpfront": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeRecurring": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeOtherSubscription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeSupport": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "IncludeDiscount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "UseAmortized": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "TimeUnit": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "DAILY",
+                    "MONTHLY",
+                    "QUARTERLY",
+                    "ANNUALLY",
+                    "CUSTOM"
+                  ]
+                }
+              },
+              "TimePeriod": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Start": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "End": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "CalculatedSpend": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ActualSpend": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Amount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Unit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ForecastedSpend": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Amount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Unit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "BudgetType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "USAGE",
+                    "COST",
+                    "RI_UTILIZATION",
+                    "RI_COVERAGE",
+                    "SAVINGS_PLANS_UTILIZATION",
+                    "SAVINGS_PLANS_COVERAGE"
+                  ]
+                }
+              },
+              "LastUpdatedTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "AutoAdjustData": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AutoAdjustType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "HISTORICAL",
+                          "FORECAST"
+                        ]
+                      }
+                    },
+                    "HistoricalOptions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "BudgetAdjustmentPeriod": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "LookBackAvailablePeriods": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "LastAutoAdjustTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "FilterExpression": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Or": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "And": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Not": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Or": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "And": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Not": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Dimensions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Tags": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CostCategories": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Dimensions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "MatchOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MatchOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CostCategories": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MatchOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Metrics": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "BlendedCost",
+                      "UnblendedCost",
+                      "AmortizedCost",
+                      "NetUnblendedCost",
+                      "NetAmortizedCost",
+                      "UsageQuantity",
+                      "NormalizedUsageAmount",
+                      "Hours"
+                    ]
+                  }
+                }
+              },
+              "BillingViewArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]$"
+                }
+              },
+              "HealthStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "HEALTHY",
+                          "UNHEALTHY"
+                        ]
+                      }
+                    },
+                    "StatusReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "BILLING_VIEW_NO_ACCESS",
+                          "BILLING_VIEW_UNHEALTHY",
+                          "FILTER_INVALID",
+                          "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+                        ]
+                      }
+                    },
+                    "LastUpdatedTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalErrorException",
+    "InvalidParameterException",
+    "NotFoundException",
+    "InvalidNextTokenException",
+    "ExpiredNextTokenException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

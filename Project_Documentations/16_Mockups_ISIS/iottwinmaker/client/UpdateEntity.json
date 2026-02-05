@@ -1,0 +1,116 @@
+{
+  "operation": "UpdateEntity",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/workspaces/{workspaceId}/entities/{entityId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "entityId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+        }
+      },
+      "entityName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "componentUpdates": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "Name",
+          "$value": "ComponentUpdateRequest"
+        }
+      },
+      "compositeComponentUpdates": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "ComponentPath",
+          "$value": "CompositeComponentUpdateRequest"
+        }
+      },
+      "parentEntityUpdate": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "updateType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "UPDATE",
+                  "DELETE"
+                ]
+              }
+            },
+            "parentEntityId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "\\$ROOT|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "updateDateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "state": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "ACTIVE",
+            "ERROR"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

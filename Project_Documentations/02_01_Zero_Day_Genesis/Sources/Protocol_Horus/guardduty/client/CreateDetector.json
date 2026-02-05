@@ -1,0 +1,233 @@
+{
+  "operation": "CreateDetector",
+  "service": "guardduty",
+  "http": {
+    "method": "POST",
+    "requestUri": "/detector",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Enable": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 64
+        }
+      },
+      "FindingPublishingFrequency": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FIFTEEN_MINUTES",
+            "ONE_HOUR",
+            "SIX_HOURS"
+          ]
+        }
+      },
+      "DataSources": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Logs": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "Kubernetes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AuditLogs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Enable": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MalwareProtection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ScanEc2InstanceWithFindings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EbsVolumes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "Features": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "S3_DATA_EVENTS",
+                    "EKS_AUDIT_LOGS",
+                    "EBS_MALWARE_PROTECTION",
+                    "RDS_LOGIN_EVENTS",
+                    "EKS_RUNTIME_MONITORING",
+                    "LAMBDA_NETWORK_LOGS",
+                    "RUNTIME_MONITORING"
+                  ]
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENABLED",
+                    "DISABLED"
+                  ]
+                }
+              },
+              "AdditionalConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Status": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DetectorId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 300
+        }
+      },
+      "UnprocessedDataSources": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MalwareProtection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ScanEc2InstanceWithFindings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EbsVolumes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Status": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Reason": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ServiceRole": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "InternalServerErrorException"
+  ]
+}

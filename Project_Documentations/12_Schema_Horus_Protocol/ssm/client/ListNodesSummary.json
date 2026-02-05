@@ -1,0 +1,194 @@
+{
+  "operation": "ListNodesSummary",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SyncName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AgentType",
+                    "AgentVersion",
+                    "ComputerName",
+                    "InstanceId",
+                    "InstanceStatus",
+                    "IpAddress",
+                    "ManagedStatus",
+                    "PlatformName",
+                    "PlatformType",
+                    "PlatformVersion",
+                    "ResourceType",
+                    "OrganizationalUnitId",
+                    "OrganizationalUnitPath",
+                    "Region",
+                    "AccountId"
+                  ]
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equal",
+                    "NotEqual",
+                    "BeginWith"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Aggregators": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AggregatorType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Count"
+                  ]
+                }
+              },
+              "TypeName": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Instance"
+                  ]
+                }
+              },
+              "AttributeName": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AgentVersion",
+                    "PlatformName",
+                    "PlatformType",
+                    "PlatformVersion",
+                    "Region",
+                    "ResourceType"
+                  ]
+                }
+              },
+              "Aggregators": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AggregatorType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "TypeName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "AttributeName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Aggregators": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Summary": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "map",
+            "$key": "AttributeName",
+            "$value": "AttributeValue"
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidAggregatorException",
+    "InvalidFilter",
+    "InvalidNextToken",
+    "ResourceDataSyncNotFoundException",
+    "UnsupportedOperationException"
+  ]
+}

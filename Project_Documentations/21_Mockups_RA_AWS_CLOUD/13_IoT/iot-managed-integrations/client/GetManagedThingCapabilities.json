@@ -1,0 +1,103 @@
+{
+  "operation": "GetManagedThingCapabilities",
+  "service": "iot-managed-integrations",
+  "http": {
+    "method": "GET",
+    "requestUri": "/managed-things-capabilities/{Identifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ManagedThingId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]*"
+        }
+      },
+      "Capabilities": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\s'\\x{0022},.:\\\\\\/{$}\\[\\]=_\\-\\+]+"
+        }
+      },
+      "CapabilityReport": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "1\\.0\\.0"
+              }
+            },
+            "nodeId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9=_.,@\\+\\-/]+"
+              }
+            },
+            "endpoints": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-zA-Z]+"
+                      }
+                    },
+                    "deviceTypes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "capabilities": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "UnauthorizedException",
+    "ServiceUnavailableException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

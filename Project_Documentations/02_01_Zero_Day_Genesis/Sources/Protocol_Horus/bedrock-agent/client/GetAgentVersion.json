@@ -1,0 +1,306 @@
+{
+  "operation": "GetAgentVersion",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "GET",
+    "requestUri": "/agents/{agentId}/agentversions/{agentVersion}/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "agentVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{1,5}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentVersion": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "agentId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]{10}"
+              }
+            },
+            "agentName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+              }
+            },
+            "agentArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent/[0-9a-zA-Z]{10}"
+              }
+            },
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]{1,5}"
+              }
+            },
+            "instruction": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 40,
+                "$max": 4000
+              }
+            },
+            "agentStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "PREPARING",
+                  "PREPARED",
+                  "NOT_PREPARED",
+                  "DELETING",
+                  "FAILED",
+                  "VERSIONING",
+                  "UPDATING"
+                ]
+              }
+            },
+            "foundationModel": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(arn:aws(-[^:]{1,12})?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200
+              }
+            },
+            "idleSessionTTLInSeconds": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 5400
+              }
+            },
+            "agentResourceRoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+              }
+            },
+            "customerEncryptionKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "failureReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            },
+            "recommendedActions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            },
+            "promptOverrideConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "promptConfigurations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "promptType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "promptCreationMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "promptState": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "basePromptTemplate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "inferenceConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "parserMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "foundationModel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "additionalModelRequestFields": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "overrideLambda": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?"
+                    }
+                  }
+                }
+              }
+            },
+            "guardrailConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "guardrailIdentifier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(([a-z0-9]+)|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail/[a-z0-9]+))"
+                    }
+                  },
+                  "guardrailVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(([0-9]{1,8})|(DRAFT))"
+                    }
+                  }
+                }
+              }
+            },
+            "memoryConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "enabledMemoryTypes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "SESSION_SUMMARY"
+                        ]
+                      }
+                    }
+                  },
+                  "storageDays": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 365
+                    }
+                  },
+                  "sessionSummaryConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "maxRecentSessions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "agentCollaboration": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SUPERVISOR",
+                  "SUPERVISOR_ROUTER",
+                  "DISABLED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

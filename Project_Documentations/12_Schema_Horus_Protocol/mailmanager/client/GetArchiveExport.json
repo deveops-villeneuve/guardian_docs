@@ -1,0 +1,225 @@
+{
+  "operation": "GetArchiveExport",
+  "service": "mailmanager",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ExportId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ArchiveId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "a-[\\w]{1,64}"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Include": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "StringExpression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Evaluate": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "BooleanExpression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Evaluate": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Unless": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "StringExpression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Evaluate": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "BooleanExpression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Evaluate": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FromTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ToTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ExportDestinationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Location": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-zA-Z0-9.-]{3,63}(/[a-zA-Z0-9!_.*'()/-]*)*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SubmissionTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "CompletionTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "State": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "QUEUED",
+                  "PREPROCESSING",
+                  "PROCESSING",
+                  "COMPLETED",
+                  "FAILED",
+                  "CANCELLED"
+                ]
+              }
+            },
+            "ErrorMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

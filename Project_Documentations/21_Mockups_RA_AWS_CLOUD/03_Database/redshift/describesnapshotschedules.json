@@ -1,0 +1,154 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describesnapshotschedules",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.738131",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describesnapshotschedulesId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describesnapshotschedules/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describesnapshotschedules",
+    "title": "DescribeSnapshotSchedules",
+    "type": "object",
+    "properties": {
+      "SnapshotSchedules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ScheduleDefinitions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ScheduleIdentifier": {
+              "type": "string"
+            },
+            "ScheduleDescription": {
+              "type": "string"
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "NextInvocations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "AssociatedClusterCount": {
+              "type": "integer"
+            },
+            "AssociatedClusters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ClusterIdentifier": {
+                    "type": "string"
+                  },
+                  "ScheduleAssociationState": {
+                    "type": "string",
+                    "enum": [
+                      "MODIFYING",
+                      "ACTIVE",
+                      "FAILED"
+                    ]
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": []
+        }
+      },
+      "Marker": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describesnapshotscheduless": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describesnapshotschedules": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "operation": "CreateOrder",
+  "service": "outposts",
+  "http": {
+    "method": "POST",
+    "requestUri": "/orders"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OutpostIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/)?op-[a-f0-9]{17}$"
+        }
+      },
+      "LineItems": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "CatalogItemId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "OR-[A-Z0-9]{7}"
+                }
+              },
+              "Quantity": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "PaymentOption": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALL_UPFRONT",
+            "NO_UPFRONT",
+            "PARTIAL_UPFRONT"
+          ]
+        }
+      },
+      "PaymentTerm": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "THREE_YEARS",
+            "ONE_YEAR",
+            "FIVE_YEARS"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Order": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OutpostId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^op-[a-f0-9]{17}$"
+              }
+            },
+            "OrderId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "oo-[a-f0-9]{17}$"
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RECEIVED",
+                  "PENDING",
+                  "PROCESSING",
+                  "INSTALLING",
+                  "FULFILLED",
+                  "CANCELLED",
+                  "PREPARING",
+                  "IN_PROGRESS",
+                  "DELIVERED",
+                  "COMPLETED",
+                  "ERROR"
+                ]
+              }
+            },
+            "LineItems": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "CatalogItemId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "OR-[A-Z0-9]{7}"
+                      }
+                    },
+                    "LineItemId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "ooi-[a-f0-9]{17}"
+                      }
+                    },
+                    "Quantity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PREPARING",
+                          "BUILDING",
+                          "SHIPPED",
+                          "DELIVERED",
+                          "INSTALLING",
+                          "INSTALLED",
+                          "ERROR",
+                          "CANCELLED",
+                          "REPLACED"
+                        ]
+                      }
+                    },
+                    "ShipmentInformation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ShipmentTrackingNumber": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ShipmentCarrier": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AssetInformationList": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "PreviousLineItemId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "ooi-[a-f0-9]{17}"
+                      }
+                    },
+                    "PreviousOrderId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "oo-[a-f0-9]{17}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "PaymentOption": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL_UPFRONT",
+                  "NO_UPFRONT",
+                  "PARTIAL_UPFRONT"
+                ]
+              }
+            },
+            "OrderSubmissionDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "OrderFulfilledDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "PaymentTerm": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "THREE_YEARS",
+                  "ONE_YEAR",
+                  "FIVE_YEARS"
+                ]
+              }
+            },
+            "OrderType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OUTPOST",
+                  "REPLACEMENT"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "AccessDeniedException",
+    "NotFoundException",
+    "InternalServerException",
+    "ServiceQuotaExceededException"
+  ]
+}

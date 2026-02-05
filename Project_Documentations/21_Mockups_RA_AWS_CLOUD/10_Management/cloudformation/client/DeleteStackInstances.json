@@ -1,0 +1,200 @@
+{
+  "operation": "DeleteStackInstances",
+  "service": "cloudformation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StackSetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Accounts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[0-9]{12}$"
+          }
+        }
+      },
+      "DeploymentTargets": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Accounts": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]{12}$"
+                }
+              }
+            },
+            "AccountsUrl": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(s3://|http(s?)://).+"
+              }
+            },
+            "OrganizationalUnitIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}|r-[a-z0-9]{4,32})$"
+                }
+              }
+            },
+            "AccountFilterType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NONE",
+                  "INTERSECTION",
+                  "DIFFERENCE",
+                  "UNION"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Regions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9-]{1,128}$"
+          }
+        }
+      },
+      "OperationPreferences": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RegionConcurrencyType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SEQUENTIAL",
+                  "PARALLEL"
+                ]
+              }
+            },
+            "RegionOrder": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9-]{1,128}$"
+                }
+              }
+            },
+            "FailureToleranceCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "FailureTolerancePercentage": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 100
+              }
+            },
+            "MaxConcurrentCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "MaxConcurrentPercentage": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 100
+              }
+            },
+            "ConcurrencyMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STRICT_FAILURE_TOLERANCE",
+                  "SOFT_FAILURE_TOLERANCE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "RetainStacks": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "OperationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][-a-zA-Z0-9]*"
+        }
+      },
+      "CallAs": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SELF",
+            "DELEGATED_ADMIN"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OperationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][-a-zA-Z0-9]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "StackSetNotFoundException",
+    "OperationInProgressException",
+    "OperationIdAlreadyExistsException",
+    "StaleRequestException",
+    "InvalidOperationException"
+  ]
+}

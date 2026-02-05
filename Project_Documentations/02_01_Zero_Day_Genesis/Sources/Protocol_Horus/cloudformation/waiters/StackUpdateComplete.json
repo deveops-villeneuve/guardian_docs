@@ -1,0 +1,39 @@
+{
+  "waiter": "StackUpdateComplete",
+  "service": "cloudformation",
+  "delay": 30,
+  "maxAttempts": 120,
+  "operation": "DescribeStacks",
+  "description": "Wait until stack status is UPDATE_COMPLETE.",
+  "acceptors": [
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_COMPLETE",
+      "matcher": "pathAll",
+      "state": "success"
+    },
+    {
+      "expected": "UPDATE_FAILED",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Stacks[].StackStatus"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_ROLLBACK_FAILED",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "expected": "UPDATE_ROLLBACK_COMPLETE",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Stacks[].StackStatus"
+    },
+    {
+      "expected": "ValidationError",
+      "matcher": "error",
+      "state": "failure"
+    }
+  ]
+}

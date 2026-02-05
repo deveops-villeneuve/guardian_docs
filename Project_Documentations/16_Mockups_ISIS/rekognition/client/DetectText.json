@@ -1,0 +1,248 @@
+{
+  "operation": "DetectText",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Image": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WordFilter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MinConfidence": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "MinBoundingBoxHeight": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "MinBoundingBoxWidth": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "RegionsOfInterest": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TextDetections": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DetectedText": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LINE",
+                    "WORD"
+                  ]
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "ParentId": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Confidence": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Geometry": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "TextModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidS3ObjectException",
+    "InvalidParameterException",
+    "ImageTooLargeException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "InvalidImageFormatException"
+  ]
+}

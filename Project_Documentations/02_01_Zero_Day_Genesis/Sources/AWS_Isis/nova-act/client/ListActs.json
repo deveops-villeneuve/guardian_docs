@@ -1,0 +1,162 @@
+{
+  "operation": "ListActs",
+  "service": "nova-act",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workflow-definitions/{workflowDefinitionName}/acts",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowDefinitionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,40}"
+        }
+      },
+      "workflowRunId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "sortOrder": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Ascending",
+            "Descending"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "actSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "workflowRunId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "sessionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "actId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RUNNING",
+                    "PENDING_CLIENT_ACTION",
+                    "PENDING_HUMAN_ACTION",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "TIMED_OUT"
+                  ]
+                }
+              },
+              "startedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "traceLocation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "locationType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "S3"
+                        ]
+                      }
+                    },
+                    "location": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

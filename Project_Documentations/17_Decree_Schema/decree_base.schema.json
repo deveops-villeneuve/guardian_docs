@@ -1,0 +1,198 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "decree_base.schema.json",
+    "title": "Guardian Decree Schema",
+    "description": "Base schema for Guardian Agent administrative decrees",
+    "type": "object",
+    "required": [
+        "name",
+        "target_resource",
+        "trigger_condition",
+        "action"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^DEC-[0-9]{3}$",
+            "description": "Unique decree identifier (DEC-XXX)"
+        },
+        "name": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 100,
+            "description": "Human-readable decree name"
+        },
+        "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Detailed explanation of the decree"
+        },
+        "category": {
+            "type": "string",
+            "enum": [
+                "SECURITY",
+                "COMPLIANCE",
+                "COST",
+                "GOVERNANCE"
+            ],
+            "description": "Decree category"
+        },
+        "issuer": {
+            "type": "string",
+            "default": "system",
+            "description": "Admin who created the decree"
+        },
+        "target_resource": {
+            "type": "string",
+            "enum": [
+                "s3_bucket",
+                "kms_key",
+                "ec2_instance",
+                "security_group",
+                "iam_user",
+                "iam_role",
+                "iam_access_key",
+                "rds_instance",
+                "lambda_function",
+                "efs_filesystem",
+                "ebs_volume",
+                "secretsmanager_secret"
+            ],
+            "description": "AWS resource type to evaluate"
+        },
+        "trigger_condition": {
+            "type": "object",
+            "description": "MongoDB query conditions using scanner fields",
+            "additionalProperties": true,
+            "examples": [
+                {
+                    "ComplianceScore": {
+                        "$lt": 50
+                    }
+                },
+                {
+                    "SecurityIssues": {
+                        "$in": [
+                            "PUBLIC_ACCESS"
+                        ]
+                    }
+                },
+                {
+                    "PolicyRisk": "CRITICAL_PUBLIC_POLICY"
+                }
+            ]
+        },
+        "action": {
+            "type": "string",
+            "enum": [
+                "FLAG_ONLY",
+                "BLOCK",
+                "AUTO_REMEDIATE",
+                "TERMINATE"
+            ],
+            "description": "Action to execute when triggered"
+        },
+        "priority": {
+            "type": "string",
+            "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL",
+                "EMERGENCY"
+            ],
+            "default": "MEDIUM",
+            "description": "Execution priority"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "ACTIVE",
+                "SUSPENDED",
+                "DRAFT",
+                "EMERGENCY"
+            ],
+            "default": "DRAFT",
+            "description": "Decree lifecycle status"
+        },
+        "tier_required": {
+            "type": "string",
+            "enum": [
+                "STANDARD",
+                "PREMIUM",
+                "PLATINUM"
+            ],
+            "default": "STANDARD",
+            "description": "Minimum subscription tier required"
+        },
+        "remediation": {
+            "type": "object",
+            "properties": {
+                "operation": {
+                    "type": "string",
+                    "description": "AWS API operation for remediation"
+                },
+                "parameters": {
+                    "type": "object",
+                    "description": "Parameters for the AWS API call"
+                }
+            }
+        },
+        "notification": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "channels": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "email",
+                            "slack",
+                            "sns",
+                            "webhook"
+                        ]
+                    }
+                },
+                "recipients": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "schedule": {
+            "type": "object",
+            "properties": {
+                "cron": {
+                    "type": "string",
+                    "description": "Cron expression"
+                },
+                "timezone": {
+                    "type": "string",
+                    "default": "UTC"
+                }
+            }
+        },
+        "audit_trail": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "History of changes"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "is_demo": {
+            "type": "boolean",
+            "default": false,
+            "description": "Demo/test decree flag"
+        }
+    }
+}

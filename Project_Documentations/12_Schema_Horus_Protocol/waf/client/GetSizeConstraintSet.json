@@ -1,0 +1,115 @@
+{
+  "operation": "GetSizeConstraintSet",
+  "service": "waf",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SizeConstraintSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SizeConstraintSet": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SizeConstraintSetId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "SizeConstraints": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "FieldToMatch": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Data": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TextTransformation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "COMPRESS_WHITE_SPACE",
+                          "HTML_ENTITY_DECODE",
+                          "LOWERCASE",
+                          "CMD_LINE",
+                          "URL_DECODE"
+                        ]
+                      }
+                    },
+                    "ComparisonOperator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQ",
+                          "NE",
+                          "LE",
+                          "LT",
+                          "GE",
+                          "GT"
+                        ]
+                      }
+                    },
+                    "Size": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 21474836480
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFInternalErrorException",
+    "WAFInvalidAccountException",
+    "WAFNonexistentItemException"
+  ]
+}

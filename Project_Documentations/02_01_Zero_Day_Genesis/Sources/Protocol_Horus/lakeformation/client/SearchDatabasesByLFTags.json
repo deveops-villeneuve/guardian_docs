@@ -1,0 +1,141 @@
+{
+  "operation": "SearchDatabasesByLFTags",
+  "service": "lakeformation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/SearchDatabasesByLFTags"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "CatalogId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "Expression": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:\\/=+\\-@%]*)$"
+                }
+              },
+              "TagValues": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:\\*\\/=+\\-@%]*)$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "DatabaseList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Database": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CatalogId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+                      }
+                    },
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+                      }
+                    }
+                  }
+                }
+              },
+              "LFTags": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "CatalogId": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "TagKey": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "TagValues": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "EntityNotFoundException",
+    "InternalServiceException",
+    "InvalidInputException",
+    "OperationTimeoutException",
+    "GlueEncryptionException",
+    "AccessDeniedException"
+  ]
+}

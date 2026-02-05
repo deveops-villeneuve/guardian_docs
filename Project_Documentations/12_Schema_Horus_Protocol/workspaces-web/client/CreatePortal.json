@@ -1,0 +1,126 @@
+{
+  "operation": "CreatePortal",
+  "service": "workspaces-web",
+  "http": {
+    "method": "POST",
+    "requestUri": "/portals",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "displayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "customerManagedKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[\\w+=\\/,.@-]+:kms:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:key\\/[a-zA-Z0-9-]+"
+        }
+      },
+      "additionalEncryptionContext": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "StringType",
+          "$value": "StringType"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 512
+        }
+      },
+      "authenticationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Standard",
+            "IAM_Identity_Center"
+          ]
+        }
+      },
+      "instanceType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "standard.regular",
+            "standard.large",
+            "standard.xlarge"
+          ]
+        }
+      },
+      "maxConcurrentSessions": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 5000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "portalArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+"
+        }
+      },
+      "portalEndpoint": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]?((?!-)([A-Za-z0-9-]*[A-Za-z0-9])\\.)+[a-zA-Z0-9]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ConflictException"
+  ]
+}

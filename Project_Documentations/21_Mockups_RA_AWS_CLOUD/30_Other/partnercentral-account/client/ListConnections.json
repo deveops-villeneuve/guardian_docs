@@ -1,0 +1,123 @@
+{
+  "operation": "ListConnections",
+  "service": "partnercentral-account",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      },
+      "ConnectionType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_-]+(:[a-zA-Z]+)?"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "OtherParticipantIdentifiers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9-]+"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ConnectionSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Catalog": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-]+"
+                }
+              },
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "pac-[A-Za-z0-9]{13}"
+                }
+              },
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[a-zA-Z0-9-]+:partnercentral:[a-z0-9\\-]*::catalog/[a-zA-Z]+/connection/pac-[A-Za-z0-9]{13}"
+                }
+              },
+              "OtherParticipantAccountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              },
+              "UpdatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ConnectionTypes": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "ConnectionType",
+                  "$value": "ConnectionTypeSummary"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

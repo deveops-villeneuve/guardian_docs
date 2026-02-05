@@ -1,0 +1,321 @@
+{
+  "operation": "SimulateCustomPolicy",
+  "service": "iam",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PolicyInputList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+          }
+        }
+      },
+      "PermissionsBoundaryPolicyInputList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+          }
+        }
+      },
+      "ActionNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 3,
+            "$max": 128
+          }
+        }
+      },
+      "ResourceArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 2048
+          }
+        }
+      },
+      "ResourcePolicy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+        }
+      },
+      "ResourceOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "CallerArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "ContextEntries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ContextKeyName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 5,
+                  "$max": 256
+                }
+              },
+              "ContextKeyValues": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "ContextKeyType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "string",
+                    "stringList",
+                    "numeric",
+                    "numericList",
+                    "boolean",
+                    "booleanList",
+                    "ip",
+                    "ipList",
+                    "binary",
+                    "binaryList",
+                    "date",
+                    "dateList"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ResourceHandlingOption": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "MaxItems": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "EvaluationResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "EvalActionName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 128
+                }
+              },
+              "EvalResourceName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "EvalDecision": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "allowed",
+                    "explicitDeny",
+                    "implicitDeny"
+                  ]
+                }
+              },
+              "MatchedStatements": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "SourcePolicyId": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "SourcePolicyType": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "StartPosition": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EndPosition": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "MissingContextValues": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 5,
+                    "$max": 256
+                  }
+                }
+              },
+              "OrganizationsDecisionDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AllowedByOrganizations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "PermissionsBoundaryDecisionDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AllowedByPermissionsBoundary": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "EvalDecisionDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "EvalDecisionSourceType",
+                  "$value": "PolicyEvaluationDecisionType"
+                }
+              },
+              "ResourceSpecificResults": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "EvalResourceName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "EvalResourceDecision": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "MatchedStatements": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "MissingContextValues": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EvalDecisionDetails": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "PermissionsBoundaryDecisionDetail": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "IsTruncated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "PolicyEvaluationException"
+  ]
+}

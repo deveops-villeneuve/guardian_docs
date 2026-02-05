@@ -1,0 +1,182 @@
+{
+  "operation": "ListConnectors",
+  "service": "pca-connector-scep",
+  "http": {
+    "method": "GET",
+    "requestUri": "/connectors",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Connectors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[a-z]+)*:pca-connector-scep:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+                }
+              },
+              "CertificateAuthorityArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[a-z]+)*:acm-pca:[a-z]+(-[a-z]+)+-[1-9]\\d*:\\d{12}:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "GENERAL_PURPOSE",
+                    "INTUNE"
+                  ]
+                }
+              },
+              "MobileDeviceManagement": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Intune": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AzureApplicationId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Domain": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "OpenIdConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Issuer": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Subject": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Audience": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "ACTIVE",
+                    "DELETING",
+                    "FAILED"
+                  ]
+                }
+              },
+              "StatusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INTERNAL_FAILURE",
+                    "PRIVATECA_ACCESS_DENIED",
+                    "PRIVATECA_INVALID_STATE",
+                    "PRIVATECA_RESOURCE_NOT_FOUND"
+                  ]
+                }
+              },
+              "Endpoint": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "CreatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

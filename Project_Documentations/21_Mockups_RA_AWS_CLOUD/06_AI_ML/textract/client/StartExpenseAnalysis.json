@@ -1,0 +1,141 @@
+{
+  "operation": "StartExpenseAnalysis",
+  "service": "textract",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DocumentLocation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      },
+      "JobTag": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:]+"
+        }
+      },
+      "NotificationChannel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SNSTopicArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^arn:([a-z\\d-]+):sns:[a-zA-Z\\d-]{1,20}:\\w{12}:.+$)"
+              }
+            },
+            "RoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+              }
+            }
+          }
+        }
+      },
+      "OutputConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Bucket": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z\\.\\-_]*"
+              }
+            },
+            "S3Prefix": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            }
+          }
+        }
+      },
+      "KMSKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "InvalidKMSKeyException",
+    "UnsupportedDocumentException",
+    "DocumentTooLargeException",
+    "BadDocumentException",
+    "AccessDeniedException",
+    "ProvisionedThroughputExceededException",
+    "InternalServerError",
+    "IdempotentParameterMismatchException",
+    "ThrottlingException",
+    "LimitExceededException"
+  ]
+}

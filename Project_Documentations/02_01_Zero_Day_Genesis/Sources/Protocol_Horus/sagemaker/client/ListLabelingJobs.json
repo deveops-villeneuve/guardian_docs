@@ -1,0 +1,293 @@
+{
+  "operation": "ListLabelingJobs",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CreationTimeAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CreationTimeBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastModifiedTimeAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastModifiedTimeBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "NameContains": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\-]+"
+        }
+      },
+      "SortBy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Name",
+            "CreationTime",
+            "Status"
+          ]
+        }
+      },
+      "SortOrder": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Ascending",
+            "Descending"
+          ]
+        }
+      },
+      "StatusEquals": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Initializing",
+            "InProgress",
+            "Completed",
+            "Failed",
+            "Stopping",
+            "Stopped"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LabelingJobSummaryList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "LabelingJobName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+                }
+              },
+              "LabelingJobArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:labeling-job/.*"
+                }
+              },
+              "CreationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "LastModifiedTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "LabelingJobStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Initializing",
+                    "InProgress",
+                    "Completed",
+                    "Failed",
+                    "Stopping",
+                    "Stopped"
+                  ]
+                }
+              },
+              "LabelCounters": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TotalLabeled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "HumanLabeled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "MachineLabeled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "FailedNonRetryableError": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "Unlabeled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "WorkteamArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:workteam/.*"
+                }
+              },
+              "PreHumanTaskLambdaArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:lambda:[a-z0-9\\-]*:[0-9]{12}:function:.*"
+                }
+              },
+              "AnnotationConsolidationLambdaArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:lambda:[a-z0-9\\-]*:[0-9]{12}:function:.*"
+                }
+              },
+              "FailureReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "LabelingJobOutput": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "OutputDatasetS3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                      }
+                    },
+                    "FinalActiveLearningModelArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model/.*"
+                      }
+                    }
+                  }
+                }
+              },
+              "InputConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "DataSource": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3DataSource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SnsDataSource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "DataAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ContentClassifiers": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,95 @@
+{
+  "operation": "CreateAgent",
+  "service": "datasync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ActivationKey": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Z0-9]{5}(-[A-Z0-9]{5}){4}"
+        }
+      },
+      "AgentName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\s+=._:@/-]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\s+=._:/-]+$"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\s+=._:@/-]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "VpcEndpointId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^vpce-[0-9a-f]{17}$"
+        }
+      },
+      "SubnetArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):ec2:[a-z\\-0-9]*:[0-9]{12}:subnet/subnet-[a-f0-9]+$"
+          }
+        }
+      },
+      "SecurityGroupArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):ec2:[a-z\\-0-9]*:[0-9]{12}:security-group/sg-[a-f0-9]+$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AgentArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):datasync:[a-z\\-0-9]+:[0-9]{12}:agent/agent-[0-9a-z]{17}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalException"
+  ]
+}

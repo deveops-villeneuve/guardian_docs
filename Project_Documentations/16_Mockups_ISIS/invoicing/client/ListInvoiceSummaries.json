@@ -1,0 +1,453 @@
+{
+  "operation": "ListInvoiceSummaries",
+  "service": "invoicing",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Selector": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourceType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACCOUNT_ID",
+                  "INVOICE_ID"
+                ]
+              }
+            },
+            "Value": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            }
+          }
+        }
+      },
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TimeInterval": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "StartDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "EndDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "BillingPeriod": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Month": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 12
+                    }
+                  },
+                  "Year": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 2005,
+                      "$max": 2050
+                    }
+                  }
+                }
+              }
+            },
+            "InvoicingEntity": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\s\\S]*"
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InvoiceSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "InvoiceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              },
+              "IssuedDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DueDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Entity": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "InvoicingEntity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    }
+                  }
+                }
+              },
+              "BillingPeriod": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Month": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 12
+                      }
+                    },
+                    "Year": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 2005,
+                        "$max": 2050
+                      }
+                    }
+                  }
+                }
+              },
+              "InvoiceType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INVOICE",
+                    "CREDIT_MEMO"
+                  ]
+                }
+              },
+              "OriginalInvoiceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              },
+              "PurchaseOrderNumber": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              },
+              "BaseCurrencyAmount": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TotalAmount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "TotalAmountBeforeTax": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "CurrencyCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 3,
+                        "$max": 3
+                      }
+                    },
+                    "AmountBreakdown": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SubTotalAmount": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Discounts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Taxes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Fees": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CurrencyExchangeDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SourceCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TargetCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Rate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "TaxCurrencyAmount": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TotalAmount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "TotalAmountBeforeTax": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "CurrencyCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 3,
+                        "$max": 3
+                      }
+                    },
+                    "AmountBreakdown": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SubTotalAmount": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Discounts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Taxes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Fees": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CurrencyExchangeDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SourceCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TargetCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Rate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "PaymentCurrencyAmount": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TotalAmount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "TotalAmountBeforeTax": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "CurrencyCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 3,
+                        "$max": 3
+                      }
+                    },
+                    "AmountBreakdown": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SubTotalAmount": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Discounts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Taxes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Fees": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CurrencyExchangeDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SourceCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TargetCurrencyCode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Rate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

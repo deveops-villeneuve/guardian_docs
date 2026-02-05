@@ -1,0 +1,120 @@
+{
+  "operation": "GetScalingPlanResourceForecastData",
+  "service": "autoscaling-plans",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ScalingPlanName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{Print}&&[^|:/]]+"
+        }
+      },
+      "ScalingPlanVersion": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ServiceNamespace": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "autoscaling",
+            "ecs",
+            "ec2",
+            "rds",
+            "dynamodb"
+          ]
+        }
+      },
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "ScalableDimension": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "autoscaling:autoScalingGroup:DesiredCapacity",
+            "ecs:service:DesiredCount",
+            "ec2:spot-fleet-request:TargetCapacity",
+            "rds:cluster:ReadReplicaCount",
+            "dynamodb:table:ReadCapacityUnits",
+            "dynamodb:table:WriteCapacityUnits",
+            "dynamodb:index:ReadCapacityUnits",
+            "dynamodb:index:WriteCapacityUnits"
+          ]
+        }
+      },
+      "ForecastDataType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CapacityForecast",
+            "LoadForecast",
+            "ScheduledActionMinCapacity",
+            "ScheduledActionMaxCapacity"
+          ]
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Datapoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Timestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServiceException"
+  ]
+}

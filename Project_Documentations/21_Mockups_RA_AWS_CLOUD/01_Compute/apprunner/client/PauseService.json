@@ -1,0 +1,483 @@
+{
+  "operation": "PauseService",
+  "service": "apprunner",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Service": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ServiceName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9][A-Za-z0-9-_]{3,39}"
+              }
+            },
+            "ServiceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"
+              }
+            },
+            "ServiceArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+              }
+            },
+            "ServiceUrl": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "CreatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "UpdatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "DeletedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATE_FAILED",
+                  "RUNNING",
+                  "DELETED",
+                  "DELETE_FAILED",
+                  "PAUSED",
+                  "OPERATION_IN_PROGRESS"
+                ]
+              }
+            },
+            "SourceConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CodeRepository": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RepositoryUrl": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "SourceCodeVersion": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Value": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "CodeConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ConfigurationSource": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "CodeConfigurationValues": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "SourceDirectory": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\x00]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ImageRepository": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ImageIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "([0-9]{12}.dkr.ecr.[a-z\\-]+-[0-9]{1}.amazonaws.com\\/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*\\/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(:([\\w\\d+\\-=._:\\/@])+|@([\\w\\d\\:]+))?)|(^public\\.ecr\\.aws\\/.+\\/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*\\/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(:([\\w\\d+\\-=._:\\/@])+|@([\\w\\d\\:]+))?)"
+                          }
+                        },
+                        "ImageConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RuntimeEnvironmentVariables": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "StartCommand": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Port": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "RuntimeEnvironmentSecrets": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "ImageRepositoryType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ECR",
+                              "ECR_PUBLIC"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "AutoDeploymentsEnabled": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "AuthenticationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConnectionArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+                          }
+                        },
+                        "AccessRoleArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::[0-9]{12}:(role|role\\/service-role)\\/[\\w+=,.@\\-/]{1,1000}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "InstanceConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Cpu": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "256|512|1024|2048|4096|(0.25|0.5|1|2|4) vCPU"
+                    }
+                  },
+                  "Memory": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "512|1024|2048|3072|4096|6144|8192|10240|12288|(0.5|1|2|3|4|6|8|10|12) GB"
+                    }
+                  },
+                  "InstanceRoleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):iam::[0-9]{12}:(role|role\\/service-role)\\/[\\w+=,.@\\-/]{1,1000}"
+                    }
+                  }
+                }
+              }
+            },
+            "EncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KmsKey": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(-[\\w]+)*:kms:[a-z\\-]+-[0-9]{1}:[0-9]{12}:key\\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                    }
+                  }
+                }
+              }
+            },
+            "HealthCheckConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Protocol": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TCP",
+                        "HTTP"
+                      ]
+                    }
+                  },
+                  "Path": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "Interval": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  },
+                  "Timeout": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  },
+                  "HealthyThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  },
+                  "UnhealthyThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  }
+                }
+              }
+            },
+            "AutoScalingConfigurationSummary": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AutoScalingConfigurationArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+                    }
+                  },
+                  "AutoScalingConfigurationName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}"
+                    }
+                  },
+                  "AutoScalingConfigurationRevision": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "Status": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ACTIVE",
+                        "INACTIVE"
+                      ]
+                    }
+                  },
+                  "CreatedAt": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "HasAssociatedService": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "IsDefault": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "NetworkConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EgressConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EgressType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DEFAULT",
+                              "VPC"
+                            ]
+                          }
+                        },
+                        "VpcConnectorArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "IngressConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "IsPubliclyAccessible": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "IpAddressType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "IPV4",
+                        "DUAL_STACK"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ObservabilityConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ObservabilityEnabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ObservabilityConfigurationArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OperationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalServiceErrorException",
+    "InvalidStateException"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "waiter": "ImageExists",
+  "service": "ec2",
+  "operation": "DescribeImages",
+  "maxAttempts": 40,
+  "delay": 15,
+  "acceptors": [
+    {
+      "matcher": "path",
+      "expected": true,
+      "argument": "length(Images[]) > `0`",
+      "state": "success"
+    },
+    {
+      "matcher": "error",
+      "expected": "InvalidAMIID.NotFound",
+      "state": "retry"
+    }
+  ]
+}

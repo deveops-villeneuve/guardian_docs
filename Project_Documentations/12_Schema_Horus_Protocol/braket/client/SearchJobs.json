@@ -1,0 +1,168 @@
+{
+  "operation": "SearchJobs",
+  "service": "braket",
+  "http": {
+    "method": "POST",
+    "requestUri": "/jobs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "filters": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 256
+                  }
+                }
+              },
+              "operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LT",
+                    "LTE",
+                    "EQUAL",
+                    "GT",
+                    "GTE",
+                    "BETWEEN",
+                    "CONTAINS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "QUEUED",
+                    "RUNNING",
+                    "COMPLETED",
+                    "FAILED",
+                    "CANCELLING",
+                    "CANCELLED"
+                  ]
+                }
+              },
+              "jobArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:braket:[a-z0-9\\-]+:[0-9]{12}:job/.*"
+                }
+              },
+              "jobName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "device": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "startedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServiceException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "operation": "ListLocations",
+  "service": "datasync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9=_-]+"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LocationUri",
+                    "LocationType",
+                    "CreationTime"
+                  ]
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[0-9a-zA-Z_\\ \\-\\:\\*\\.\\\\/\\?-]*$"
+                  }
+                }
+              },
+              "Operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equals",
+                    "NotEquals",
+                    "In",
+                    "LessThanOrEqual",
+                    "LessThan",
+                    "GreaterThanOrEqual",
+                    "GreaterThan",
+                    "Contains",
+                    "NotContains",
+                    "BeginsWith"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Locations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "LocationArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):datasync:[a-z\\-0-9]+:[0-9]{12}:location/loc-[0-9a-z]{17}$"
+                }
+              },
+              "LocationUri": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(efs|nfs|s3|smb|hdfs|fsx[a-z0-9-]+)://[a-zA-Z0-9.:/\\-]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9=_-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalException"
+  ]
+}

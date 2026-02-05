@@ -1,0 +1,99 @@
+{
+  "operation": "ListDashboards",
+  "service": "bcm-dashboards",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dashboards": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[-a-z0-9]*:bcm-dashboards::[0-9]{12}:dashboard/(\\*|[-a-z0-9]+)"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.* {2})[a-zA-Z][a-zA-Z0-9 _-]{0,48}[a-zA-Z0-9_-]"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.* {2})[ a-zA-Z0-9.,!?;:@#$%&\\-_/\\\\]*"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CUSTOM"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

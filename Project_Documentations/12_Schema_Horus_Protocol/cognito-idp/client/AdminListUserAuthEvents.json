@@ -1,0 +1,247 @@
+{
+  "operation": "AdminListUserAuthEvents",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      },
+      "Username": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 60
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AuthEvents": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "EventId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 131072
+                }
+              },
+              "EventType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SignIn",
+                    "SignUp",
+                    "ForgotPassword",
+                    "PasswordChange",
+                    "ResendCode"
+                  ]
+                }
+              },
+              "CreationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "EventResponse": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Pass",
+                    "Fail",
+                    "InProgress"
+                  ]
+                }
+              },
+              "EventRisk": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "RiskDecision": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NoRisk",
+                          "AccountTakeover",
+                          "Block"
+                        ]
+                      }
+                    },
+                    "RiskLevel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Low",
+                          "Medium",
+                          "High"
+                        ]
+                      }
+                    },
+                    "CompromisedCredentialsDetected": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "ChallengeResponses": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ChallengeName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ChallengeResponse": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "EventContextData": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IpAddress": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    },
+                    "DeviceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    },
+                    "Timezone": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    },
+                    "City": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    },
+                    "Country": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    }
+                  }
+                }
+              },
+              "EventFeedback": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FeedbackValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Valid",
+                          "Invalid"
+                        ]
+                      }
+                    },
+                    "Provider": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 131072
+                      }
+                    },
+                    "FeedbackDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "ResourceNotFoundException",
+    "TooManyRequestsException",
+    "NotAuthorizedException",
+    "UserNotFoundException",
+    "UserPoolAddOnNotEnabledException",
+    "InternalErrorException"
+  ]
+}

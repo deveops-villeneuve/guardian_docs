@@ -1,0 +1,132 @@
+{
+  "operation": "RegisterTargets",
+  "service": "vpc-lattice",
+  "http": {
+    "method": "POST",
+    "requestUri": "/targetgroups/{targetGroupIdentifier}/registertargets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "targetGroupIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((tg-[0-9a-z]{17})|(arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:targetgroup/tg-[0-9a-z]{17}))"
+        }
+      },
+      "targets": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "port": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 65535
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "successful": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "port": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 65535
+                }
+              }
+            }
+          }
+        }
+      },
+      "unsuccessful": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "port": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 65535
+                }
+              },
+              "failureCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "failureMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException"
+  ]
+}

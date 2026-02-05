@@ -1,0 +1,283 @@
+{
+  "operation": "GetManagedResource",
+  "service": "arc-zonal-shift",
+  "http": {
+    "method": "GET",
+    "requestUri": "/managedresources/{resourceIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "resourceIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 8,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "appliedWeights": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "AvailabilityZone",
+          "$value": "Weight"
+        }
+      },
+      "zonalShifts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "appliedStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "APPLIED",
+                    "NOT_APPLIED"
+                  ]
+                }
+              },
+              "zonalShiftId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9-]+"
+                }
+              },
+              "resourceIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 8,
+                  "$max": 1024
+                }
+              },
+              "awayFrom": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 20
+                }
+              },
+              "expiryTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "startTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "comment": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "shiftType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ZONAL_SHIFT",
+                    "PRACTICE_RUN",
+                    "FIS_EXPERIMENT",
+                    "ZONAL_AUTOSHIFT"
+                  ]
+                }
+              },
+              "practiceRunOutcome": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FAILED",
+                    "INTERRUPTED",
+                    "PENDING",
+                    "SUCCEEDED",
+                    "CAPACITY_CHECK_FAILED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "autoshifts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "appliedStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "APPLIED",
+                    "NOT_APPLIED"
+                  ]
+                }
+              },
+              "awayFrom": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 20
+                }
+              },
+              "startTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "practiceRunConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "blockingAlarms": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CLOUDWATCH"
+                        ]
+                      }
+                    },
+                    "alarmIdentifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "outcomeAlarms": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CLOUDWATCH"
+                        ]
+                      }
+                    },
+                    "alarmIdentifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "blockedWindows": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}-(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}"
+                }
+              }
+            },
+            "allowedWindows": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}-(Mon|Tue|Wed|Thu|Fri|Sat|Sun):[0-9]{2}:[0-9]{2}"
+                }
+              }
+            },
+            "blockedDates": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "zonalAutoshiftStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException"
+  ]
+}

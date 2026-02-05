@@ -1,0 +1,173 @@
+{
+  "operation": "ListAssets",
+  "service": "outposts",
+  "http": {
+    "method": "GET",
+    "requestUri": "/outposts/{OutpostId}/assets"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OutpostIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/)?op-[a-f0-9]{17}$"
+        }
+      },
+      "HostIdFilter": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[A-Za-z0-9-]*$"
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      },
+      "StatusFilter": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "ACTIVE",
+              "RETIRING",
+              "ISOLATED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Assets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AssetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(\\w+)$"
+                }
+              },
+              "RackId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S \\n]+$"
+                }
+              },
+              "AssetType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COMPUTE"
+                  ]
+                }
+              },
+              "ComputeAttributes": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "HostId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[A-Za-z0-9-]*$"
+                      }
+                    },
+                    "State": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACTIVE",
+                          "ISOLATED",
+                          "RETIRING"
+                        ]
+                      }
+                    },
+                    "InstanceFamilies": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "InstanceTypeCapacities": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "MaxVcpus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "AssetLocation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "RackElevation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "NotFoundException",
+    "InternalServerException"
+  ]
+}

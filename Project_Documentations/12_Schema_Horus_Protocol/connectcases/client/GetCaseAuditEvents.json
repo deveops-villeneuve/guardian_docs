@@ -1,0 +1,171 @@
+{
+  "operation": "GetCaseAuditEvents",
+  "service": "connectcases",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{domainId}/cases/{caseId}/audit-history",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "domainId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 9000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 9000
+        }
+      },
+      "auditEvents": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "eventId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 500
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Case.Created",
+                    "Case.Updated",
+                    "RelatedItem.Created"
+                  ]
+                }
+              },
+              "relatedItemType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Contact",
+                    "Comment",
+                    "File",
+                    "Sla",
+                    "ConnectCase",
+                    "Custom"
+                  ]
+                }
+              },
+              "performedTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "fields": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "eventFieldId": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "oldValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "newValue": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "performedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "user": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "userArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "customEntity": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "iamPrincipalArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

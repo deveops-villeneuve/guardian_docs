@@ -1,0 +1,320 @@
+{
+  "operation": "GetOTAUpdate",
+  "service": "iot",
+  "http": {
+    "method": "GET",
+    "requestUri": "/otaUpdates/{otaUpdateId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "otaUpdateId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "otaUpdateInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "otaUpdateId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_-]+"
+              }
+            },
+            "otaUpdateArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "creationDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "lastModifiedDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\p{C}]+"
+              }
+            },
+            "targets": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "protocols": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "MQTT",
+                    "HTTP"
+                  ]
+                }
+              }
+            },
+            "awsJobExecutionsRolloutConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "maximumPerMinute": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  },
+                  "exponentialRate": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "baseRatePerMinute": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 1000
+                          }
+                        },
+                        "incrementFactor": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "rateIncreaseCriteria": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "numberOfNotifiedThings": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "numberOfSucceededThings": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "awsJobPresignedUrlConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "expiresInSec": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "targetSelection": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CONTINUOUS",
+                  "SNAPSHOT"
+                ]
+              }
+            },
+            "otaUpdateFiles": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "fileName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "fileType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 255
+                      }
+                    },
+                    "fileVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "fileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "stream": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "s3Location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "codeSigning": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "awsSignerJobId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "startSigningJobParameter": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "customCodeSigning": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "attributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "AttributeKey",
+                        "$value": "Value"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "otaUpdateStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATE_PENDING",
+                  "CREATE_IN_PROGRESS",
+                  "CREATE_COMPLETE",
+                  "CREATE_FAILED",
+                  "DELETE_IN_PROGRESS",
+                  "DELETE_FAILED"
+                ]
+              }
+            },
+            "awsIotJobId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "awsIotJobArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "errorInfo": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "additionalParameters": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "AttributeKey",
+                "$value": "Value"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "UnauthorizedException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ResourceNotFoundException"
+  ]
+}

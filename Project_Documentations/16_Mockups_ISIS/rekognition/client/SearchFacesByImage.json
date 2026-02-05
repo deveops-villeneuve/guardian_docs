@@ -1,0 +1,245 @@
+{
+  "operation": "SearchFacesByImage",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-]+"
+        }
+      },
+      "Image": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MaxFaces": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "FaceMatchThreshold": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "QualityFilter": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "AUTO",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SearchedFaceBoundingBox": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Width": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "Height": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "Left": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "Top": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      },
+      "SearchedFaceConfidence": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "FaceMatches": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Similarity": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Face": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FaceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                      }
+                    },
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ImageId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                      }
+                    },
+                    "ExternalImageId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                      }
+                    },
+                    "Confidence": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "IndexFacesModelVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9\\.]+"
+                      }
+                    },
+                    "UserId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FaceModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidS3ObjectException",
+    "InvalidParameterException",
+    "ImageTooLargeException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "ResourceNotFoundException",
+    "InvalidImageFormatException"
+  ]
+}

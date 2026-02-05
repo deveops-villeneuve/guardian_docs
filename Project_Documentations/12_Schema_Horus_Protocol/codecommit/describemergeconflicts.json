@@ -1,0 +1,295 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "describemergeconflicts",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.611357",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describemergeconflictsId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:describemergeconflicts/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/describemergeconflicts",
+    "title": "DescribeMergeConflicts",
+    "type": "object",
+    "properties": {
+      "conflictMetadata": {
+        "type": "object",
+        "properties": {
+          "filePath": {
+            "type": "string"
+          },
+          "fileSizes": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "integer"
+              },
+              "destination": {
+                "type": "integer"
+              },
+              "base": {
+                "type": "integer"
+              }
+            },
+            "required": []
+          },
+          "fileModes": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "EXECUTABLE",
+                  "NORMAL",
+                  "SYMLINK"
+                ]
+              },
+              "destination": {
+                "type": "string",
+                "enum": [
+                  "EXECUTABLE",
+                  "NORMAL",
+                  "SYMLINK"
+                ]
+              },
+              "base": {
+                "type": "string",
+                "enum": [
+                  "EXECUTABLE",
+                  "NORMAL",
+                  "SYMLINK"
+                ]
+              }
+            },
+            "required": []
+          },
+          "objectTypes": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "FILE",
+                  "DIRECTORY",
+                  "GIT_LINK",
+                  "SYMBOLIC_LINK"
+                ]
+              },
+              "destination": {
+                "type": "string",
+                "enum": [
+                  "FILE",
+                  "DIRECTORY",
+                  "GIT_LINK",
+                  "SYMBOLIC_LINK"
+                ]
+              },
+              "base": {
+                "type": "string",
+                "enum": [
+                  "FILE",
+                  "DIRECTORY",
+                  "GIT_LINK",
+                  "SYMBOLIC_LINK"
+                ]
+              }
+            },
+            "required": []
+          },
+          "numberOfConflicts": {
+            "type": "integer"
+          },
+          "isBinaryFile": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "boolean"
+              },
+              "destination": {
+                "type": "boolean"
+              },
+              "base": {
+                "type": "boolean"
+              }
+            },
+            "required": []
+          },
+          "contentConflict": {
+            "type": "boolean"
+          },
+          "fileModeConflict": {
+            "type": "boolean"
+          },
+          "objectTypeConflict": {
+            "type": "boolean"
+          },
+          "mergeOperations": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "M",
+                  "D"
+                ]
+              },
+              "destination": {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "M",
+                  "D"
+                ]
+              }
+            },
+            "required": []
+          }
+        },
+        "required": []
+      },
+      "mergeHunks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "isConflict": {
+              "type": "boolean"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "startLine": {
+                  "type": "integer"
+                },
+                "endLine": {
+                  "type": "integer"
+                },
+                "hunkContent": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "destination": {
+              "type": "object",
+              "properties": {
+                "startLine": {
+                  "type": "integer"
+                },
+                "endLine": {
+                  "type": "integer"
+                },
+                "hunkContent": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "base": {
+              "type": "object",
+              "properties": {
+                "startLine": {
+                  "type": "integer"
+                },
+                "endLine": {
+                  "type": "integer"
+                },
+                "hunkContent": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            }
+          },
+          "required": []
+        }
+      },
+      "nextToken": {
+        "type": "string"
+      },
+      "destinationCommitId": {
+        "type": "string"
+      },
+      "sourceCommitId": {
+        "type": "string"
+      },
+      "baseCommitId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "conflictMetadata",
+      "mergeHunks",
+      "destinationCommitId",
+      "sourceCommitId"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "describemergeconflictss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describemergeconflicts": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

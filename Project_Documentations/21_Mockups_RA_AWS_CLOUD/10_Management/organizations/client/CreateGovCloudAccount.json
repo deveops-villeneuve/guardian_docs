@@ -1,0 +1,167 @@
+{
+  "operation": "CreateGovCloudAccount",
+  "service": "organizations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Email": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+"
+        }
+      },
+      "AccountName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u007E]+"
+        }
+      },
+      "RoleName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+=,.@-]{1,64}"
+        }
+      },
+      "IamUserAccessToBilling": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALLOW",
+            "DENY"
+          ]
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CreateAccountStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^car-[a-z0-9]{8,32}$"
+              }
+            },
+            "AccountName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0020-\\u007E]+"
+              }
+            },
+            "State": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "FAILED"
+                ]
+              }
+            },
+            "RequestedTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "CompletedTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "AccountId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\d{12}$"
+              }
+            },
+            "GovCloudAccountId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\d{12}$"
+              }
+            },
+            "FailureReason": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACCOUNT_LIMIT_EXCEEDED",
+                  "EMAIL_ALREADY_EXISTS",
+                  "INVALID_ADDRESS",
+                  "INVALID_EMAIL",
+                  "CONCURRENT_ACCOUNT_MODIFICATION",
+                  "INTERNAL_FAILURE",
+                  "GOVCLOUD_ACCOUNT_ALREADY_EXISTS",
+                  "MISSING_BUSINESS_VALIDATION",
+                  "FAILED_BUSINESS_VALIDATION",
+                  "PENDING_BUSINESS_VALIDATION",
+                  "INVALID_IDENTITY_FOR_BUSINESS_VALIDATION",
+                  "UNKNOWN_BUSINESS_VALIDATION",
+                  "MISSING_PAYMENT_INSTRUMENT",
+                  "INVALID_PAYMENT_INSTRUMENT",
+                  "UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "AWSOrganizationsNotInUseException",
+    "ConcurrentModificationException",
+    "ConstraintViolationException",
+    "InvalidInputException",
+    "FinalizingOrganizationException",
+    "ServiceException",
+    "TooManyRequestsException",
+    "UnsupportedAPIEndpointException"
+  ]
+}

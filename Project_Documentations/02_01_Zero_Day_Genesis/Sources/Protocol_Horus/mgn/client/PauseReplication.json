@@ -1,0 +1,708 @@
+{
+  "operation": "PauseReplication",
+  "service": "mgn",
+  "http": {
+    "method": "POST",
+    "requestUri": "/PauseReplication",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sourceServerID": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-[0-9a-zA-Z]{17}"
+        }
+      },
+      "accountID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9]{12,}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "sourceServerID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-[0-9a-zA-Z]{17}"
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 2048
+        }
+      },
+      "isArchived": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "launchedInstance": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ec2InstanceID": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "i-[0-9a-fA-F]{8,}"
+              }
+            },
+            "jobID": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+              }
+            },
+            "firstBoot": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "WAITING",
+                  "SUCCEEDED",
+                  "UNKNOWN",
+                  "STOPPED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "dataReplicationInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "lagDuration": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "etaDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "replicatedDisks": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "deviceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "totalStorageBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "replicatedStorageBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "rescannedStorageBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "backloggedStorageBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "dataReplicationState": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STOPPED",
+                  "INITIATING",
+                  "INITIAL_SYNC",
+                  "BACKLOG",
+                  "CREATING_SNAPSHOT",
+                  "CONTINUOUS",
+                  "PAUSED",
+                  "RESCAN",
+                  "STALLED",
+                  "DISCONNECTED",
+                  "PENDING_SNAPSHOT_SHIPPING",
+                  "SHIPPING_SNAPSHOT"
+                ]
+              }
+            },
+            "dataReplicationInitiation": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "startDateTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                    }
+                  },
+                  "nextAttemptDateTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                    }
+                  },
+                  "steps": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "status": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "dataReplicationError": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "error": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AGENT_NOT_SEEN",
+                        "SNAPSHOTS_FAILURE",
+                        "NOT_CONVERGING",
+                        "UNSTABLE_NETWORK",
+                        "FAILED_TO_CREATE_SECURITY_GROUP",
+                        "FAILED_TO_LAUNCH_REPLICATION_SERVER",
+                        "FAILED_TO_BOOT_REPLICATION_SERVER",
+                        "FAILED_TO_AUTHENTICATE_WITH_SERVICE",
+                        "FAILED_TO_DOWNLOAD_REPLICATION_SOFTWARE",
+                        "FAILED_TO_CREATE_STAGING_DISKS",
+                        "FAILED_TO_ATTACH_STAGING_DISKS",
+                        "FAILED_TO_PAIR_REPLICATION_SERVER_WITH_AGENT",
+                        "FAILED_TO_CONNECT_AGENT_TO_REPLICATION_SERVER",
+                        "FAILED_TO_START_DATA_TRANSFER",
+                        "UNSUPPORTED_VM_CONFIGURATION",
+                        "LAST_SNAPSHOT_JOB_FAILED"
+                      ]
+                    }
+                  },
+                  "rawError": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 65536
+                    }
+                  }
+                }
+              }
+            },
+            "lastSnapshotDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "replicatorId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "i-[0-9a-zA-Z]{17}"
+              }
+            }
+          }
+        }
+      },
+      "lifeCycle": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "addedToServiceDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "firstByteDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "elapsedReplicationDuration": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "lastSeenByServiceDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "lastTest": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "initiated": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        },
+                        "jobID": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "reverted": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "finalized": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lastCutover": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "initiated": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        },
+                        "jobID": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "reverted": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "finalized": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "apiCallDateTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "state": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STOPPED",
+                  "NOT_READY",
+                  "READY_FOR_TEST",
+                  "TESTING",
+                  "READY_FOR_CUTOVER",
+                  "CUTTING_OVER",
+                  "CUTOVER",
+                  "DISCONNECTED",
+                  "DISCOVERED",
+                  "PENDING_INSTALLATION"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sourceProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "lastUpdatedDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "recommendedInstanceType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 255
+              }
+            },
+            "identificationHints": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "fqdn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 256
+                    }
+                  },
+                  "hostname": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 256
+                    }
+                  },
+                  "vmWareUuid": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 256
+                    }
+                  },
+                  "awsInstanceID": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "i-[0-9a-fA-F]{8,}"
+                    }
+                  },
+                  "vmPath": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            },
+            "networkInterfaces": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "macAddress": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "ips": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "isPrimary": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "disks": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "deviceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "bytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "cpus": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "cores": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "modelName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ramBytes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "os": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "fullString": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "replicationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AGENT_BASED",
+            "SNAPSHOT_SHIPPING"
+          ]
+        }
+      },
+      "vcenterClientID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vcc-[0-9a-zA-Z]{17}"
+        }
+      },
+      "applicationID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "app-[0-9a-zA-Z]{17}"
+        }
+      },
+      "userProvidedID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\s\\x00]( *[^\\s\\x00])*"
+        }
+      },
+      "fqdnForActionFramework": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 256
+        }
+      },
+      "connectorAction": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "credentialsSecretArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[\\w-]+:secretsmanager:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:secret:(.+)"
+              }
+            },
+            "connectorArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[\\w-]+:mgn:([a-z]{2}-(gov-)?[a-z]+-\\d{1})?:(\\d{12})?:connector\\/(connector-[0-9a-zA-Z]{17})"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "UninitializedAccountException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ConflictException"
+  ]
+}

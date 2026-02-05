@@ -1,0 +1,172 @@
+{
+  "operation": "UpdateAssessmentControl",
+  "service": "auditmanager",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "controlSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\W\\s\\S]*$"
+        }
+      },
+      "controlId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "controlStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "UNDER_REVIEW",
+            "REVIEWED",
+            "INACTIVE"
+          ]
+        }
+      },
+      "commentBody": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\W\\s\\S]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "control": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            },
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[^\\\\]*$"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w\\W\\s\\S]*$"
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "UNDER_REVIEW",
+                  "REVIEWED",
+                  "INACTIVE"
+                ]
+              }
+            },
+            "response": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MANUAL",
+                  "AUTOMATE",
+                  "DEFER",
+                  "IGNORE"
+                ]
+              }
+            },
+            "comments": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "authorName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9-_()\\s\\+=,.@]+$"
+                      }
+                    },
+                    "commentBody": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\w\\W\\s\\S]*$"
+                      }
+                    },
+                    "postedDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidenceSources": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              }
+            },
+            "evidenceCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "assessmentReportEvidenceCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

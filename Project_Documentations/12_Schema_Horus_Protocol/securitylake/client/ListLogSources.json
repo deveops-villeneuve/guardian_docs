@@ -1,0 +1,215 @@
+{
+  "operation": "ListLogSources",
+  "service": "securitylake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/datalake/logsources/list",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accounts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[0-9]{12}$"
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "regions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^(us(-gov)?|af|ap|ca|eu|me|sa)-(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-\\d+$"
+          }
+        }
+      },
+      "sources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "awsLogSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sourceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ROUTE53",
+                          "VPC_FLOW",
+                          "SH_FINDINGS",
+                          "CLOUD_TRAIL_MGMT",
+                          "LAMBDA_EXECUTION",
+                          "S3_DATA",
+                          "EKS_AUDIT",
+                          "WAF"
+                        ]
+                      }
+                    },
+                    "sourceVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(latest|[0-9]\\.[0-9])$"
+                      }
+                    }
+                  }
+                }
+              },
+              "customLogSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "attributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "crawlerArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "databaseArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tableArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "provider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "sourceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\w\\-\\_\\:\\.]*$"
+                      }
+                    },
+                    "sourceVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[A-Za-z0-9\\-\\.\\_]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "sources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "account": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]{12}$"
+                }
+              },
+              "region": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(us(-gov)?|af|ap|ca|eu|me|sa)-(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-\\d+$"
+                }
+              },
+              "sources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "awsLogSource": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "customLogSource": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

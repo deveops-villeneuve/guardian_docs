@@ -1,0 +1,102 @@
+{
+  "operation": "ListScans",
+  "service": "codeguru-security",
+  "http": {
+    "method": "GET",
+    "requestUri": "/scans",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "summaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "scanState": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InProgress",
+                    "Successful",
+                    "Failed"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "scanName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_$:.]*"
+                }
+              },
+              "runId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "scanNameArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:codeguru-security:[\\S]+:[\\d]{12}:scans\\/[a-zA-Z0-9-_$:.]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describeclusters",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.791735",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "available",
+        "after": "300s"
+      },
+      {
+        "from": "available",
+        "to": "modifying",
+        "trigger": "modify"
+      },
+      {
+        "from": "modifying",
+        "to": "available",
+        "after": "60s"
+      },
+      {
+        "from": "available",
+        "to": "stopping",
+        "trigger": "stop"
+      },
+      {
+        "from": "stopping",
+        "to": "stopped",
+        "after": "60s"
+      },
+      {
+        "from": "stopped",
+        "to": "starting",
+        "trigger": "start"
+      },
+      {
+        "from": "starting",
+        "to": "available",
+        "after": "120s"
+      },
+      {
+        "from": "available",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "60s"
+      }
+    ]
+  },
+  "template": {
+    "describeclustersId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describeclusters/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describeclusters",
+    "title": "DescribeClusters",
+    "type": "object",
+    "properties": {
+      "Marker": {
+        "type": "string"
+      },
+      "Clusters": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ClusterIdentifier": {
+              "type": "string"
+            },
+            "NodeType": {
+              "type": "string"
+            },
+            "ClusterStatus": {
+              "type": "string"
+            },
+            "ClusterAvailabilityStatus": {
+              "type": "string"
+            },
+            "ModifyStatus": {
+              "type": "string"
+            },
+            "MasterUsername": {
+              "type": "string"
+            },
+            "DBName": {
+              "type": "string"
+            },
+            "Endpoint": {
+              "type": "object",
+              "properties": {
+                "Address": {
+                  "type": "string"
+                },
+                "Port": {
+                  "type": "integer"
+                },
+                "VpcEndpoints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "VpcEndpointId": {
+                        "type": "object",
+                        "description": "Reference to String"
+                      },
+                      "VpcId": {
+                        "type": "object",
+                        "description": "Reference to String"
+                      },
+                      "NetworkInterfaces": {
+                        "type": "object",
+                        "description": "Reference to NetworkInterfaceList"
+                      }
+                    },
+                    "required": []
+                  }
+                }
+              },
+              "required": []
+            },
+            "ClusterCreateTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "AutomatedSnapshotRetentionPeriod": {
+              "type": "integer"
+            },
+            "ManualSnapshotRetentionPeriod": {
+              "type": "integer"
+            },
+            "ClusterSecurityGroups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ClusterSecurityGroupName": {
+                    "type": "string"
+                  },
+                  "Status": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "VpcSecurityGroups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "VpcSecurityGroupId": {
+                    "type": "string"
+                  },
+                  "Status": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "ClusterParameterGroups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ParameterGroupName": {
+                    "type": "string"
+                  },
+                  "ParameterApplyStatus": {
+                    "type": "string"
+                  },
+                  "ClusterParameterStatusList": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to ClusterParameterStatus"
+                    }
+                  }
+                },
+                "required": []
+              }
+            },
+            "ClusterSubnetGroupName": {
+              "type": "string"
+            },
+            "VpcId": {
+              "type": "string"
+            },
+            "AvailabilityZone": {
+              "type": "string"
+            },
+            "PreferredMaintenanceWindow": {
+              "type": "string"
+            },
+            "PendingModifiedValues": {
+              "type": "object",
+              "properties": {
+                "MasterUserPassword": {
+                  "type": "string"
+                },
+                "NodeType": {
+                  "type": "string"
+                },
+                "NumberOfNodes": {
+                  "type": "integer"
+                },
+                "ClusterType": {
+                  "type": "string"
+                },
+                "ClusterVersion": {
+                  "type": "string"
+                },
+                "AutomatedSnapshotRetentionPeriod": {
+                  "type": "integer"
+                },
+                "ClusterIdentifier": {
+                  "type": "string"
+                },
+                "PubliclyAccessible": {
+                  "type": "boolean"
+                },
+                "EnhancedVpcRouting": {
+                  "type": "boolean"
+                },
+                "MaintenanceTrackName": {
+                  "type": "string"
+                },
+                "EncryptionType": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "ClusterVersion": {
+              "type": "string"
+            },
+            "AllowVersionUpgrade": {
+              "type": "boolean"
+            },
+            "NumberOfNodes": {
+              "type": "integer"
+            },
+            "PubliclyAccessible": {
+              "type": "boolean"
+            },
+            "Encrypted": {
+              "type": "boolean"
+            },
+            "RestoreStatus": {
+              "type": "object",
+              "properties": {
+                "Status": {
+                  "type": "string"
+                },
+                "CurrentRestoreRateInMegaBytesPerSecond": {
+                  "type": "number"
+                },
+                "SnapshotSizeInMegaBytes": {
+                  "type": "integer"
+                },
+                "ProgressInMegaBytes": {
+                  "type": "integer"
+                },
+                "ElapsedTimeInSeconds": {
+                  "type": "integer"
+                },
+                "EstimatedTimeToCompletionInSeconds": {
+                  "type": "integer"
+                }
+              },
+              "required": []
+            },
+            "DataTransferProgress": {
+              "type": "object",
+              "properties": {
+                "Status": {
+                  "type": "string"
+                },
+                "CurrentRateInMegaBytesPerSecond": {
+                  "type": "number"
+                },
+                "TotalDataInMegaBytes": {
+                  "type": "integer"
+                },
+                "DataTransferredInMegaBytes": {
+                  "type": "integer"
+                },
+                "EstimatedTimeToCompletionInSeconds": {
+                  "type": "integer"
+                },
+                "ElapsedTimeInSeconds": {
+                  "type": "integer"
+                }
+              },
+              "required": []
+            },
+            "HsmStatus": {
+              "type": "object",
+              "properties": {
+                "HsmClientCertificateIdentifier": {
+                  "type": "string"
+                },
+                "HsmConfigurationIdentifier": {
+                  "type": "string"
+                },
+                "Status": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "ClusterSnapshotCopyStatus": {
+              "type": "object",
+              "properties": {
+                "DestinationRegion": {
+                  "type": "string"
+                },
+                "RetentionPeriod": {
+                  "type": "integer"
+                },
+                "ManualSnapshotRetentionPeriod": {
+                  "type": "integer"
+                },
+                "SnapshotCopyGrantName": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "ClusterPublicKey": {
+              "type": "string"
+            },
+            "ClusterNodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "NodeRole": {
+                    "type": "string"
+                  },
+                  "PrivateIPAddress": {
+                    "type": "string"
+                  },
+                  "PublicIPAddress": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "ElasticIpStatus": {
+              "type": "object",
+              "properties": {
+                "ElasticIp": {
+                  "type": "string"
+                },
+                "Status": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "ClusterRevisionNumber": {
+              "type": "string"
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "KmsKeyId": {
+              "type": "string"
+            },
+            "EnhancedVpcRouting": {
+              "type": "boolean"
+            },
+            "IamRoles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "IamRoleArn": {
+                    "type": "string"
+                  },
+                  "ApplyStatus": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "PendingActions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "MaintenanceTrackName": {
+              "type": "string"
+            },
+            "ElasticResizeNumberOfNodeOptions": {
+              "type": "string"
+            },
+            "DeferredMaintenanceWindows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DeferMaintenanceIdentifier": {
+                    "type": "string"
+                  },
+                  "DeferMaintenanceStartTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "DeferMaintenanceEndTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": []
+              }
+            },
+            "SnapshotScheduleIdentifier": {
+              "type": "string"
+            },
+            "SnapshotScheduleState": {
+              "type": "string",
+              "enum": [
+                "MODIFYING",
+                "ACTIVE",
+                "FAILED"
+              ]
+            },
+            "ExpectedNextSnapshotScheduleTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ExpectedNextSnapshotScheduleTimeStatus": {
+              "type": "string"
+            },
+            "NextMaintenanceWindowStartTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ResizeInfo": {
+              "type": "object",
+              "properties": {
+                "ResizeType": {
+                  "type": "string"
+                },
+                "AllowCancelResize": {
+                  "type": "boolean"
+                }
+              },
+              "required": []
+            },
+            "AvailabilityZoneRelocationStatus": {
+              "type": "string"
+            },
+            "ClusterNamespaceArn": {
+              "type": "string"
+            },
+            "TotalStorageCapacityInMegaBytes": {
+              "type": "integer"
+            },
+            "AquaConfiguration": {
+              "type": "object",
+              "properties": {
+                "AquaStatus": {
+                  "type": "string",
+                  "enum": [
+                    "enabled",
+                    "disabled",
+                    "applying"
+                  ]
+                },
+                "AquaConfigurationStatus": {
+                  "type": "string",
+                  "enum": [
+                    "enabled",
+                    "disabled",
+                    "auto"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "DefaultIamRoleArn": {
+              "type": "string"
+            },
+            "ReservedNodeExchangeStatus": {
+              "type": "object",
+              "properties": {
+                "ReservedNodeExchangeRequestId": {
+                  "type": "string"
+                },
+                "Status": {
+                  "type": "string",
+                  "enum": [
+                    "REQUESTED",
+                    "PENDING",
+                    "IN_PROGRESS",
+                    "RETRYING",
+                    "SUCCEEDED",
+                    "FAILED"
+                  ]
+                },
+                "RequestTime": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "SourceReservedNodeId": {
+                  "type": "string"
+                },
+                "SourceReservedNodeType": {
+                  "type": "string"
+                },
+                "SourceReservedNodeCount": {
+                  "type": "integer"
+                },
+                "TargetReservedNodeOfferingId": {
+                  "type": "string"
+                },
+                "TargetReservedNodeType": {
+                  "type": "string"
+                },
+                "TargetReservedNodeCount": {
+                  "type": "integer"
+                }
+              },
+              "required": []
+            },
+            "CustomDomainName": {
+              "type": "string"
+            },
+            "CustomDomainCertificateArn": {
+              "type": "string"
+            },
+            "CustomDomainCertificateExpiryDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "MasterPasswordSecretArn": {
+              "type": "string"
+            },
+            "MasterPasswordSecretKmsKeyId": {
+              "type": "string"
+            },
+            "IpAddressType": {
+              "type": "string"
+            },
+            "MultiAZ": {
+              "type": "string"
+            },
+            "MultiAZSecondary": {
+              "type": "object",
+              "properties": {
+                "AvailabilityZone": {
+                  "type": "string"
+                },
+                "ClusterNodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "NodeRole": {
+                        "type": "object",
+                        "description": "Reference to String"
+                      },
+                      "PrivateIPAddress": {
+                        "type": "object",
+                        "description": "Reference to String"
+                      },
+                      "PublicIPAddress": {
+                        "type": "object",
+                        "description": "Reference to String"
+                      }
+                    },
+                    "required": []
+                  }
+                }
+              },
+              "required": []
+            },
+            "LakehouseRegistrationStatus": {
+              "type": "string"
+            },
+            "CatalogArn": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeclusterss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeclusters": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

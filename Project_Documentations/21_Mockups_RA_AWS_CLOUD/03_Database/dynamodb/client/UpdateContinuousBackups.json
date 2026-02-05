@@ -1,0 +1,109 @@
+{
+  "operation": "UpdateContinuousBackups",
+  "service": "dynamodb",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TableName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "PointInTimeRecoverySpecification": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PointInTimeRecoveryEnabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "RecoveryPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 35
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ContinuousBackupsDescription": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ContinuousBackupsStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "DISABLED"
+                ]
+              }
+            },
+            "PointInTimeRecoveryDescription": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PointInTimeRecoveryStatus": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  },
+                  "RecoveryPeriodInDays": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 35
+                    }
+                  },
+                  "EarliestRestorableDateTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "LatestRestorableDateTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "TableNotFoundException",
+    "ContinuousBackupsUnavailableException",
+    "InternalServerError"
+  ]
+}

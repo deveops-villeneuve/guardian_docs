@@ -1,0 +1,153 @@
+{
+  "operation": "ListEnvironments",
+  "service": "m2",
+  "http": {
+    "method": "GET",
+    "requestUri": "/environments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "engineType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "microfocus",
+            "bluage"
+          ]
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 2000
+        }
+      },
+      "names": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "environments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "creationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "engineType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "microfocus",
+                    "bluage"
+                  ]
+                }
+              },
+              "engineVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,10}$"
+                }
+              },
+              "environmentArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]|):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+=,@.-]{0,1023}$"
+                }
+              },
+              "environmentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,80}$"
+                }
+              },
+              "instanceType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,20}$"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$"
+                }
+              },
+              "networkType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ipv4",
+                    "dual"
+                  ]
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Creating",
+                    "Available",
+                    "Updating",
+                    "Deleting",
+                    "Failed",
+                    "UnHealthy"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

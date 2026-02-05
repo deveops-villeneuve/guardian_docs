@@ -1,0 +1,160 @@
+{
+  "operation": "UpdateKey",
+  "service": "location",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/metadata/v0/keys/{KeyName}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "KeyName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "ExpireTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "NoExpiry": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "ForceUpdate": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Restrictions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AllowActions": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(geo|geo-routes|geo-places|geo-maps):\\w*\\*?"
+                }
+              }
+            },
+            "AllowResources": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": ".*(^arn(:[a-z0-9]+([.-][a-z0-9]+)*):geo(:([a-z0-9]+([.-][a-z0-9]+)*))(:[0-9]+):((\\*)|([-a-z]+[/][*-._\\w]+))$)|(^arn(:[a-z0-9]+([.-][a-z0-9]+)*):(geo-routes|geo-places|geo-maps)(:((\\*)|([a-z0-9]+([.-][a-z0-9]+)*)))::((provider[\\/][*-._\\w]+))$).*"
+                }
+              }
+            },
+            "AllowReferers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "([\\w!$&()*+,./:;=?@\\x{60}-]|%([\\dA-Fa-f]{2}|[\\dA-Fa-f]?\\*))+"
+                }
+              }
+            },
+            "AllowAndroidApps": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Package": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([A-Za-z][A-Za-z\\d_]*\\.)+[A-Za-z][A-Za-z\\d_]*"
+                      }
+                    },
+                    "CertificateFingerprint": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([A-Fa-f0-9]{2}:){19}[A-Fa-f0-9]{2}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AllowAppleApps": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "BundleId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9\\-]+(\\.[A-Za-z0-9\\-]+)+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "KeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:([^/].*)?"
+        }
+      },
+      "KeyName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "UpdateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

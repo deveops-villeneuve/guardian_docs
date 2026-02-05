@@ -1,0 +1,19 @@
+---
+codex: Guardian Agent Enterprise
+volume: "Vol_99_Miscellaneous"
+volume_title: "Miscellaneous"
+chapter_id: "Ch_3cdfa7_INDEX"
+original_path: "Project_Documentations/21_Visual_material/logos/cli/INDEX.md"
+migration_date: "2026-01-31"
+---
+
+# Index
+
+> *From 📁 Miscellaneous | Source: `Project_Documentations/21_Visual_material/logos/cli/INDEX.md`*
+
+---
+
+# 📂 Cli
+
+> Location: `19_Visual_material/logos/cli`
+

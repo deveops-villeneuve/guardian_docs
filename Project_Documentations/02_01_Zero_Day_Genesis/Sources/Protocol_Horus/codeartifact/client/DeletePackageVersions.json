@@ -1,0 +1,117 @@
+{
+  "operation": "DeletePackageVersions",
+  "service": "codeartifact",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/package/versions/delete"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domain": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z][a-z0-9\\-]{0,48}[a-z0-9]"
+        }
+      },
+      "domainOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repository": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{1,99}"
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "npm",
+            "pypi",
+            "maven",
+            "nuget",
+            "generic",
+            "ruby",
+            "swift",
+            "cargo"
+          ]
+        }
+      },
+      "namespace": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "package": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "versions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[^#/\\s]+"
+          }
+        }
+      },
+      "expectedStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Published",
+            "Unfinished",
+            "Unlisted",
+            "Archived",
+            "Disposed",
+            "Deleted"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "successfulVersions": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "PackageVersion",
+          "$value": "SuccessfulPackageVersionInfo"
+        }
+      },
+      "failedVersions": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "PackageVersion",
+          "$value": "PackageVersionError"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConflictException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "operation": "GetDeployment",
+  "service": "greengrassv2",
+  "http": {
+    "method": "GET",
+    "requestUri": "/greengrass/v2/deployments/{deploymentId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "deploymentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "targetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[^:]*:iot:[^:]*:[0-9]+:(thing|thinggroup)/.+"
+        }
+      },
+      "revisionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "deploymentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "deploymentName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "deploymentStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "COMPLETED",
+            "CANCELED",
+            "FAILED",
+            "INACTIVE"
+          ]
+        }
+      },
+      "iotJobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "iotJobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[^:]*:iot:[^:]+:[0-9]+:job/.+"
+        }
+      },
+      "components": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "NonEmptyString",
+          "$value": "ComponentDeploymentSpecification"
+        }
+      },
+      "deploymentPolicies": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "failureHandlingPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ROLLBACK",
+                  "DO_NOTHING"
+                ]
+              }
+            },
+            "componentUpdatePolicy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "timeoutInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "action": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NOTIFY_COMPONENTS",
+                        "SKIP_NOTIFY_COMPONENTS"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "configurationValidationPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "timeoutInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "iotJobConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jobExecutionsRolloutConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "exponentialRate": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "baseRatePerMinute": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 1000
+                          }
+                        },
+                        "incrementFactor": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "rateIncreaseCriteria": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "numberOfNotifiedThings": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "numberOfSucceededThings": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "maximumPerMinute": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  }
+                }
+              }
+            },
+            "abortConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "criteriaList": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "failureType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "action": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "thresholdPercentage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "minNumberOfExecutedThings": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "timeoutConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inProgressTimeoutInMinutes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "creationTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "isLatestForTarget": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "parentTargetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[^:]*:iot:[^:]*:[0-9]+:thinggroup/.+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

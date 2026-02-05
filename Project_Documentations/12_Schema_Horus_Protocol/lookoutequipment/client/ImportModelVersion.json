@@ -1,0 +1,184 @@
+{
+  "operation": "ImportModelVersion",
+  "service": "lookoutequipment",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SourceModelVersionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:model\\/[0-9a-zA-Z_-]{1,200}\\/.+\\/model-version\\/[0-9]{1,}$"
+        }
+      },
+      "ModelName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "DatasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "LabelsInputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3InputConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  }
+                }
+              }
+            },
+            "LabelGroupName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{1,256}"
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "ServerSideKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!aws:)[a-zA-Z+-=._:/]+$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\w+-=\\.:/@]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "InferenceDataImportStrategy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NO_IMPORT",
+            "ADD_WHEN_EMPTY",
+            "OVERWRITE"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ModelName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "ModelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:model\\/.+"
+        }
+      },
+      "ModelVersionArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-[^:]+)?:lookoutequipment:[a-zA-Z0-9\\-]*:[0-9]{12}:model\\/[0-9a-zA-Z_-]{1,200}\\/.+\\/model-version\\/[0-9]{1,}$"
+        }
+      },
+      "ModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "SUCCESS",
+            "FAILED",
+            "IMPORT_IN_PROGRESS",
+            "CANCELED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

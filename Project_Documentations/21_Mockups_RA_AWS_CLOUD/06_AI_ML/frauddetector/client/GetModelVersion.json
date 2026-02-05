@@ -1,0 +1,201 @@
+{
+  "operation": "GetModelVersion",
+  "service": "frauddetector",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "modelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_]+$"
+        }
+      },
+      "modelType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ONLINE_FRAUD_INSIGHTS",
+            "TRANSACTION_FRAUD_INSIGHTS",
+            "ACCOUNT_TAKEOVER_INSIGHTS"
+          ]
+        }
+      },
+      "modelVersionNumber": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[1-9][0-9]{0,3}\\.[0-9]{1,2}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "modelId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_]+$"
+        }
+      },
+      "modelType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ONLINE_FRAUD_INSIGHTS",
+            "TRANSACTION_FRAUD_INSIGHTS",
+            "ACCOUNT_TAKEOVER_INSIGHTS"
+          ]
+        }
+      },
+      "modelVersionNumber": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[1-9][0-9]{0,3}\\.[0-9]{1,2}$"
+        }
+      },
+      "trainingDataSource": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EXTERNAL_EVENTS",
+            "INGESTED_EVENTS"
+          ]
+        }
+      },
+      "trainingDataSchema": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "modelVariables": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "labelSchema": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "labelMapper": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "string",
+                      "$value": "ListOfStrings"
+                    }
+                  },
+                  "unlabeledEventsTreatment": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "IGNORE",
+                        "FRAUD",
+                        "LEGIT",
+                        "AUTO"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "externalEventsDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dataLocation": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^s3:\\/\\/(.+)$"
+              }
+            },
+            "dataAccessRoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn\\:aws[a-z-]{0,15}\\:iam\\:\\:[0-9]{12}\\:role\\/[^\\s]{2,64}$"
+              }
+            }
+          }
+        }
+      },
+      "ingestedEventsDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ingestedEventsTimeWindow": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "startTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 11,
+                      "$max": 30
+                    }
+                  },
+                  "endTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 11,
+                      "$max": 30
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn\\:aws[a-z-]{0,15}\\:frauddetector\\:[a-z0-9-]{3,20}\\:[0-9]{12}\\:[^\\s]{2,128}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "operation": "DisassociateFaces",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-]+"
+        }
+      },
+      "UserId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:]+"
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      },
+      "FaceIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DisassociatedFaces": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FaceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnsuccessfulFaceDisassociations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FaceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "UserId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                }
+              },
+              "Reasons": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "FACE_NOT_FOUND",
+                      "ASSOCIATED_TO_A_DIFFERENT_USER"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "UserStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "UPDATING",
+            "CREATING",
+            "CREATED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "IdempotentParameterMismatchException",
+    "ResourceNotFoundException",
+    "ConflictException"
+  ]
+}

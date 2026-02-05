@@ -1,0 +1,113 @@
+{
+  "operation": "DescribeWorkspace",
+  "service": "amp",
+  "http": {
+    "method": "GET",
+    "requestUri": "/workspaces/{workspaceId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9A-Za-z][-.0-9A-Z_a-z]*.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "workspace": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "workspaceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*[0-9A-Za-z][-.0-9A-Z_a-z]*.*"
+              }
+            },
+            "alias": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 100
+              }
+            },
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[-a-z]*:aps:[-a-z0-9]+:[0-9]{12}:workspace/.+"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CREATING",
+                        "ACTIVE",
+                        "UPDATING",
+                        "DELETING",
+                        "CREATION_FAILED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "prometheusEndpoint": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[-a-z]*:kms:[-a-z0-9]+:[0-9]{12}:key/[-a-f0-9]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

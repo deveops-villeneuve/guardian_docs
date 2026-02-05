@@ -1,0 +1,130 @@
+{
+  "operation": "ListImportedModels",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/imported-models",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "creationTimeBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "creationTimeAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "nameContains": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?)+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CreationTime"
+          ]
+        }
+      },
+      "sortOrder": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Ascending",
+            "Descending"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "modelSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "modelArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:imported-model/[a-z0-9]{12}"
+                }
+              },
+              "modelName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9a-zA-Z][_-]?)+"
+                }
+              },
+              "creationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "instructSupported": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "modelArchitecture": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

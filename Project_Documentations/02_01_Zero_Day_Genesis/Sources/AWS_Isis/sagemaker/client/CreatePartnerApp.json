@@ -1,0 +1,198 @@
+{
+  "operation": "CreatePartnerApp",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "lakera-guard",
+            "comet",
+            "deepchecks-llm-evaluation",
+            "fiddler"
+          ]
+        }
+      },
+      "ExecutionRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "KmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/_-]*"
+        }
+      },
+      "MaintenanceConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MaintenanceWindowStart": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun):([01]\\d|2[0-3]):([0-5]\\d)"
+              }
+            }
+          }
+        }
+      },
+      "Tier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!\\s*$).+"
+        }
+      },
+      "ApplicationConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AdminUsers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(?!\\s*$).+"
+                }
+              }
+            },
+            "Arguments": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "NonEmptyString256",
+                "$value": "String1024"
+              }
+            },
+            "AssignedGroupPatterns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[\\w+=,.@*-]+"
+                }
+              }
+            },
+            "RoleGroupAssignments": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "RoleName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(?!\\s*$).+"
+                      }
+                    },
+                    "GroupPatterns": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AuthType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IAM"
+          ]
+        }
+      },
+      "EnableIamSessionBasedIdentity": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "EnableAutoMinorVersionUpgrade": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:partner-app\\/app-[A-Z0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceLimitExceeded"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "operation": "GetRepositorySyncStatus",
+  "service": "proton",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "branch": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "repositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_.-].*/[A-Za-z0-9_.-].*"
+        }
+      },
+      "repositoryProvider": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "GITHUB",
+            "GITHUB_ENTERPRISE",
+            "BITBUCKET"
+          ]
+        }
+      },
+      "syncType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TEMPLATE_SYNC",
+            "SERVICE_SYNC"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "latestSync": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "events": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "event": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "externalId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "time": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "startedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "INITIATED",
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "FAILED",
+                  "QUEUED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "operation": "ListServers",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      },
+      "Servers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:\\S+"
+                }
+              },
+              "Domain": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "S3",
+                    "EFS"
+                  ]
+                }
+              },
+              "IdentityProviderType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SERVICE_MANAGED",
+                    "API_GATEWAY",
+                    "AWS_DIRECTORY_SERVICE",
+                    "AWS_LAMBDA"
+                  ]
+                }
+              },
+              "EndpointType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PUBLIC",
+                    "VPC",
+                    "VPC_ENDPOINT"
+                  ]
+                }
+              },
+              "LoggingRole": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.*role/\\S+"
+                }
+              },
+              "ServerId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s-([0-9a-f]{17})"
+                }
+              },
+              "State": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OFFLINE",
+                    "ONLINE",
+                    "STARTING",
+                    "STOPPING",
+                    "START_FAILED",
+                    "STOP_FAILED"
+                  ]
+                }
+              },
+              "UserCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "InvalidNextTokenException"
+  ]
+}

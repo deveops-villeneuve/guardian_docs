@@ -1,0 +1,185 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "getfolder",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.604384",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getfolderId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:getfolder/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/getfolder",
+    "title": "GetFolder",
+    "type": "object",
+    "properties": {
+      "commitId": {
+        "type": "string"
+      },
+      "folderPath": {
+        "type": "string"
+      },
+      "treeId": {
+        "type": "string"
+      },
+      "subFolders": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "treeId": {
+              "type": "string"
+            },
+            "absolutePath": {
+              "type": "string"
+            },
+            "relativePath": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "blobId": {
+              "type": "string"
+            },
+            "absolutePath": {
+              "type": "string"
+            },
+            "relativePath": {
+              "type": "string"
+            },
+            "fileMode": {
+              "type": "string",
+              "enum": [
+                "EXECUTABLE",
+                "NORMAL",
+                "SYMLINK"
+              ]
+            }
+          },
+          "required": []
+        }
+      },
+      "symbolicLinks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "blobId": {
+              "type": "string"
+            },
+            "absolutePath": {
+              "type": "string"
+            },
+            "relativePath": {
+              "type": "string"
+            },
+            "fileMode": {
+              "type": "string",
+              "enum": [
+                "EXECUTABLE",
+                "NORMAL",
+                "SYMLINK"
+              ]
+            }
+          },
+          "required": []
+        }
+      },
+      "subModules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "commitId": {
+              "type": "string"
+            },
+            "absolutePath": {
+              "type": "string"
+            },
+            "relativePath": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": [
+      "commitId",
+      "folderPath"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "getfolders": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getfolder": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

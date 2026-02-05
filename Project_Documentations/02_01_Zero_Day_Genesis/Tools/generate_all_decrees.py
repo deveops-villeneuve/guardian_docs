@@ -1,0 +1,1 @@
+../../17_Decree_Schema/generate_all_decrees.py

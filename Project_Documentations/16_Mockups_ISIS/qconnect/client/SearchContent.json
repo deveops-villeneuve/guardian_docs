@@ -1,0 +1,201 @@
+{
+  "operation": "SearchContent",
+  "service": "qconnect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/knowledgeBases/{knowledgeBaseId}/search",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+        }
+      },
+      "searchExpression": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "filters": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "field": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NAME"
+                        ]
+                      }
+                    },
+                    "operator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 4096
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "contentSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "contentArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+                }
+              },
+              "contentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "knowledgeBaseArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+                }
+              },
+              "knowledgeBaseId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s_.,-]+.*"
+                }
+              },
+              "revisionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 4096
+                }
+              },
+              "title": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "contentType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(text/(plain|html|csv))|(application/(pdf|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document))|(application/x\\.wisdom-json;source=(salesforce|servicenow|zendesk))"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATE_IN_PROGRESS",
+                    "CREATE_FAILED",
+                    "ACTIVE",
+                    "DELETE_IN_PROGRESS",
+                    "DELETE_FAILED",
+                    "DELETED",
+                    "UPDATE_FAILED"
+                  ]
+                }
+              },
+              "metadata": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "NonEmptyString",
+                  "$value": "NonEmptyString"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "UnauthorizedException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

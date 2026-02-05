@@ -1,0 +1,371 @@
+{
+  "operation": "CreateEvaluationJob",
+  "service": "bedrock",
+  "http": {
+    "method": "POST",
+    "requestUri": "/evaluation-jobs",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9](-*[a-z0-9]){0,62}"
+        }
+      },
+      "jobDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "clientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([-a-zA-Z0-9]{0,254}[a-zA-Z0-9])?"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "customerEncryptionKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)"
+        }
+      },
+      "jobTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\s._:/=+@-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "applicationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ModelEvaluation",
+            "RagEvaluation"
+          ]
+        }
+      },
+      "evaluationConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "automated": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "datasetMetricConfigs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "taskType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "dataset": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "metricNames": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "evaluatorModelConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bedrockEvaluatorModels": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "customMetricConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "customMetrics": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "evaluatorModelConfig": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bedrockEvaluatorModels": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "human": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "humanWorkflowConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "flowDefinitionArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(-[^:]+)?:sagemaker:[a-z0-9-]{1,20}:[0-9]{12}:flow-definition/.*"
+                          }
+                        },
+                        "instructions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\S\\s]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "customMetrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ratingMethod": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "datasetMetricConfigs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "taskType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "dataset": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "metricNames": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "inferenceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "models": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "bedrockModel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "modelIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "inferenceParams": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "performanceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "precomputedInferenceSource": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "inferenceSourceIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ragConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "knowledgeBaseConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "retrieveConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retrieveAndGenerateConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "precomputedRagSourceConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "retrieveSourceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retrieveAndGenerateSourceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:evaluation-job/[a-z0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException"
+  ]
+}

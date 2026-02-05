@@ -1,0 +1,120 @@
+{
+  "operation": "GetUpgradeHistory",
+  "service": "opensearch",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z][a-z0-9\\-]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "UpgradeHistories": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "UpgradeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "StartTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UpgradeStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_PROGRESS",
+                    "SUCCEEDED",
+                    "SUCCEEDED_WITH_ISSUES",
+                    "FAILED"
+                  ]
+                }
+              },
+              "StepsList": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "UpgradeStep": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "UpgradeStepStatus": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Issues": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ProgressPercent": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "BaseException",
+    "ResourceNotFoundException",
+    "DisabledOperationException",
+    "ValidationException",
+    "InternalException"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "waiter": "AnomalyDetectorDeleted",
+  "service": "amp",
+  "description": "Wait until the anomaly detector reaches DELETED status",
+  "delay": 2,
+  "maxAttempts": 60,
+  "operation": "DescribeAnomalyDetector",
+  "acceptors": [
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "anomalyDetector.status.statusCode",
+      "state": "retry",
+      "expected": "DELETING"
+    }
+  ]
+}

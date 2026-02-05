@@ -1,0 +1,109 @@
+{
+  "operation": "StartDICOMImportJob",
+  "service": "medical-imaging",
+  "http": {
+    "method": "POST",
+    "requestUri": "/startDICOMImportJob/datastore/{datastoreId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9._/#-]+"
+        }
+      },
+      "dataAccessRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9._-]+"
+        }
+      },
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "inputS3Uri": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+        }
+      },
+      "outputS3Uri": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+        }
+      },
+      "inputOwnerAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "jobStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "FAILED"
+          ]
+        }
+      },
+      "submittedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException"
+  ]
+}

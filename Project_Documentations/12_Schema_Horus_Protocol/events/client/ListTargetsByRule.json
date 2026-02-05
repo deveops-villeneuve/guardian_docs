@@ -1,0 +1,511 @@
+{
+  "operation": "ListTargetsByRule",
+  "service": "events",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Rule": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_A-Za-z0-9]+"
+        }
+      },
+      "EventBusName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[\\w-]*:events:[a-z]+-[a-z]+-[\\w-]+:[0-9]{12}:event-bus\\/)?[/\\.\\-_A-Za-z0-9]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Targets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\.\\-_A-Za-z0-9]+"
+                }
+              },
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1600
+                }
+              },
+              "RoleArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1600
+                }
+              },
+              "Input": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 8192
+                }
+              },
+              "InputPath": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 256
+                }
+              },
+              "InputTransformer": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "InputPathsMap": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "InputTransformerPathKey",
+                        "$value": "TargetInputPath"
+                      }
+                    },
+                    "InputTemplate": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 8192
+                      }
+                    }
+                  }
+                }
+              },
+              "KinesisParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "PartitionKeyPath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              },
+              "RunCommandParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "RunCommandTargets": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "EcsParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TaskDefinitionArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1600
+                      }
+                    },
+                    "TaskCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "LaunchType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EC2",
+                          "FARGATE",
+                          "EXTERNAL"
+                        ]
+                      }
+                    },
+                    "NetworkConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "awsvpcConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "PlatformVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Group": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "CapacityProviderStrategy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "EnableECSManagedTags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "EnableExecuteCommand": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "PlacementConstraints": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "PlacementStrategy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "PropagateTags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TASK_DEFINITION"
+                        ]
+                      }
+                    },
+                    "ReferenceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1024
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "BatchParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "JobDefinition": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "JobName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ArrayProperties": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Size": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RetryStrategy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Attempts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "SqsParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "MessageGroupId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 100
+                      }
+                    }
+                  }
+                }
+              },
+              "HttpParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "PathParameterValues": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "HeaderParameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "HeaderKey",
+                        "$value": "HeaderValue"
+                      }
+                    },
+                    "QueryStringParameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "QueryStringKey",
+                        "$value": "QueryStringValue"
+                      }
+                    }
+                  }
+                }
+              },
+              "RedshiftDataParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "SecretManagerArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(^arn:aws([a-z]|\\-)*:secretsmanager:[a-z0-9-.]+:.*)|(\\$(\\.[\\w_-]+(\\[(\\d+|\\*)\\])*)*)"
+                      }
+                    },
+                    "Database": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 64
+                      }
+                    },
+                    "DbUser": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "Sql": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 100000
+                      }
+                    },
+                    "StatementName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    },
+                    "WithEvent": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "Sqls": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "SageMakerPipelineParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "PipelineParameterList": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DeadLetterConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Arn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1600
+                      }
+                    }
+                  }
+                }
+              },
+              "RetryPolicy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "MaximumRetryAttempts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 185
+                      }
+                    },
+                    "MaximumEventAgeInSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 60,
+                        "$max": 86400
+                      }
+                    }
+                  }
+                }
+              },
+              "AppSyncParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "GraphQLOperation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1048576
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalException"
+  ]
+}

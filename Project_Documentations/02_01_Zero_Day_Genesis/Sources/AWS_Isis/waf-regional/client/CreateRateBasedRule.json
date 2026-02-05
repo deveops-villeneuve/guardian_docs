@@ -1,0 +1,183 @@
+{
+  "operation": "CreateRateBasedRule",
+  "service": "waf-regional",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "MetricName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "RateKey": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IP"
+          ]
+        }
+      },
+      "RateLimit": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 100,
+          "$max": 2000000000
+        }
+      },
+      "ChangeToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Rule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RuleId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "MetricName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "MatchPredicates": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Negated": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "IPMatch",
+                          "ByteMatch",
+                          "SqlInjectionMatch",
+                          "GeoMatch",
+                          "SizeConstraint",
+                          "XssMatch",
+                          "RegexMatch"
+                        ]
+                      }
+                    },
+                    "DataId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RateKey": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IP"
+                ]
+              }
+            },
+            "RateLimit": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 100,
+                "$max": 2000000000
+              }
+            }
+          }
+        }
+      },
+      "ChangeToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFStaleDataException",
+    "WAFInternalErrorException",
+    "WAFDisallowedNameException",
+    "WAFInvalidParameterException",
+    "WAFLimitsExceededException",
+    "WAFTagOperationException",
+    "WAFTagOperationInternalErrorException",
+    "WAFBadRequestException"
+  ]
+}

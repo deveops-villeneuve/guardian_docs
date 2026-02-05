@@ -1,0 +1,77 @@
+{
+  "operation": "CreateVectorBucket",
+  "service": "s3vectors",
+  "http": {
+    "method": "POST",
+    "requestUri": "/CreateVectorBucket",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "vectorBucketName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 63
+        }
+      },
+      "encryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sseType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AES256",
+                  "aws:kms"
+                ]
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "vectorBucketArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceUnavailableException",
+    "TooManyRequestsException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "RequestTimeoutException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "operation": "CreateDataset",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FlywheelArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel/[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+        }
+      },
+      "DatasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+        }
+      },
+      "DatasetType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TRAIN",
+            "TEST"
+          ]
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([a-zA-Z0-9_])[\\\\a-zA-Z0-9_@#%*+=:?./!\\s-]*$"
+        }
+      },
+      "InputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AugmentedManifests": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "AttributeNames": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "S3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "AnnotationDataS3Uri": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "SourceDocumentsS3Uri": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "DocumentType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PLAIN_TEXT_DOCUMENT",
+                          "SEMI_STRUCTURED_DOCUMENT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DataFormat": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COMPREHEND_CSV",
+                  "AUGMENTED_MANIFEST"
+                ]
+              }
+            },
+            "DocumentClassifierInputDataConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                    }
+                  },
+                  "LabelDelimiter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[ ~!@#$%^*\\-_+=|\\\\:;\\t>?/]$"
+                    }
+                  }
+                }
+              }
+            },
+            "EntityRecognizerInputDataConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Annotations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Documents": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        },
+                        "InputFormat": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ONE_DOC_PER_FILE",
+                              "ONE_DOC_PER_LINE"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "EntityList": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DatasetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel/[a-zA-Z0-9](-*[a-zA-Z0-9])*/dataset/[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceInUseException",
+    "TooManyTagsException",
+    "TooManyRequestsException",
+    "ResourceLimitExceededException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

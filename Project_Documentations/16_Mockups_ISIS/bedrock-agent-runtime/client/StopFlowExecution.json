@@ -1,0 +1,70 @@
+{
+  "operation": "StopFlowExecution",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/stop",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "executionIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,36}$|^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10}/execution/[a-zA-Z0-9-]{1,36})$"
+        }
+      },
+      "flowAliasIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10})|(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+        }
+      },
+      "flowIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10})|([0-9a-zA-Z]{10})$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "executionArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,36}$|^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10}/execution/[a-zA-Z0-9-]{1,36})$"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Running",
+            "Succeeded",
+            "Failed",
+            "TimedOut",
+            "Aborted"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ValidationException",
+    "InternalServerException",
+    "DependencyFailedException",
+    "BadGatewayException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

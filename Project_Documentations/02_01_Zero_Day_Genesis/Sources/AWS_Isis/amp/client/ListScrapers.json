@@ -1,0 +1,234 @@
+{
+  "operation": "ListScrapers",
+  "service": "amp",
+  "http": {
+    "method": "GET",
+    "requestUri": "/scrapers",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "FilterKey",
+          "$value": "FilterValues"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "scrapers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "alias": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z][-.0-9A-Z_a-z]*"
+                }
+              },
+              "scraperId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z][-.0-9A-Z_a-z]*"
+                }
+              },
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "roleArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[-a-z]*:iam::[0-9]{12}:role/.+"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "statusCode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATING",
+                          "UPDATING",
+                          "ACTIVE",
+                          "DELETING",
+                          "CREATION_FAILED",
+                          "UPDATE_FAILED",
+                          "DELETION_FAILED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastModifiedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              },
+              "statusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "source": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "eksConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "clusterArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "securityGroupIds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "subnetIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "vpcConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "securityGroupIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "subnetIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "destination": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ampConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "workspaceArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "roleConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sourceRoleArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws[-a-z]*:iam::[0-9]{12}:role/.+"
+                      }
+                    },
+                    "targetRoleArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws[-a-z]*:iam::[0-9]{12}:role/.+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

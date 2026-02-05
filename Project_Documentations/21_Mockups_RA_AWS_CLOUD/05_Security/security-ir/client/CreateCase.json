@@ -1,0 +1,230 @@
+{
+  "operation": "CreateCase",
+  "service": "security-ir",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/create-case",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "resolverType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AWS",
+            "Self"
+          ]
+        }
+      },
+      "title": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 300
+        }
+      },
+      "description": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8000
+        }
+      },
+      "engagementType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Security Incident",
+            "Investigation"
+          ]
+        }
+      },
+      "reportedIncidentStartDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "impactedAccounts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[0-9]{12}"
+          }
+        }
+      },
+      "watchers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "email": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              },
+              "jobTitle": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              }
+            }
+          }
+        }
+      },
+      "threatActorIpAddresses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ipAddress": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?:(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))|(?:(?:[A-F0-9]{1,4}:){7}[A-F0-9]{1,4})|(?:(?:[A-F0-9]{1,4}:){6}(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?))"
+                }
+              },
+              "userAgent": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 500
+                }
+              }
+            }
+          }
+        }
+      },
+      "impactedServices": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9 -.():]+"
+          }
+        }
+      },
+      "impactedAwsRegions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "region": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "af-south-1",
+                    "ap-east-1",
+                    "ap-east-2",
+                    "ap-northeast-1",
+                    "ap-northeast-2",
+                    "ap-northeast-3",
+                    "ap-south-1",
+                    "ap-south-2",
+                    "ap-southeast-1",
+                    "ap-southeast-2",
+                    "ap-southeast-3",
+                    "ap-southeast-4",
+                    "ap-southeast-5",
+                    "ap-southeast-6",
+                    "ap-southeast-7",
+                    "ca-central-1",
+                    "ca-west-1",
+                    "cn-north-1",
+                    "cn-northwest-1",
+                    "eu-central-1",
+                    "eu-central-2",
+                    "eu-north-1",
+                    "eu-south-1",
+                    "eu-south-2",
+                    "eu-west-1",
+                    "eu-west-2",
+                    "eu-west-3",
+                    "il-central-1",
+                    "me-central-1",
+                    "me-south-1",
+                    "mx-central-1",
+                    "sa-east-1",
+                    "us-east-1",
+                    "us-east-2",
+                    "us-west-1",
+                    "us-west-2"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{10,32}.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "operation": "StartAudienceGenerationJob",
+  "service": "cleanroomsml",
+  "http": {
+    "method": "POST",
+    "requestUri": "/audience-generation-job",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*"
+        }
+      },
+      "configuredAudienceModelArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:configured-audience-model/[-a-zA-Z0-9_/.]+"
+        }
+      },
+      "seedAudience": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dataSource": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "s3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://.+"
+                    }
+                  }
+                }
+              }
+            },
+            "roleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[-a-z]*:iam::[0-9]{12}:role/.+"
+              }
+            },
+            "sqlParameters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "queryString": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 500000
+                    }
+                  },
+                  "analysisTemplateArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[-a-z]*:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+"
+                    }
+                  },
+                  "parameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "ParameterKey",
+                      "$value": "ParameterValue"
+                    }
+                  }
+                }
+              }
+            },
+            "sqlComputeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "worker": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CR.1X",
+                              "CR.4X"
+                            ]
+                          }
+                        },
+                        "number": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 2,
+                            "$max": 400
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "includeSeedInOutput": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "collaborationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "audienceGenerationJobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:audience-generation-job/[-a-zA-Z0-9_/.]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException"
+  ]
+}

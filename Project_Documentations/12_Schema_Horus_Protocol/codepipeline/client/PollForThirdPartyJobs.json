@@ -1,0 +1,103 @@
+{
+  "operation": "PollForThirdPartyJobs",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "actionTypeId": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "category": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Source",
+                  "Build",
+                  "Deploy",
+                  "Test",
+                  "Invoke",
+                  "Approval",
+                  "Compute"
+                ]
+              }
+            },
+            "owner": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS",
+                  "ThirdParty",
+                  "Custom"
+                ]
+              }
+            },
+            "provider": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z_-]+"
+              }
+            },
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z_-]+"
+              }
+            }
+          }
+        }
+      },
+      "maxBatchSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "clientId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "jobId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ActionTypeNotFoundException",
+    "ValidationException"
+  ]
+}

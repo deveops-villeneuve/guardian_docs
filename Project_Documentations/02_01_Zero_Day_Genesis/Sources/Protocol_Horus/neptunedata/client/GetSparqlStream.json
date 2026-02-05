@@ -1,0 +1,167 @@
+{
+  "operation": "GetSparqlStream",
+  "service": "neptunedata",
+  "http": {
+    "method": "GET",
+    "requestUri": "/sparql/stream",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100000
+        }
+      },
+      "iteratorType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AT_SEQUENCE_NUMBER",
+            "AFTER_SEQUENCE_NUMBER",
+            "TRIM_HORIZON",
+            "LATEST"
+          ]
+        }
+      },
+      "commitNum": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "opNum": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "encoding": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "gzip"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "lastEventId": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      },
+      "lastTrxTimestampInMillis": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "records": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "commitTimestampInMillis": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "eventId": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "data": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "stmt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "op": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "isLastOp": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "totalRecords": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnsupportedOperationException",
+    "ExpiredStreamException",
+    "InvalidParameterException",
+    "MemoryLimitExceededException",
+    "StreamRecordsNotFoundException",
+    "ClientTimeoutException",
+    "PreconditionsFailedException",
+    "ThrottlingException",
+    "ConstraintViolationException",
+    "InvalidArgumentException",
+    "IllegalArgumentException",
+    "TooManyRequestsException"
+  ]
+}

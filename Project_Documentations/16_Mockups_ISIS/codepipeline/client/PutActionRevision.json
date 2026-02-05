@@ -1,0 +1,89 @@
+{
+  "operation": "PutActionRevision",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "pipelineName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9.@\\-_]+"
+        }
+      },
+      "stageName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9.@\\-_]+"
+        }
+      },
+      "actionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9.@\\-_]+"
+        }
+      },
+      "actionRevision": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "revisionId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1500
+              }
+            },
+            "revisionChangeId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 100
+              }
+            },
+            "created": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "newRevision": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "pipelineExecutionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "PipelineNotFoundException",
+    "StageNotFoundException",
+    "ActionNotFoundException",
+    "ValidationException",
+    "ConcurrentPipelineExecutionsLimitExceededException"
+  ]
+}

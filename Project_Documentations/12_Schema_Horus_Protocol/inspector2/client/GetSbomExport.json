@@ -1,0 +1,370 @@
+{
+  "operation": "GetSbomExport",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/sbomexport/get",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "reportId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\b[a-f0-9]{8}\\b-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-\\b[a-f0-9]{12}\\b.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "reportId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\b[a-f0-9]{8}\\b-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-\\b[a-f0-9]{12}\\b.*"
+        }
+      },
+      "format": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CYCLONEDX_1_4",
+            "SPDX_2_3"
+          ]
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUCCEEDED",
+            "IN_PROGRESS",
+            "CANCELLED",
+            "FAILED"
+          ]
+        }
+      },
+      "errorCode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INTERNAL_ERROR",
+            "INVALID_PERMISSIONS",
+            "NO_FINDINGS_FOUND",
+            "BUCKET_NOT_FOUND",
+            "INCOMPATIBLE_BUCKET_REGION",
+            "MALFORMED_KMS_KEY"
+          ]
+        }
+      },
+      "errorMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "s3Destination": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "keyPrefix": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "kmsKeyArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "filterCriteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "accountId": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceId": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceType": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ecrRepositoryName": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lambdaFunctionName": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ecrImageTags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS",
+                          "NOT_EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ec2InstanceTags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS"
+                        ]
+                      }
+                    },
+                    "key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lambdaFunctionTags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS"
+                        ]
+                      }
+                    },
+                    "key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "waiter": "ChannelDeleted",
+  "service": "repostspace",
+  "delay": 2,
+  "maxAttempts": 60,
+  "operation": "GetChannel",
+  "acceptors": [
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "channelStatus",
+      "state": "success",
+      "expected": "DELETED"
+    },
+    {
+      "matcher": "path",
+      "argument": "channelStatus",
+      "state": "failure",
+      "expected": "DELETE_FAILED"
+    },
+    {
+      "matcher": "path",
+      "argument": "channelStatus",
+      "state": "retry",
+      "expected": "DELETING"
+    }
+  ]
+}

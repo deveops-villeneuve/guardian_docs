@@ -1,0 +1,118 @@
+{
+  "operation": "StartApplication",
+  "service": "kinesisanalyticsv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "RunConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FlinkRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AllowNonRestoredState": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "SqlRunConfigurations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "InputId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "InputStartingPositionConfiguration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "InputStartingPosition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationRestoreConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ApplicationRestoreType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SKIP_RESTORE_FROM_SNAPSHOT",
+                        "RESTORE_FROM_LATEST_SNAPSHOT",
+                        "RESTORE_FROM_CUSTOM_SNAPSHOT"
+                      ]
+                    }
+                  },
+                  "SnapshotName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9_.-]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OperationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "InvalidArgumentException",
+    "InvalidApplicationConfigurationException",
+    "InvalidRequestException"
+  ]
+}

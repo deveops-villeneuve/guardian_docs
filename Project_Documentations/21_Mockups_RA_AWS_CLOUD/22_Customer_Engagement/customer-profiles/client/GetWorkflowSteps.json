@@ -1,0 +1,164 @@
+{
+  "operation": "GetWorkflowSteps",
+  "service": "customer-profiles",
+  "http": {
+    "method": "GET",
+    "requestUri": "/domains/{DomainName}/workflows/{WorkflowId}/steps"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WorkflowId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "WorkflowType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "APPFLOW_INTEGRATION"
+          ]
+        }
+      },
+      "Items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AppflowIntegration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FlowName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9][\\w!@#.-]+"
+                      }
+                    },
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NOT_STARTED",
+                          "IN_PROGRESS",
+                          "COMPLETE",
+                          "FAILED",
+                          "SPLIT",
+                          "RETRY",
+                          "CANCELLED"
+                        ]
+                      }
+                    },
+                    "ExecutionMessage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    },
+                    "RecordsProcessed": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "BatchRecordsStartTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    },
+                    "BatchRecordsEndTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    },
+                    "CreatedAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "LastUpdatedAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

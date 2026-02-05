@@ -1,0 +1,515 @@
+{
+  "operation": "CreateStack",
+  "service": "appstream",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 256
+        }
+      },
+      "DisplayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 100
+        }
+      },
+      "StorageConnectors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ConnectorType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "HOMEFOLDERS",
+                    "GOOGLE_DRIVE",
+                    "ONE_DRIVE"
+                  ]
+                }
+              },
+              "ResourceIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "Domains": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 64
+                  }
+                }
+              },
+              "DomainsRequireAdminConsent": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 64
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RedirectURL": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 1000
+        }
+      },
+      "FeedbackURL": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 1000
+        }
+      },
+      "UserSettings": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CLIPBOARD_COPY_FROM_LOCAL_DEVICE",
+                    "CLIPBOARD_COPY_TO_LOCAL_DEVICE",
+                    "FILE_UPLOAD",
+                    "FILE_DOWNLOAD",
+                    "PRINTING_TO_LOCAL_DEVICE",
+                    "DOMAIN_PASSWORD_SIGNIN",
+                    "DOMAIN_SMART_CARD_SIGNIN",
+                    "AUTO_TIME_ZONE_REDIRECTION"
+                  ]
+                }
+              },
+              "Permission": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENABLED",
+                    "DISABLED"
+                  ]
+                }
+              },
+              "MaximumLength": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "ApplicationSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "SettingsGroup": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 100
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "AccessEndpoints": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "EndpointType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STREAMING"
+                  ]
+                }
+              },
+              "VpceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "EmbedHostDomains": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]"
+          }
+        }
+      },
+      "StreamingExperienceSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PreferredProtocol": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TCP",
+                  "UDP"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Stack": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
+              }
+            },
+            "Name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "DisplayName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "CreatedTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "StorageConnectors": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ConnectorType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "HOMEFOLDERS",
+                          "GOOGLE_DRIVE",
+                          "ONE_DRIVE"
+                        ]
+                      }
+                    },
+                    "ResourceIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2048
+                      }
+                    },
+                    "Domains": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "DomainsRequireAdminConsent": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RedirectURL": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "FeedbackURL": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "StackErrors": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ErrorCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "STORAGE_CONNECTOR_ERROR",
+                          "INTERNAL_SERVICE_ERROR"
+                        ]
+                      }
+                    },
+                    "ErrorMessage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "UserSettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CLIPBOARD_COPY_FROM_LOCAL_DEVICE",
+                          "CLIPBOARD_COPY_TO_LOCAL_DEVICE",
+                          "FILE_UPLOAD",
+                          "FILE_DOWNLOAD",
+                          "PRINTING_TO_LOCAL_DEVICE",
+                          "DOMAIN_PASSWORD_SIGNIN",
+                          "DOMAIN_SMART_CARD_SIGNIN",
+                          "AUTO_TIME_ZONE_REDIRECTION"
+                        ]
+                      }
+                    },
+                    "Permission": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLED",
+                          "DISABLED"
+                        ]
+                      }
+                    },
+                    "MaximumLength": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationSettings": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "SettingsGroup": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": 100
+                    }
+                  },
+                  "S3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "AccessEndpoints": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "EndpointType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "STREAMING"
+                        ]
+                      }
+                    },
+                    "VpceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EmbedHostDomains": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]"
+                }
+              }
+            },
+            "StreamingExperienceSettings": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PreferredProtocol": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TCP",
+                        "UDP"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "InvalidAccountStatusException",
+    "ResourceAlreadyExistsException",
+    "ConcurrentModificationException",
+    "InvalidRoleException",
+    "ResourceNotFoundException",
+    "InvalidParameterCombinationException",
+    "OperationNotPermittedException"
+  ]
+}

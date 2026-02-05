@@ -1,0 +1,155 @@
+{
+  "operation": "UpdateClusterSoftware",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClusterName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})"
+        }
+      },
+      "InstanceGroups": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "InstanceGroupName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DeploymentConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RollingUpdatePolicy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MaximumBatchSize": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "INSTANCE_COUNT",
+                              "CAPACITY_PERCENTAGE"
+                            ]
+                          }
+                        },
+                        "Value": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "RollbackMaximumBatchSize": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "INSTANCE_COUNT",
+                              "CAPACITY_PERCENTAGE"
+                            ]
+                          }
+                        },
+                        "Value": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "WaitIntervalInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 3600
+              }
+            },
+            "AutoRollbackConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "AlarmName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(?!\\s*$).+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ImageId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "ami-[0-9a-fA-F]{8,17}|default"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ClusterArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFound"
+  ]
+}

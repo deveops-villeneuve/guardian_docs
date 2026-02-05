@@ -1,0 +1,148 @@
+{
+  "operation": "ListModels",
+  "service": "nova-act",
+  "http": {
+    "method": "POST",
+    "requestUri": "/models",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientCompatibilityVersion": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "modelSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "modelId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "modelLifecycle": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACTIVE",
+                          "LEGACY",
+                          "DEPRECATED",
+                          "PREVIEW"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "minimumCompatibilityVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "modelAliases": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "aliasName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "latestModelId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "resolvedModelId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      },
+      "compatibilityInformation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "clientCompatibilityVersion": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "supportedModelIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            },
+            "message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\s\\S]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "operation": "PutRawMessageContent",
+  "service": "workmailmessageflow",
+  "http": {
+    "method": "POST",
+    "requestUri": "/messages/{messageId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "messageId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9\\-]*"
+        }
+      },
+      "content": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Reference": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][a-z0-9\\-]*"
+                    }
+                  },
+                  "key": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9\\-/]*"
+                    }
+                  },
+                  "objectVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidContentLocation",
+    "MessageRejected",
+    "MessageFrozen"
+  ]
+}

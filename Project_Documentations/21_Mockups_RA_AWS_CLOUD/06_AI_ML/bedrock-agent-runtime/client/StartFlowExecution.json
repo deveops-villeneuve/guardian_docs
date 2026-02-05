@@ -1,0 +1,131 @@
+{
+  "operation": "StartFlowExecution",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "flowAliasIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10})|(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+        }
+      },
+      "flowExecutionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,36}$"
+        }
+      },
+      "flowIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10})|([0-9a-zA-Z]{10})$"
+        }
+      },
+      "inputs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "document": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeInputName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                }
+              },
+              "nodeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                }
+              },
+              "nodeOutputName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "modelPerformanceConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "performanceConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "latency": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "standard",
+                        "optimized"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "executionArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,36}$|^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10}/execution/[a-zA-Z0-9-]{1,36})$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ValidationException",
+    "InternalServerException",
+    "DependencyFailedException",
+    "BadGatewayException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

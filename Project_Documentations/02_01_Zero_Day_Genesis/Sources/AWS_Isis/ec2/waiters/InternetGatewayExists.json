@@ -1,0 +1,20 @@
+{
+  "waiter": "InternetGatewayExists",
+  "service": "ec2",
+  "operation": "DescribeInternetGateways",
+  "delay": 5,
+  "maxAttempts": 6,
+  "acceptors": [
+    {
+      "expected": true,
+      "matcher": "path",
+      "state": "success",
+      "argument": "length(InternetGateways[].InternetGatewayId) > `0`"
+    },
+    {
+      "expected": "InvalidInternetGateway.NotFound",
+      "matcher": "error",
+      "state": "retry"
+    }
+  ]
+}

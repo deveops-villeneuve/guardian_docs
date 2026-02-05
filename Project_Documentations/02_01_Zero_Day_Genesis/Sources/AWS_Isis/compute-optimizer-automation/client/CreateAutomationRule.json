@@ -1,0 +1,985 @@
+{
+  "operation": "CreateAutomationRule",
+  "service": "compute-optimizer-automation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]*"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_\\-\\s@\\.]*"
+        }
+      },
+      "ruleType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OrganizationRule",
+            "AccountRule"
+          ]
+        }
+      },
+      "organizationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ruleApplyOrder": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "BeforeAccountRules",
+                  "AfterAccountRules"
+                ]
+              }
+            },
+            "accountIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "recommendedActionTypes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "SnapshotAndDeleteUnattachedEbsVolume",
+              "UpgradeEbsVolumeType"
+            ]
+          }
+        }
+      },
+      "criteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "region": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceArn": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ebsVolumeType": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ebsVolumeSizeInGib": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "estimatedMonthlySavings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceTag": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "key": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@\\*\\?]+"
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lookBackPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "restartNeeded": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "schedule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scheduleExpression": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "scheduleExpressionTimezone": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "executionWindowInMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 1440
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Active",
+            "Inactive"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@]+"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ruleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:compute-optimizer::[0-9]{12}:automation-rule/[a-zA-Z0-9_-]+"
+        }
+      },
+      "ruleId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z]{16}"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]*"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ruleType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OrganizationRule",
+            "AccountRule"
+          ]
+        }
+      },
+      "ruleRevision": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "organizationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ruleApplyOrder": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "BeforeAccountRules",
+                  "AfterAccountRules"
+                ]
+              }
+            },
+            "accountIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "recommendedActionTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "SnapshotAndDeleteUnattachedEbsVolume",
+              "UpgradeEbsVolumeType"
+            ]
+          }
+        }
+      },
+      "criteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "region": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceArn": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ebsVolumeType": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ebsVolumeSizeInGib": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "estimatedMonthlySavings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceTag": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "key": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@\\*\\?]+"
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lookBackPeriodInDays": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "restartNeeded": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "StringEquals",
+                          "StringNotEquals",
+                          "StringEqualsIgnoreCase",
+                          "StringNotEqualsIgnoreCase",
+                          "StringLike",
+                          "StringNotLike",
+                          "NumericEquals",
+                          "NumericNotEquals",
+                          "NumericLessThan",
+                          "NumericLessThanEquals",
+                          "NumericGreaterThan",
+                          "NumericGreaterThanEquals"
+                        ]
+                      }
+                    },
+                    "values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scheduleExpression": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "scheduleExpressionTimezone": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "executionWindowInMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 1440
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Active",
+            "Inactive"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@]+"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\s\\.\\-\\:\\/\\=\\+\\@]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "createdTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValueException",
+    "ForbiddenException",
+    "OptInRequiredException",
+    "ThrottlingException",
+    "IdempotentParameterMismatchException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceUnavailableException",
+    "IdempotencyTokenInUseException",
+    "ServiceQuotaExceededException"
+  ]
+}

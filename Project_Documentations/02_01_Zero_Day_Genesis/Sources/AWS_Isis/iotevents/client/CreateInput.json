@@ -1,0 +1,149 @@
+{
+  "operation": "CreateInput",
+  "service": "iotevents",
+  "http": {
+    "method": "POST",
+    "requestUri": "/inputs",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "inputName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+        }
+      },
+      "inputDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 1024
+        }
+      },
+      "inputDefinition": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attributes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "jsonPath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^((`[\\w\\- ]+`)|([\\w\\-]+))(\\.((`[\\w- ]+`)|([\\w\\-]+)))*$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "inputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "inputName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+              }
+            },
+            "inputDescription": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1024
+              }
+            },
+            "inputArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "creationTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "lastUpdateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "UPDATING",
+                  "ACTIVE",
+                  "DELETING"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ResourceAlreadyExistsException"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "waiter": "ControlPanelCreated",
+  "service": "route53-recovery-control-config",
+  "description": "Wait until a control panel is created",
+  "operation": "DescribeControlPanel",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "path",
+      "argument": "ControlPanel.Status",
+      "expected": "DEPLOYED"
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "ControlPanel.Status",
+      "expected": "PENDING"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

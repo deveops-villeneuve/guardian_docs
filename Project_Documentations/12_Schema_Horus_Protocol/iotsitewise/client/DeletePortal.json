@@ -1,0 +1,89 @@
+{
+  "operation": "DeletePortal",
+  "service": "iotsitewise",
+  "http": {
+    "method": "DELETE",
+    "requestUri": "/portals/{portalId}",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "portalId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S{36,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "portalStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "PENDING",
+                  "UPDATING",
+                  "DELETING",
+                  "ACTIVE",
+                  "FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "INTERNAL_FAILURE",
+                        "VALIDATION_ERROR",
+                        "LIMIT_EXCEEDED"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "ConflictingOperationException"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "operation": "DescribePortfolioShareStatus",
+  "service": "servicecatalog",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PortfolioShareToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PortfolioShareToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-]*"
+        }
+      },
+      "PortfolioId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-]*"
+        }
+      },
+      "OrganizationNodeValue": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^[0-9]{12}$)|(^arn:aws:organizations::\\d{12}:organization\\/o-[a-z0-9]{10,32})|(^o-[a-z0-9]{10,32}$)|(^arn:aws:organizations::\\d{12}:ou\\/o-[a-z0-9]{10,32}\\/ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}$)|(^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$)"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NOT_STARTED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "COMPLETED_WITH_ERRORS",
+            "ERROR"
+          ]
+        }
+      },
+      "ShareDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SuccessfulShares": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]{12}$"
+                }
+              }
+            },
+            "ShareErrors": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Accounts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Message": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Error": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidParametersException",
+    "OperationNotSupportedException"
+  ]
+}

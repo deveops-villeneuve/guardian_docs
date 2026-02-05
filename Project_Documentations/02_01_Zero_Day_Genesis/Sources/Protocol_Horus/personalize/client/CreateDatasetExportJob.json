@@ -1,0 +1,120 @@
+{
+  "operation": "CreateDatasetExportJob",
+  "service": "personalize",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+        }
+      },
+      "datasetArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "ingestionMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BULK",
+            "PUT",
+            "ALL"
+          ]
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "jobOutput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3DataDestination": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "path": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(s3|http|https)://.+"
+                    }
+                  },
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws.*:kms:.*:[0-9]{12}:key/.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "tagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "tagValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetExportJobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ResourceAlreadyExistsException",
+    "LimitExceededException",
+    "ResourceInUseException",
+    "TooManyTagsException"
+  ]
+}

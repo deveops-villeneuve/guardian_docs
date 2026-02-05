@@ -1,0 +1,112 @@
+{
+  "operation": "BatchPutMessage",
+  "service": "iotevents-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/inputs/messages",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "messages": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "messageId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "inputName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                }
+              },
+              "payload": {
+                "required": true,
+                "shape": {
+                  "$type": "blob",
+                  "$streaming": false
+                }
+              },
+              "timestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "timeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 9223372036854775807
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "BatchPutMessageErrorEntries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "messageId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "errorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ResourceNotFoundException",
+                    "InvalidRequestException",
+                    "InternalFailureException",
+                    "ServiceUnavailableException",
+                    "ThrottlingException"
+                  ]
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "operation": "GetDefaultRetentionPolicy",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "Name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 256
+        }
+      },
+      "FolderConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INBOX",
+                    "DELETED_ITEMS",
+                    "SENT_ITEMS",
+                    "DRAFTS",
+                    "JUNK_EMAIL"
+                  ]
+                }
+              },
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NONE",
+                    "DELETE",
+                    "PERMANENTLY_DELETE"
+                  ]
+                }
+              },
+              "Period": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 730
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "OrganizationNotFoundException",
+    "OrganizationStateException",
+    "EntityNotFoundException"
+  ]
+}

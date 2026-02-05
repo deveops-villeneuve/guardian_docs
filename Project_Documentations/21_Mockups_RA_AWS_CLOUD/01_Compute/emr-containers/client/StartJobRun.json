@@ -1,0 +1,331 @@
+{
+  "operation": "StartJobRun",
+  "service": "emr-containers",
+  "http": {
+    "method": "POST",
+    "requestUri": "/virtualclusters/{virtualClusterId}/jobruns"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "virtualClusterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "executionRoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$"
+        }
+      },
+      "releaseLabel": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/A-Za-z0-9]+"
+        }
+      },
+      "jobDriver": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sparkSubmitJobDriver": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "entryPoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  },
+                  "entryPointArguments": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    }
+                  },
+                  "sparkSubmitParameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  }
+                }
+              }
+            },
+            "sparkSqlJobDriver": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "entryPoint": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  },
+                  "sparkSqlParameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "configurationOverrides": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "applicationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "classification": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "properties": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "String1024",
+                        "$value": "String1024"
+                      }
+                    },
+                    "configurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "monitoringConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "managedLogs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "allowAWSToRetainLogs": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ENABLED",
+                              "DISABLED"
+                            ]
+                          }
+                        },
+                        "encryptionKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(arn:(aws[a-zA-Z0-9-]*):kms:.+:(\\d{12})?:key\\/[(0-9a-zA-Z)-?]+|\\$\\{[a-zA-Z]\\w*\\})$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "persistentAppUI": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  },
+                  "cloudWatchMonitoringConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "logGroupName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+                          }
+                        },
+                        "logStreamNamePrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*\\S.*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "s3MonitoringConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "logUri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\r\\n\\t]*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "containerLogRotationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "rotationSize": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\d+(\\.\\d+)?[KMG][Bb]?$"
+                          }
+                        },
+                        "maxFilesToKeep": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 50
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String128",
+          "$value": "StringEmpty256"
+        }
+      },
+      "jobTemplateId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "jobTemplateParameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TemplateParameterName",
+          "$value": "String1024"
+        }
+      },
+      "retryPolicyConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "maxAttempts": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+\\/jobruns\\/[0-9a-zA-Z]+$"
+        }
+      },
+      "virtualClusterId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

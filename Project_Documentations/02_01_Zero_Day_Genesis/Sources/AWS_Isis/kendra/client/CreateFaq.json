@@ -1,0 +1,138 @@
+{
+  "operation": "CreateFaq",
+  "service": "kendra",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IndexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]*"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\P{C}*$"
+        }
+      },
+      "S3Path": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bucket": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+              }
+            },
+            "Key": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "FileFormat": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CSV",
+            "CSV_WITH_HEADER",
+            "JSON"
+          ]
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "LanguageCode": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z-]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

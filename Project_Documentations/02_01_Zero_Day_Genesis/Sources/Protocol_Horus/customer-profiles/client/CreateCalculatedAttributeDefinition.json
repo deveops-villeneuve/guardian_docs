@@ -1,0 +1,566 @@
+{
+  "operation": "CreateCalculatedAttributeDefinition",
+  "service": "customer-profiles",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "CalculatedAttributeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "DisplayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-\\s]*$"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "AttributeDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Attributes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_.-]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Expression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            }
+          }
+        }
+      },
+      "Conditions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Range": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Value": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 2147483647
+                    }
+                  },
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DAYS"
+                      ]
+                    }
+                  },
+                  "ValueRange": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Start": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "End": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TimestampSource": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  },
+                  "TimestampFormat": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            },
+            "ObjectCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "Threshold": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Value": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  },
+                  "Operator": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EQUAL_TO",
+                        "GREATER_THAN",
+                        "LESS_THAN",
+                        "NOT_EQUAL_TO"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Include": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL",
+                  "ANY",
+                  "NONE"
+                ]
+              }
+            },
+            "Groups": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ALL",
+                          "ANY",
+                          "NONE"
+                        ]
+                      }
+                    },
+                    "Dimensions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Statistic": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FIRST_OCCURRENCE",
+            "LAST_OCCURRENCE",
+            "COUNT",
+            "SUM",
+            "MINIMUM",
+            "MAXIMUM",
+            "AVERAGE",
+            "MAX_OCCURRENCE"
+          ]
+        }
+      },
+      "UseHistoricalData": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CalculatedAttributeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "DisplayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-\\s]*$"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "AttributeDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Attributes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_.-]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Expression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            }
+          }
+        }
+      },
+      "Conditions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Range": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Value": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 2147483647
+                    }
+                  },
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DAYS"
+                      ]
+                    }
+                  },
+                  "ValueRange": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Start": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "End": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TimestampSource": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  },
+                  "TimestampFormat": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            },
+            "ObjectCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "Threshold": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Value": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  },
+                  "Operator": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EQUAL_TO",
+                        "GREATER_THAN",
+                        "LESS_THAN",
+                        "NOT_EQUAL_TO"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Include": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL",
+                  "ANY",
+                  "NONE"
+                ]
+              }
+            },
+            "Groups": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ALL",
+                          "ANY",
+                          "NONE"
+                        ]
+                      }
+                    },
+                    "Dimensions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Statistic": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FIRST_OCCURRENCE",
+            "LAST_OCCURRENCE",
+            "COUNT",
+            "SUM",
+            "MINIMUM",
+            "MAXIMUM",
+            "AVERAGE",
+            "MAX_OCCURRENCE"
+          ]
+        }
+      },
+      "CreatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "UseHistoricalData": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PREPARING",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "FAILED"
+          ]
+        }
+      },
+      "Readiness": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ProgressPercentage": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 100
+              }
+            },
+            "Message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

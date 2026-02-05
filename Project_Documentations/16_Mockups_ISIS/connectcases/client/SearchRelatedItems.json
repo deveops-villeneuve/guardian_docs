@@ -1,0 +1,360 @@
+{
+  "operation": "SearchRelatedItems",
+  "service": "connectcases",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{domainId}/cases/{caseId}/related-items-search",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domainId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 9000
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "contact": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "channel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "contactArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    }
+                  }
+                }
+              },
+              "comment": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {}
+                }
+              },
+              "file": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fileArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    }
+                  }
+                }
+              },
+              "sla": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*[\\S]"
+                      }
+                    },
+                    "status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Active",
+                          "Overdue",
+                          "Met",
+                          "NotMet"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "connectCase": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "caseId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    }
+                  }
+                }
+              },
+              "custom": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fields": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "field": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "not": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "andAll": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "orAll": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 9000
+        }
+      },
+      "relatedItems": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "relatedItemId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 500
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Contact",
+                    "Comment",
+                    "File",
+                    "Sla",
+                    "ConnectCase",
+                    "Custom"
+                  ]
+                }
+              },
+              "associationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "contact": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "contactArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "channel": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "connectedToSystemTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "comment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "body": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "contentType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "file": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fileArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "sla": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "slaConfiguration": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "connectCase": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "caseId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "custom": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fields": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "performedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "userArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 500
+                      }
+                    },
+                    "customEntity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_\\-\\.@:/ ]*[a-zA-Z0-9_\\-\\.@:/]"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "operation": "BatchGetPolicy",
+  "service": "verifiedpermissions",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "requests": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "policyStoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-/_]*"
+                }
+              },
+              "policyId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "results": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "policyStoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-/_]*"
+                }
+              },
+              "policyId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-]*"
+                }
+              },
+              "policyType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STATIC",
+                    "TEMPLATE_LINKED"
+                  ]
+                }
+              },
+              "definition": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "static": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "statement": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "templateLinked": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "policyTemplateId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "principal": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "resource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "createdDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdatedDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "code": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "POLICY_STORE_NOT_FOUND",
+                    "POLICY_NOT_FOUND"
+                  ]
+                }
+              },
+              "policyStoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "policyId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

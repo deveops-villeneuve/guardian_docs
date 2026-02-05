@@ -1,0 +1,158 @@
+{
+  "operation": "ListInvestigations",
+  "service": "security-ir",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v1/cases/{caseId}/list-investigations",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{10,32}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "investigationActions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "investigationId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "inv-[a-z0-9]{10,32}"
+                }
+              },
+              "actionType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Evidence",
+                    "Investigation",
+                    "Summarization"
+                  ]
+                }
+              },
+              "title": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 5000
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Pending",
+                    "InProgress",
+                    "Waiting",
+                    "Completed",
+                    "Failed",
+                    "Cancelled"
+                  ]
+                }
+              },
+              "lastUpdated": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "feedback": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "usefulness": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "USEFUL",
+                          "NOT_USEFUL"
+                        ]
+                      }
+                    },
+                    "comment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1000
+                      }
+                    },
+                    "submittedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

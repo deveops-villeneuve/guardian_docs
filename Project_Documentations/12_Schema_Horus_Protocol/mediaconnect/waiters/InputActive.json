@@ -1,0 +1,44 @@
+{
+  "waiter": "InputActive",
+  "service": "mediaconnect",
+  "description": "Wait until the Input is ACTIVE",
+  "delay": 3,
+  "maxAttempts": 40,
+  "operation": "GetRouterInput",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "success",
+      "expected": "ACTIVE"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "retry",
+      "expected": "STARTING"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "retry",
+      "expected": "UPDATING"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "InternalServerErrorException"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "ServiceUnavailableException"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "failure",
+      "expected": "ERROR"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "operation": "ListUsageTotals",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/usage/list",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "accountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": ".*[0-9]{12}.*"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "totals": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*[0-9]{12}.*"
+                }
+              },
+              "usage": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "total": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "estimatedMonthlyCost": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "currency": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

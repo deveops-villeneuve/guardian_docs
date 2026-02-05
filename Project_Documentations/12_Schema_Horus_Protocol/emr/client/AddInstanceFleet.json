@@ -1,0 +1,352 @@
+{
+  "operation": "AddInstanceFleet",
+  "service": "emr",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClusterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "InstanceFleet": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+              }
+            },
+            "InstanceFleetType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MASTER",
+                  "CORE",
+                  "TASK"
+                ]
+              }
+            },
+            "TargetOnDemandCapacity": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "TargetSpotCapacity": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "InstanceTypeConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "InstanceType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                      }
+                    },
+                    "WeightedCapacity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "BidPrice": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                      }
+                    },
+                    "BidPriceAsPercentageOfOnDemandPrice": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "EbsConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "EbsBlockDeviceConfigs": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EbsOptimized": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Configurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "CustomAmiId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                      }
+                    },
+                    "Priority": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "LaunchSpecifications": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SpotSpecification": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TimeoutDurationMinutes": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "TimeoutAction": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SWITCH_TO_ON_DEMAND",
+                              "TERMINATE_CLUSTER"
+                            ]
+                          }
+                        },
+                        "BlockDurationMinutes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "AllocationStrategy": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "capacity-optimized",
+                              "price-capacity-optimized",
+                              "lowest-price",
+                              "diversified",
+                              "capacity-optimized-prioritized"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "OnDemandSpecification": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AllocationStrategy": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "lowest-price",
+                              "prioritized"
+                            ]
+                          }
+                        },
+                        "CapacityReservationOptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "UsageStrategy": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CapacityReservationPreference": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CapacityReservationResourceGroupArn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ResizeSpecifications": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SpotResizeSpecification": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TimeoutDurationMinutes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "AllocationStrategy": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "capacity-optimized",
+                              "price-capacity-optimized",
+                              "lowest-price",
+                              "diversified",
+                              "capacity-optimized-prioritized"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "OnDemandResizeSpecification": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TimeoutDurationMinutes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "AllocationStrategy": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "lowest-price",
+                              "prioritized"
+                            ]
+                          }
+                        },
+                        "CapacityReservationOptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "UsageStrategy": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CapacityReservationPreference": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CapacityReservationResourceGroupArn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Context": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ClusterId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "InstanceFleetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ClusterArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "InvalidRequestException"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "operation": "BatchMeterUsage",
+  "service": "meteringmarketplace",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UsageRecords": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "CustomerIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              },
+              "Dimension": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]+"
+                }
+              },
+              "Quantity": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 2147483647
+                }
+              },
+              "UsageAllocations": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AllocatedUsageQuantity": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Tags": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CustomerAWSAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ProductCode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-a-zA-Z0-9/=:_.@]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Results": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "UsageRecord": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "CustomerIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "Dimension": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]+"
+                      }
+                    },
+                    "Quantity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "UsageAllocations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "CustomerAWSAccountId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]+$"
+                      }
+                    }
+                  }
+                }
+              },
+              "MeteringRecordId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Success",
+                    "CustomerNotSubscribed",
+                    "DuplicateRecord"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnprocessedRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "CustomerIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              },
+              "Dimension": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]+"
+                }
+              },
+              "Quantity": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 2147483647
+                }
+              },
+              "UsageAllocations": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AllocatedUsageQuantity": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Tags": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CustomerAWSAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServiceErrorException",
+    "InvalidProductCodeException",
+    "InvalidUsageDimensionException",
+    "InvalidTagException",
+    "InvalidUsageAllocationsException",
+    "InvalidCustomerIdentifierException",
+    "TimestampOutOfBoundsException",
+    "ThrottlingException",
+    "DisabledApiException"
+  ]
+}

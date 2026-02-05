@@ -1,0 +1,346 @@
+{
+  "operation": "EncryptData",
+  "service": "payment-cryptography-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/keys/{KeyIdentifier}/encrypt",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "KeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "PlainText": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+        }
+      },
+      "EncryptionAttributes": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Symmetric": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Mode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ECB",
+                        "CBC",
+                        "CFB",
+                        "CFB1",
+                        "CFB8",
+                        "CFB64",
+                        "CFB128",
+                        "OFB"
+                      ]
+                    }
+                  },
+                  "InitializationVector": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})"
+                    }
+                  },
+                  "PaddingType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PKCS1",
+                        "OAEP_SHA1",
+                        "OAEP_SHA256",
+                        "OAEP_SHA512"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Asymmetric": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PaddingType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PKCS1",
+                        "OAEP_SHA1",
+                        "OAEP_SHA256",
+                        "OAEP_SHA512"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Dukpt": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KeySerialNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{20}|[0-9a-fA-F]{24})"
+                    }
+                  },
+                  "Mode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ECB",
+                        "CBC"
+                      ]
+                    }
+                  },
+                  "DukptKeyDerivationType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TDES_2KEY",
+                        "TDES_3KEY",
+                        "AES_128",
+                        "AES_192",
+                        "AES_256"
+                      ]
+                    }
+                  },
+                  "DukptKeyVariant": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "BIDIRECTIONAL",
+                        "REQUEST",
+                        "RESPONSE"
+                      ]
+                    }
+                  },
+                  "InitializationVector": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})"
+                    }
+                  }
+                }
+              }
+            },
+            "Emv": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "SessionDerivationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "Mode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ECB",
+                        "CBC"
+                      ]
+                    }
+                  },
+                  "InitializationVector": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WrappedKey": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WrappedKeyMaterial": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Tr31KeyBlock": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z]+"
+                    }
+                  },
+                  "DiffieHellmanSymmetricKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CertificateAuthorityPublicKeyIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                          }
+                        },
+                        "PublicKeyCertificate": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\[;\\]<>]+"
+                          }
+                        },
+                        "KeyAlgorithm": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "TDES_2KEY",
+                              "TDES_3KEY",
+                              "AES_128",
+                              "AES_192",
+                              "AES_256",
+                              "HMAC_SHA256",
+                              "HMAC_SHA384",
+                              "HMAC_SHA512",
+                              "HMAC_SHA224"
+                            ]
+                          }
+                        },
+                        "KeyDerivationFunction": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "NIST_SP800",
+                              "ANSI_X963"
+                            ]
+                          }
+                        },
+                        "KeyDerivationHashAlgorithm": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SHA_256",
+                              "SHA_384",
+                              "SHA_512"
+                            ]
+                          }
+                        },
+                        "SharedInformation": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "KeyCheckValueAlgorithm": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CMAC",
+                  "ANSI_X9_24",
+                  "HMAC",
+                  "SHA_1"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "KeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "KeyCheckValue": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "CipherText": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

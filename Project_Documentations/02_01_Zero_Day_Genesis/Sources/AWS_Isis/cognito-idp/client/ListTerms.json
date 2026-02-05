@@ -1,0 +1,102 @@
+{
+  "operation": "ListTerms",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 60
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131072
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Terms": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TermsId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+                }
+              },
+              "TermsName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(terms-of-use|privacy-policy)$"
+                }
+              },
+              "Enforcement": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NONE"
+                  ]
+                }
+              },
+              "CreationDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "LastModifiedDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131072
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidParameterException",
+    "TooManyRequestsException",
+    "NotAuthorizedException",
+    "InternalErrorException"
+  ]
+}

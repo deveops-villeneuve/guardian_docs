@@ -1,0 +1,106 @@
+{
+  "operation": "ListPolicyGenerations",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "GET",
+    "requestUri": "/policy/generation",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "principalArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[^:]*:iam::[^:]*:(role|user)/.{1,576}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "policyGenerations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "jobId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "principalArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[^:]*:iam::[^:]*:(role|user)/.{1,576}"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_PROGRESS",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "CANCELED"
+                  ]
+                }
+              },
+              "startedOn": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "completedOn": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

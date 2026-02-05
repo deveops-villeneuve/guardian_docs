@@ -1,0 +1,114 @@
+{
+  "operation": "ListAgentRuntimes",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/runtimes/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentRuntimes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "agentRuntimeArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:agent/[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}:([0-9]{0,4}[1-9][0-9]{0,4})"
+                }
+              },
+              "agentRuntimeId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,99}-[a-zA-Z0-9]{10}"
+                }
+              },
+              "agentRuntimeVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([1-9][0-9]{0,4})"
+                }
+              },
+              "agentRuntimeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+                }
+              },
+              "description": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 4096
+                }
+              },
+              "lastUpdatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "CREATE_FAILED",
+                    "UPDATING",
+                    "UPDATE_FAILED",
+                    "READY",
+                    "DELETING"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

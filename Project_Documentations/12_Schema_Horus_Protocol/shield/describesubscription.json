@@ -1,0 +1,203 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "shield",
+    "resource": "describesubscription",
+    "cantor_set": "shield",
+    "generated_at": "2026-01-02T01:26:58.864109",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describesubscriptionId": "{{random_id:shi-}}",
+    "Arn": "arn:aws:shield:{{region}}:{{account}}:describesubscription/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/shield/describesubscription",
+    "title": "DescribeSubscription",
+    "type": "object",
+    "properties": {
+      "Subscription": {
+        "type": "object",
+        "properties": {
+          "StartTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "EndTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "TimeCommitmentInSeconds": {
+            "type": "integer"
+          },
+          "AutoRenew": {
+            "type": "string",
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ]
+          },
+          "Limits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "Type": {
+                  "type": "string"
+                },
+                "Max": {
+                  "type": "integer"
+                }
+              },
+              "required": []
+            }
+          },
+          "ProactiveEngagementStatus": {
+            "type": "string",
+            "enum": [
+              "ENABLED",
+              "DISABLED",
+              "PENDING"
+            ]
+          },
+          "SubscriptionLimits": {
+            "type": "object",
+            "properties": {
+              "ProtectionLimits": {
+                "type": "object",
+                "properties": {
+                  "ProtectedResourceTypeLimits": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "Type": {
+                          "type": "object",
+                          "description": "Reference to String"
+                        },
+                        "Max": {
+                          "type": "object",
+                          "description": "Reference to Long"
+                        }
+                      },
+                      "required": []
+                    }
+                  }
+                },
+                "required": [
+                  "ProtectedResourceTypeLimits"
+                ]
+              },
+              "ProtectionGroupLimits": {
+                "type": "object",
+                "properties": {
+                  "MaxProtectionGroups": {
+                    "type": "integer"
+                  },
+                  "PatternTypeLimits": {
+                    "type": "object",
+                    "properties": {
+                      "ArbitraryPatternLimits": {
+                        "type": "object",
+                        "properties": {
+                          "MaxMembers": {
+                            "type": "object",
+                            "description": "Reference to Long"
+                          }
+                        },
+                        "required": [
+                          "MaxMembers"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ArbitraryPatternLimits"
+                    ]
+                  }
+                },
+                "required": [
+                  "MaxProtectionGroups",
+                  "PatternTypeLimits"
+                ]
+              }
+            },
+            "required": [
+              "ProtectionLimits",
+              "ProtectionGroupLimits"
+            ]
+          },
+          "SubscriptionArn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "SubscriptionLimits"
+        ]
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describesubscriptions": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describesubscription": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

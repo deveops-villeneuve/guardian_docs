@@ -1,0 +1,45 @@
+{
+  "waiter": "DBClusterSnapshotAvailable",
+  "service": "rds",
+  "delay": 30,
+  "operation": "DescribeDBClusterSnapshots",
+  "maxAttempts": 60,
+  "acceptors": [
+    {
+      "expected": "available",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "DBClusterSnapshots[].Status"
+    },
+    {
+      "expected": "deleted",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "DBClusterSnapshots[].Status"
+    },
+    {
+      "expected": "deleting",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "DBClusterSnapshots[].Status"
+    },
+    {
+      "expected": "failed",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "DBClusterSnapshots[].Status"
+    },
+    {
+      "expected": "incompatible-restore",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "DBClusterSnapshots[].Status"
+    },
+    {
+      "expected": "incompatible-parameters",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "DBClusterSnapshots[].Status"
+    }
+  ]
+}

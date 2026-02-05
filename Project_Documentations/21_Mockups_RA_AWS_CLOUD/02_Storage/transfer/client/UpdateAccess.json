@@ -1,0 +1,156 @@
+{
+  "operation": "UpdateAccess",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "HomeDirectory": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(|/.*)"
+        }
+      },
+      "HomeDirectoryType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PATH",
+            "LOGICAL"
+          ]
+        }
+      },
+      "HomeDirectoryMappings": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Entry": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "/.*"
+                }
+              },
+              "Target": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "/.*"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FILE",
+                    "DIRECTORY"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Policy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "PosixProfile": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Uid": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "Gid": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "SecondaryGids": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              }
+            }
+          }
+        }
+      },
+      "Role": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*role/\\S+"
+        }
+      },
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      },
+      "ExternalId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "S-1-[\\d-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      },
+      "ExternalId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "S-1-[\\d-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "ResourceExistsException"
+  ]
+}

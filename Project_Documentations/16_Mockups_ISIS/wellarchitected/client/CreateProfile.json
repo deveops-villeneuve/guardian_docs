@@ -1,0 +1,102 @@
+{
+  "operation": "CreateProfile",
+  "service": "wellarchitected",
+  "http": {
+    "method": "POST",
+    "requestUri": "/profiles"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ProfileName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 100
+        }
+      },
+      "ProfileDescription": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 100
+        }
+      },
+      "ProfileQuestions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "QuestionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "SelectedChoiceIds": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 64
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ProfileArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:wellarchitected:[a-z]{2}(-gov)?-[a-z]+-\\d:\\d{12}:profile/[a-z0-9]+"
+        }
+      },
+      "ProfileVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9-]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

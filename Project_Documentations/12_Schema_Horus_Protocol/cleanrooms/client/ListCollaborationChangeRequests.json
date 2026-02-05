@@ -1,0 +1,157 @@
+{
+  "operation": "ListCollaborationChangeRequests",
+  "service": "cleanrooms",
+  "http": {
+    "method": "GET",
+    "requestUri": "/collaborations/{collaborationIdentifier}/changeRequests",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "collaborationIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "APPROVED",
+            "CANCELLED",
+            "DENIED",
+            "COMMITTED"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 10240
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "collaborationChangeRequestSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "collaborationId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "createTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updateTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "APPROVED",
+                    "CANCELLED",
+                    "DENIED",
+                    "COMMITTED"
+                  ]
+                }
+              },
+              "isAutoApproved": {
+                "required": true,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "changes": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "specificationType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "specification": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "types": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "approvals": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "AccountId",
+                  "$value": "ApprovalStatusDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 10240
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

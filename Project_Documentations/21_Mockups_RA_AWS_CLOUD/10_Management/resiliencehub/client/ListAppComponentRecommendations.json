@@ -1,0 +1,136 @@
+{
+  "operation": "ListAppComponentRecommendations",
+  "service": "resiliencehub",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-app-component-recommendations",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "componentRecommendations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "appComponentName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,255}$"
+                }
+              },
+              "configRecommendations": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "appComponentName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "compliance": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "cost": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "description": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "haArchitecture": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "optimizationType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "recommendationCompliance": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "referenceId": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "suggestedChanges": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "recommendationStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "BreachedUnattainable",
+                    "BreachedCanMeet",
+                    "MetCanImprove",
+                    "MissingPolicy"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

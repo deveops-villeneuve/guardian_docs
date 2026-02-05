@@ -1,0 +1,225 @@
+{
+  "operation": "SearchAgreements",
+  "service": "marketplace-agreement",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "catalog": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]+"
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z_]+"
+                }
+              },
+              "values": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[A-Za-z0-9+:_-]+"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sortBy": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z_]+"
+              }
+            },
+            "sortOrder": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agreementViewSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "agreementId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9_/-]+"
+                }
+              },
+              "acceptanceTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "startTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "agreementType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z]+"
+                }
+              },
+              "acceptor": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "accountId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "proposer": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "accountId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "proposalSummary": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "resources": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "offerId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\S{1,64}"
+                      }
+                    },
+                    "offerSetId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "\\S{1,50}"
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "ARCHIVED",
+                    "CANCELLED",
+                    "EXPIRED",
+                    "RENEWED",
+                    "REPLACED",
+                    "ROLLED_BACK",
+                    "SUPERSEDED",
+                    "TERMINATED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

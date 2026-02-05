@@ -1,0 +1,168 @@
+{
+  "operation": "CreateWebApp",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IdentityProviderDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "IdentityCenterConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "InstanceArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[\\w-]+:sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+                    }
+                  },
+                  "Role": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:.*role/\\S+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AccessEndpoint": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "WebAppUnits": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Provisioned": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "WebAppEndpointPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FIPS",
+            "STANDARD"
+          ]
+        }
+      },
+      "EndpointDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Vpc": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SubnetIds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "VpcId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "SecurityGroupIds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "sg-[0-9a-f]{8,17}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WebAppId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "webapp-[0-9a-f]{17}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalServiceError",
+    "AccessDeniedException"
+  ]
+}

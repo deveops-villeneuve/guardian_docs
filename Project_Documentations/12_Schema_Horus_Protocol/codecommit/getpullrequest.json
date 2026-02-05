@@ -1,0 +1,220 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "getpullrequest",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.585356",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getpullrequestId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:getpullrequest/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/getpullrequest",
+    "title": "GetPullRequest",
+    "type": "object",
+    "properties": {
+      "pullRequest": {
+        "type": "object",
+        "properties": {
+          "pullRequestId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "lastActivityDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pullRequestStatus": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "authorArn": {
+            "type": "string"
+          },
+          "pullRequestTargets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "repositoryName": {
+                  "type": "string"
+                },
+                "sourceReference": {
+                  "type": "string"
+                },
+                "destinationReference": {
+                  "type": "string"
+                },
+                "destinationCommit": {
+                  "type": "string"
+                },
+                "sourceCommit": {
+                  "type": "string"
+                },
+                "mergeBase": {
+                  "type": "string"
+                },
+                "mergeMetadata": {
+                  "type": "object",
+                  "properties": {
+                    "isMerged": {
+                      "type": "boolean"
+                    },
+                    "mergedBy": {
+                      "type": "string"
+                    },
+                    "mergeCommitId": {
+                      "type": "string"
+                    },
+                    "mergeOption": {
+                      "type": "string",
+                      "enum": [
+                        "FAST_FORWARD_MERGE",
+                        "SQUASH_MERGE",
+                        "THREE_WAY_MERGE"
+                      ]
+                    }
+                  },
+                  "required": []
+                }
+              },
+              "required": []
+            }
+          },
+          "clientRequestToken": {
+            "type": "string"
+          },
+          "revisionId": {
+            "type": "string"
+          },
+          "approvalRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "approvalRuleId": {
+                  "type": "string"
+                },
+                "approvalRuleName": {
+                  "type": "string"
+                },
+                "approvalRuleContent": {
+                  "type": "string"
+                },
+                "ruleContentSha256": {
+                  "type": "string"
+                },
+                "lastModifiedDate": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "creationDate": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "lastModifiedUser": {
+                  "type": "string"
+                },
+                "originApprovalRuleTemplate": {
+                  "type": "object",
+                  "properties": {
+                    "approvalRuleTemplateId": {
+                      "type": "string"
+                    },
+                    "approvalRuleTemplateName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": []
+                }
+              },
+              "required": []
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "required": [
+      "pullRequest"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "getpullrequests": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getpullrequest": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

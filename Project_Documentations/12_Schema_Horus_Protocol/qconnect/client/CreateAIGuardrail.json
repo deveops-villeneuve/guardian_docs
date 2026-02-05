@@ -1,0 +1,684 @@
+{
+  "operation": "CreateAIGuardrail",
+  "service": "qconnect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/assistants/{assistantId}/aiguardrails",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "assistantId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\s_.,-]+.*"
+        }
+      },
+      "blockedInputMessaging": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "blockedOutputsMessaging": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "visibilityStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SAVED",
+            "PUBLISHED"
+          ]
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "topicPolicyConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "topicsConfig": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-zA-Z-_ !?.]+"
+                      }
+                    },
+                    "definition": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 200
+                      }
+                    },
+                    "examples": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DENY"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "contentPolicyConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "filtersConfig": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SEXUAL",
+                          "VIOLENCE",
+                          "HATE",
+                          "INSULTS",
+                          "MISCONDUCT",
+                          "PROMPT_ATTACK"
+                        ]
+                      }
+                    },
+                    "inputStrength": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "LOW",
+                          "MEDIUM",
+                          "HIGH"
+                        ]
+                      }
+                    },
+                    "outputStrength": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "LOW",
+                          "MEDIUM",
+                          "HIGH"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "wordPolicyConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "wordsConfig": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "text": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "managedWordListsConfig": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PROFANITY"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sensitiveInformationPolicyConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "piiEntitiesConfig": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ADDRESS",
+                          "AGE",
+                          "AWS_ACCESS_KEY",
+                          "AWS_SECRET_KEY",
+                          "CA_HEALTH_NUMBER",
+                          "CA_SOCIAL_INSURANCE_NUMBER",
+                          "CREDIT_DEBIT_CARD_CVV",
+                          "CREDIT_DEBIT_CARD_EXPIRY",
+                          "CREDIT_DEBIT_CARD_NUMBER",
+                          "DRIVER_ID",
+                          "EMAIL",
+                          "INTERNATIONAL_BANK_ACCOUNT_NUMBER",
+                          "IP_ADDRESS",
+                          "LICENSE_PLATE",
+                          "MAC_ADDRESS",
+                          "NAME",
+                          "PASSWORD",
+                          "PHONE",
+                          "PIN",
+                          "SWIFT_CODE",
+                          "UK_NATIONAL_HEALTH_SERVICE_NUMBER",
+                          "UK_NATIONAL_INSURANCE_NUMBER",
+                          "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER",
+                          "URL",
+                          "USERNAME",
+                          "US_BANK_ACCOUNT_NUMBER",
+                          "US_BANK_ROUTING_NUMBER",
+                          "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER",
+                          "US_PASSPORT_NUMBER",
+                          "US_SOCIAL_SECURITY_NUMBER",
+                          "VEHICLE_IDENTIFICATION_NUMBER"
+                        ]
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "BLOCK",
+                          "ANONYMIZE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "regexesConfig": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 100
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1000
+                      }
+                    },
+                    "pattern": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "BLOCK",
+                          "ANONYMIZE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "contextualGroundingPolicyConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "filtersConfig": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "GROUNDING",
+                          "RELEVANCE"
+                        ]
+                      }
+                    },
+                    "threshold": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "aiGuardrail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "assistantId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "assistantArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+              }
+            },
+            "aiGuardrailArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+              }
+            },
+            "aiGuardrailId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9\\s_.,-]+.*"
+              }
+            },
+            "visibilityStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SAVED",
+                  "PUBLISHED"
+                ]
+              }
+            },
+            "blockedInputMessaging": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 500
+              }
+            },
+            "blockedOutputsMessaging": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 500
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200
+              }
+            },
+            "topicPolicyConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "topicsConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "definition": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "examples": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "contentPolicyConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "filtersConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "inputStrength": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "outputStrength": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "wordPolicyConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "wordsConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "managedWordListsConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sensitiveInformationPolicyConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "piiEntitiesConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "action": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "regexesConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pattern": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "action": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "contextualGroundingPolicyConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "filtersConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "threshold": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATE_IN_PROGRESS",
+                  "CREATE_FAILED",
+                  "ACTIVE",
+                  "DELETE_IN_PROGRESS",
+                  "DELETE_FAILED",
+                  "DELETED"
+                ]
+              }
+            },
+            "modifiedTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "UnauthorizedException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "operation": "GetCoverageStatistics",
+  "service": "guardduty",
+  "http": {
+    "method": "POST",
+    "requestUri": "/detector/{detectorId}/coverage/statistics",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DetectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 300
+        }
+      },
+      "FilterCriteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FilterCriterion": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "CriterionKey": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACCOUNT_ID",
+                          "CLUSTER_NAME",
+                          "RESOURCE_TYPE",
+                          "COVERAGE_STATUS",
+                          "ADDON_VERSION",
+                          "MANAGEMENT_TYPE",
+                          "EKS_CLUSTER_NAME",
+                          "ECS_CLUSTER_NAME",
+                          "AGENT_VERSION",
+                          "INSTANCE_ID",
+                          "CLUSTER_ARN"
+                        ]
+                      }
+                    },
+                    "FilterCondition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Equals": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NotEquals": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "StatisticsType": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "COUNT_BY_RESOURCE_TYPE",
+              "COUNT_BY_COVERAGE_STATUS"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CoverageStatistics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CountByResourceType": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ResourceType",
+                "$value": "Long"
+              }
+            },
+            "CountByCoverageStatus": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "CoverageStatus",
+                "$value": "Long"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "InternalServerErrorException"
+  ]
+}

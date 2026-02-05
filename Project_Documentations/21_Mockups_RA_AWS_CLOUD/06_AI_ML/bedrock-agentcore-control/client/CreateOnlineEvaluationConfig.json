@@ -1,0 +1,282 @@
+{
+  "operation": "CreateOnlineEvaluationConfig",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/online-evaluation-configs/create",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "onlineEvaluationConfigName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "rule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "samplingConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "samplingPercentage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "filters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9._-]+"
+                      }
+                    },
+                    "operator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Equals",
+                          "NotEquals",
+                          "GreaterThan",
+                          "LessThan",
+                          "GreaterThanOrEqual",
+                          "LessThanOrEqual",
+                          "Contains",
+                          "NotContains"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "stringValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "doubleValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "booleanValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sessionConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sessionTimeoutMinutes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1440
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataSourceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "cloudWatchLogs": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "logGroupNames": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[.\\-_/#A-Za-z0-9]+"
+                      }
+                    }
+                  },
+                  "serviceNames": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9._-]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "evaluators": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "evaluatorId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(Builtin.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10})"
+                }
+              }
+            }
+          }
+        }
+      },
+      "evaluationExecutionRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "enableOnCreate": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "onlineEvaluationConfigArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:online-evaluation-config\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "onlineEvaluationConfigId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "outputConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "cloudWatchConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "logGroupName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[.\\-_/#A-Za-z0-9]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "CREATING",
+            "CREATE_FAILED",
+            "UPDATING",
+            "UPDATE_FAILED",
+            "DELETING"
+          ]
+        }
+      },
+      "executionStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      },
+      "failureReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

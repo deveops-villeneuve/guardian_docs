@@ -1,0 +1,151 @@
+{
+  "operation": "BatchGetAttributesMetadata",
+  "service": "datazone",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/domains/{domainIdentifier}/entities/{entityType}/{entityIdentifier}/attributes-metadata",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "attributeIdentifiers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 256
+          }
+        }
+      },
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "entityIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "entityRevision": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "entityType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASSET",
+            "LISTING"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "attributes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "attributeIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "forms": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "content": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "formName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "typeName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "typeRevision": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "attributeIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "code": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

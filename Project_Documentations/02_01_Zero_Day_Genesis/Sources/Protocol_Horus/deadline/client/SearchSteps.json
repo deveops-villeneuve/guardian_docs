@@ -1,0 +1,455 @@
+{
+  "operation": "SearchSteps",
+  "service": "deadline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2023-10-12/farms/{farmId}/search/steps",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "queue-[0-9a-f]{32}"
+          }
+        }
+      },
+      "jobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      },
+      "filterExpressions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "filters": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "dateTimeFilter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "dateTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "parameterFilter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "searchTermFilter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "searchTerm": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "matchType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "stringFilter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "groupFilter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "filters": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "operator": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AND",
+                  "OR"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sortExpressions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "userJobsFirst": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "userIdentityId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "fieldSort": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sortOrder": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ASCENDING",
+                          "DESCENDING"
+                        ]
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "parameterSort": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sortOrder": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ASCENDING",
+                          "DESCENDING"
+                        ]
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "itemOffset": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 10000
+        }
+      },
+      "pageSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "steps": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "stepId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "step-[0-9a-f]{32}"
+                }
+              },
+              "jobId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "job-[0-9a-f]{32}"
+                }
+              },
+              "queueId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "queue-[0-9a-f]{32}"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "lifecycleStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATE_COMPLETE",
+                    "UPDATE_IN_PROGRESS",
+                    "UPDATE_FAILED",
+                    "UPDATE_SUCCEEDED"
+                  ]
+                }
+              },
+              "lifecycleStatusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "taskRunStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "READY",
+                    "ASSIGNED",
+                    "STARTING",
+                    "SCHEDULED",
+                    "INTERRUPTING",
+                    "RUNNING",
+                    "SUSPENDED",
+                    "CANCELED",
+                    "FAILED",
+                    "SUCCEEDED",
+                    "NOT_COMPATIBLE"
+                  ]
+                }
+              },
+              "targetTaskRunStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "READY",
+                    "FAILED",
+                    "SUCCEEDED",
+                    "CANCELED",
+                    "SUSPENDED",
+                    "PENDING"
+                  ]
+                }
+              },
+              "taskRunStatusCounts": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TaskRunStatus",
+                  "$value": "Integer"
+                }
+              },
+              "taskFailureRetryCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 2147483647
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "createdBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "startedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "parameterSpace": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "parameters": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "combination": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1280
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextItemOffset": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 10000
+        }
+      },
+      "totalResults": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 10000
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

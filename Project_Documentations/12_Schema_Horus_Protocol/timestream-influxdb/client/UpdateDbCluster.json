@@ -1,0 +1,123 @@
+{
+  "operation": "UpdateDbCluster",
+  "service": "timestream-influxdb",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "dbClusterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "logDeliveryConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Configuration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucketName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-z]+[0-9a-z\\.\\-]*[0-9a-z]+"
+                    }
+                  },
+                  "enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dbParameterGroupIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "port": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1024,
+          "$max": 65535
+        }
+      },
+      "dbInstanceType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "db.influx.medium",
+            "db.influx.large",
+            "db.influx.xlarge",
+            "db.influx.2xlarge",
+            "db.influx.4xlarge",
+            "db.influx.8xlarge",
+            "db.influx.12xlarge",
+            "db.influx.16xlarge",
+            "db.influx.24xlarge"
+          ]
+        }
+      },
+      "failoverMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AUTOMATIC",
+            "NO_FAILOVER"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dbClusterStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "AVAILABLE",
+            "FAILED",
+            "DELETED",
+            "MAINTENANCE",
+            "UPDATING_INSTANCE_TYPE",
+            "REBOOTING",
+            "REBOOT_FAILED",
+            "PARTIALLY_AVAILABLE"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

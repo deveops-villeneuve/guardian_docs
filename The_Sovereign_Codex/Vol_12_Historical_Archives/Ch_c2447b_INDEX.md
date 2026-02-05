@@ -1,0 +1,22 @@
+---
+codex: Guardian Agent Enterprise
+volume: "Vol_12_Historical_Archives"
+volume_title: "Arquivos Históricos"
+chapter_id: "Ch_c2447b_INDEX"
+original_path: "Project_Documentations/13_Historical/NotebookLM/INDEX.md"
+migration_date: "2026-01-31"
+---
+
+# Index
+
+> *From 🏛️ Arquivos Históricos | Source: `Project_Documentations/13_Historical/NotebookLM/INDEX.md`*
+
+---
+
+# 📂 Notebooklm
+
+> Location: `13_Historical/NotebookLM`
+
+## 📄 Documents
+
+- [Project_Context.md](./Project_Context.md) - 13_Historical - Project Context for NotebookLM

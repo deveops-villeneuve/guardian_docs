@@ -1,0 +1,138 @@
+{
+  "operation": "ListDICOMImportJobs",
+  "service": "medical-imaging",
+  "http": {
+    "method": "GET",
+    "requestUri": "/listDICOMImportJobs/datastore/{datastoreId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "jobStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "FAILED"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "jobId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              },
+              "jobName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9._/#-]+"
+                }
+              },
+              "jobStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUBMITTED",
+                    "IN_PROGRESS",
+                    "COMPLETED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "datastoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]{32}"
+                }
+              },
+              "dataAccessRoleArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "submittedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w -:]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

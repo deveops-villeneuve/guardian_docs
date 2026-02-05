@@ -1,0 +1,239 @@
+{
+  "operation": "ListNotifications",
+  "service": "datazone",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/domains/{domainIdentifier}/notifications",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "afterTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "beforeTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "subjects": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      },
+      "taskStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "INACTIVE"
+          ]
+        }
+      },
+      "type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TASK",
+            "EVENT"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "notifications": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "actionLink": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "creationTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "domainIdentifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                }
+              },
+              "lastUpdatedTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 16384
+                }
+              },
+              "metadata": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "INACTIVE"
+                  ]
+                }
+              },
+              "title": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              },
+              "topic": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "resource": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "role": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PROJECT_OWNER",
+                          "PROJECT_CONTRIBUTOR",
+                          "PROJECT_VIEWER",
+                          "DOMAIN_OWNER",
+                          "PROJECT_SUBSCRIBER"
+                        ]
+                      }
+                    },
+                    "subject": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TASK",
+                    "EVENT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

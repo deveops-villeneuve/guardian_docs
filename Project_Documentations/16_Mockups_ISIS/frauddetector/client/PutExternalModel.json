@@ -1,0 +1,165 @@
+{
+  "operation": "PutExternalModel",
+  "service": "frauddetector",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "modelEndpoint": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9A-Za-z_-]+$"
+        }
+      },
+      "modelSource": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SAGEMAKER"
+          ]
+        }
+      },
+      "invokeModelEndpointRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "inputConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "eventTypeName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-z_-]+$"
+              }
+            },
+            "format": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TEXT_CSV",
+                  "APPLICATION_JSON"
+                ]
+              }
+            },
+            "useEventVariables": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "jsonInputTemplate": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2000
+              }
+            },
+            "csvInputTemplate": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2000
+              }
+            }
+          }
+        }
+      },
+      "outputConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "format": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TEXT_CSV",
+                  "APPLICATION_JSONLINES"
+                ]
+              }
+            },
+            "jsonKeyToVariableMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "string",
+                "$value": "string"
+              }
+            },
+            "csvIndexToVariableMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "string",
+                "$value": "string"
+              }
+            }
+          }
+        }
+      },
+      "modelEndpointStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASSOCIATED",
+            "DISSOCIATED"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException"
+  ]
+}

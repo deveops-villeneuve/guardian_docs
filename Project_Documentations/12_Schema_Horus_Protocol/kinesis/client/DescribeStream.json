@@ -1,0 +1,225 @@
+{
+  "operation": "DescribeStream",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "ExclusiveStartShardId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "StreamDescription": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StreamName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "StreamARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+              }
+            },
+            "StreamStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "DELETING",
+                  "ACTIVE",
+                  "UPDATING"
+                ]
+              }
+            },
+            "StreamModeDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "StreamMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PROVISIONED",
+                        "ON_DEMAND"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Shards": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ShardId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "ParentShardId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "AdjacentParentShardId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "HashKeyRange": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StartingHashKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EndingHashKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SequenceNumberRange": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StartingSequenceNumber": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EndingSequenceNumber": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "HasMoreShards": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "RetentionPeriodHours": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "StreamCreationTimestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EnhancedMonitoring": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ShardLevelMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EncryptionType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NONE",
+                  "KMS"
+                ]
+              }
+            },
+            "KeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2048
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "LimitExceededException",
+    "InvalidArgumentException",
+    "AccessDeniedException"
+  ]
+}

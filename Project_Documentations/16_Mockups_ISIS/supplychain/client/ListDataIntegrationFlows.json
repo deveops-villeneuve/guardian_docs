@@ -1,0 +1,207 @@
+{
+  "operation": "ListDataIntegrationFlows",
+  "service": "supplychain",
+  "http": {
+    "method": "GET",
+    "requestUri": "/api/data-integration/instance/{instanceId}/data-integration-flows",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "instanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "flows": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "instanceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9-]+"
+                }
+              },
+              "sources": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "sourceType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "sourceName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "s3Source": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "datasetSource": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "transformation": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "transformationType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SQL",
+                          "NONE"
+                        ]
+                      }
+                    },
+                    "sqlTransformation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "query": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "target": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "targetType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "S3",
+                          "DATASET"
+                        ]
+                      }
+                    },
+                    "s3Target": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "bucketName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "prefix": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "options": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "datasetTarget": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "datasetIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "options": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "createdTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastModifiedTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

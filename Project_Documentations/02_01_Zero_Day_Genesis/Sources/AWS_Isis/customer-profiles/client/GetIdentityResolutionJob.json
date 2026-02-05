@@ -1,0 +1,225 @@
+{
+  "operation": "GetIdentityResolutionJob",
+  "service": "customer-profiles",
+  "http": {
+    "method": "GET",
+    "requestUri": "/domains/{DomainName}/identity-resolution-jobs/{JobId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "PREPROCESSING",
+            "FIND_MATCHING",
+            "MERGING",
+            "COMPLETED",
+            "PARTIAL_SUCCESS",
+            "FAILED"
+          ]
+        }
+      },
+      "Message": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "JobStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "JobEndTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "JobExpirationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "AutoMerging": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Consolidation": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MatchingAttributesList": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ConflictResolution": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ConflictResolvingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "RECENCY",
+                        "SOURCE"
+                      ]
+                    }
+                  },
+                  "SourceName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            },
+            "MinAllowedConfidenceScoreForMerging": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      },
+      "ExportingLocation": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Exporting": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9.-]+$"
+                    }
+                  },
+                  "S3KeyName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "JobStats": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "NumberOfProfilesReviewed": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "NumberOfMatchesFound": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "NumberOfMergesDone": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

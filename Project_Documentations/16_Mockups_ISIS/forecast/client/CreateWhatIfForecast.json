@@ -1,0 +1,216 @@
+{
+  "operation": "CreateWhatIfForecast",
+  "service": "forecast",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "WhatIfForecastName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+        }
+      },
+      "WhatIfAnalysisArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      },
+      "TimeSeriesTransformations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Action": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AttributeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+                      }
+                    },
+                    "Operation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ADD",
+                          "SUBTRACT",
+                          "MULTIPLY",
+                          "DIVIDE"
+                        ]
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "TimeSeriesConditions": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AttributeName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "AttributeValue": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Condition": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "TimeSeriesReplacementsDataSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Config": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Path": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^s3://[a-z0-9].+$"
+                    }
+                  },
+                  "RoleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+                    }
+                  },
+                  "KMSKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:kms:.*:key/.*"
+                    }
+                  }
+                }
+              }
+            },
+            "Schema": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Attributes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "AttributeName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AttributeType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Format": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^CSV|PARQUET$"
+              }
+            },
+            "TimestampFormat": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\-\\:\\.\\,\\'\\s]+$"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WhatIfForecastArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "LimitExceededException"
+  ]
+}

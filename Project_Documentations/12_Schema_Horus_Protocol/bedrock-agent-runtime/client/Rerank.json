@@ -1,0 +1,255 @@
+{
+  "operation": "Rerank",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/rerank",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      },
+      "queries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "textQuery": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "text": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 32000
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TEXT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "rerankingConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bedrockRerankingConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "modelConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "additionalModelRequestFields": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "AdditionalModelRequestFieldsKey",
+                            "$value": "AdditionalModelRequestFieldsValue"
+                          }
+                        },
+                        "modelArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(arn:aws(-[^:]+)?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "numberOfResults": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  }
+                }
+              }
+            },
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "BEDROCK_RERANKING_MODEL"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "inlineDocumentSource": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "jsonDocument": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    },
+                    "textDocument": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TEXT",
+                          "JSON"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INLINE"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      },
+      "results": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "document": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "jsonDocument": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    },
+                    "textDocument": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TEXT",
+                          "JSON"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "index": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              },
+              "relevanceScore": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ValidationException",
+    "InternalServerException",
+    "DependencyFailedException",
+    "BadGatewayException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

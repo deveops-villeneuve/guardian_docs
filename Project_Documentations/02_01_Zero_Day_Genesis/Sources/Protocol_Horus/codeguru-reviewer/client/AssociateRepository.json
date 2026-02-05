@@ -1,0 +1,328 @@
+{
+  "operation": "AssociateRepository",
+  "service": "codeguru-reviewer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/associations"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Repository": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CodeCommit": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S[\\w.-]*$"
+                    }
+                  }
+                }
+              }
+            },
+            "Bitbucket": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S[\\w.-]*$"
+                    }
+                  },
+                  "ConnectionArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+"
+                    }
+                  },
+                  "Owner": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S(.*\\S)?$"
+                    }
+                  }
+                }
+              }
+            },
+            "GitHubEnterpriseServer": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S[\\w.-]*$"
+                    }
+                  },
+                  "ConnectionArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+"
+                    }
+                  },
+                  "Owner": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S(.*\\S)?$"
+                    }
+                  }
+                }
+              }
+            },
+            "S3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S[\\w.-]*$"
+                    }
+                  },
+                  "BucketName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S(.*\\S)?$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w-]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "KMSKeyDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "KMSKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-]+"
+              }
+            },
+            "EncryptionOption": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS_OWNED_CMK",
+                  "CUSTOMER_MANAGED_CMK"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "RepositoryAssociation": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AssociationId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "AssociationArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:\\s]*:codeguru-reviewer:[^:\\s]+:[\\d]{12}:[a-z-]+:[\\w-]+$"
+              }
+            },
+            "ConnectionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\S[\\w.-]*$"
+              }
+            },
+            "Owner": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\S(.*\\S)?$"
+              }
+            },
+            "ProviderType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CodeCommit",
+                  "GitHub",
+                  "Bitbucket",
+                  "GitHubEnterpriseServer",
+                  "S3Bucket"
+                ]
+              }
+            },
+            "State": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Associated",
+                  "Associating",
+                  "Failed",
+                  "Disassociating",
+                  "Disassociated"
+                ]
+              }
+            },
+            "StateReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 256
+              }
+            },
+            "LastUpdatedTimeStamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "CreatedTimeStamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "KMSKeyDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KMSKeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9-]+"
+                    }
+                  },
+                  "EncryptionOption": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AWS_OWNED_CMK",
+                        "CUSTOMER_MANAGED_CMK"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "S3RepositoryDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\S(.*\\S)?$"
+                    }
+                  },
+                  "CodeArtifacts": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SourceCodeArtifactsObjectKey": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\S(.*\\S)?$"
+                          }
+                        },
+                        "BuildArtifactsObjectKey": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\S(.*\\S)?$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

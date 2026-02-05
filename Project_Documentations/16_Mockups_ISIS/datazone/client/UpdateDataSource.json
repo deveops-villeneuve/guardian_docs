@@ -1,0 +1,997 @@
+{
+  "operation": "UpdateDataSource",
+  "service": "datazone",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/v2/domains/{domainIdentifier}/data-sources/{identifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assetFormsInput": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "content": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 300000
+                }
+              },
+              "formName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![0-9_])\\w+$|^_\\w*[a-zA-Z0-9]\\w*$"
+                }
+              },
+              "typeIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!\\.)[\\w\\.]*\\w$"
+                }
+              },
+              "typeRevision": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "configuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "glueRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "autoImportDataQualityResult": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "catalogName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  },
+                  "dataAccessRole": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)/[\\w+=,.@-]{1,128}$"
+                    }
+                  },
+                  "relationalFilterConfigurations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "filterExpressions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "redshiftRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "dataAccessRole": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)/[\\w+=,.@-]{1,128}$"
+                    }
+                  },
+                  "redshiftCredentialConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "secretManagerArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws[^:]*:secretsmanager:[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]:\\d{12}:secret:.*$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "redshiftStorage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "redshiftClusterSource": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "clusterName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "redshiftServerlessSource": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "workgroupName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "relationalFilterConfigurations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "filterExpressions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sageMakerRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "trackingAssets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "SageMakerAssetType",
+                      "$value": "TrackingAssetArns"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "enableSetting": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      },
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "publishOnImport": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "recommendation": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "enableBusinessNameGeneration": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "retainPermissionsOnRevokeFailure": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "schedule": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "cron\\((\\b[0-5]?[0-9]\\b) (\\b2[0-3]\\b|\\b[0-1]?[0-9]\\b) ([-?*,/\\dLW]){1,83} ([-*,/\\d]|[a-zA-Z]{3}){1,23} ([-?#*,/\\dL]|[a-zA-Z]{3}){1,13} ([^\\)]+)\\)"
+              }
+            },
+            "timezone": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "UTC",
+                  "AFRICA_JOHANNESBURG",
+                  "AMERICA_MONTREAL",
+                  "AMERICA_SAO_PAULO",
+                  "ASIA_BAHRAIN",
+                  "ASIA_BANGKOK",
+                  "ASIA_CALCUTTA",
+                  "ASIA_DUBAI",
+                  "ASIA_HONG_KONG",
+                  "ASIA_JAKARTA",
+                  "ASIA_KUALA_LUMPUR",
+                  "ASIA_SEOUL",
+                  "ASIA_SHANGHAI",
+                  "ASIA_SINGAPORE",
+                  "ASIA_TAIPEI",
+                  "ASIA_TOKYO",
+                  "AUSTRALIA_MELBOURNE",
+                  "AUSTRALIA_SYDNEY",
+                  "CANADA_CENTRAL",
+                  "CET",
+                  "CST6CDT",
+                  "ETC_GMT",
+                  "ETC_GMT0",
+                  "ETC_GMT_ADD_0",
+                  "ETC_GMT_ADD_1",
+                  "ETC_GMT_ADD_10",
+                  "ETC_GMT_ADD_11",
+                  "ETC_GMT_ADD_12",
+                  "ETC_GMT_ADD_2",
+                  "ETC_GMT_ADD_3",
+                  "ETC_GMT_ADD_4",
+                  "ETC_GMT_ADD_5",
+                  "ETC_GMT_ADD_6",
+                  "ETC_GMT_ADD_7",
+                  "ETC_GMT_ADD_8",
+                  "ETC_GMT_ADD_9",
+                  "ETC_GMT_NEG_0",
+                  "ETC_GMT_NEG_1",
+                  "ETC_GMT_NEG_10",
+                  "ETC_GMT_NEG_11",
+                  "ETC_GMT_NEG_12",
+                  "ETC_GMT_NEG_13",
+                  "ETC_GMT_NEG_14",
+                  "ETC_GMT_NEG_2",
+                  "ETC_GMT_NEG_3",
+                  "ETC_GMT_NEG_4",
+                  "ETC_GMT_NEG_5",
+                  "ETC_GMT_NEG_6",
+                  "ETC_GMT_NEG_7",
+                  "ETC_GMT_NEG_8",
+                  "ETC_GMT_NEG_9",
+                  "EUROPE_DUBLIN",
+                  "EUROPE_LONDON",
+                  "EUROPE_PARIS",
+                  "EUROPE_STOCKHOLM",
+                  "EUROPE_ZURICH",
+                  "ISRAEL",
+                  "MEXICO_GENERAL",
+                  "MST7MDT",
+                  "PACIFIC_AUCKLAND",
+                  "US_CENTRAL",
+                  "US_EASTERN",
+                  "US_MOUNTAIN",
+                  "US_PACIFIC"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "assetFormsOutput": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "content": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "formName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![0-9_])\\w+$|^_\\w*[a-zA-Z0-9]\\w*$"
+                }
+              },
+              "typeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(amazon.datazone.)?(?![0-9_])\\w+$|^_\\w*[a-zA-Z0-9]\\w*$"
+                }
+              },
+              "typeRevision": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              }
+            }
+          }
+        }
+      },
+      "configuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "glueRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "accountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\d{12}$"
+                    }
+                  },
+                  "autoImportDataQualityResult": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "catalogName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  },
+                  "dataAccessRole": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)/[\\w+=,.@-]{1,128}$"
+                    }
+                  },
+                  "region": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]"
+                    }
+                  },
+                  "relationalFilterConfigurations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "filterExpressions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "redshiftRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "accountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\d{12}$"
+                    }
+                  },
+                  "dataAccessRole": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)/[\\w+=,.@-]{1,128}$"
+                    }
+                  },
+                  "redshiftCredentialConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "secretManagerArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws[^:]*:secretsmanager:[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]:\\d{12}:secret:.*$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "redshiftStorage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "redshiftClusterSource": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "clusterName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "redshiftServerlessSource": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "workgroupName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "region": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]"
+                    }
+                  },
+                  "relationalFilterConfigurations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "filterExpressions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sageMakerRunConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "accountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\d{12}$"
+                    }
+                  },
+                  "region": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z]{2}-?(iso|gov)?-{1}[a-z]*-{1}[0-9]"
+                    }
+                  },
+                  "trackingAssets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "SageMakerAssetType",
+                      "$value": "TrackingAssetArns"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "connectionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "createdAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "domainId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "enableSetting": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      },
+      "environmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "errorMessage": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "errorDetail": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "errorType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACCESS_DENIED_EXCEPTION",
+                  "CONFLICT_EXCEPTION",
+                  "INTERNAL_SERVER_EXCEPTION",
+                  "RESOURCE_NOT_FOUND_EXCEPTION",
+                  "SERVICE_QUOTA_EXCEEDED_EXCEPTION",
+                  "THROTTLING_EXCEPTION",
+                  "VALIDATION_EXCEPTION"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "lastRunAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "lastRunErrorMessage": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "errorDetail": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "errorType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACCESS_DENIED_EXCEPTION",
+                  "CONFLICT_EXCEPTION",
+                  "INTERNAL_SERVER_EXCEPTION",
+                  "RESOURCE_NOT_FOUND_EXCEPTION",
+                  "SERVICE_QUOTA_EXCEEDED_EXCEPTION",
+                  "THROTTLING_EXCEPTION",
+                  "VALIDATION_EXCEPTION"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "lastRunStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "REQUESTED",
+            "RUNNING",
+            "FAILED",
+            "PARTIALLY_SUCCEEDED",
+            "SUCCESS"
+          ]
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "projectId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "publishOnImport": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "recommendation": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "enableBusinessNameGeneration": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "retainPermissionsOnRevokeFailure": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "schedule": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "cron\\((\\b[0-5]?[0-9]\\b) (\\b2[0-3]\\b|\\b[0-1]?[0-9]\\b) ([-?*,/\\dLW]){1,83} ([-*,/\\d]|[a-zA-Z]{3}){1,23} ([-?#*,/\\dL]|[a-zA-Z]{3}){1,13} ([^\\)]+)\\)"
+              }
+            },
+            "timezone": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "UTC",
+                  "AFRICA_JOHANNESBURG",
+                  "AMERICA_MONTREAL",
+                  "AMERICA_SAO_PAULO",
+                  "ASIA_BAHRAIN",
+                  "ASIA_BANGKOK",
+                  "ASIA_CALCUTTA",
+                  "ASIA_DUBAI",
+                  "ASIA_HONG_KONG",
+                  "ASIA_JAKARTA",
+                  "ASIA_KUALA_LUMPUR",
+                  "ASIA_SEOUL",
+                  "ASIA_SHANGHAI",
+                  "ASIA_SINGAPORE",
+                  "ASIA_TAIPEI",
+                  "ASIA_TOKYO",
+                  "AUSTRALIA_MELBOURNE",
+                  "AUSTRALIA_SYDNEY",
+                  "CANADA_CENTRAL",
+                  "CET",
+                  "CST6CDT",
+                  "ETC_GMT",
+                  "ETC_GMT0",
+                  "ETC_GMT_ADD_0",
+                  "ETC_GMT_ADD_1",
+                  "ETC_GMT_ADD_10",
+                  "ETC_GMT_ADD_11",
+                  "ETC_GMT_ADD_12",
+                  "ETC_GMT_ADD_2",
+                  "ETC_GMT_ADD_3",
+                  "ETC_GMT_ADD_4",
+                  "ETC_GMT_ADD_5",
+                  "ETC_GMT_ADD_6",
+                  "ETC_GMT_ADD_7",
+                  "ETC_GMT_ADD_8",
+                  "ETC_GMT_ADD_9",
+                  "ETC_GMT_NEG_0",
+                  "ETC_GMT_NEG_1",
+                  "ETC_GMT_NEG_10",
+                  "ETC_GMT_NEG_11",
+                  "ETC_GMT_NEG_12",
+                  "ETC_GMT_NEG_13",
+                  "ETC_GMT_NEG_14",
+                  "ETC_GMT_NEG_2",
+                  "ETC_GMT_NEG_3",
+                  "ETC_GMT_NEG_4",
+                  "ETC_GMT_NEG_5",
+                  "ETC_GMT_NEG_6",
+                  "ETC_GMT_NEG_7",
+                  "ETC_GMT_NEG_8",
+                  "ETC_GMT_NEG_9",
+                  "EUROPE_DUBLIN",
+                  "EUROPE_LONDON",
+                  "EUROPE_PARIS",
+                  "EUROPE_STOCKHOLM",
+                  "EUROPE_ZURICH",
+                  "ISRAEL",
+                  "MEXICO_GENERAL",
+                  "MST7MDT",
+                  "PACIFIC_AUCKLAND",
+                  "US_CENTRAL",
+                  "US_EASTERN",
+                  "US_MOUNTAIN",
+                  "US_PACIFIC"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "selfGrantStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "glueSelfGrantStatus": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "selfGrantStatusDetails": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "failureCause": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "redshiftSelfGrantStatus": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "selfGrantStatusDetails": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "databaseName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "failureCause": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "schemaName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "FAILED_CREATION",
+            "READY",
+            "UPDATING",
+            "FAILED_UPDATE",
+            "RUNNING",
+            "DELETING",
+            "FAILED_DELETION"
+          ]
+        }
+      },
+      "type": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "updatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ConflictException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

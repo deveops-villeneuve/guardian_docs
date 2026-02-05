@@ -1,0 +1,95 @@
+{
+  "operation": "PutAccessPointConfigurationForObjectLambda",
+  "service": "s3control",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/v20180820/accesspointforobjectlambda/{name}/configuration"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9]([a-z0-9\\-]*[a-z0-9])?$"
+        }
+      },
+      "Configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SupportingAccessPoint": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]+:s3:[^:]*:\\d{12}:accesspoint/.*"
+              }
+            },
+            "CloudWatchMetricsEnabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "AllowedFeatures": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "GetObject-Range",
+                    "GetObject-PartNumber",
+                    "HeadObject-Range",
+                    "HeadObject-PartNumber"
+                  ]
+                }
+              }
+            },
+            "TransformationConfigurations": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Actions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ContentTransformation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AwsLambda": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": []
+}

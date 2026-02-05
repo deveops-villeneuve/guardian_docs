@@ -1,0 +1,164 @@
+{
+  "operation": "UpdateLocationHdfs",
+  "service": "datasync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "LocationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):datasync:[a-z\\-0-9]+:[0-9]{12}:location/loc-[0-9a-z]{17}$"
+        }
+      },
+      "Subdirectory": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-\\+\\./\\(\\)\\$\\p{Zs}]+$"
+        }
+      },
+      "NameNodes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Hostname": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(([a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9\\-]*[A-Za-z0-9])$"
+                }
+              },
+              "Port": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 65536
+                }
+              }
+            }
+          }
+        }
+      },
+      "BlockSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1048576,
+          "$max": 1073741824
+        }
+      },
+      "ReplicationFactor": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 512
+        }
+      },
+      "KmsKeyProviderUri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^kms:\\/\\/http[s]?@(([a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9\\-]*[A-Za-z0-9])(;(([a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*([A-Za-z0-9\\-]*[A-Za-z0-9]))*:[0-9]{1,5}\\/kms$"
+        }
+      },
+      "QopConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RpcProtection": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DISABLED",
+                  "AUTHENTICATION",
+                  "INTEGRITY",
+                  "PRIVACY"
+                ]
+              }
+            },
+            "DataTransferProtection": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DISABLED",
+                  "AUTHENTICATION",
+                  "INTEGRITY",
+                  "PRIVACY"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AuthenticationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SIMPLE",
+            "KERBEROS"
+          ]
+        }
+      },
+      "SimpleUser": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[_.A-Za-z0-9][-_.A-Za-z0-9]*$"
+        }
+      },
+      "KerberosPrincipal": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^.+$"
+        }
+      },
+      "KerberosKeytab": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "KerberosKrb5Conf": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "AgentArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):datasync:[a-z\\-0-9]+:[0-9]{12}:agent/agent-[0-9a-z]{17}$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalException"
+  ]
+}

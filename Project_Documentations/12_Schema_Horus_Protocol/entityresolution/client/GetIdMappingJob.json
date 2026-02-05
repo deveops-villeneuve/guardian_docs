@@ -1,0 +1,258 @@
+{
+  "operation": "GetIdMappingJob",
+  "service": "entityresolution",
+  "http": {
+    "method": "GET",
+    "requestUri": "/idmappingworkflows/{workflowName}/jobs/{jobId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9-=+/]*$|^arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(idmappingworkflow/[a-zA-Z_0-9-]{1,255})"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "QUEUED"
+          ]
+        }
+      },
+      "startTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "metrics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "inputRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "totalRecordsProcessed": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "recordsNotProcessed": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "deleteRecordsProcessed": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "totalMappedRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "totalMappedSourceRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "totalMappedTargetRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "uniqueRecordsLoaded": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "newMappedRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "newMappedSourceRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "newMappedTargetRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "newUniqueRecordsLoaded": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "mappedRecordsRemoved": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "mappedSourceRecordsRemoved": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "mappedTargetRecordsRemoved": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "errorDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "errorMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2048
+              }
+            }
+          }
+        }
+      },
+      "outputSourceConfig": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "roleArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+                }
+              },
+              "outputS3Path": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                }
+              },
+              "KMSArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:kms:.*:[0-9]+:.*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "jobType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BATCH",
+            "INCREMENTAL",
+            "DELETE_ONLY"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException"
+  ]
+}

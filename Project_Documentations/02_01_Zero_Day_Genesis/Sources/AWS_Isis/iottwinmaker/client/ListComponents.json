@@ -1,0 +1,167 @@
+{
+  "operation": "ListComponents",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/entities/{entityId}/components-list",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "entityId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+        }
+      },
+      "componentPath": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_\\-0-9/]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 200
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "componentSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "componentName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_\\-0-9]+"
+                }
+              },
+              "componentTypeId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_\\.\\-0-9:]+"
+                }
+              },
+              "definedIn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "propertyGroups": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "Name",
+                  "$value": "ComponentPropertyGroupResponse"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "state": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATING",
+                          "UPDATING",
+                          "DELETING",
+                          "ACTIVE",
+                          "ERROR"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "syncSource": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9]+"
+                }
+              },
+              "componentPath": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_\\-0-9/]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

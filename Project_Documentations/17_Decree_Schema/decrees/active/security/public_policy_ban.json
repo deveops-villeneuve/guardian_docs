@@ -1,0 +1,37 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "id": "DEC-004",
+    "name": "⛔ Public Policy Ban",
+    "description": "Block and remove any resource policies that grant access to Principal '*'. Public access to resources is strictly forbidden.",
+    "category": "SECURITY",
+    "issuer": "guardian_admin",
+    "target_resource": "kms_key",
+    "trigger_condition": {
+        "PolicyRisk": "CRITICAL_PUBLIC_POLICY",
+        "SecurityIssues": {
+            "$in": [
+                "PUBLIC_KEY_POLICY",
+                "OVERPRIVILEGED_ACTIONS"
+            ]
+        }
+    },
+    "action": "TERMINATE",
+    "priority": "EMERGENCY",
+    "status": "ACTIVE",
+    "tier_required": "PREMIUM",
+    "remediation": {
+        "operation": "DeleteResourcePolicy",
+        "parameters": {}
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack",
+            "sns"
+        ],
+        "recipients": [
+            "security-emergency@company.com"
+        ]
+    }
+}

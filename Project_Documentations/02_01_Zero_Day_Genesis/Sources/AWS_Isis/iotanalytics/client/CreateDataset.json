@@ -1,0 +1,377 @@
+{
+  "operation": "CreateDataset",
+  "service": "iotanalytics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/datasets",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "actions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "actionName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_]+$"
+                }
+              },
+              "queryAction": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sqlQuery": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "filters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "containerAction": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "image": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 255
+                      }
+                    },
+                    "executionRoleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 20,
+                        "$max": 2048
+                      }
+                    },
+                    "resourceConfiguration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "computeType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "volumeSizeInGB": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "variables": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "triggers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "schedule": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "expression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "dataset": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "contentDeliveryRules": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entryName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "destination": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "iotEventsDestinationConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "inputName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "s3DestinationConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "bucket": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "glueConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "versioningConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "maxVersions": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "lateDataRules": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ruleName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_]+$"
+                }
+              },
+              "ruleConfiguration": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "deltaTimeSessionWindowConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "timeoutInMinutes": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "datasetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException",
+    "LimitExceededException"
+  ]
+}

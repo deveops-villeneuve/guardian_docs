@@ -1,0 +1,110 @@
+{
+  "operation": "ListComponents",
+  "service": "ssm-sap",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-components",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w\\d\\.-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".{16,2048}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Components": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ApplicationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\d\\.-]+"
+                }
+              },
+              "ComponentId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\d-]+"
+                }
+              },
+              "ComponentType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "HANA",
+                    "HANA_NODE",
+                    "ABAP",
+                    "ASCS",
+                    "DIALOG",
+                    "WEBDISP",
+                    "WD",
+                    "ERS"
+                  ]
+                }
+              },
+              "Tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(.+:){2,4}.+$|^arn:(.+:){1,3}.+\\/.+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".{16,2048}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnauthorizedException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

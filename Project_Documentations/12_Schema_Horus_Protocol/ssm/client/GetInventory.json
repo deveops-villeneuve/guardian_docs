@@ -1,0 +1,201 @@
+{
+  "operation": "GetInventory",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equal",
+                    "NotEqual",
+                    "BeginWith",
+                    "LessThan",
+                    "GreaterThan",
+                    "Exists"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Aggregators": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Expression": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1000
+                }
+              },
+              "Aggregators": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Expression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Aggregators": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Groups": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Groups": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Filters": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ResultAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TypeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(AWS|Custom):.*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Entities": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Data": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "InventoryResultItemKey",
+                  "$value": "InventoryResultItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidFilter",
+    "InvalidInventoryGroupException",
+    "InvalidNextToken",
+    "InvalidTypeNameException",
+    "InvalidAggregatorException",
+    "InvalidResultAttributeException"
+  ]
+}

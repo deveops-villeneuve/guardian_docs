@@ -1,0 +1,185 @@
+{
+  "operation": "CreateInboundExternalLink",
+  "service": "rtbfabric",
+  "http": {
+    "method": "POST",
+    "requestUri": "/responder-gateway/{gatewayId}/inbound-external-link",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "gatewayId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rtb-gw-[a-z0-9-]{1,25}"
+        }
+      },
+      "attributes": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "responderErrorMasking": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "httpCode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "DEFAULT|4XX|5XX|\\d{3}"
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NO_BID",
+                          "PASSTHROUGH"
+                        ]
+                      }
+                    },
+                    "loggingTypes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "responseLoggingPercentage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "customerProvidedId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_-]+"
+              }
+            }
+          }
+        }
+      },
+      "logSettings": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "applicationLogs": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sampling": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "errorLog": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "filterLog": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "gatewayId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rtb-gw-[a-z0-9-]{1,25}"
+        }
+      },
+      "linkId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "link-[a-z0-9-]{1,25}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING_CREATION",
+            "PENDING_REQUEST",
+            "REQUESTED",
+            "ACCEPTED",
+            "ACTIVE",
+            "REJECTED",
+            "FAILED",
+            "PENDING_DELETION",
+            "DELETED",
+            "PENDING_UPDATE",
+            "PENDING_ISOLATION",
+            "ISOLATED",
+            "PENDING_RESTORATION"
+          ]
+        }
+      },
+      "domainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

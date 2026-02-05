@@ -1,0 +1,271 @@
+{
+  "operation": "DescribeDatastore",
+  "service": "iotanalytics",
+  "http": {
+    "method": "GET",
+    "requestUri": "/datastores/{datastoreName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "includeStatistics": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datastore": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+              }
+            },
+            "storage": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "serviceManagedS3": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "customerManagedS3": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucket": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z0-9.\\-_]*$"
+                          }
+                        },
+                        "keyPrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z0-9!_.*'()/{}:-]*/$"
+                          }
+                        },
+                        "roleArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 20,
+                            "$max": 2048
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "iotSiteWiseMultiLayerStorage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "customerManagedS3Storage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bucket": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "keyPrefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "DELETING"
+                ]
+              }
+            },
+            "retentionPeriod": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "unlimited": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "numberOfDays": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "creationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "lastUpdateTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "lastMessageArrivalTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "fileFormatConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "jsonConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "parquetConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "schemaDefinition": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "columns": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "datastorePartitions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "partitions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "attributePartition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "timestampPartition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "statistics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "size": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "estimatedSizeInBytes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "estimatedOn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "operation": "VerifyAuthRequestCryptogram",
+  "service": "payment-cryptography-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/cryptogram/verify",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "KeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "TransactionData": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "AuthRequestCryptogram": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "MajorKeyDerivationMode": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EMV_OPTION_A",
+            "EMV_OPTION_B"
+          ]
+        }
+      },
+      "SessionKeyDerivationAttributes": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EmvCommon": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Mastercard": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "UnpredictableNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Emv2000": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Amex": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Visa": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AuthResponseAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ArpcMethod1": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AuthResponseCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            },
+            "ArpcMethod2": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CardStatusUpdate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "ProprietaryAuthenticationData": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "KeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "KeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "AuthResponseValue": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "VerificationFailedException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

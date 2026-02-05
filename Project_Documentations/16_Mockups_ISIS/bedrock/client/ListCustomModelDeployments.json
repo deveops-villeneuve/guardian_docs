@@ -1,0 +1,166 @@
+{
+  "operation": "ListCustomModelDeployments",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/model-customization/custom-model-deployments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "createdBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "createdAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "nameContains": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?){1,63}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CreationTime"
+          ]
+        }
+      },
+      "sortOrder": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Ascending",
+            "Descending"
+          ]
+        }
+      },
+      "statusEquals": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Creating",
+            "Active",
+            "Failed"
+          ]
+        }
+      },
+      "modelArnEquals": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-us-gov|-cn|-iso|-iso-b):bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model/(imported|[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2})/[a-z0-9]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "modelDeploymentSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "customModelDeploymentArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:custom-model-deployment/[a-z0-9]{12}"
+                }
+              },
+              "customModelDeploymentName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9a-zA-Z][_-]?){1,63}"
+                }
+              },
+              "modelArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/((imported)|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}))(([:][a-z0-9-]{1,63}){0,2})?/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2}))"
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Creating",
+                    "Active",
+                    "Failed"
+                  ]
+                }
+              },
+              "lastUpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "failureMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "operation": "ListPackageVersions",
+  "service": "codeartifact",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/package/versions"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domain": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z][a-z0-9\\-]{0,48}[a-z0-9]"
+        }
+      },
+      "domainOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repository": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{1,99}"
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "npm",
+            "pypi",
+            "maven",
+            "nuget",
+            "generic",
+            "ruby",
+            "swift",
+            "cargo"
+          ]
+        }
+      },
+      "namespace": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "package": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Published",
+            "Unfinished",
+            "Unlisted",
+            "Archived",
+            "Disposed",
+            "Deleted"
+          ]
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PUBLISHED_TIME"
+          ]
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      },
+      "originType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INTERNAL",
+            "EXTERNAL",
+            "UNKNOWN"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "defaultDisplayVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "format": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "npm",
+            "pypi",
+            "maven",
+            "nuget",
+            "generic",
+            "ruby",
+            "swift",
+            "cargo"
+          ]
+        }
+      },
+      "namespace": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "package": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "versions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "version": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^#/\\s]+"
+                }
+              },
+              "revision": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\S+"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Published",
+                    "Unfinished",
+                    "Unlisted",
+                    "Archived",
+                    "Disposed",
+                    "Deleted"
+                  ]
+                }
+              },
+              "origin": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "domainEntryPoint": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "repositoryName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "externalConnectionName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "originType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "INTERNAL",
+                          "EXTERNAL",
+                          "UNKNOWN"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

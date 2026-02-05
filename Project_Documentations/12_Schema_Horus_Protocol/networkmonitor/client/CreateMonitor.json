@@ -1,0 +1,161 @@
+{
+  "operation": "CreateMonitor",
+  "service": "networkmonitor",
+  "http": {
+    "method": "POST",
+    "requestUri": "/monitors",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "monitorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "probes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sourceArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.*"
+                }
+              },
+              "destination": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "destinationPort": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 65536
+                }
+              },
+              "protocol": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TCP",
+                    "ICMP"
+                  ]
+                }
+              },
+              "packetSize": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 56,
+                  "$max": 8500
+                }
+              },
+              "probeTags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "aggregationPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 30,
+          "$max": null
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "monitorArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "monitorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "state": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "ACTIVE",
+            "INACTIVE",
+            "ERROR",
+            "DELETING"
+          ]
+        }
+      },
+      "aggregationPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 30,
+          "$max": null
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "operation": "BatchGetDocumentStatus",
+  "service": "kendra",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IndexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]*"
+        }
+      },
+      "DocumentInfoList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DocumentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "Attributes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Key": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DocumentId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "DataSourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+                }
+              },
+              "ErrorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InternalError",
+                    "InvalidRequest"
+                  ]
+                }
+              },
+              "ErrorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\P{C}*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DocumentStatusList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DocumentId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "DocumentStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NOT_FOUND",
+                    "PROCESSING",
+                    "INDEXED",
+                    "UPDATED",
+                    "FAILED",
+                    "UPDATE_FAILED"
+                  ]
+                }
+              },
+              "FailureCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "FailureReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

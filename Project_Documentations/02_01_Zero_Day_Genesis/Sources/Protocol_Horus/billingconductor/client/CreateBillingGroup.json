@@ -1,0 +1,117 @@
+{
+  "operation": "CreateBillingGroup",
+  "service": "billingconductor",
+  "http": {
+    "method": "POST",
+    "requestUri": "/create-billing-group",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]+"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_\\+=\\.\\-@]+"
+        }
+      },
+      "AccountGrouping": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "LinkedAccountIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              }
+            },
+            "AutoAssociate": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "ResponsibilityTransferArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[a-z0-9][a-z0-9-.]{0,62}:organizations::\\d{12}:transfer/o-[a-z0-9]{10,32}/(billing)/(inbound|outbound)/rt-[0-9a-z]{8,32}"
+              }
+            }
+          }
+        }
+      },
+      "ComputationPreference": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PricingPlanArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-cn)?:billingconductor::(aws|[0-9]{12}):pricingplan/(BasicPricingPlan|[a-zA-Z0-9]{10})"
+              }
+            }
+          }
+        }
+      },
+      "PrimaryAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-cn)?:billingconductor::[0-9]{12}:billinggroup/)?[a-zA-Z0-9]{10,12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ServiceLimitExceededException",
+    "InternalServerException"
+  ]
+}

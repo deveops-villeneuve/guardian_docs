@@ -1,0 +1,266 @@
+{
+  "operation": "GetResponderGateway",
+  "service": "rtbfabric",
+  "http": {
+    "method": "GET",
+    "requestUri": "/responder-gateway/{gatewayId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "gatewayId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rtb-gw-[a-z0-9-]{1,25}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "vpcId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vpc-[a-f0-9]{8,17}"
+        }
+      },
+      "subnetIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "subnet-\\w{8,17}"
+          }
+        }
+      },
+      "securityGroupIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "sg-[0-9a-f]{8,40}"
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING_CREATION",
+            "ACTIVE",
+            "PENDING_DELETION",
+            "DELETED",
+            "ERROR",
+            "PENDING_UPDATE",
+            "ISOLATED",
+            "PENDING_ISOLATION",
+            "PENDING_RESTORATION"
+          ]
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9 ]+"
+        }
+      },
+      "createdAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "domainName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))+"
+        }
+      },
+      "port": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 65535
+        }
+      },
+      "protocol": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HTTP",
+            "HTTPS"
+          ]
+        }
+      },
+      "trustStoreConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "certificateAuthorityCertificates": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2097152
+                }
+              }
+            }
+          }
+        }
+      },
+      "managedEndpointConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "autoScalingGroups": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "autoScalingGroupNames": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "eksEndpoints": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "endpointsResourceName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[A-Za-z0-9][A-Za-z0-9-]{0,61}[A-Za-z0-9]"
+                    }
+                  },
+                  "endpointsResourceNamespace": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[A-Za-z0-9][A-Za-z0-9-]{0,61}[A-Za-z0-9]"
+                    }
+                  },
+                  "clusterApiServerEndpointUri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(https|http)://(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))+"
+                    }
+                  },
+                  "clusterApiServerCaCertificateChain": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2097152
+                    }
+                  },
+                  "clusterName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[A-Za-z0-9][A-Za-z0-9-]{0,61}[A-Za-z0-9]"
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "gatewayId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rtb-gw-[a-z0-9-]{1,25}"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "activeLinksCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "totalLinksCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "inboundLinksCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

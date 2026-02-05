@@ -1,0 +1,278 @@
+{
+  "operation": "CreateStreamProcessor",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Input": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "KinesisVideoStream": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Arn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^arn:([a-z\\d-]+):kinesisvideo:([a-z\\d-]+):\\d{12}:.+$)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Output": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "KinesisDataStream": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Arn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^arn:([a-z\\d-]+):kinesis:([a-z\\d-]+):\\d{12}:.+$)"
+                    }
+                  }
+                }
+              }
+            },
+            "S3Destination": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "KeyPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-]+"
+        }
+      },
+      "Settings": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FaceSearch": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CollectionId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9_.\\-]+"
+                    }
+                  },
+                  "FaceMatchThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "ConnectedHome": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Labels": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "MinConfidence": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "NotificationChannel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SNSTopicArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^arn:aws:sns:.*:\\w{12}:.+$)"
+              }
+            }
+          }
+        }
+      },
+      "KmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+        }
+      },
+      "RegionsOfInterest": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BoundingBox": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Width": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Height": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Left": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Top": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "Polygon": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "X": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Y": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataSharingPreference": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OptIn": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "StreamProcessorArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^arn:[a-z\\d-]+:rekognition:[a-z\\d-]+:\\d{12}:streamprocessor\\/.+$)"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "InvalidParameterException",
+    "LimitExceededException",
+    "ResourceInUseException",
+    "ProvisionedThroughputExceededException",
+    "ServiceQuotaExceededException"
+  ]
+}

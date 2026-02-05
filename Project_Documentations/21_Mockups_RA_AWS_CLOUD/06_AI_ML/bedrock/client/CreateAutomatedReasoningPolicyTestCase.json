@@ -1,0 +1,93 @@
+{
+  "operation": "CreateAutomatedReasoningPolicyTestCase",
+  "service": "bedrock",
+  "http": {
+    "method": "POST",
+    "requestUri": "/automated-reasoning-policies/{policyArn}/test-cases",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "guardContent": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "queryContent": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "expectedAggregatedFindingsResult": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "VALID",
+            "INVALID",
+            "SATISFIABLE",
+            "IMPOSSIBLE",
+            "TRANSLATION_AMBIGUOUS",
+            "TOO_COMPLEX",
+            "NO_TRANSLATION"
+          ]
+        }
+      },
+      "clientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([-a-zA-Z0-9]{0,254}[a-zA-Z0-9])?"
+        }
+      },
+      "confidenceThreshold": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "testCaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Z]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException"
+  ]
+}

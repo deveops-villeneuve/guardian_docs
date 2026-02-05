@@ -1,0 +1,105 @@
+{
+  "operation": "CreateTapeWithBarcode",
+  "service": "storagegateway",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "GatewayARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 50,
+          "$max": 500
+        }
+      },
+      "TapeSizeInBytes": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "TapeBarcode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Z0-9]*$"
+        }
+      },
+      "KMSEncrypted": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "KMSKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^arn:(aws(|-cn|-us-gov|-iso[A-Za-z0-9_-]*|-eusc)):kms:([a-zA-Z0-9-]+):([0-9]+):(key|alias)/(\\S+)$)|(^alias/(\\S+)$)"
+        }
+      },
+      "PoolId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "Worm": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TapeARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws(|-cn|-us-gov|-iso[A-Za-z0-9_-]*|-eusc)):storagegateway:[a-z\\-0-9]+:[0-9]+:tape\\/[0-9A-Z]{5,16}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidGatewayRequestException",
+    "InternalServerError"
+  ]
+}

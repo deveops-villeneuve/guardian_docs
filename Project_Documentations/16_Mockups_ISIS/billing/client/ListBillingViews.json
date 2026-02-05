@@ -1,0 +1,221 @@
+{
+  "operation": "ListBillingViews",
+  "service": "billing",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "activeTimeRange": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "activeAfterInclusive": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "activeBeforeInclusive": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "arns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]"
+          }
+        }
+      },
+      "billingViewTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "PRIMARY",
+              "BILLING_GROUP",
+              "CUSTOM",
+              "BILLING_TRANSFER",
+              "BILLING_TRANSFER_SHOWBACK"
+            ]
+          }
+        }
+      },
+      "names": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "searchOption": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STARTS_WITH"
+                  ]
+                }
+              },
+              "searchValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\+=\\.\\-@ ]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ownerAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "sourceAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2047
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "billingViews": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_\\+=\\.\\-@]+"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([ a-zA-Z0-9_\\+=\\.\\-@]+)?"
+                }
+              },
+              "ownerAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              },
+              "sourceAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              },
+              "billingViewType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PRIMARY",
+                    "BILLING_GROUP",
+                    "CUSTOM",
+                    "BILLING_TRANSFER",
+                    "BILLING_TRANSFER_SHOWBACK"
+                  ]
+                }
+              },
+              "healthStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "statusCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "HEALTHY",
+                          "UNHEALTHY",
+                          "CREATING",
+                          "UPDATING"
+                        ]
+                      }
+                    },
+                    "statusReasons": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2047
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

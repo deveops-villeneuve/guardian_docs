@@ -1,0 +1,108 @@
+{
+  "operation": "CreateRequesterGateway",
+  "service": "rtbfabric",
+  "http": {
+    "method": "POST",
+    "requestUri": "/requester-gateway",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "vpcId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vpc-[a-f0-9]{8,17}"
+        }
+      },
+      "subnetIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "subnet-\\w{8,17}"
+          }
+        }
+      },
+      "securityGroupIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "sg-[0-9a-f]{8,40}"
+          }
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9 ]+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "gatewayId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rtb-gw-[a-z0-9-]{1,25}"
+        }
+      },
+      "domainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))+"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING_CREATION",
+            "ACTIVE",
+            "PENDING_DELETION",
+            "DELETED",
+            "ERROR",
+            "PENDING_UPDATE",
+            "ISOLATED",
+            "PENDING_ISOLATION",
+            "PENDING_RESTORATION"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

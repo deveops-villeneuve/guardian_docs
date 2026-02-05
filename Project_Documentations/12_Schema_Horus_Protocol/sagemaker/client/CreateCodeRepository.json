@@ -1,0 +1,87 @@
+{
+  "operation": "CreateCodeRepository",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CodeRepositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "GitConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RepositoryUrl": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "https://([^/]+)/?.{3,1016}"
+              }
+            },
+            "Branch": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^ ~^:?*\\[]+"
+              }
+            },
+            "SecretArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:secretsmanager:[a-z0-9\\-]*:[0-9]{12}:secret:.*"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CodeRepositoryArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]{9,16}:[0-9]{12}:code-repository/[\\S]{1,2048}"
+        }
+      }
+    }
+  },
+  "errors": []
+}

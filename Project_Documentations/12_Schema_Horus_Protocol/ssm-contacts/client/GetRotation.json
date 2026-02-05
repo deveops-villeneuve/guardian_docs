@@ -1,0 +1,205 @@
+{
+  "operation": "GetRotation",
+  "service": "ssm-contacts",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "RotationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-cn|aws-us-gov):ssm-contacts:[-\\w+=\\/,.@]*:[0-9]+:([\\w+=\\/,.@:-]+)*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "RotationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-cn|aws-us-gov):ssm-contacts:[-\\w+=\\/,.@]*:[0-9]+:([\\w+=\\/,.@:-]+)*"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-\\s\\.]*$"
+        }
+      },
+      "ContactIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "arn:(aws|aws-cn|aws-us-gov):ssm-contacts:[-\\w+=\\/,.@]*:[0-9]+:([\\w+=\\/,.@:-]+)*"
+          }
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "TimeZoneId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[:a-zA-Z0-9_\\-\\s\\.\\\\/]*$"
+        }
+      },
+      "Recurrence": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MonthlySettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "DayOfMonth": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 31
+                      }
+                    },
+                    "HandOffTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "HourOfDay": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "MinuteOfHour": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "WeeklySettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "DayOfWeek": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "MON",
+                          "TUE",
+                          "WED",
+                          "THU",
+                          "FRI",
+                          "SAT",
+                          "SUN"
+                        ]
+                      }
+                    },
+                    "HandOffTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "HourOfDay": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "MinuteOfHour": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DailySettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "HourOfDay": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 23
+                      }
+                    },
+                    "MinuteOfHour": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 59
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "NumberOfOnCalls": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "ShiftCoverages": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "DayOfWeek",
+                "$value": "CoverageTimes"
+              }
+            },
+            "RecurrenceMultiplier": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 100
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

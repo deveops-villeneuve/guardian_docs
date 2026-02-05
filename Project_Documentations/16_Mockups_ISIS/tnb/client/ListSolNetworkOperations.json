@@ -1,0 +1,180 @@
+{
+  "operation": "ListSolNetworkOperations",
+  "service": "tnb",
+  "http": {
+    "method": "GET",
+    "requestUri": "/sol/nslcm/v1/ns_lcm_op_occs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "nsInstanceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^ni-[a-f0-9]{17}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "networkOperations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-b|aws-us-gov):tnb:([a-z]{2}(-(gov|isob|iso))?-(east|west|north|south|central){1,2}-[0-9]):\\d{12}:(network-operation/no-[a-f0-9]{17})$"
+                }
+              },
+              "error": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "detail": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "title": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^no-[a-f0-9]{17}$"
+                }
+              },
+              "lcmOperationType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INSTANTIATE",
+                    "UPDATE",
+                    "TERMINATE"
+                  ]
+                }
+              },
+              "metadata": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "createdAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "lastModified": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "nsdInfoId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^np-[a-f0-9]{17}$"
+                      }
+                    },
+                    "vnfInstanceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^fi-[a-f0-9]{17}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "nsInstanceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^ni-[a-f0-9]{17}$"
+                }
+              },
+              "operationState": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PROCESSING",
+                    "COMPLETED",
+                    "FAILED",
+                    "CANCELLING",
+                    "CANCELLED"
+                  ]
+                }
+              },
+              "updateType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "MODIFY_VNF_INFORMATION",
+                    "UPDATE_NS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

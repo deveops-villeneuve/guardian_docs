@@ -1,0 +1,162 @@
+{
+  "operation": "GetReferenceImportJob",
+  "service": "omics",
+  "http": {
+    "method": "GET",
+    "requestUri": "/referencestore/{referenceStoreId}/importjob/{id}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "referenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "referenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "CANCELLING",
+            "CANCELLED",
+            "FAILED",
+            "COMPLETED",
+            "COMPLETED_WITH_FAILURES"
+          ]
+        }
+      },
+      "statusMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "completionTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sourceFile": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NOT_STARTED",
+                    "IN_PROGRESS",
+                    "FINISHED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "statusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              },
+              "referenceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]+"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "RequestTimeoutException"
+  ]
+}

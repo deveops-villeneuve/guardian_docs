@@ -1,0 +1,142 @@
+{
+  "operation": "BatchEvaluateGeofences",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/geofencing/v0/collections/{CollectionName}/positions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "DevicePositionUpdates": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DeviceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-._\\p{L}\\p{N}]+"
+                }
+              },
+              "SampleTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "Accuracy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Horizontal": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "PositionProperties": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "PositionPropertyMapKeyString",
+                  "$value": "PositionPropertyMapValueString"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DeviceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-._\\p{L}\\p{N}]+"
+                }
+              },
+              "SampleTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Error": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Code": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AccessDeniedError",
+                          "ConflictError",
+                          "InternalServerError",
+                          "ResourceNotFoundError",
+                          "ThrottlingError",
+                          "ValidationError"
+                        ]
+                      }
+                    },
+                    "Message": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

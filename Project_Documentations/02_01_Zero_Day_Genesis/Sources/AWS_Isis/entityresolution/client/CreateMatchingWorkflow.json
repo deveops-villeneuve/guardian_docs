@@ -1,0 +1,588 @@
+{
+  "operation": "CreateMatchingWorkflow",
+  "service": "entityresolution",
+  "http": {
+    "method": "POST",
+    "requestUri": "/matchingworkflows",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9-]*"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "inputSourceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "inputSourceARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(idnamespace/[a-zA-Z_0-9-]{1,255})$|^arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(matchingworkflow/[a-zA-Z_0-9-]{1,255})$|^arn:(aws|aws-us-gov|aws-cn):glue:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(table/[a-zA-Z_0-9-]{1,255}/[a-zA-Z_0-9-]{1,255})"
+                }
+              },
+              "schemaName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9-]*"
+                }
+              },
+              "applyNormalization": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputSourceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "KMSArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:kms:.*:[0-9]+:.*"
+                }
+              },
+              "outputS3Path": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "$|^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                }
+              },
+              "output": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "hashed": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "applyNormalization": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "customerProfilesIntegrationConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "domainArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255})"
+                      }
+                    },
+                    "objectTypeArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255}/object-types/[a-zA-Z_0-9-]{1,255})"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resolutionTechniques": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resolutionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RULE_MATCHING",
+                  "ML_MATCHING",
+                  "PROVIDER"
+                ]
+              }
+            },
+            "ruleBasedProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rules": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ruleName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "matchingKeys": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "attributeMatchingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ONE_TO_ONE",
+                        "MANY_TO_MANY"
+                      ]
+                    }
+                  },
+                  "matchPurpose": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "IDENTIFIER_GENERATION",
+                        "INDEXING"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ruleConditionProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rules": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ruleName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "condition": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "providerProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "providerServiceArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws|aws-us-gov|aws-cn):(entityresolution):([a-z]{2}-[a-z]{1,10}-[0-9])::providerservice/([a-zA-Z0-9_-]{1,255})/([a-zA-Z0-9_-]{1,255})"
+                    }
+                  },
+                  "providerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "intermediateSourceConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "intermediateS3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "incrementalRunConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "incrementalRunType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IMMEDIATE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "workflowName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9-]*"
+        }
+      },
+      "workflowArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(matchingworkflow/[a-zA-Z_0-9-]{1,255})"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "inputSourceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "inputSourceARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(idnamespace/[a-zA-Z_0-9-]{1,255})$|^arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(matchingworkflow/[a-zA-Z_0-9-]{1,255})$|^arn:(aws|aws-us-gov|aws-cn):glue:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(table/[a-zA-Z_0-9-]{1,255}/[a-zA-Z_0-9-]{1,255})"
+                }
+              },
+              "schemaName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9-]*"
+                }
+              },
+              "applyNormalization": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputSourceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "KMSArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:kms:.*:[0-9]+:.*"
+                }
+              },
+              "outputS3Path": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "$|^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                }
+              },
+              "output": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "hashed": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "applyNormalization": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "customerProfilesIntegrationConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "domainArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255})"
+                      }
+                    },
+                    "objectTypeArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws|aws-us-gov|aws-cn):profile:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(domains/[a-zA-Z_0-9-]{1,255}/object-types/[a-zA-Z_0-9-]{1,255})"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resolutionTechniques": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resolutionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RULE_MATCHING",
+                  "ML_MATCHING",
+                  "PROVIDER"
+                ]
+              }
+            },
+            "ruleBasedProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rules": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ruleName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "matchingKeys": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "attributeMatchingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ONE_TO_ONE",
+                        "MANY_TO_MANY"
+                      ]
+                    }
+                  },
+                  "matchPurpose": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "IDENTIFIER_GENERATION",
+                        "INDEXING"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ruleConditionProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rules": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ruleName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "condition": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "providerProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "providerServiceArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws|aws-us-gov|aws-cn):(entityresolution):([a-z]{2}-[a-z]{1,10}-[0-9])::providerservice/([a-zA-Z0-9_-]{1,255})/([a-zA-Z0-9_-]{1,255})"
+                    }
+                  },
+                  "providerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "intermediateSourceConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "intermediateS3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "incrementalRunConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "incrementalRunType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IMMEDIATE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ExceedsLimitException",
+    "ConflictException",
+    "ValidationException"
+  ]
+}

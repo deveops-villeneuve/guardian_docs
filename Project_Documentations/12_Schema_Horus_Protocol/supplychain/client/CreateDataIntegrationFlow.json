@@ -1,0 +1,309 @@
+{
+  "operation": "CreateDataIntegrationFlow",
+  "service": "supplychain",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/api/data-integration/instance/{instanceId}/data-integration-flows/{name}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "instanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-]+"
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sourceType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "S3",
+                    "DATASET"
+                  ]
+                }
+              },
+              "sourceName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9_]+"
+                }
+              },
+              "s3Source": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "bucketName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-z0-9][a-z0-9.-]*[a-z0-9]"
+                      }
+                    },
+                    "prefix": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[/A-Za-z0-9._-]+"
+                      }
+                    },
+                    "options": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fileType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "datasetSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "datasetIdentifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[-_/A-Za-z0-9:]+"
+                      }
+                    },
+                    "options": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "loadType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "dedupeRecords": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "dedupeStrategy": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "transformation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "transformationType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SQL",
+                  "NONE"
+                ]
+              }
+            },
+            "sqlTransformation": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "query": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 65535
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "target": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "targetType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "S3",
+                  "DATASET"
+                ]
+              }
+            },
+            "s3Target": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucketName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9][a-z0-9.-]*[a-z0-9]"
+                    }
+                  },
+                  "prefix": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[/A-Za-z0-9._-]+"
+                    }
+                  },
+                  "options": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "fileType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CSV",
+                              "PARQUET",
+                              "JSON"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "datasetTarget": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "datasetIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-_/A-Za-z0-9:]+"
+                    }
+                  },
+                  "options": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "loadType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "INCREMENTAL",
+                              "REPLACE"
+                            ]
+                          }
+                        },
+                        "dedupeRecords": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "dedupeStrategy": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "fieldPriority": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "instanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

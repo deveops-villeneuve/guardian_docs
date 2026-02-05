@@ -1,0 +1,306 @@
+{
+  "operation": "DescribeWorkspacesPools",
+  "service": "workspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PoolIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^wspool-[0-9a-z]{9}$"
+          }
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PoolName"
+                  ]
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]+$"
+                  }
+                }
+              },
+              "Operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EQUALS",
+                    "NOTEQUALS",
+                    "CONTAINS",
+                    "NOTCONTAINS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WorkspacesPools": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PoolId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^wspool-[0-9a-z]{9}$"
+                }
+              },
+              "PoolArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
+                }
+              },
+              "CapacityStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AvailableUserSessions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "DesiredUserSessions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "ActualUserSessions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "ActiveUserSessions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "PoolName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_./() -]+$"
+                }
+              },
+              "State": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "DELETING",
+                    "RUNNING",
+                    "STARTING",
+                    "STOPPED",
+                    "STOPPING",
+                    "UPDATING"
+                  ]
+                }
+              },
+              "CreatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "BundleId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^wsb-[0-9a-z]{8,63}$"
+                }
+              },
+              "DirectoryId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)"
+                }
+              },
+              "Errors": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ErrorCode": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ErrorMessage": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ApplicationSettings": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DISABLED",
+                          "ENABLED"
+                        ]
+                      }
+                    },
+                    "SettingsGroup": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[A-Za-z0-9_./()!*'-]+$"
+                      }
+                    },
+                    "S3BucketName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                      }
+                    }
+                  }
+                }
+              },
+              "TimeoutSettings": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "DisconnectTimeoutInSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 60,
+                        "$max": 36000
+                      }
+                    },
+                    "IdleDisconnectTimeoutInSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 36000
+                      }
+                    },
+                    "MaxUserDurationInSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 600,
+                        "$max": 432000
+                      }
+                    }
+                  }
+                }
+              },
+              "RunningMode": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AUTO_STOP",
+                    "ALWAYS_ON"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValuesException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

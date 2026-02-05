@@ -1,0 +1,128 @@
+{
+  "operation": "GetSnapshots",
+  "service": "kendra",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IndexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]*"
+        }
+      },
+      "Interval": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "THIS_MONTH",
+            "THIS_WEEK",
+            "ONE_WEEK_AGO",
+            "TWO_WEEKS_AGO",
+            "ONE_MONTH_AGO",
+            "TWO_MONTHS_AGO"
+          ]
+        }
+      },
+      "MetricType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "QUERIES_BY_COUNT",
+            "QUERIES_BY_ZERO_CLICK_RATE",
+            "QUERIES_BY_ZERO_RESULT_RATE",
+            "DOCS_BY_CLICK_COUNT",
+            "AGG_QUERY_DOC_METRICS",
+            "TREND_QUERY_DOC_METRICS"
+          ]
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 800
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SnapShotTimeFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "SnapshotsDataHeader": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 2048
+          }
+        }
+      },
+      "SnapshotsData": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "list",
+            "$member": {
+              "$type": "string",
+              "$min": 1,
+              "$max": 2048
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 800
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

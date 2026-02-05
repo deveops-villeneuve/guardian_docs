@@ -1,0 +1,218 @@
+{
+  "operation": "GetCanaryRuns",
+  "service": "synthetics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/canary/{name}/runs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_\\-]+$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 4,
+          "$max": 252
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "DryRunId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "RunType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CANARY_RUN",
+            "DRY_RUN"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CanaryRuns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              },
+              "ScheduledRunId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              },
+              "RetryAttempt": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 2
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-z_\\-]+$"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "State": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RUNNING",
+                          "PASSED",
+                          "FAILED"
+                        ]
+                      }
+                    },
+                    "StateReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "StateReasonCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CANARY_FAILURE",
+                          "EXECUTION_FAILURE"
+                        ]
+                      }
+                    },
+                    "TestResult": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PASSED",
+                          "FAILED",
+                          "UNKNOWN"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "Timeline": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Started": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Completed": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "MetricTimestampForRunAndRetries": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "ArtifactS3Location": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "DryRunConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "DryRunId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "BrowserType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CHROME",
+                    "FIREFOX"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 4,
+          "$max": 252
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ResourceNotFoundException"
+  ]
+}

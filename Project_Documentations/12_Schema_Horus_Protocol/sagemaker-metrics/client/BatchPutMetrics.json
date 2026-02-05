@@ -1,0 +1,95 @@
+{
+  "operation": "BatchPutMetrics",
+  "service": "sagemaker-metrics",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/BatchPutMetrics"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TrialComponentName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9](-*[a-z0-9]){0,119}"
+        }
+      },
+      "MetricData": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "MetricName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".+"
+                }
+              },
+              "Timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Step": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Code": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "METRIC_LIMIT_EXCEEDED",
+                    "INTERNAL_ERROR",
+                    "VALIDATION_ERROR",
+                    "CONFLICT_ERROR"
+                  ]
+                }
+              },
+              "MetricIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

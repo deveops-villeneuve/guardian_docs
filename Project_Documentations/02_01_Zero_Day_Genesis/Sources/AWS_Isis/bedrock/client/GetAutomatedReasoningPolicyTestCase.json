@@ -1,0 +1,111 @@
+{
+  "operation": "GetAutomatedReasoningPolicyTestCase",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "testCaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Z]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "testCase": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "testCaseId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Z]{12}"
+              }
+            },
+            "guardContent": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            },
+            "queryContent": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            },
+            "expectedAggregatedFindingsResult": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "VALID",
+                  "INVALID",
+                  "SATISFIABLE",
+                  "IMPOSSIBLE",
+                  "TRANSLATION_AMBIGUOUS",
+                  "TOO_COMPLEX",
+                  "NO_TRANSLATION"
+                ]
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "confidenceThreshold": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

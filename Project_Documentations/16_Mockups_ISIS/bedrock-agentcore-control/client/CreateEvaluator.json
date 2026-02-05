@@ -1,0 +1,168 @@
+{
+  "operation": "CreateEvaluator",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/evaluators/create",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "evaluatorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "evaluatorConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "llmAsAJudge": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "instructions": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "ratingScale": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "numerical": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "categorical": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "modelConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bedrockEvaluatorModelConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "modelId": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "inferenceConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "additionalModelRequestFields": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "level": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TOOL_CALL",
+            "TRACE",
+            "SESSION"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "evaluatorArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:evaluator\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "evaluatorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(Builtin.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "CREATING",
+            "CREATE_FAILED",
+            "UPDATING",
+            "UPDATE_FAILED",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

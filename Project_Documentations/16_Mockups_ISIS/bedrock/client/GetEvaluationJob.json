@@ -1,0 +1,391 @@
+{
+  "operation": "GetEvaluationJob",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/evaluation-jobs/{jobIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:evaluation-job/[a-z0-9]{12})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9](-*[a-z0-9]){0,62}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "InProgress",
+            "Completed",
+            "Failed",
+            "Stopping",
+            "Stopped",
+            "Deleting"
+          ]
+        }
+      },
+      "jobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:evaluation-job/[a-z0-9]{12}"
+        }
+      },
+      "jobDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "customerEncryptionKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key/[a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)))|([a-zA-Z0-9-]{36})|(alias/[a-zA-Z0-9-_/]+)"
+        }
+      },
+      "jobType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Human",
+            "Automated"
+          ]
+        }
+      },
+      "applicationType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ModelEvaluation",
+            "RagEvaluation"
+          ]
+        }
+      },
+      "evaluationConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "automated": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "datasetMetricConfigs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "taskType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "dataset": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "metricNames": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "evaluatorModelConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bedrockEvaluatorModels": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "customMetricConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "customMetrics": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "evaluatorModelConfig": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bedrockEvaluatorModels": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "human": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "humanWorkflowConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "flowDefinitionArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(-[^:]+)?:sagemaker:[a-z0-9-]{1,20}:[0-9]{12}:flow-definition/.*"
+                          }
+                        },
+                        "instructions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\S\\s]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "customMetrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ratingMethod": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "datasetMetricConfigs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "taskType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "dataset": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "metricNames": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "inferenceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "models": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "bedrockModel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "modelIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "inferenceParams": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "performanceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "precomputedInferenceSource": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "inferenceSourceIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ragConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "knowledgeBaseConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "retrieveConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retrieveAndGenerateConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "precomputedRagSourceConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "retrieveSourceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retrieveAndGenerateSourceConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][-.a-z0-9]{1,61}[a-z0-9](?:/[-!_*'().a-z0-9A-Z]+(?:/[-!_*'().a-z0-9A-Z]+)*)?/?"
+              }
+            }
+          }
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "lastModifiedTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "failureMessages": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 0,
+            "$max": 2048
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

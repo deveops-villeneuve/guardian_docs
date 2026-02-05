@@ -1,0 +1,161 @@
+{
+  "operation": "ListDurableExecutionsByFunction",
+  "service": "lambda",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2025-12-01/functions/{FunctionName}/durable-executions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FunctionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_\\.]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?"
+        }
+      },
+      "Qualifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9-_$]+"
+        }
+      },
+      "DurableExecutionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-_]+"
+        }
+      },
+      "Statuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "TIMED_OUT",
+              "STOPPED"
+            ]
+          }
+        }
+      },
+      "StartedAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "StartedBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ReverseOrder": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxItems": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DurableExecutions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DurableExecutionArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)"
+                }
+              },
+              "DurableExecutionName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_]+"
+                }
+              },
+              "FunctionArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_\\.]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?"
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RUNNING",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "TIMED_OUT",
+                    "STOPPED"
+                  ]
+                }
+              },
+              "StartTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "EndTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextMarker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValueException",
+    "TooManyRequestsException",
+    "ServiceException",
+    "ResourceNotFoundException"
+  ]
+}

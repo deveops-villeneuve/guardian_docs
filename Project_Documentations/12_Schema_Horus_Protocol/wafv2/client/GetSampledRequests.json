@@ -1,0 +1,320 @@
+{
+  "operation": "GetSampledRequests",
+  "service": "wafv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "WebAclArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "RuleMetricName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w#:\\.\\-/]+$"
+        }
+      },
+      "Scope": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CLOUDFRONT",
+            "REGIONAL"
+          ]
+        }
+      },
+      "TimeWindow": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "MaxItems": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SampledRequests": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Request": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ClientIP": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Country": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "URI": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Method": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "HTTPVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Headers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Weight": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Timestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Action": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "RuleNameWithinRuleGroup": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w\\-]+$"
+                }
+              },
+              "RequestHeadersInserted": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ResponseCodeSent": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 200,
+                  "$max": 599
+                }
+              },
+              "Labels": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CaptchaResponse": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ResponseCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SolveTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "FailureReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TOKEN_MISSING",
+                          "TOKEN_EXPIRED",
+                          "TOKEN_INVALID",
+                          "TOKEN_DOMAIN_MISMATCH"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "ChallengeResponse": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ResponseCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SolveTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "FailureReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TOKEN_MISSING",
+                          "TOKEN_EXPIRED",
+                          "TOKEN_INVALID",
+                          "TOKEN_DOMAIN_MISMATCH"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "OverriddenAction": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "PopulationSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "TimeWindow": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFNonexistentItemException",
+    "WAFInternalErrorException",
+    "WAFInvalidParameterException"
+  ]
+}

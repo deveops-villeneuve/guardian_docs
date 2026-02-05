@@ -1,0 +1,158 @@
+{
+  "operation": "CreatePackageImportJob",
+  "service": "panorama",
+  "http": {
+    "method": "POST",
+    "requestUri": "/packages/import-jobs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+        }
+      },
+      "InputConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PackageVersionInputConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Location": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^.+$"
+                          }
+                        },
+                        "ObjectKey": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^.+$"
+                          }
+                        },
+                        "Region": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^.+$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "JobTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ResourceType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PACKAGE"
+                  ]
+                }
+              },
+              "Tags": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "JobType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NODE_PACKAGE_VERSION",
+            "MARKETPLACE_NODE_PACKAGE_VERSION"
+          ]
+        }
+      },
+      "OutputConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PackageVersionOutputConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MarkLatest": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "PackageName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+                    }
+                  },
+                  "PackageVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9]+)\\.([0-9]+)$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

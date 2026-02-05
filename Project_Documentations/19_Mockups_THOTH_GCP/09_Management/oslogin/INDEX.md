@@ -1,0 +1,8 @@
+# 📂 Oslogin
+
+> Location: `16_Mockups_THOTH_GCP/oslogin`
+
+## 📁 Subdirectories
+
+- [client](./client/)
+

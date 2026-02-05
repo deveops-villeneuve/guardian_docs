@@ -1,0 +1,689 @@
+{
+  "operation": "CreateRuleGroup",
+  "service": "wafv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\-]+$"
+        }
+      },
+      "Scope": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CLOUDFRONT",
+            "REGIONAL"
+          ]
+        }
+      },
+      "Capacity": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w+=:#@/\\-,\\.][\\w+=:#@/\\-,\\.\\s]+[\\w+=:#@/\\-,\\.]$"
+        }
+      },
+      "Rules": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w\\-]+$"
+                }
+              },
+              "Priority": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Statement": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ByteMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "SearchString": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "PositionalConstraint": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SqliMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "SensitivityLevel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "XssMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SizeConstraintStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ComparisonOperator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Size": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "GeoMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CountryCodes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ForwardedIPConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RuleGroupReferenceStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ExcludedRules": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RuleActionOverrides": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "IPSetReferenceStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "IPSetForwardedIPConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RegexPatternSetReferenceStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RateBasedStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Limit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EvaluationWindowSec": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AggregateKeyType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ScopeDownStatement": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ForwardedIPConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CustomKeys": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AndStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Statements": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "OrStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Statements": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "NotStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Statement": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ManagedRuleGroupStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "VendorName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Version": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ExcludedRules": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ScopeDownStatement": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ManagedRuleGroupConfigs": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RuleActionOverrides": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "LabelMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Scope": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RegexMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RegexString": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "FieldToMatch": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TextTransformations": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AsnMatchStatement": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AsnList": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ForwardedIPConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Action": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Block": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomResponse": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Allow": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomRequestHandling": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Count": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomRequestHandling": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Captcha": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomRequestHandling": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Challenge": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomRequestHandling": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "OverrideAction": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Count": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CustomRequestHandling": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "None": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    }
+                  }
+                }
+              },
+              "RuleLabels": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "VisibilityConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "SampledRequestsEnabled": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "CloudWatchMetricsEnabled": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "MetricName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\w#:\\.\\-/]+$"
+                      }
+                    }
+                  }
+                }
+              },
+              "CaptchaConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ImmunityTimeProperty": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ImmunityTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ChallengeConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ImmunityTimeProperty": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ImmunityTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "VisibilityConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SampledRequestsEnabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "CloudWatchMetricsEnabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "MetricName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w#:\\.\\-/]+$"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CustomResponseBodies": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "EntityName",
+          "$value": "CustomResponseBody"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Summary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w\\-]+$"
+              }
+            },
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w+=:#@/\\-,\\.][\\w+=:#@/\\-,\\.\\s]+[\\w+=:#@/\\-,\\.]$"
+              }
+            },
+            "LockToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$"
+              }
+            },
+            "ARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFInternalErrorException",
+    "WAFInvalidParameterException",
+    "WAFDuplicateItemException",
+    "WAFOptimisticLockException",
+    "WAFLimitsExceededException",
+    "WAFUnavailableEntityException",
+    "WAFTagOperationException",
+    "WAFTagOperationInternalErrorException",
+    "WAFSubscriptionNotFoundException",
+    "WAFNonexistentItemException",
+    "WAFInvalidOperationException"
+  ]
+}

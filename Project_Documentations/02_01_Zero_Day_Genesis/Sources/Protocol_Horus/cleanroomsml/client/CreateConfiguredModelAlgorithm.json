@@ -1,0 +1,143 @@
+{
+  "operation": "CreateConfiguredModelAlgorithm",
+  "service": "cleanroomsml",
+  "http": {
+    "method": "POST",
+    "requestUri": "/configured-model-algorithms",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!\\s*$)[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t]*"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "trainingContainerConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageUri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "entrypoint": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            },
+            "arguments": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            },
+            "metricDefinitions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".+"
+                      }
+                    },
+                    "regex": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "inferenceContainerConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageUri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "kmsKeyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:kms:[-a-z0-9]+:[0-9]{12}:key/.+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "configuredModelAlgorithmArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:cleanrooms-ml:[-a-z0-9]+:[0-9]{12}:configured-model-algorithm/[-a-zA-Z0-9_/.]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

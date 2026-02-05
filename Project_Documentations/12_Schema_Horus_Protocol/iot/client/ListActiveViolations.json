@@ -1,0 +1,312 @@
+{
+  "operation": "ListActiveViolations",
+  "service": "iot",
+  "http": {
+    "method": "GET",
+    "requestUri": "/active-violations"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "thingName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "securityProfileName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]+"
+        }
+      },
+      "behaviorCriteriaType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "STATIC",
+            "STATISTICAL",
+            "MACHINE_LEARNING"
+          ]
+        }
+      },
+      "listSuppressedAlerts": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "verificationState": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FALSE_POSITIVE",
+            "BENIGN_POSITIVE",
+            "TRUE_POSITIVE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "activeViolations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "violationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\-]+"
+                }
+              },
+              "thingName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "securityProfileName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9:_-]+"
+                }
+              },
+              "behavior": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9:_-]+"
+                      }
+                    },
+                    "metric": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "metricDimension": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "dimensionName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "criteria": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "comparisonOperator": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "durationSeconds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "consecutiveDatapointsToAlarm": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "consecutiveDatapointsToClear": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "statisticalThreshold": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "mlDetectionConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "suppressAlerts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "exportMetric": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "lastViolationValue": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "count": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "cidrs": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ports": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "number": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "numbers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "strings": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "violationEventAdditionalInfo": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "confidenceLevel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "LOW",
+                          "MEDIUM",
+                          "HIGH"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "verificationState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FALSE_POSITIVE",
+                    "BENIGN_POSITIVE",
+                    "TRUE_POSITIVE",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "verificationStateDescription": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\p{Cntrl}]*"
+                }
+              },
+              "lastViolationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "violationStartTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalFailureException"
+  ]
+}

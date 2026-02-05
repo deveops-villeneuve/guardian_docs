@@ -1,0 +1,167 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describedefaultclusterparameters",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.741415",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "available",
+        "after": "300s"
+      },
+      {
+        "from": "available",
+        "to": "modifying",
+        "trigger": "modify"
+      },
+      {
+        "from": "modifying",
+        "to": "available",
+        "after": "60s"
+      },
+      {
+        "from": "available",
+        "to": "stopping",
+        "trigger": "stop"
+      },
+      {
+        "from": "stopping",
+        "to": "stopped",
+        "after": "60s"
+      },
+      {
+        "from": "stopped",
+        "to": "starting",
+        "trigger": "start"
+      },
+      {
+        "from": "starting",
+        "to": "available",
+        "after": "120s"
+      },
+      {
+        "from": "available",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "60s"
+      }
+    ]
+  },
+  "template": {
+    "describedefaultclusterparametersId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describedefaultclusterparameters/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describedefaultclusterparameters",
+    "title": "DescribeDefaultClusterParameters",
+    "type": "object",
+    "properties": {
+      "DefaultClusterParameters": {
+        "type": "object",
+        "properties": {
+          "ParameterGroupFamily": {
+            "type": "string"
+          },
+          "Marker": {
+            "type": "string"
+          },
+          "Parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ParameterName": {
+                  "type": "string"
+                },
+                "ParameterValue": {
+                  "type": "string"
+                },
+                "Description": {
+                  "type": "string"
+                },
+                "Source": {
+                  "type": "string"
+                },
+                "DataType": {
+                  "type": "string"
+                },
+                "AllowedValues": {
+                  "type": "string"
+                },
+                "ApplyType": {
+                  "type": "string",
+                  "enum": [
+                    "static",
+                    "dynamic"
+                  ]
+                },
+                "IsModifiable": {
+                  "type": "boolean"
+                },
+                "MinimumEngineVersion": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            }
+          }
+        },
+        "required": []
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describedefaultclusterparameterss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describedefaultclusterparameters": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

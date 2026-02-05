@@ -1,0 +1,100 @@
+{
+  "operation": "DescribeDocumentPermission",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+        }
+      },
+      "PermissionType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Share"
+          ]
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AccountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?i)all|[0-9]{12}"
+          }
+        }
+      },
+      "AccountSharingInfoList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?i)all|[0-9]{12}"
+                }
+              },
+              "SharedDocumentVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([$]LATEST|[$]DEFAULT|[$]ALL)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidDocument",
+    "InvalidNextToken",
+    "InvalidPermissionType",
+    "InvalidDocumentOperation"
+  ]
+}

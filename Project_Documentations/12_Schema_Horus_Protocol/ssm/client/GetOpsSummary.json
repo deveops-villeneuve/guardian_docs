@@ -1,0 +1,246 @@
+{
+  "operation": "GetOpsSummary",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SyncName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": 256
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equal",
+                    "NotEqual",
+                    "BeginWith",
+                    "LessThan",
+                    "GreaterThan",
+                    "Exists"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Aggregators": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AggregatorType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(range|count|sum)"
+                }
+              },
+              "TypeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(AWS|Custom):.*$"
+                }
+              },
+              "AttributeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Values": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "OpsAggregatorValueKey",
+                  "$value": "OpsAggregatorValue"
+                }
+              },
+              "Filters": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Key": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Values": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Aggregators": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AggregatorType": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "TypeName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "AttributeName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Values": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Filters": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Aggregators": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ResultAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TypeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(AWS|Custom):.*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Entities": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Data": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "OpsEntityItemKey",
+                  "$value": "OpsEntityItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "ResourceDataSyncNotFoundException",
+    "InvalidFilter",
+    "InvalidNextToken",
+    "InvalidTypeNameException",
+    "InvalidAggregatorException"
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "operation": "CreateConnector",
+  "service": "kafkaconnect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/connectors",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "capacity": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "autoScaling": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "maxWorkerCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "mcuCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 8
+                    }
+                  },
+                  "minWorkerCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "scaleInPolicy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "cpuUtilizationPercentage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 100
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "scaleOutPolicy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "cpuUtilizationPercentage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 100
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "provisionedCapacity": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "mcuCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 8
+                    }
+                  },
+                  "workerCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "connectorConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "__string",
+          "$value": "__string"
+        }
+      },
+      "connectorDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "connectorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "kafkaCluster": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "apacheKafkaCluster": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bootstrapServers": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "vpc": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "securityGroups": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "subnets": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "kafkaClusterClientAuthentication": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "authenticationType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NONE",
+                  "IAM"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "kafkaClusterEncryptionInTransit": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "encryptionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PLAINTEXT",
+                  "TLS"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "kafkaConnectVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "logDelivery": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "workerLogDelivery": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "cloudWatchLogs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "logGroup": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "firehose": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "deliveryStream": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "s3": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucket": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "prefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "networkType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IPV4",
+            "DUAL"
+          ]
+        }
+      },
+      "plugins": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "customPlugin": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "customPluginArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "revision": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 9223372036854775807
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "serviceExecutionRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "workerConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "revision": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 9223372036854775807
+              }
+            },
+            "workerConfigurationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "connectorArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "connectorName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "connectorState": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RUNNING",
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "FAILED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "NotFoundException",
+    "BadRequestException",
+    "ForbiddenException",
+    "ServiceUnavailableException",
+    "TooManyRequestsException",
+    "UnauthorizedException",
+    "InternalServerErrorException"
+  ]
+}

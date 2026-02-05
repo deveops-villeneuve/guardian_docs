@@ -1,0 +1,108 @@
+{
+  "operation": "ListPermissionSetProvisioningStatus",
+  "service": "sso-admin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-a-zA-Z0-9+=/_]*"
+        }
+      },
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "FAILED",
+                  "SUCCEEDED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PermissionSetsProvisioningStatus": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_PROGRESS",
+                    "FAILED",
+                    "SUCCEEDED"
+                  ]
+                }
+              },
+              "RequestId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b"
+                }
+              },
+              "CreatedDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-a-zA-Z0-9+=/_]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException"
+  ]
+}

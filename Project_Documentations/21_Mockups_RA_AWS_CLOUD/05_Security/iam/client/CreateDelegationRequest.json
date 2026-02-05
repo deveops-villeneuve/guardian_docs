@@ -1,0 +1,147 @@
+{
+  "operation": "CreateDelegationRequest",
+  "service": "iam",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OwnerAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "Description": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*"
+        }
+      },
+      "Permissions": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PolicyTemplateArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 20,
+                "$max": 2048
+              }
+            },
+            "Parameters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[ -~]+"
+                      }
+                    },
+                    "Values": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "string",
+                          "stringList"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RequestMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*"
+        }
+      },
+      "RequestorWorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]+"
+        }
+      },
+      "RedirectUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^http(s?)://[a-zA-Z0-9._/-]*(\\?[a-zA-Z0-9._=&-]*)?(#[a-zA-Z0-9._/-]*)?$"
+        }
+      },
+      "NotificationChannel": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9:_.-]+$"
+        }
+      },
+      "SessionDuration": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 300,
+          "$max": 43200
+        }
+      },
+      "OnlySendByOwner": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ConsoleDeepLink": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "DelegationRequestId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "EntityAlreadyExistsException",
+    "ServiceFailureException",
+    "InvalidInputException",
+    "LimitExceededException",
+    "ConcurrentModificationException"
+  ]
+}

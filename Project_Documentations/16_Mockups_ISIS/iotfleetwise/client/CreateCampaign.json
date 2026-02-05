@@ -1,0 +1,533 @@
+{
+  "operation": "CreateCampaign",
+  "service": "iotfleetwise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z\\d\\-_:]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "signalCatalogArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "targetArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "startTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "expiryTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "postTriggerCollectionDuration": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 4294967295
+        }
+      },
+      "diagnosticsMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OFF",
+            "SEND_ACTIVE_DTCS"
+          ]
+        }
+      },
+      "spoolingMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OFF",
+            "TO_DISK"
+          ]
+        }
+      },
+      "compression": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OFF",
+            "SNAPPY"
+          ]
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "signalsToCollect": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w|*|-]+(\\.[\\w|*|-]+)*"
+                }
+              },
+              "maxSampleCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 4294967295
+                }
+              },
+              "minimumSamplingIntervalMs": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              },
+              "dataPartitionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "collectionScheme": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "timeBasedCollectionScheme": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "periodMs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 10000,
+                      "$max": 86400000
+                    }
+                  }
+                }
+              }
+            },
+            "conditionBasedCollectionScheme": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "expression": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  },
+                  "minimumTriggerIntervalMs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 4294967295
+                    }
+                  },
+                  "triggerMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ALWAYS",
+                        "RISING_EDGE"
+                      ]
+                    }
+                  },
+                  "conditionLanguageVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataExtraDimensions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9_.]+"
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataDestinationConfigs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "s3Config": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "bucketArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z0-9-]*):s3:::.+"
+                      }
+                    },
+                    "dataFormat": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "JSON",
+                          "PARQUET"
+                        ]
+                      }
+                    },
+                    "storageCompressionFormat": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "GZIP"
+                        ]
+                      }
+                    },
+                    "prefix": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9-_:./!*'()]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "timestreamConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "timestreamTableArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z0-9-]*):timestream:[a-zA-Z0-9-]+:[0-9]{12}:database/[a-zA-Z0-9_.-]+/table/[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "executionRoleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)"
+                      }
+                    }
+                  }
+                }
+              },
+              "mqttTopicConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "mqttTopicArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:.*"
+                      }
+                    },
+                    "executionRoleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataPartitions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]+"
+                }
+              },
+              "storageOptions": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "maximumSize": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "unit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "storageLocation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 4096
+                      }
+                    },
+                    "minimumTimeToLive": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "unit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "uploadOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "expression": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2048
+                      }
+                    },
+                    "conditionLanguageVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "signalsToFetch": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "fullyQualifiedName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.]+"
+                }
+              },
+              "signalFetchConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "timeBased": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "executionFrequencyMs": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "conditionBased": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "conditionExpression": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "triggerMode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "conditionLanguageVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 1
+                }
+              },
+              "actions": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 100
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z\\d\\-_:]+"
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iotfleetwise:[a-z0-9-]+:[0-9]{12}:campaign/[a-zA-Z\\d\\-_:]{1,100}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ConflictException",
+    "LimitExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

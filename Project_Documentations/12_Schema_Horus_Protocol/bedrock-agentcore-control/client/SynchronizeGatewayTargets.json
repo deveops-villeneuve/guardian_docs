@@ -1,0 +1,214 @@
+{
+  "operation": "SynchronizeGatewayTargets",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/gateways/{gatewayIdentifier}/synchronizeTargets",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "gatewayIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-z][-]?){1,100}-[0-9a-z]{10}"
+        }
+      },
+      "targetIdList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[0-9a-zA-Z]{10}"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "targets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "gatewayArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(|-cn|-us-gov):bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/[0-9a-zA-Z]{10}"
+                }
+              },
+              "targetId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "UPDATING",
+                    "UPDATE_UNSUCCESSFUL",
+                    "DELETING",
+                    "READY",
+                    "FAILED",
+                    "SYNCHRONIZING",
+                    "SYNCHRONIZE_UNSUCCESSFUL"
+                  ]
+                }
+              },
+              "statusReasons": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 0,
+                    "$max": 2048
+                  }
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9a-zA-Z][-]?){1,100}"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "targetConfiguration": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "mcp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "openApiSchema": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "smithyModel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lambda": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "mcpServer": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "apiGateway": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "credentialProviderConfigurations": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "credentialProviderType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "credentialProvider": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "lastSynchronizedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "metadataConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "allowedRequestHeaders": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "allowedQueryParameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "allowedResponseHeaders": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

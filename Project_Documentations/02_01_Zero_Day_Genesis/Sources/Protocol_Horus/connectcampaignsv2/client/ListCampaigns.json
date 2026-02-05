@@ -1,0 +1,180 @@
+{
+  "operation": "ListCampaigns",
+  "service": "connectcampaignsv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v2/campaigns-summary",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "instanceIdFilter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "value": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-_.a-zA-Z0-9]+"
+                    }
+                  },
+                  "operator": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Eq"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "campaignSummaryList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-:/a-zA-Z0-9]+"
+                }
+              },
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 20,
+                  "$max": 500
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 127
+                }
+              },
+              "connectInstanceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-_.a-zA-Z0-9]+"
+                }
+              },
+              "channelSubtypes": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "TELEPHONY",
+                      "SMS",
+                      "EMAIL",
+                      "WHATSAPP"
+                    ]
+                  }
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "MANAGED",
+                    "JOURNEY"
+                  ]
+                }
+              },
+              "schedule": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "startTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "endTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "refreshFrequency": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "P(?:([-+]?[0-9]+)D)?(T(?:([-+]?[0-9]+)H)?(?:([-+]?[0-9]+)M)?(?:([-+]?[0-9]+)(?:[.,]([0-9]{0,9}))?S)?)?"
+                      }
+                    }
+                  }
+                }
+              },
+              "connectCampaignFlowArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[a-zA-Z0-9-]+:[a-zA-Z0-9-]+:[a-z]{2}-[a-z]+-\\d{1,2}:[a-zA-Z0-9-]+:[^:]+(?:/[^:]+)*(?:/[^:]+)?(?:\\:[^:]+)?"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

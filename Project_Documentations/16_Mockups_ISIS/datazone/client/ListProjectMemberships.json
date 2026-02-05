@@ -1,0 +1,140 @@
+{
+  "operation": "ListProjectMemberships",
+  "service": "datazone",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/domains/{domainIdentifier}/projects/{projectIdentifier}/memberships",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "projectIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NAME"
+          ]
+        }
+      },
+      "sortOrder": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASCENDING",
+            "DESCENDING"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "members": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "designation": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PROJECT_OWNER",
+                    "PROJECT_CONTRIBUTOR",
+                    "PROJECT_CATALOG_VIEWER",
+                    "PROJECT_CATALOG_CONSUMER",
+                    "PROJECT_CATALOG_STEWARD"
+                  ]
+                }
+              },
+              "memberDetails": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "group": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "groupId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "user": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "userId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "operation": "ListPrivateGraphEndpoints",
+  "service": "neptune-graph",
+  "http": {
+    "method": "GET",
+    "requestUri": "/graphs/{graphIdentifier}/endpoints/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "graphIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "g-[a-z0-9]{10}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "privateGraphEndpoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "vpcId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "vpc-[a-z0-9]+"
+                }
+              },
+              "subnetIds": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "subnet-[a-z0-9]+"
+                  }
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "AVAILABLE",
+                    "DELETING",
+                    "FAILED"
+                  ]
+                }
+              },
+              "vpcEndpointId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "vpce-[0-9a-f]{17}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

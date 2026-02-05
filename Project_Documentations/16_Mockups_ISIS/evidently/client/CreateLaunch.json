@@ -1,0 +1,411 @@
+{
+  "operation": "CreateLaunch",
+  "service": "evidently",
+  "http": {
+    "method": "POST",
+    "requestUri": "/projects/{project}/launches",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "groups": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "feature": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              },
+              "variation": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "metricMonitors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "metricDefinition": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "entityIdKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "eventPattern": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\S]+$"
+                      }
+                    },
+                    "unitLabel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "valueKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-a-zA-Z0-9._]*$"
+        }
+      },
+      "project": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+        }
+      },
+      "randomizationSalt": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "scheduledSplitsConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "steps": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "groupWeights": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "GroupName",
+                        "$value": "SplitWeight"
+                      }
+                    },
+                    "segmentOverrides": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "startTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "launch": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[-a-zA-Z0-9._]*/launch/[-a-zA-Z0-9._]*"
+              }
+            },
+            "createdTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "execution": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "endedTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "startedTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "groups": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "featureVariations": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "FeatureName",
+                        "$value": "VariationName"
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[-a-zA-Z0-9._]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lastUpdatedTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "metricMonitors": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "metricDefinition": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "entityIdKey": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "eventPattern": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "unitLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "valueKey": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[-a-zA-Z0-9._]*$"
+              }
+            },
+            "project": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+              }
+            },
+            "randomizationSalt": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "scheduledSplitsDefinition": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "steps": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "groupWeights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "segmentOverrides": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "startTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATED",
+                  "UPDATING",
+                  "RUNNING",
+                  "COMPLETED",
+                  "CANCELLED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "aws.evidently.splits"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

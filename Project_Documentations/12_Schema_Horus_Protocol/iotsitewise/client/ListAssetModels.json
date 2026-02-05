@@ -1,0 +1,184 @@
+{
+  "operation": "ListAssetModels",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/asset-models"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assetModelTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "ASSET_MODEL",
+              "COMPONENT_MODEL",
+              "INTERFACE"
+            ]
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      },
+      "assetModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(LATEST|ACTIVE)$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "assetModelSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "externalId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+                }
+              },
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              },
+              "assetModelType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ASSET_MODEL",
+                    "COMPONENT_MODEL",
+                    "INTERFACE"
+                  ]
+                }
+              },
+              "description": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              },
+              "creationDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdateDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "state": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATING",
+                          "ACTIVE",
+                          "UPDATING",
+                          "PROPAGATING",
+                          "DELETING",
+                          "FAILED"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "details": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "version": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(0|([1-9]{1}\\d*))$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ThrottlingException"
+  ]
+}

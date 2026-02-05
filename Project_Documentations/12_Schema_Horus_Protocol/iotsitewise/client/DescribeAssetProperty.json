@@ -1,0 +1,515 @@
+{
+  "operation": "DescribeAssetProperty",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/assets/{assetId}/properties/{propertyId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^externalId:[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+        }
+      },
+      "propertyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^externalId:[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "assetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "assetExternalId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+        }
+      },
+      "assetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "assetModelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "assetProperty": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              }
+            },
+            "externalId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+              }
+            },
+            "alias": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+              }
+            },
+            "notification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "topic": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "state": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "dataType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STRING",
+                  "INTEGER",
+                  "DOUBLE",
+                  "BOOLEAN",
+                  "STRUCT"
+                ]
+              }
+            },
+            "unit": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+              }
+            },
+            "type": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "attribute": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "defaultValue": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "measurement": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "processingConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "forwardingConfig": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "transform": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "expression": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 0,
+                            "$max": 1024
+                          }
+                        },
+                        "variables": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "processingConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "computeLocation": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "forwardingConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "metric": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "expression": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 0,
+                            "$max": 1024
+                          }
+                        },
+                        "variables": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "window": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "tumbling": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "processingConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "computeLocation": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "path": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "compositeModel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+              }
+            },
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+              }
+            },
+            "assetProperty": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "id": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    }
+                  },
+                  "externalId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+                    }
+                  },
+                  "name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                    }
+                  },
+                  "alias": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                    }
+                  },
+                  "notification": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "topic": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "state": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ENABLED",
+                              "DISABLED"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "dataType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "STRING",
+                        "INTEGER",
+                        "DOUBLE",
+                        "BOOLEAN",
+                        "STRUCT"
+                      ]
+                    }
+                  },
+                  "unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                    }
+                  },
+                  "type": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "attribute": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "defaultValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "measurement": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "processingConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "transform": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "expression": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "variables": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "processingConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "metric": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "expression": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "variables": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "window": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "processingConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "path": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              }
+            },
+            "externalId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9_]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException"
+  ]
+}

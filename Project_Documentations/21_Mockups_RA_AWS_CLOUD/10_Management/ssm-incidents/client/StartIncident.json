@@ -1,0 +1,177 @@
+{
+  "operation": "StartIncident",
+  "service": "ssm-incidents",
+  "http": {
+    "method": "POST",
+    "requestUri": "/startIncident",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 128
+        }
+      },
+      "impact": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 5
+        }
+      },
+      "relatedItems": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "generatedId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^related-item/(ANALYSIS|INCIDENT|METRIC|PARENT|ATTACHMENT|OTHER|AUTOMATION|INVOLVED_RESOURCE|TASK)/([0-9]|[A-F]){32}$"
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ANALYSIS",
+                          "INCIDENT",
+                          "METRIC",
+                          "PARENT",
+                          "ATTACHMENT",
+                          "OTHER",
+                          "AUTOMATION",
+                          "INVOLVED_RESOURCE",
+                          "TASK"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "metricDefinition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pagerDutyIncidentDetail": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "url": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "title": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 200
+                }
+              }
+            }
+          }
+        }
+      },
+      "responsePlanArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      },
+      "title": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 200
+        }
+      },
+      "triggerDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "rawData": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 10000
+              }
+            },
+            "source": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "timestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "triggerArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "incidentRecordArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException"
+  ]
+}

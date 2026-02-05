@@ -1,0 +1,342 @@
+{
+  "operation": "DescribeInferenceExperiment",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:inference-experiment/.*"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ShadowMode"
+          ]
+        }
+      },
+      "Schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "Status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Creating",
+            "Created",
+            "Updating",
+            "Running",
+            "Starting",
+            "Stopping",
+            "Completed",
+            "Cancelled"
+          ]
+        }
+      },
+      "StatusReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "CreationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CompletionTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastModifiedTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "EndpointMetadata": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EndpointName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+              }
+            },
+            "EndpointConfigName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+              }
+            },
+            "EndpointStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OutOfService",
+                  "Creating",
+                  "Updating",
+                  "SystemUpdating",
+                  "RollingBack",
+                  "InService",
+                  "Deleting",
+                  "Failed",
+                  "UpdateRollbackFailed"
+                ]
+              }
+            },
+            "FailureReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      },
+      "ModelVariants": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ModelName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "VariantName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "InfrastructureConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "InfrastructureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RealTimeInference"
+                        ]
+                      }
+                    },
+                    "RealTimeInferenceConfig": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "InstanceType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceCount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Creating",
+                    "Updating",
+                    "InService",
+                    "Deleting",
+                    "Deleted"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataStorageConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Destination": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/])/?(.*)"
+              }
+            },
+            "KmsKey": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "ContentType": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CsvContentTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*\\/[a-zA-Z0-9](-*[a-zA-Z0-9.])*"
+                      }
+                    }
+                  },
+                  "JsonContentTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*\\/[a-zA-Z0-9](-*[a-zA-Z0-9.])*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ShadowModeConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SourceModelVariantName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+              }
+            },
+            "ShadowModelVariants": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ShadowModelVariantName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                      }
+                    },
+                    "SamplingPercentage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "KmsKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/_-]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound"
+  ]
+}

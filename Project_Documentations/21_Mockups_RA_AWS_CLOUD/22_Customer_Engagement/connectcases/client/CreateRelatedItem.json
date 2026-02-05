@@ -1,0 +1,259 @@
+{
+  "operation": "CreateRelatedItem",
+  "service": "connectcases",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{domainId}/cases/{caseId}/related-items/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domainId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Contact",
+            "Comment",
+            "File",
+            "Sla",
+            "ConnectCase",
+            "Custom"
+          ]
+        }
+      },
+      "content": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "contact": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "contactArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 500
+                    }
+                  }
+                }
+              }
+            },
+            "comment": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "body": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 15000
+                    }
+                  },
+                  "contentType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Text/Plain"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "file": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "fileArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 500
+                    }
+                  }
+                }
+              }
+            },
+            "sla": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "slaInputConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*[\\S]"
+                          }
+                        },
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CaseField"
+                            ]
+                          }
+                        },
+                        "fieldId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 500
+                          }
+                        },
+                        "targetFieldValues": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "targetSlaMinutes": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 129600
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "connectCase": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "caseId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 500
+                    }
+                  }
+                }
+              }
+            },
+            "custom": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "fields": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "performedBy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "userArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 500
+              }
+            },
+            "customEntity": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_\\-\\.@:/ ]*[a-zA-Z0-9_\\-\\.@:/]"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "relatedItemId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "relatedItemArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

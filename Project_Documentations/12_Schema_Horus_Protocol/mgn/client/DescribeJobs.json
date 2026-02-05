@@ -1,0 +1,194 @@
+{
+  "operation": "DescribeJobs",
+  "service": "mgn",
+  "http": {
+    "method": "POST",
+    "requestUri": "/DescribeJobs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jobIDs": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+                }
+              }
+            },
+            "fromDate": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            },
+            "toDate": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "accountID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9]{12,}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "jobID": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 20,
+                  "$max": 2048
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LAUNCH",
+                    "TERMINATE"
+                  ]
+                }
+              },
+              "initiatedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "START_TEST",
+                    "START_CUTOVER",
+                    "DIAGNOSTIC",
+                    "TERMINATE"
+                  ]
+                }
+              },
+              "creationDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                }
+              },
+              "endDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "STARTED",
+                    "COMPLETED"
+                  ]
+                }
+              },
+              "participatingServers": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "sourceServerID": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "launchStatus": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "launchedEc2InstanceID": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "postLaunchActionsStatus": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "UninitializedAccountException",
+    "ValidationException"
+  ]
+}

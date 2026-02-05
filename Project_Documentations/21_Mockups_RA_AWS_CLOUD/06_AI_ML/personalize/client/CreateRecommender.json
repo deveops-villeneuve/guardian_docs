@@ -1,0 +1,133 @@
+{
+  "operation": "CreateRecommender",
+  "service": "personalize",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+        }
+      },
+      "datasetGroupArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "recipeArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "recommenderConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "itemExplorationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ParameterName",
+                "$value": "ParameterValue"
+              }
+            },
+            "minRecommendationRequestsPerSecond": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "trainingDataConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "excludedDatasetColumns": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "DatasetType",
+                      "$value": "ColumnNamesList"
+                    }
+                  },
+                  "includedDatasetColumns": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "DatasetType",
+                      "$value": "ColumnNamesList"
+                    }
+                  }
+                }
+              }
+            },
+            "enableMetadataWithRecommendations": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "tagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "tagValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "recommenderArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "LimitExceededException",
+    "ResourceInUseException",
+    "TooManyTagsException"
+  ]
+}

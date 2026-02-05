@@ -1,0 +1,116 @@
+{
+  "operation": "ListCertificatesByCA",
+  "service": "iot",
+  "http": {
+    "method": "GET",
+    "requestUri": "/certificates-by-ca/{caCertificateId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "caCertificateId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(0x)?[a-fA-F0-9]+"
+        }
+      },
+      "pageSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      },
+      "marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/]+={0,2}"
+        }
+      },
+      "ascendingOrder": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "certificates": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "certificateArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "certificateId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(0x)?[a-fA-F0-9]+"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "INACTIVE",
+                    "REVOKED",
+                    "PENDING_TRANSFER",
+                    "REGISTER_INACTIVE",
+                    "PENDING_ACTIVATION"
+                  ]
+                }
+              },
+              "certificateMode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "DEFAULT",
+                    "SNI_ONLY"
+                  ]
+                }
+              },
+              "creationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextMarker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/]+={0,2}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "UnauthorizedException",
+    "ServiceUnavailableException",
+    "InternalFailureException"
+  ]
+}

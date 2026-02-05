@@ -1,0 +1,155 @@
+{
+  "operation": "ListConnectors",
+  "service": "pca-connector-ad",
+  "http": {
+    "method": "GET",
+    "requestUri": "/connectors",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Connectors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:[\\w-]+:pca-connector-ad:[\\w-]+:[0-9]+:connector\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+                }
+              },
+              "CertificateAuthorityArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:[\\w-]+:acm-pca:[\\w-]+:[0-9]+:certificate-authority\\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+                }
+              },
+              "CertificateEnrollmentPolicyServerEndpoint": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "CreatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DirectoryId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^d-[0-9a-f]{10}$"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "ACTIVE",
+                    "DELETING",
+                    "FAILED"
+                  ]
+                }
+              },
+              "StatusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CA_CERTIFICATE_REGISTRATION_FAILED",
+                    "DIRECTORY_ACCESS_DENIED",
+                    "INTERNAL_FAILURE",
+                    "INSUFFICIENT_FREE_ADDRESSES",
+                    "INVALID_SUBNET_IP_PROTOCOL",
+                    "PRIVATECA_ACCESS_DENIED",
+                    "PRIVATECA_RESOURCE_NOT_FOUND",
+                    "SECURITY_GROUP_NOT_IN_VPC",
+                    "VPC_ACCESS_DENIED",
+                    "VPC_ENDPOINT_LIMIT_EXCEEDED",
+                    "VPC_RESOURCE_NOT_FOUND"
+                  ]
+                }
+              },
+              "UpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "VpcInformation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IpAddressType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "IPV4",
+                          "DUALSTACK"
+                        ]
+                      }
+                    },
+                    "SecurityGroupIds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2}==|[A-Za-z0-9_-]{3}=)?$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

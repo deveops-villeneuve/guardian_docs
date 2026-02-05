@@ -1,0 +1,932 @@
+{
+  "operation": "OptimizeWaypoints",
+  "service": "geo-routes",
+  "http": {
+    "method": "POST",
+    "requestUri": "/optimize-waypoints",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Avoid": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Areas": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Geometry": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "BoundingBox": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "CarShuttleTrains": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "ControlledAccessHighways": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "DirtRoads": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Ferries": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "TollRoads": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Tunnels": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "UTurns": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "Clustering": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Algorithm": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DrivingDistance",
+                  "TopologySegment"
+                ]
+              }
+            },
+            "DrivingDistanceOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DrivingDistance": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 4294967295
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DepartureTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+        }
+      },
+      "Destination": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "float"
+          }
+        }
+      },
+      "DestinationOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AccessHours": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "From": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "DayOfWeek": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "Monday",
+                              "Tuesday",
+                              "Wednesday",
+                              "Thursday",
+                              "Friday",
+                              "Saturday",
+                              "Sunday"
+                            ]
+                          }
+                        },
+                        "TimeOfDay": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-]([0-1]?[0-9]|2[0-3]):[0-5][0-9])"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "To": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "DayOfWeek": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "Monday",
+                              "Tuesday",
+                              "Wednesday",
+                              "Thursday",
+                              "Friday",
+                              "Saturday",
+                              "Sunday"
+                            ]
+                          }
+                        },
+                        "TimeOfDay": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](Z|[+-]([0-1]?[0-9]|2[0-3]):[0-5][0-9])"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AppointmentTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+              }
+            },
+            "Heading": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 100
+              }
+            },
+            "ServiceDuration": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "SideOfStreet": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Position": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "float"
+                      }
+                    }
+                  },
+                  "UseWith": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AnyStreet",
+                        "DividedStreetOnly"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Driver": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RestCycles": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LongCycle": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RestDuration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        },
+                        "WorkDuration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ShortCycle": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RestDuration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        },
+                        "WorkDuration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RestProfile": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Profile": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 2,
+                      "$max": 2
+                    }
+                  }
+                }
+              }
+            },
+            "TreatServiceTimeAs": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Rest",
+                  "Work"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Exclude": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Countries": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "([A-Z]{2}|[A-Z]{3})"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Key": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "OptimizeSequencingFor": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FastestRoute",
+            "ShortestRoute"
+          ]
+        }
+      },
+      "Origin": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "float"
+          }
+        }
+      },
+      "OriginOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 100
+              }
+            }
+          }
+        }
+      },
+      "Traffic": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Usage": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IgnoreTrafficData",
+                  "UseTrafficData"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "TravelMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Car",
+            "Pedestrian",
+            "Scooter",
+            "Truck"
+          ]
+        }
+      },
+      "TravelModeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Pedestrian": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Speed": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "Truck": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "GrossWeight": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 4294967295
+                    }
+                  },
+                  "HazardousCargos": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "Combustible",
+                          "Corrosive",
+                          "Explosive",
+                          "Flammable",
+                          "Gas",
+                          "HarmfulToWater",
+                          "Organic",
+                          "Other",
+                          "Poison",
+                          "PoisonousInhalation",
+                          "Radioactive"
+                        ]
+                      }
+                    }
+                  },
+                  "Height": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 5000
+                    }
+                  },
+                  "Length": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 30000
+                    }
+                  },
+                  "Trailer": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TrailerCount": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 255
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TruckType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "StraightTruck",
+                        "Tractor"
+                      ]
+                    }
+                  },
+                  "TunnelRestrictionCode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1
+                    }
+                  },
+                  "WeightPerAxle": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 4294967295
+                    }
+                  },
+                  "Width": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 5000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Waypoints": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AccessHours": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "From": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "DayOfWeek": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TimeOfDay": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "To": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "DayOfWeek": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TimeOfDay": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "AppointmentTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+                }
+              },
+              "Before": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "integer",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "Heading": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "ServiceDuration": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              },
+              "SideOfStreet": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Position": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "UseWith": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AnyStreet",
+                          "DividedStreetOnly"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Connections": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Distance": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              },
+              "From": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "RestDuration": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              },
+              "To": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "TravelDuration": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              },
+              "WaitDuration": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              }
+            }
+          }
+        }
+      },
+      "Distance": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 4294967295
+        }
+      },
+      "Duration": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 4294967295
+        }
+      },
+      "ImpedingWaypoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FailedConstraints": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Constraint": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Reason": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OptimizedWaypoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ArrivalTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+                }
+              },
+              "ClusterIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "DepartureTime": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+                }
+              },
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PricingBucket": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "TimeBreakdown": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RestDuration": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "ServiceDuration": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "TravelDuration": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "WaitDuration": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

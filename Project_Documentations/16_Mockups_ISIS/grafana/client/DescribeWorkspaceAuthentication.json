@@ -1,0 +1,176 @@
+{
+  "operation": "DescribeWorkspaceAuthentication",
+  "service": "grafana",
+  "http": {
+    "method": "GET",
+    "requestUri": "/workspaces/{workspaceId}/authentication",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^g-[0-9a-f]{10}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "authentication": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "awsSso": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ssoClientId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "providers": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS_SSO",
+                    "SAML"
+                  ]
+                }
+              }
+            },
+            "saml": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "configuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "allowedOrganizations": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "assertionAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "email": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "groups": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "login": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "name": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "org": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "role": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "idpMetadata": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "url": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "xml": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "loginValidityDuration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "roleValues": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "admin": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "editor": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "status": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CONFIGURED",
+                        "NOT_CONFIGURED"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

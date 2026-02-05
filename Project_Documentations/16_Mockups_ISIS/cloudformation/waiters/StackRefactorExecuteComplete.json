@@ -1,0 +1,33 @@
+{
+  "waiter": "StackRefactorExecuteComplete",
+  "service": "cloudformation",
+  "delay": 15,
+  "operation": "DescribeStackRefactor",
+  "maxAttempts": 120,
+  "description": "Wait until the stack refactor status is EXECUTE_COMPLETE.",
+  "acceptors": [
+    {
+      "argument": "ExecutionStatus",
+      "expected": "EXECUTE_COMPLETE",
+      "matcher": "path",
+      "state": "success"
+    },
+    {
+      "argument": "ExecutionStatus",
+      "expected": "EXECUTE_FAILED",
+      "matcher": "path",
+      "state": "failure"
+    },
+    {
+      "argument": "ExecutionStatus",
+      "expected": "ROLLBACK_COMPLETE",
+      "matcher": "path",
+      "state": "failure"
+    },
+    {
+      "expected": "ValidationError",
+      "matcher": "error",
+      "state": "failure"
+    }
+  ]
+}

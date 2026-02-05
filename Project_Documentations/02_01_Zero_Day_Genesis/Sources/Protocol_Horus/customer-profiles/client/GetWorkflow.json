@@ -1,0 +1,174 @@
+{
+  "operation": "GetWorkflow",
+  "service": "customer-profiles",
+  "http": {
+    "method": "GET",
+    "requestUri": "/domains/{DomainName}/workflows/{WorkflowId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WorkflowId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "WorkflowType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "APPFLOW_INTEGRATION"
+          ]
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NOT_STARTED",
+            "IN_PROGRESS",
+            "COMPLETE",
+            "FAILED",
+            "SPLIT",
+            "RETRY",
+            "CANCELLED"
+          ]
+        }
+      },
+      "ErrorDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "StartDate": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Attributes": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AppflowIntegration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SourceConnectorType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Salesforce",
+                        "Marketo",
+                        "Zendesk",
+                        "Servicenow",
+                        "S3"
+                      ]
+                    }
+                  },
+                  "ConnectorProfileName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\w/!@#+=.-]+"
+                    }
+                  },
+                  "RoleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Metrics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AppflowIntegration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RecordsProcessed": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "StepsCompleted": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "TotalSteps": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "operation": "ListFragments",
+  "service": "kinesis-video-archived-media",
+  "http": {
+    "method": "POST",
+    "requestUri": "/listFragments"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9+/]+={0,2}"
+        }
+      },
+      "FragmentSelector": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FragmentSelectorType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PRODUCER_TIMESTAMP",
+                  "SERVER_TIMESTAMP"
+                ]
+              }
+            },
+            "TimestampRange": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "StartTimestamp": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "EndTimestamp": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Fragments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FragmentNumber": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "FragmentSizeInBytes": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ProducerTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ServerTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "FragmentLengthInMilliseconds": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9+/]+={0,2}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "ClientLimitExceededException",
+    "NotAuthorizedException"
+  ]
+}

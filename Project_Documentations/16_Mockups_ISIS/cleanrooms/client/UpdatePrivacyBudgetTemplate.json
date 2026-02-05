@@ -1,0 +1,250 @@
+{
+  "operation": "UpdatePrivacyBudgetTemplate",
+  "service": "cleanrooms",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "membershipIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "privacyBudgetTemplateIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "privacyBudgetType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DIFFERENTIAL_PRIVACY",
+            "ACCESS_BUDGET"
+          ]
+        }
+      },
+      "parameters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "differentialPrivacy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "epsilon": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  },
+                  "usersNoisePerQuery": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 10,
+                      "$max": 100
+                    }
+                  }
+                }
+              }
+            },
+            "accessBudget": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "budgetParameters": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "budget": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "autoRefresh": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "privacyBudgetTemplate": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:privacybudgettemplate/[\\d\\w-]+"
+              }
+            },
+            "membershipId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "membershipArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+"
+              }
+            },
+            "collaborationId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "collaborationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:collaboration/[\\d\\w-]+"
+              }
+            },
+            "createTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "privacyBudgetType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DIFFERENTIAL_PRIVACY",
+                  "ACCESS_BUDGET"
+                ]
+              }
+            },
+            "autoRefresh": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CALENDAR_MONTH",
+                  "NONE"
+                ]
+              }
+            },
+            "parameters": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "differentialPrivacy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "epsilon": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 20
+                          }
+                        },
+                        "usersNoisePerQuery": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 10,
+                            "$max": 100
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "accessBudget": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "budgetParameters": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "resourceArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/configuredtableassociation/[\\d\\w-]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "operation": "UpdateScraperLoggingConfiguration",
+  "service": "amp",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/scrapers/{scraperId}/logging-configuration",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "scraperId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z][-.0-9A-Z_a-z]*"
+        }
+      },
+      "loggingDestination": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "cloudWatchLogs": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "logGroupArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[a-z0-9-]*:logs:[a-z0-9-]+:[0-9]{12}:log-group:[A-Za-z0-9\\.\\-\\_\\#/]{1,512}\\:\\*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "scraperComponents": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SERVICE_DISCOVERY",
+                    "COLLECTOR",
+                    "EXPORTER"
+                  ]
+                }
+              },
+              "config": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "options": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "String",
+                        "$value": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "statusCode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "CREATION_FAILED",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

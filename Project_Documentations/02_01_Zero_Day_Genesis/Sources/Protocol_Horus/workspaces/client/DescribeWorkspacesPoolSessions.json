@@ -1,0 +1,157 @@
+{
+  "operation": "DescribeWorkspacesPoolSessions",
+  "service": "workspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^wspool-[0-9a-z]{9}$"
+        }
+      },
+      "UserId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 2,
+          "$max": 128
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Sessions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "AuthenticationType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SAML"
+                  ]
+                }
+              },
+              "ConnectionState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CONNECTED",
+                    "NOT_CONNECTED"
+                  ]
+                }
+              },
+              "SessionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "InstanceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^i-[a-f0-9]{8}(?:[a-f0-9]{9})?$"
+                }
+              },
+              "PoolId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^wspool-[0-9a-z]{9}$"
+                }
+              },
+              "ExpirationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "NetworkAccessConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "EniPrivateIpAddress": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "EniId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "StartTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UserId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 2,
+                  "$max": 128
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValuesException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

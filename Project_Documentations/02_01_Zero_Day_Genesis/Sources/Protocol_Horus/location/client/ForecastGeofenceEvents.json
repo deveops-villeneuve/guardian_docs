@@ -1,0 +1,188 @@
+{
+  "operation": "ForecastGeofenceEvents",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/geofencing/v0/collections/{CollectionName}/forecast-geofence-events",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "DeviceState": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Position": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "float"
+                }
+              }
+            },
+            "Speed": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      },
+      "TimeHorizonMinutes": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "DistanceUnit": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Kilometers",
+            "Miles"
+          ]
+        }
+      },
+      "SpeedUnit": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "KilometersPerHour",
+            "MilesPerHour"
+          ]
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 60000
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ForecastedEvents": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "EventId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+                }
+              },
+              "GeofenceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-._\\p{L}\\p{N}]+"
+                }
+              },
+              "IsDeviceInGeofence": {
+                "required": true,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "NearestDistance": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "EventType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENTER",
+                    "EXIT",
+                    "IDLE"
+                  ]
+                }
+              },
+              "ForecastedBreachTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "GeofenceProperties": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "PropertyMapKeyString",
+                  "$value": "PropertyMapValueString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 60000
+        }
+      },
+      "DistanceUnit": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Kilometers",
+            "Miles"
+          ]
+        }
+      },
+      "SpeedUnit": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "KilometersPerHour",
+            "MilesPerHour"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

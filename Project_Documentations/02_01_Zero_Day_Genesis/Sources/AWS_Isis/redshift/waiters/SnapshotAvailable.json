@@ -1,0 +1,27 @@
+{
+  "waiter": "SnapshotAvailable",
+  "service": "redshift",
+  "delay": 15,
+  "operation": "DescribeClusterSnapshots",
+  "maxAttempts": 20,
+  "acceptors": [
+    {
+      "expected": "available",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "Snapshots[].Status"
+    },
+    {
+      "expected": "failed",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Snapshots[].Status"
+    },
+    {
+      "expected": "deleted",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Snapshots[].Status"
+    }
+  ]
+}

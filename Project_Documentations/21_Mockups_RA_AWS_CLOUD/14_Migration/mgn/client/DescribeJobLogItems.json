@@ -1,0 +1,156 @@
+{
+  "operation": "DescribeJobLogItems",
+  "service": "mgn",
+  "http": {
+    "method": "POST",
+    "requestUri": "/DescribeJobLogItems",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobID": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "mgnjob-[0-9a-zA-Z]{17}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "accountID": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9]{12,}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "logDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z"
+                }
+              },
+              "event": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "JOB_START",
+                    "SERVER_SKIPPED",
+                    "CLEANUP_START",
+                    "CLEANUP_END",
+                    "CLEANUP_FAIL",
+                    "SNAPSHOT_START",
+                    "SNAPSHOT_END",
+                    "SNAPSHOT_FAIL",
+                    "USING_PREVIOUS_SNAPSHOT",
+                    "CONVERSION_START",
+                    "CONVERSION_END",
+                    "CONVERSION_FAIL",
+                    "LAUNCH_START",
+                    "LAUNCH_FAILED",
+                    "JOB_CANCEL",
+                    "JOB_END"
+                  ]
+                }
+              },
+              "eventData": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sourceServerID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s-[0-9a-zA-Z]{17}"
+                      }
+                    },
+                    "conversionServerID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "i-[0-9a-fA-F]{8,}"
+                      }
+                    },
+                    "targetInstanceID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "i-[0-9a-fA-F]{8,}"
+                      }
+                    },
+                    "rawError": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 65536
+                      }
+                    },
+                    "attemptCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "maxAttemptsCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "UninitializedAccountException",
+    "ValidationException"
+  ]
+}

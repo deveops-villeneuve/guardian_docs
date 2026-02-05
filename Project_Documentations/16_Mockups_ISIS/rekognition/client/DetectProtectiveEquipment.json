@@ -1,0 +1,231 @@
+{
+  "operation": "DetectProtectiveEquipment",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Image": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SummarizationAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MinConfidence": {
+              "required": true,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "RequiredEquipmentTypes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "FACE_COVER",
+                    "HAND_COVER",
+                    "HEAD_COVER"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ProtectiveEquipmentModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Persons": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BodyParts": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Confidence": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EquipmentDetections": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "BoundingBox": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Width": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Height": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Left": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "Top": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "Confidence": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "Summary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PersonsWithRequiredEquipment": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              }
+            },
+            "PersonsWithoutRequiredEquipment": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              }
+            },
+            "PersonsIndeterminate": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidS3ObjectException",
+    "InvalidParameterException",
+    "ImageTooLargeException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "InvalidImageFormatException"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "operation": "GetSession",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "GET",
+    "requestUri": "/sessions/{sessionIdentifier}/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sessionIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]+:[0-9]{12}:session/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})|([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "encryptionKeyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$"
+        }
+      },
+      "lastUpdatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "sessionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]+:[0-9]{12}:session/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "sessionMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "SessionMetadataKey",
+          "$value": "SessionMetadataValue"
+        }
+      },
+      "sessionStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "EXPIRED",
+            "ENDED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

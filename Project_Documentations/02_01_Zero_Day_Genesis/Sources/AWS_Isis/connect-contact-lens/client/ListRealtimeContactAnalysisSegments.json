@@ -1,0 +1,204 @@
+{
+  "operation": "ListRealtimeContactAnalysisSegments",
+  "service": "connect-contact-lens",
+  "http": {
+    "method": "POST",
+    "requestUri": "/realtime-contact-analysis/analysis-segments"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "ContactId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Segments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Transcript": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "ParticipantId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "ParticipantRole": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "Content": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "BeginOffsetMillis": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "EndOffsetMillis": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "Sentiment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "POSITIVE",
+                          "NEUTRAL",
+                          "NEGATIVE"
+                        ]
+                      }
+                    },
+                    "IssuesDetected": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Categories": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "MatchedCategories": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "MatchedDetails": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "CategoryName",
+                        "$value": "CategoryDetails"
+                      }
+                    }
+                  }
+                }
+              },
+              "PostContactSummary": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Content": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1762
+                      }
+                    },
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "COMPLETED"
+                        ]
+                      }
+                    },
+                    "FailureCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "QUOTA_EXCEEDED",
+                          "INSUFFICIENT_CONVERSATION_CONTENT",
+                          "FAILED_SAFETY_GUIDELINES",
+                          "INVALID_ANALYSIS_CONFIGURATION",
+                          "INTERNAL_ERROR"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InternalServiceException",
+    "ThrottlingException"
+  ]
+}

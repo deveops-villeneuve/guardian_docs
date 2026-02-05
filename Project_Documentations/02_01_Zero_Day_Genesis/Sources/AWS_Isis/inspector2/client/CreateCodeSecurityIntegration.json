@@ -1,0 +1,111 @@
+{
+  "operation": "CreateCodeSecurityIntegration",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/codesecurity/integration/create",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-_$:.]*"
+        }
+      },
+      "type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "GITLAB_SELF_MANAGED",
+            "GITHUB"
+          ]
+        }
+      },
+      "details": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "gitlabSelfManaged": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "instanceUrl": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}"
+                    }
+                  },
+                  "accessToken": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "MapKey",
+          "$value": "MapValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "integrationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:codesecurity-integration/[a-f0-9-]{36}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "IN_PROGRESS",
+            "ACTIVE",
+            "INACTIVE",
+            "DISABLING"
+          ]
+        }
+      },
+      "authorizationUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

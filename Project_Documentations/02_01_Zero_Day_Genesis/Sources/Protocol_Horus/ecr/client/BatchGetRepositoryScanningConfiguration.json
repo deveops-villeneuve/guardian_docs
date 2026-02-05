@@ -1,0 +1,131 @@
+{
+  "operation": "BatchGetRepositoryScanningConfiguration",
+  "service": "ecr",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "repositoryNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "scanningConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "repositoryArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "repositoryName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+                }
+              },
+              "scanOnPush": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "scanFrequency": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SCAN_ON_PUSH",
+                    "CONTINUOUS_SCAN",
+                    "MANUAL"
+                  ]
+                }
+              },
+              "appliedScanFilters": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "filter": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "filterType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "failures": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "repositoryName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+                }
+              },
+              "failureCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "REPOSITORY_NOT_FOUND"
+                  ]
+                }
+              },
+              "failureReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServerException",
+    "InvalidParameterException",
+    "RepositoryNotFoundException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "operation": "GetDevEnvironment",
+  "service": "codecatalyst",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "spaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "projectName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "spaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "projectName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+        }
+      },
+      "lastUpdatedTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "creatorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "RUNNING",
+            "STARTING",
+            "STOPPING",
+            "STOPPED",
+            "FAILED",
+            "DELETING",
+            "DELETED"
+          ]
+        }
+      },
+      "statusReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "repositories": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "repositoryName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.*[.]git$)[\\w\\-.]*"
+                }
+              },
+              "branchName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      },
+      "alias": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 128
+        }
+      },
+      "ides": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "runtime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 400
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              }
+            }
+          }
+        }
+      },
+      "instanceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "dev.standard1.small",
+            "dev.standard1.medium",
+            "dev.standard1.large",
+            "dev.standard1.xlarge"
+          ]
+        }
+      },
+      "inactivityTimeoutMinutes": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 1200
+        }
+      },
+      "persistentStorage": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sizeInGiB": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 64
+              }
+            }
+          }
+        }
+      },
+      "vpcConnectionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

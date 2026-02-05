@@ -1,0 +1,33 @@
+{
+  "waiter": "MultiplexCreated",
+  "service": "medialive",
+  "description": "Wait until a multiplex has been created",
+  "operation": "DescribeMultiplex",
+  "delay": 3,
+  "maxAttempts": 5,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "IDLE"
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "CREATING"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    },
+    {
+      "state": "failure",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "CREATE_FAILED"
+    }
+  ]
+}

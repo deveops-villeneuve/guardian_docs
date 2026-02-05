@@ -1,0 +1,80 @@
+{
+  "operation": "ListTags",
+  "service": "cloudhsmv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:cluster|backup)-[2-7a-zA-Z]{11,16}"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TagList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "CloudHsmAccessDeniedException",
+    "CloudHsmInternalFailureException",
+    "CloudHsmInvalidRequestException",
+    "CloudHsmResourceNotFoundException",
+    "CloudHsmServiceException",
+    "CloudHsmTagException"
+  ]
+}

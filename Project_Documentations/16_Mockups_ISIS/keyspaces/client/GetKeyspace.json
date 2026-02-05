@@ -1,0 +1,105 @@
+{
+  "operation": "GetKeyspace",
+  "service": "keyspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "keyspaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_]{0,47}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "keyspaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "resourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z0-9-]*):cassandra:.+.*"
+        }
+      },
+      "replicationStrategy": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SINGLE_REGION",
+            "MULTI_REGION"
+          ]
+        }
+      },
+      "replicationRegions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 2,
+            "$max": 25
+          }
+        }
+      },
+      "replicationGroupStatuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "region": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 2,
+                  "$max": 25
+                }
+              },
+              "keyspaceStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "CREATING",
+                    "UPDATING",
+                    "DELETING"
+                  ]
+                }
+              },
+              "tablesReplicationProgress": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{1,3}(?:[.][0-9]{1,2})?%"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

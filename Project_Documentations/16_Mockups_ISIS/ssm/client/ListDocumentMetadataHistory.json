@@ -1,0 +1,150 @@
+{
+  "operation": "ListDocumentMetadataHistory",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+        }
+      },
+      "DocumentVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)"
+        }
+      },
+      "Metadata": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DocumentReviews"
+          ]
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+        }
+      },
+      "DocumentVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)"
+        }
+      },
+      "Author": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Metadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ReviewerResponse": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "CreateTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "UpdatedTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "ReviewStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "APPROVED",
+                          "NOT_REVIEWED",
+                          "PENDING",
+                          "REJECTED"
+                        ]
+                      }
+                    },
+                    "Comment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Reviewer": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_\\-.]{1,128}$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidDocument",
+    "InvalidDocumentVersion",
+    "InvalidNextToken"
+  ]
+}

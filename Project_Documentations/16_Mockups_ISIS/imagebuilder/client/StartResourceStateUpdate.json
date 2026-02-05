@@ -1,0 +1,196 @@
+{
+  "operation": "StartResourceStateUpdate",
+  "service": "imagebuilder",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/StartResourceStateUpdate"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "resourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):image/[a-z0-9-_]+/[0-9]+\\.[0-9]+\\.[0-9]+/[0-9]+$"
+        }
+      },
+      "state": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AVAILABLE",
+                  "DELETED",
+                  "DEPRECATED",
+                  "DISABLED"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "executionRole": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?:arn:aws(?:-[a-z]+)*:iam::[0-9]{12}:role/)?[a-zA-Z_0-9+=,.@\\-_/]+$"
+        }
+      },
+      "includeResources": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "amis": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "snapshots": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "containers": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "exclusionRules": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "amis": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "isPublic": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "regions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  },
+                  "sharedAccounts": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]{12}$"
+                      }
+                    }
+                  },
+                  "lastLaunched": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "value": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 365
+                          }
+                        },
+                        "unit": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DAYS",
+                              "WEEKS",
+                              "MONTHS",
+                              "YEARS"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tagMap": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "updateAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 36
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "lifecycleExecutionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^lce-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "resourceArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):image/[a-z0-9-_]+/[0-9]+\\.[0-9]+\\.[0-9]+/[0-9]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceException",
+    "ClientException",
+    "ServiceUnavailableException",
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "IdempotentParameterMismatchException",
+    "ForbiddenException",
+    "CallRateLimitExceededException",
+    "ResourceInUseException"
+  ]
+}

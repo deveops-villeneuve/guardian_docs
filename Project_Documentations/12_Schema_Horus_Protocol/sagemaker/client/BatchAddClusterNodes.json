@@ -1,0 +1,146 @@
+{
+  "operation": "BatchAddClusterNodes",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClusterName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\x21-\\x7E]+"
+        }
+      },
+      "NodesToAdd": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "InstanceGroupName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+                }
+              },
+              "IncrementTargetCountBy": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 50
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Successful": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "NodeLogicalId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9]"
+                }
+              },
+              "InstanceGroupName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Running",
+                    "Failure",
+                    "Pending",
+                    "ShuttingDown",
+                    "SystemUpdating",
+                    "DeepHealthCheckInProgress",
+                    "NotFound"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Failed": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "InstanceGroupName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".+"
+                }
+              },
+              "ErrorCode": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InstanceGroupNotFound",
+                    "InvalidInstanceGroupStatus"
+                  ]
+                }
+              },
+              "FailedCount": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "Message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound",
+    "ResourceLimitExceeded"
+  ]
+}

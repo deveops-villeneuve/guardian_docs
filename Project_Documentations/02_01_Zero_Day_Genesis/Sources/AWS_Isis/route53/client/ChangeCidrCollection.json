@@ -1,0 +1,87 @@
+{
+  "operation": "ChangeCidrCollection",
+  "service": "route53",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2013-04-01/cidrcollection/{CidrCollectionId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}"
+        }
+      },
+      "CollectionVersion": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "Changes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "LocationName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z_\\-]+"
+                }
+              },
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PUT",
+                    "DELETE_IF_EXISTS"
+                  ]
+                }
+              },
+              "CidrList": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": ".*\\S.*"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6500
+        }
+      }
+    }
+  },
+  "errors": [
+    "NoSuchCidrCollectionException",
+    "CidrCollectionVersionMismatchException",
+    "InvalidInput",
+    "CidrBlockInUseException",
+    "LimitsExceeded",
+    "ConcurrentModification"
+  ]
+}

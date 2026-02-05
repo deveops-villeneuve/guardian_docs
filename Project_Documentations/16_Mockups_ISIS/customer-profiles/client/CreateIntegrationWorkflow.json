@@ -1,0 +1,189 @@
+{
+  "operation": "CreateIntegrationWorkflow",
+  "service": "customer-profiles",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{DomainName}/workflows/integrations"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "WorkflowType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "APPFLOW_INTEGRATION"
+          ]
+        }
+      },
+      "IntegrationConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AppflowIntegration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "FlowDefinition": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Description": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\w!@#\\-.?,\\s]*"
+                          }
+                        },
+                        "FlowName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9][\\w!@#.-]+"
+                          }
+                        },
+                        "KmsArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:kms:.*:[0-9]+:.*"
+                          }
+                        },
+                        "SourceFlowConfig": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ConnectorProfileName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ConnectorType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "IncrementalPullConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "SourceConnectorProperties": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Tasks": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "TriggerConfig": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "TriggerType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "TriggerProperties": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Batches": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "StartTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EndTime": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ObjectTypeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam:.*:[0-9]+:.*"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "Message": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "operation": "ListAccountsInAccountPool",
+  "service": "datazone",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/domains/{domainIdentifier}/account-pools/{identifier}/accounts",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "awsAccountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\d{12}$"
+                }
+              },
+              "awsAccountName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "supportedRegions": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[a-z]{2}-[a-z]{4,10}-\\d$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

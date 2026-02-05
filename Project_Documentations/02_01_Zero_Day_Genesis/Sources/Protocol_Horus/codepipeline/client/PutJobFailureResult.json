@@ -1,0 +1,64 @@
+{
+  "operation": "PutJobFailureResult",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "failureDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "JobFailed",
+                  "ConfigurationError",
+                  "PermissionError",
+                  "RevisionOutOfSync",
+                  "RevisionUnavailable",
+                  "SystemUnavailable"
+                ]
+              }
+            },
+            "message": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 5000
+              }
+            },
+            "externalExecutionId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1500
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "ValidationException",
+    "JobNotFoundException",
+    "InvalidJobStateException"
+  ]
+}

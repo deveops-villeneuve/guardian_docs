@@ -1,0 +1,170 @@
+{
+  "operation": "GetRecords",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ShardIterator": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 512
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Records": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "SequenceNumber": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "0|([1-9]\\d{0,128})"
+                }
+              },
+              "ApproximateArrivalTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Data": {
+                "required": true,
+                "shape": {
+                  "$type": "blob",
+                  "$streaming": false
+                }
+              },
+              "PartitionKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "EncryptionType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NONE",
+                    "KMS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextShardIterator": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 512
+        }
+      },
+      "MillisBehindLatest": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "ChildShards": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ShardId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "ParentShards": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[a-zA-Z0-9_.-]+"
+                  }
+                }
+              },
+              "HashKeyRange": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartingHashKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,38})"
+                      }
+                    },
+                    "EndingHashKey": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0|([1-9]\\d{0,38})"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "ProvisionedThroughputExceededException",
+    "ExpiredIteratorException",
+    "KMSDisabledException",
+    "KMSInvalidStateException",
+    "KMSAccessDeniedException",
+    "KMSNotFoundException",
+    "KMSOptInRequired",
+    "KMSThrottlingException",
+    "AccessDeniedException",
+    "InternalFailureException"
+  ]
+}

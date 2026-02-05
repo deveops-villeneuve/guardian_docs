@@ -1,0 +1,116 @@
+{
+  "operation": "StartPolicyGeneration",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/policy/generation",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyGenerationDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "principalArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:iam::[^:]*:(role|user)/.{1,576}"
+              }
+            }
+          }
+        }
+      },
+      "cloudTrailDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "trails": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "cloudTrailArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[^:]*:cloudtrail:[^:]*:[^:]*:trail/.{1,576}"
+                      }
+                    },
+                    "regions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "allRegions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "accessRole": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:iam::[^:]*:role/.{1,576}"
+              }
+            },
+            "startTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "endTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "InternalServerException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

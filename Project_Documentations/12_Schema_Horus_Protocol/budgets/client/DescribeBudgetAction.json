@@ -1,0 +1,288 @@
+{
+  "operation": "DescribeBudgetAction",
+  "service": "budgets",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "BudgetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+        }
+      },
+      "ActionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "BudgetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+        }
+      },
+      "Action": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ActionId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+              }
+            },
+            "BudgetName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+              }
+            },
+            "NotificationType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTUAL",
+                  "FORECASTED"
+                ]
+              }
+            },
+            "ActionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "APPLY_IAM_POLICY",
+                  "APPLY_SCP_POLICY",
+                  "RUN_SSM_DOCUMENTS"
+                ]
+              }
+            },
+            "ActionThreshold": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ActionThresholdValue": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "ActionThresholdType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PERCENTAGE",
+                        "ABSOLUTE_VALUE"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Definition": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IamActionDefinition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "PolicyArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::(\\d{12}|aws):policy(\\u002F[\\u0021-\\u007F]+\\u002F|\\u002F)[\\w+=,.@-]+$"
+                          }
+                        },
+                        "Roles": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Groups": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Users": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ScpActionDefinition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "PolicyId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^p-[0-9a-zA-Z_]{8,128}$"
+                          }
+                        },
+                        "TargetIds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SsmActionDefinition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ActionSubType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "STOP_EC2_INSTANCES",
+                              "STOP_RDS_INSTANCES"
+                            ]
+                          }
+                        },
+                        "Region": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\w{2,4}-\\w+(-\\w+)?-\\d$"
+                          }
+                        },
+                        "InstanceIds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ExecutionRoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::\\d{12}:role(\\u002F[\\u0021-\\u007F]+\\u002F|\\u002F)[\\w+=,.@-]+$"
+              }
+            },
+            "ApprovalModel": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AUTOMATIC",
+                  "MANUAL"
+                ]
+              }
+            },
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STANDBY",
+                  "PENDING",
+                  "EXECUTION_IN_PROGRESS",
+                  "EXECUTION_SUCCESS",
+                  "EXECUTION_FAILURE",
+                  "REVERSE_IN_PROGRESS",
+                  "REVERSE_SUCCESS",
+                  "REVERSE_FAILURE",
+                  "RESET_IN_PROGRESS",
+                  "RESET_FAILURE"
+                ]
+              }
+            },
+            "Subscribers": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "SubscriptionType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SNS",
+                          "EMAIL"
+                        ]
+                      }
+                    },
+                    "Address": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(.*[\\n\\r\\t\\f\\ ]?)*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalErrorException",
+    "InvalidParameterException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "operation": "CreateTapePool",
+  "service": "storagegateway",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PoolName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[ -\\.0-\\[\\]-~]*[!-\\.0-\\[\\]-~][ -\\.0-\\[\\]-~]*$"
+        }
+      },
+      "StorageClass": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DEEP_ARCHIVE",
+            "GLACIER"
+          ]
+        }
+      },
+      "RetentionLockType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COMPLIANCE",
+            "GOVERNANCE",
+            "NONE"
+          ]
+        }
+      },
+      "RetentionLockTimeInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 36500
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PoolARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 50,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidGatewayRequestException",
+    "InternalServerError"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "operation": "ListMigrationTaskUpdates",
+  "service": "mgh",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ProgressUpdateStream": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^/:|\\000-\\037]+"
+        }
+      },
+      "MigrationTaskName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^:|]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\/\\+\\=]{0,2048}$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\/\\+\\=]{0,2048}$"
+        }
+      },
+      "MigrationTaskUpdateList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "UpdateDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UpdateType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "MIGRATION_TASK_STATE_UPDATED"
+                  ]
+                }
+              },
+              "MigrationTaskState": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NOT_STARTED",
+                          "IN_PROGRESS",
+                          "FAILED",
+                          "COMPLETED"
+                        ]
+                      }
+                    },
+                    "StatusDetail": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^.{0,2500}$"
+                      }
+                    },
+                    "ProgressPercent": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerError",
+    "ServiceUnavailableException",
+    "InvalidInputException",
+    "ResourceNotFoundException"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "operation": "StartBrowserSession",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/browsers/{browserIdentifier}/sessions/start",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "traceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "traceParent": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "browserIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "sessionTimeoutSeconds": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 28800
+        }
+      },
+      "viewPort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "width": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 320,
+                "$max": 3840
+              }
+            },
+            "height": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 240,
+                "$max": 2160
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "browserIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{1,40}"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "streams": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "automationStream": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "streamEndpoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 10,
+                      "$max": 512
+                    }
+                  },
+                  "streamStatus": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "liveViewStream": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "streamEndpoint": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 10,
+                      "$max": 512
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "operation": "CreateCustomLogSource",
+  "service": "securitylake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/datalake/logsources/custom",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "crawlerConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "providerIdentity": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "externalId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\w+=,.@:\\/-]*$"
+                    }
+                  },
+                  "principal": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9]{12}|[a-z0-9\\.\\-]*\\.(amazonaws|amazon)\\.com)$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "eventClasses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[A-Z\\_0-9]*$"
+          }
+        }
+      },
+      "sourceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\-\\_\\:\\.]*$"
+        }
+      },
+      "sourceVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9\\-\\.\\_]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "source": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attributes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "crawlerArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws|aws-us-gov|aws-cn):securitylake:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9][A-Za-z0-9_/.\\-]{0,127}$"
+                    }
+                  },
+                  "databaseArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws|aws-us-gov|aws-cn):securitylake:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9][A-Za-z0-9_/.\\-]{0,127}$"
+                    }
+                  },
+                  "tableArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws|aws-us-gov|aws-cn):securitylake:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9][A-Za-z0-9_/.\\-]{0,127}$"
+                    }
+                  }
+                }
+              }
+            },
+            "provider": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "location": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^s3[an]?://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/[^/].*)+$"
+                    }
+                  },
+                  "roleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "sourceName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w\\-\\_\\:\\.]*$"
+              }
+            },
+            "sourceVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[A-Za-z0-9\\-\\.\\_]*$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,396 @@
+{
+  "operation": "ListFlowExecutionEvents",
+  "service": "bedrock-agent-runtime",
+  "http": {
+    "method": "GET",
+    "requestUri": "/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/events",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "eventType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Node",
+            "Flow"
+          ]
+        }
+      },
+      "executionIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,36}$|^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10}/execution/[a-zA-Z0-9-]{1,36})$"
+        }
+      },
+      "flowAliasIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10}/alias/[0-9a-zA-Z]{10})|(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+        }
+      },
+      "flowIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:flow/[0-9a-zA-Z]{10})|([0-9a-zA-Z]{10})$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "flowExecutionEvents": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "conditionResultEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "satisfiedConditions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "flowFailureEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "errorCode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VALIDATION",
+                          "INTERNAL_SERVER",
+                          "NODE_EXECUTION_FAILED"
+                        ]
+                      }
+                    },
+                    "errorMessage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "flowInputEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fields": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "flowOutputEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fields": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeActionEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "operationName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "operationRequest": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    },
+                    "operationResponse": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    },
+                    "requestId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "serviceName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeDependencyEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "traceElements": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "agentTraces": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeFailureEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "errorCode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VALIDATION",
+                          "DEPENDENCY_FAILED",
+                          "BAD_GATEWAY",
+                          "INTERNAL_SERVER"
+                        ]
+                      }
+                    },
+                    "errorMessage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeInputEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fields": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "nodeOutputEvent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fields": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "nodeName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]([_]?[0-9a-zA-Z]){0,99}$"
+                      }
+                    },
+                    "timestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

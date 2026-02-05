@@ -1,0 +1,204 @@
+{
+  "operation": "ListCapacityProviders",
+  "service": "lambda",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2025-11-30/capacity-providers",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "State": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Pending",
+            "Active",
+            "Failed",
+            "Deleting"
+          ]
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxItems": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CapacityProviders": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "CapacityProviderArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-zA-Z-]*:lambda:[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:capacity-provider:[a-zA-Z0-9-_]+"
+                }
+              },
+              "State": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Pending",
+                    "Active",
+                    "Failed",
+                    "Deleting"
+                  ]
+                }
+              },
+              "VpcConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "SubnetIds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "SecurityGroupIds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "PermissionsConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CapacityProviderOperatorRoleArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "InstanceRequirements": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Architectures": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "AllowedInstanceTypes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ExcludedInstanceTypes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CapacityProviderScalingConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "MaxVCpuCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 2,
+                        "$max": 15000
+                      }
+                    },
+                    "ScalingMode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Auto",
+                          "Manual"
+                        ]
+                      }
+                    },
+                    "ScalingPolicies": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "KmsKeyArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)|()"
+                }
+              },
+              "LastModified": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextMarker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValueException",
+    "ServiceException",
+    "TooManyRequestsException"
+  ]
+}

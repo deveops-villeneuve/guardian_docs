@@ -1,0 +1,45 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "$comment": "Template: Flag Only - Apenas alertar sem tomar ações",
+    "name": "[CUSTOMIZE] Alert-Only Policy",
+    "description": "Flags non-compliant resources and sends notifications without taking action",
+    "category": "COMPLIANCE",
+    "target_resource": "iam_user",
+    "trigger_condition": {
+        "$comment": "CUSTOMIZE: MongoDB query para trigger",
+        "$or": [
+            {
+                "MFAEnabled": false
+            },
+            {
+                "PasswordLastUsed": {
+                    "$lt": {
+                        "$dateSubtract": {
+                            "startDate": "$$NOW",
+                            "unit": "day",
+                            "amount": 90
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "action": "FLAG_ONLY",
+    "priority": "MEDIUM",
+    "status": "DRAFT",
+    "tier_required": "STANDARD",
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email"
+        ],
+        "recipients": [
+            "compliance@company.com"
+        ]
+    },
+    "schedule": {
+        "cron": "0 8 * * 1",
+        "timezone": "UTC"
+    },
+    "is_demo": false
+}

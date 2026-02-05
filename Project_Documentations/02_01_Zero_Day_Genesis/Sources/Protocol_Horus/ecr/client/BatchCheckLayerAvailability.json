@@ -1,0 +1,130 @@
+{
+  "operation": "BatchCheckLayerAvailability",
+  "service": "ecr",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "registryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+        }
+      },
+      "layerDigests": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 0,
+            "$max": 1000
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "layers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "layerDigest": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_+.]+:[a-fA-F0-9]+"
+                }
+              },
+              "layerAvailability": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AVAILABLE",
+                    "UNAVAILABLE",
+                    "ARCHIVED"
+                  ]
+                }
+              },
+              "layerSize": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "mediaType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "failures": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "layerDigest": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              },
+              "failureCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InvalidLayerDigest",
+                    "MissingLayerDigest"
+                  ]
+                }
+              },
+              "failureReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "RepositoryNotFoundException",
+    "InvalidParameterException",
+    "ServerException"
+  ]
+}

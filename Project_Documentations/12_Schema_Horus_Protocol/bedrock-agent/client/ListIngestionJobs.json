@@ -1,0 +1,259 @@
+{
+  "operation": "ListIngestionJobs",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "POST",
+    "requestUri": "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "dataSourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "attribute": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STATUS"
+                  ]
+                }
+              },
+              "operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EQ"
+                  ]
+                }
+              },
+              "values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": ".*"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attribute": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STATUS",
+                  "STARTED_AT"
+                ]
+              }
+            },
+            "order": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ingestionJobSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "knowledgeBaseId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "dataSourceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "ingestionJobId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STARTING",
+                    "IN_PROGRESS",
+                    "COMPLETE",
+                    "FAILED",
+                    "STOPPING",
+                    "STOPPED"
+                  ]
+                }
+              },
+              "startedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "statistics": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "numberOfDocumentsScanned": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfMetadataDocumentsScanned": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfNewDocumentsIndexed": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfModifiedDocumentsIndexed": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfMetadataDocumentsModified": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfDocumentsDeleted": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "numberOfDocumentsFailed": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

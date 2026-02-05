@@ -1,0 +1,538 @@
+{
+  "operation": "UpdatePipeline",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "pipeline": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9.@\\-_]+"
+              }
+            },
+            "roleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[\\w]+)*:iam::[0-9]{12}:role/.*"
+              }
+            },
+            "artifactStore": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "S3"
+                      ]
+                    }
+                  },
+                  "location": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9\\-\\.]+"
+                    }
+                  },
+                  "encryptionKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "id": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 400
+                          }
+                        },
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "KMS"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "artifactStores": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "AWSRegionName",
+                "$value": "ArtifactStore"
+              }
+            },
+            "stages": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9.@\\-_]+"
+                      }
+                    },
+                    "blockers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "actions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "onFailure": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retryConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "conditions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "onSuccess": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "conditions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "beforeEntry": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "conditions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "version": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "executionMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "QUEUED",
+                  "SUPERSEDED",
+                  "PARALLEL"
+                ]
+              }
+            },
+            "pipelineType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "V1",
+                  "V2"
+                ]
+              }
+            },
+            "variables": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9@\\-_]+"
+                      }
+                    },
+                    "defaultValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "triggers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "providerType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CodeStarSourceConnection"
+                        ]
+                      }
+                    },
+                    "gitConfiguration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "sourceActionName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "push": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pullRequest": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "pipeline": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9.@\\-_]+"
+              }
+            },
+            "roleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[\\w]+)*:iam::[0-9]{12}:role/.*"
+              }
+            },
+            "artifactStore": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "S3"
+                      ]
+                    }
+                  },
+                  "location": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9\\-\\.]+"
+                    }
+                  },
+                  "encryptionKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "id": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 400
+                          }
+                        },
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "KMS"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "artifactStores": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "AWSRegionName",
+                "$value": "ArtifactStore"
+              }
+            },
+            "stages": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9.@\\-_]+"
+                      }
+                    },
+                    "blockers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "actions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "onFailure": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retryConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "conditions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "onSuccess": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "conditions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "beforeEntry": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "conditions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "version": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "executionMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "QUEUED",
+                  "SUPERSEDED",
+                  "PARALLEL"
+                ]
+              }
+            },
+            "pipelineType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "V1",
+                  "V2"
+                ]
+              }
+            },
+            "variables": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9@\\-_]+"
+                      }
+                    },
+                    "defaultValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "triggers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "providerType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CodeStarSourceConnection"
+                        ]
+                      }
+                    },
+                    "gitConfiguration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "sourceActionName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "push": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pullRequest": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InvalidStageDeclarationException",
+    "InvalidActionDeclarationException",
+    "InvalidBlockerDeclarationException",
+    "InvalidStructureException",
+    "LimitExceededException"
+  ]
+}

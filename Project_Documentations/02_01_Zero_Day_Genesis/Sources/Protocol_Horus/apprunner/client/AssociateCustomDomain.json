@@ -1,0 +1,168 @@
+{
+  "operation": "AssociateCustomDomain",
+  "service": "apprunner",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+        }
+      },
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9*.-]{1,255}"
+        }
+      },
+      "EnableWWWSubdomain": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DNSTarget": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ServiceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+        }
+      },
+      "CustomDomain": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DomainName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9*.-]{1,255}"
+              }
+            },
+            "EnableWWWSubdomain": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "CertificateValidationRecords": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "Type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "Value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING_VALIDATION",
+                          "SUCCESS",
+                          "FAILED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "CREATE_FAILED",
+                  "ACTIVE",
+                  "DELETING",
+                  "DELETE_FAILED",
+                  "PENDING_CERTIFICATE_DNS_VALIDATION",
+                  "BINDING_CERTIFICATE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "VpcDNSTargets": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "VpcIngressConnectionArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+                }
+              },
+              "VpcId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "DomainName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9*.-]{1,255}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalServiceErrorException",
+    "InvalidStateException"
+  ]
+}

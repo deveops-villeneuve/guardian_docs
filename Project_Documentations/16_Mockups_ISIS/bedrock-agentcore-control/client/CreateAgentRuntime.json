@@ -1,0 +1,396 @@
+{
+  "operation": "CreateAgentRuntime",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/runtimes/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentRuntimeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "agentRuntimeArtifact": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "containerConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "containerUri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "([0-9]{12})\\.dkr\\.ecr\\.([a-z0-9-]+)\\.amazonaws\\.com/((?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*)(?::([^:@]{1,300}))?(?:@(.+))?"
+                    }
+                  }
+                }
+              }
+            },
+            "codeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bucket": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "prefix": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "versionId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "runtime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PYTHON_3_10",
+                        "PYTHON_3_11",
+                        "PYTHON_3_12",
+                        "PYTHON_3_13"
+                      ]
+                    }
+                  },
+                  "entryPoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "networkConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "networkMode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PUBLIC",
+                  "VPC"
+                ]
+              }
+            },
+            "networkModeConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "securityGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "sg-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  },
+                  "subnets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "subnet-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "authorizerConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "customJWTAuthorizer": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "discoveryUrl": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".+/\\.well-known/openid-configuration"
+                    }
+                  },
+                  "allowedAudience": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "allowedClients": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "allowedScopes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+                      }
+                    }
+                  },
+                  "customClaims": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "inboundTokenClaimName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "inboundTokenClaimValueType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "authorizingClaimMatchValue": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "requestHeaderConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "requestHeaderAllowlist": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(Authorization|X-Amzn-Bedrock-AgentCore-Runtime-Custom-[a-zA-Z0-9-]+)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "protocolConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "serverProtocol": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MCP",
+                  "HTTP",
+                  "A2A"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "lifecycleConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "idleRuntimeSessionTimeout": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 28800
+              }
+            },
+            "maxLifetime": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 28800
+              }
+            }
+          }
+        }
+      },
+      "environmentVariables": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "EnvironmentVariableKey",
+          "$value": "EnvironmentVariableValue"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentRuntimeArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:agent/[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}:([0-9]{0,4}[1-9][0-9]{0,4})"
+        }
+      },
+      "workloadIdentityDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "workloadIdentityArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      },
+      "agentRuntimeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "agentRuntimeVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([1-9][0-9]{0,4})"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "CREATE_FAILED",
+            "UPDATING",
+            "UPDATE_FAILED",
+            "READY",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

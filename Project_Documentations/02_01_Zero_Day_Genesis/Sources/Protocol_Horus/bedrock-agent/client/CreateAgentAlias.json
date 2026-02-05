@@ -1,0 +1,243 @@
+{
+  "operation": "CreateAgentAlias",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/agents/{agentId}/agentaliases/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "agentAliasName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "routingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "agentVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})"
+                }
+              },
+              "provisionedThroughput": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "((([0-9a-zA-Z][_-]?){1,63})|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:provisioned-model/[a-z0-9]{12}))"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentAlias": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "agentId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]{10}"
+              }
+            },
+            "agentAliasId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(\\bTSTALIASID\\b|[0-9a-zA-Z]+)"
+              }
+            },
+            "agentAliasName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+              }
+            },
+            "agentAliasArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}"
+              }
+            },
+            "clientToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200
+              }
+            },
+            "routingConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "agentVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})"
+                      }
+                    },
+                    "provisionedThroughput": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "((([0-9a-zA-Z][_-]?){1,63})|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:provisioned-model/[a-z0-9]{12}))"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "agentAliasHistoryEvents": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "routingConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "endDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "startDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "agentAliasStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "PREPARED",
+                  "FAILED",
+                  "UPDATING",
+                  "DELETING",
+                  "DISSOCIATED"
+                ]
+              }
+            },
+            "failureReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            },
+            "aliasInvocationState": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACCEPT_INVOCATIONS",
+                  "REJECT_INVOCATIONS"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

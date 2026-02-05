@@ -1,0 +1,230 @@
+{
+  "operation": "ListNodes",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SyncName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AgentType",
+                    "AgentVersion",
+                    "ComputerName",
+                    "InstanceId",
+                    "InstanceStatus",
+                    "IpAddress",
+                    "ManagedStatus",
+                    "PlatformName",
+                    "PlatformType",
+                    "PlatformVersion",
+                    "ResourceType",
+                    "OrganizationalUnitId",
+                    "OrganizationalUnitPath",
+                    "Region",
+                    "AccountId"
+                  ]
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equal",
+                    "NotEqual",
+                    "BeginWith"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Nodes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "CaptureTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+                }
+              },
+              "Owner": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AccountId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9]{12}"
+                      }
+                    },
+                    "OrganizationalUnitId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$"
+                      }
+                    },
+                    "OrganizationalUnitPath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 512
+                      }
+                    }
+                  }
+                }
+              },
+              "Region": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "NodeType": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Instance": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AgentType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AgentVersion": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ComputerName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceStatus": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IpAddress": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ManagedStatus": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "PlatformType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "PlatformName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "PlatformVersion": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidFilter",
+    "InvalidNextToken",
+    "ResourceDataSyncNotFoundException",
+    "UnsupportedOperationException"
+  ]
+}

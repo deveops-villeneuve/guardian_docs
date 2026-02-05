@@ -1,0 +1,307 @@
+{
+  "operation": "ClassifyDocument",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Text": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "EndpointArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:([0-9]{12}|aws):document-classifier-endpoint/[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+        }
+      },
+      "Bytes": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "DocumentReaderConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DocumentReadAction": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TEXTRACT_DETECT_DOCUMENT_TEXT",
+                  "TEXTRACT_ANALYZE_DOCUMENT"
+                ]
+              }
+            },
+            "DocumentReadMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SERVICE_DEFAULT",
+                  "FORCE_DOCUMENT_READ_ACTION"
+                ]
+              }
+            },
+            "FeatureTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "TABLES",
+                    "FORMS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Classes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "Score": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "Labels": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "Score": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "DocumentMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Pages": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ExtractedCharacters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Page": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Count": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DocumentType": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NATIVE_PDF",
+                    "SCANNED_PDF",
+                    "MS_WORD",
+                    "IMAGE",
+                    "PLAIN_TEXT",
+                    "TEXTRACT_DETECT_DOCUMENT_TEXT_JSON",
+                    "TEXTRACT_ANALYZE_DOCUMENT_JSON"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ErrorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TEXTRACT_BAD_PAGE",
+                    "TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED",
+                    "PAGE_CHARACTERS_EXCEEDED",
+                    "PAGE_SIZE_EXCEEDED",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "ErrorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "Warnings": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "WarnCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL",
+                    "INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL"
+                  ]
+                }
+              },
+              "WarnMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceUnavailableException",
+    "TextSizeLimitExceededException",
+    "InternalServerException"
+  ]
+}

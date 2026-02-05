@@ -1,0 +1,110 @@
+{
+  "operation": "StartADAssessment",
+  "service": "ds",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AssessmentConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CustomerDnsIps": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                }
+              }
+            },
+            "DnsName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([a-zA-Z0-9]+[\\\\.-])+([a-zA-Z0-9])+$"
+              }
+            },
+            "VpcSettings": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VpcId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(vpc-[0-9a-f]{8}|vpc-[0-9a-f]{17})$"
+                    }
+                  },
+                  "SubnetIds": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "^(subnet-[0-9a-f]{8}|subnet-[0-9a-f]{17})$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "InstanceIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(i-[0-9a-f]{8}|i-[0-9a-f]{17}|mi-[0-9a-f]{8}|mi-[0-9a-f]{17})$"
+                }
+              }
+            },
+            "SecurityGroupIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(sg-[0-9a-f]{8}|sg-[0-9a-f]{17})$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DirectoryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^d-[0-9a-f]{10}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AssessmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^da-[0-9a-f]{18}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ClientException",
+    "ServiceException",
+    "InvalidParameterException",
+    "UnsupportedOperationException",
+    "DirectoryDoesNotExistException",
+    "ADAssessmentLimitExceededException"
+  ]
+}

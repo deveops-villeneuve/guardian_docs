@@ -1,0 +1,182 @@
+{
+  "operation": "CreateChannelHandshake",
+  "service": "partnercentral-channel",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "handshakeType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "START_SERVICE_PERIOD",
+            "REVOKE_SERVICE_PERIOD",
+            "PROGRAM_MANAGEMENT_ACCOUNT"
+          ]
+        }
+      },
+      "catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]*"
+        }
+      },
+      "associatedResourceIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/pma-[a-z0-9]{13}(/relationship/rs-[a-z0-9]{13})?)|(pma|rs)-[a-z0-9]{13})"
+        }
+      },
+      "payload": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "startServicePeriodPayload": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "programManagementAccountIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/)?pma-[a-z0-9]{13}"
+                    }
+                  },
+                  "note": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\x00-\\x1F\\x7F]*"
+                    }
+                  },
+                  "servicePeriodType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MINIMUM_NOTICE_PERIOD",
+                        "FIXED_COMMITMENT_PERIOD"
+                      ]
+                    }
+                  },
+                  "minimumNoticeDays": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]*"
+                    }
+                  },
+                  "endDate": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "revokeServicePeriodPayload": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "programManagementAccountIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/)?pma-[a-z0-9]{13}"
+                    }
+                  },
+                  "note": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\x00-\\x1F\\x7F]*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "channelHandshakeDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "ch-[a-z0-9]{13}"
+              }
+            },
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1011
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

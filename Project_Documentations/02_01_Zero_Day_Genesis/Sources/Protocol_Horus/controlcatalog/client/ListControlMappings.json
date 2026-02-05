@@ -1,0 +1,172 @@
+{
+  "operation": "ListControlMappings",
+  "service": "controlcatalog",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-control-mappings",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ControlArns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws(?:[-a-z]*)?):(controlcatalog|controltower):[a-zA-Z0-9-]*::control/[0-9a-zA-Z_\\-]+"
+                }
+              }
+            },
+            "CommonControlArns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws(?:[-a-z]*)?):controlcatalog:::common-control/[0-9a-z]+"
+                }
+              }
+            },
+            "MappingTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "FRAMEWORK",
+                    "COMMON_CONTROL",
+                    "RELATED_CONTROL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ControlMappings": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ControlArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws(?:[-a-z]*)?):(controlcatalog|controltower):[a-zA-Z0-9-]*::control/[0-9a-zA-Z_\\-]+"
+                }
+              },
+              "MappingType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FRAMEWORK",
+                    "COMMON_CONTROL",
+                    "RELATED_CONTROL"
+                  ]
+                }
+              },
+              "Mapping": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Framework": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Item": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CommonControl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CommonControlArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RelatedControl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ControlArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RelationType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

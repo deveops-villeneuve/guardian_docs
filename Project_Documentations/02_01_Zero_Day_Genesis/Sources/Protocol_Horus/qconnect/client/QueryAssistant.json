@@ -1,0 +1,383 @@
+{
+  "operation": "QueryAssistant",
+  "service": "qconnect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/assistants/{assistantId}/query",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assistantId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+        }
+      },
+      "queryText": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 512
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}){0,2}"
+        }
+      },
+      "queryCondition": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "single": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "field": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RESULT_TYPE"
+                        ]
+                      }
+                    },
+                    "comparator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUALS"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 4096
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "queryInputData": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "queryTextInputData": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "text": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 512
+                    }
+                  }
+                }
+              }
+            },
+            "intentInputData": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "intentId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                    }
+                  }
+                }
+              }
+            },
+            "caseSummarizationInputData": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "caseArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[a-z-]*?:cases:[a-z0-9-]*?:[0-9]{12}:domain/.{1,500}/case/[A-Za-z0-9\\-._/:#=+-]{1,500}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "overrideKnowledgeBaseSearchType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HYBRID",
+            "SEMANTIC"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "results": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "resultId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "document": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "contentReference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "knowledgeBaseArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "knowledgeBaseId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceURL": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "referenceType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "title": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "excerpt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "relevanceScore": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "data": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "reference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "contentReference": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "generativeReference": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "suggestedMessageReference": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "details": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "contentData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "generativeData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "intentDetectedData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceContentData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "generativeChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "emailResponseChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "emailOverviewChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "emailGenerativeAnswerChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "caseSummarizationChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "suggestedMessageData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "notesData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "notesChunkData": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "KNOWLEDGE_CONTENT",
+                    "INTENT_ANSWER",
+                    "GENERATIVE_ANSWER",
+                    "GENERATIVE_ANSWER_CHUNK",
+                    "BLOCKED_GENERATIVE_ANSWER_CHUNK",
+                    "INTENT_ANSWER_CHUNK",
+                    "BLOCKED_INTENT_ANSWER_CHUNK",
+                    "EMAIL_RESPONSE_CHUNK",
+                    "EMAIL_OVERVIEW_CHUNK",
+                    "EMAIL_GENERATIVE_ANSWER_CHUNK",
+                    "CASE_SUMMARIZATION_CHUNK",
+                    "BLOCKED_CASE_SUMMARIZATION_CHUNK",
+                    "NOTES",
+                    "NOTES_CHUNK",
+                    "BLOCKED_NOTES_CHUNK"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "RequestTimeoutException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

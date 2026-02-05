@@ -1,0 +1,87 @@
+{
+  "operation": "ListOrganizationalUnitsForParent",
+  "service": "organizations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ParentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(r-[0-9a-z]{4,32})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationalUnits": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$"
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws:organizations::\\d{12}:ou\\/o-[a-z0-9]{10,32}\\/ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\s\\S]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "AWSOrganizationsNotInUseException",
+    "InvalidInputException",
+    "ParentNotFoundException",
+    "ServiceException",
+    "TooManyRequestsException"
+  ]
+}

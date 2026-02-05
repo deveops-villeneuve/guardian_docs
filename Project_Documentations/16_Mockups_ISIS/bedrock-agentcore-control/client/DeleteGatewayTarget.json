@@ -1,0 +1,82 @@
+{
+  "operation": "DeleteGatewayTarget",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "DELETE",
+    "requestUri": "/gateways/{gatewayIdentifier}/targets/{targetId}/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "gatewayIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-z][-]?){1,100}-[0-9a-z]{10}"
+        }
+      },
+      "targetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "gatewayArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-us-gov):bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/[0-9a-zA-Z]{10}"
+        }
+      },
+      "targetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "UPDATE_UNSUCCESSFUL",
+            "DELETING",
+            "READY",
+            "FAILED",
+            "SYNCHRONIZING",
+            "SYNCHRONIZE_UNSUCCESSFUL"
+          ]
+        }
+      },
+      "statusReasons": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 0,
+            "$max": 2048
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

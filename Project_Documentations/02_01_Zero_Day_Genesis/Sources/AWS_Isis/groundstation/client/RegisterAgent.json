@@ -1,0 +1,154 @@
+{
+  "operation": "RegisterAgent",
+  "service": "groundstation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/agent",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "discoveryData": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "publicIpAddresses": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}"
+                }
+              }
+            },
+            "privateIpAddresses": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}"
+                }
+              }
+            },
+            "capabilityArns": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "agentDetails": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "agentVersion": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(0|[1-9]\\d*)(\\.(0|[1-9]\\d*))*"
+              }
+            },
+            "instanceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9-]{10,64}"
+              }
+            },
+            "instanceType": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9.-]{1,64}"
+              }
+            },
+            "reservedCpuCores": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "agentCpuCores": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "componentVersions": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "componentType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_]{1,64}"
+                      }
+                    },
+                    "versions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "DependencyException",
+    "ResourceNotFoundException"
+  ]
+}

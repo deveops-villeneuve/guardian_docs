@@ -1,0 +1,33 @@
+{
+  "waiter": "TenantDatabaseAvailable",
+  "service": "rds",
+  "delay": 30,
+  "operation": "DescribeTenantDatabases",
+  "maxAttempts": 60,
+  "acceptors": [
+    {
+      "expected": "available",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "TenantDatabases[].Status"
+    },
+    {
+      "expected": "deleted",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "TenantDatabases[].Status"
+    },
+    {
+      "expected": "incompatible-parameters",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "TenantDatabases[].Status"
+    },
+    {
+      "expected": "incompatible-restore",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "TenantDatabases[].Status"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "operation": "ListLaunches",
+  "service": "evidently",
+  "http": {
+    "method": "GET",
+    "requestUri": "/projects/{project}/launches",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "project": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATED",
+            "UPDATING",
+            "RUNNING",
+            "COMPLETED",
+            "CANCELLED"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "launches": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[-a-zA-Z0-9._]*/launch/[-a-zA-Z0-9._]*"
+                }
+              },
+              "createdTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "execution": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "endedTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "startedTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "groups": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "description": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "featureVariations": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "lastUpdatedTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "metricMonitors": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "metricDefinition": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              },
+              "project": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+                }
+              },
+              "randomizationSalt": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "scheduledSplitsDefinition": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "steps": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATED",
+                    "UPDATING",
+                    "RUNNING",
+                    "COMPLETED",
+                    "CANCELLED"
+                  ]
+                }
+              },
+              "statusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "aws.evidently.splits"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

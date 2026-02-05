@@ -1,0 +1,136 @@
+{
+  "operation": "ListSyncJobs",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/sync-jobs-list",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 200
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "syncJobSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:((aws)|(aws-cn)|(aws-us-gov)):iottwinmaker:[a-z0-9-]+:[0-9]{12}:[\\/a-zA-Z0-9_\\-\\.:]+"
+                }
+              },
+              "workspaceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+                }
+              },
+              "syncSource": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9]+"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "state": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATING",
+                          "INITIALIZING",
+                          "ACTIVE",
+                          "DELETING",
+                          "ERROR"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "creationDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updateDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

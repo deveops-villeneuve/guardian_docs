@@ -1,0 +1,105 @@
+{
+  "operation": "ListResourceServers",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ResourceServers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "UserPoolId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+                }
+              },
+              "Identifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w\\s+=,.@-]+"
+                }
+              },
+              "Scopes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ScopeName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "ScopeDescription": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "ResourceNotFoundException",
+    "NotAuthorizedException",
+    "TooManyRequestsException",
+    "InternalErrorException"
+  ]
+}

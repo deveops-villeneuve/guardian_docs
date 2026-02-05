@@ -1,0 +1,156 @@
+{
+  "operation": "PutComplianceItems",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "ResourceType": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "ComplianceType": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_\\-]\\w+|Custom:[a-zA-Z0-9_\\-]\\w+"
+        }
+      },
+      "ExecutionSummary": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ExecutionTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ExecutionId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 100
+              }
+            },
+            "ExecutionType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 50
+              }
+            }
+          }
+        }
+      },
+      "Items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Title": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 500
+                }
+              },
+              "Severity": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CRITICAL",
+                    "HIGH",
+                    "MEDIUM",
+                    "LOW",
+                    "INFORMATIONAL",
+                    "UNSPECIFIED"
+                  ]
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COMPLIANT",
+                    "NON_COMPLIANT"
+                  ]
+                }
+              },
+              "Details": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "AttributeName",
+                  "$value": "AttributeValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ItemContentHash": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 256
+        }
+      },
+      "UploadType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COMPLETE",
+            "PARTIAL"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidItemContentException",
+    "TotalSizeLimitExceededException",
+    "ItemSizeLimitExceededException",
+    "ComplianceTypeCountLimitExceededException",
+    "InvalidResourceType",
+    "InvalidResourceId"
+  ]
+}

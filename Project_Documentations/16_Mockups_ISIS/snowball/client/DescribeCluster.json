@@ -1,0 +1,401 @@
+{
+  "operation": "DescribeCluster",
+  "service": "snowball",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClusterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "CID[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ClusterMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ClusterId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "KmsKeyARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws.*:kms:.*:[0-9]{12}:key/.*"
+              }
+            },
+            "RoleARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws.*:iam::[0-9]{12}:role/.*"
+              }
+            },
+            "ClusterState": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AwaitingQuorum",
+                  "Pending",
+                  "InUse",
+                  "Complete",
+                  "Cancelled"
+                ]
+              }
+            },
+            "JobType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IMPORT",
+                  "EXPORT",
+                  "LOCAL_USE"
+                ]
+              }
+            },
+            "SnowballType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STANDARD",
+                  "EDGE",
+                  "EDGE_C",
+                  "EDGE_CG",
+                  "EDGE_S",
+                  "SNC1_HDD",
+                  "SNC1_SSD",
+                  "V3_5C",
+                  "V3_5S",
+                  "RACK_5U_C"
+                ]
+              }
+            },
+            "CreationDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Resources": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Resources": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "BucketArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "KeyRange": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TargetOnDeviceServices": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "LambdaResources": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "LambdaArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EventTriggers": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Ec2AmiResources": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "AmiId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "SnowballAmiId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AddressId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "ADID[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "ShippingOption": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SECOND_DAY",
+                  "NEXT_DAY",
+                  "EXPRESS",
+                  "STANDARD"
+                ]
+              }
+            },
+            "Notification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SnsTopicARN": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws.*:sns:.*:[0-9]{12}:.*"
+                    }
+                  },
+                  "JobStatesToNotify": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "New",
+                          "PreparingAppliance",
+                          "PreparingShipment",
+                          "InTransitToCustomer",
+                          "WithCustomer",
+                          "InTransitToAWS",
+                          "WithAWSSortingFacility",
+                          "WithAWS",
+                          "InProgress",
+                          "Complete",
+                          "Cancelled",
+                          "Listing",
+                          "Pending"
+                        ]
+                      }
+                    }
+                  },
+                  "NotifyAll": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "DevicePickupSnsTopicARN": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws.*:sns:.*:[0-9]{12}:.*"
+                    }
+                  }
+                }
+              }
+            },
+            "ForwardingAddressId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "ADID[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "TaxDocuments": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IND": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "GSTIN": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "\\d{2}[A-Z]{5}\\d{4}[A-Z]{1}[A-Z\\d]{1}[Z]{1}[A-Z\\d]{1}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "OnDeviceServiceConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "NFSOnDeviceService": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StorageLimit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "StorageUnit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "TB"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TGWOnDeviceService": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StorageLimit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "StorageUnit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "TB"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "EKSOnDeviceService": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KubernetesVersion": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "EKSAnywhereVersion": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3OnDeviceService": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StorageLimit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "StorageUnit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "TB"
+                            ]
+                          }
+                        },
+                        "ServiceSize": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 3,
+                            "$max": 16
+                          }
+                        },
+                        "FaultTolerance": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 4
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidResourceException"
+  ]
+}

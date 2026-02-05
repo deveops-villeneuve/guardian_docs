@@ -1,0 +1,205 @@
+{
+  "operation": "ListJobs",
+  "service": "s3control",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v20180820/jobs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      },
+      "JobStatuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "Active",
+              "Cancelled",
+              "Cancelling",
+              "Complete",
+              "Completing",
+              "Failed",
+              "Failing",
+              "New",
+              "Paused",
+              "Pausing",
+              "Preparing",
+              "Ready",
+              "Suspended"
+            ]
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9\\+\\:\\/\\=\\?\\#-_]+$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9\\+\\:\\/\\=\\?\\#-_]+$"
+        }
+      },
+      "Jobs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "JobId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\-\\_]+"
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "Operation": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LambdaInvoke",
+                    "S3PutObjectCopy",
+                    "S3PutObjectAcl",
+                    "S3PutObjectTagging",
+                    "S3DeleteObjectTagging",
+                    "S3InitiateRestoreObject",
+                    "S3PutObjectLegalHold",
+                    "S3PutObjectRetention",
+                    "S3ReplicateObject",
+                    "S3ComputeObjectChecksum"
+                  ]
+                }
+              },
+              "Priority": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 2147483647
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Active",
+                    "Cancelled",
+                    "Cancelling",
+                    "Complete",
+                    "Completing",
+                    "Failed",
+                    "Failing",
+                    "New",
+                    "Paused",
+                    "Pausing",
+                    "Preparing",
+                    "Ready",
+                    "Suspended"
+                  ]
+                }
+              },
+              "CreationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "TerminationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ProgressSummary": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TotalNumberOfTasks": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "NumberOfTasksSucceeded": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "NumberOfTasksFailed": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "Timers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ElapsedTimeInActiveSeconds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalServiceException",
+    "InvalidNextTokenException"
+  ]
+}

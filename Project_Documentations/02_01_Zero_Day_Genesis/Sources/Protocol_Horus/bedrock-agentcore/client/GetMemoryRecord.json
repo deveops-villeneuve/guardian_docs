@@ -1,0 +1,104 @@
+{
+  "operation": "GetMemoryRecord",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "GET",
+    "requestUri": "/memories/{memoryId}/memoryRecord/{memoryRecordId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "memoryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "memoryRecordId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "mem-[a-zA-Z0-9-_]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "memoryRecord": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "memoryRecordId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "mem-[a-zA-Z0-9-_]*"
+              }
+            },
+            "content": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "text": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 16000
+                    }
+                  }
+                }
+              }
+            },
+            "memoryStrategyId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+              }
+            },
+            "namespaces": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9/*][a-zA-Z0-9-_/*]*(?::[a-zA-Z0-9-_/*]+)*[a-zA-Z0-9-_/*]*"
+                }
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "metadata": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "MetadataKey",
+                "$value": "MetadataValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ThrottledException",
+    "ServiceException"
+  ]
+}

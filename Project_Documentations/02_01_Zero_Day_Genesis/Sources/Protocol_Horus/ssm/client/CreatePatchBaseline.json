@@ -1,0 +1,320 @@
+{
+  "operation": "CreatePatchBaseline",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OperatingSystem": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "WINDOWS",
+            "AMAZON_LINUX",
+            "AMAZON_LINUX_2",
+            "AMAZON_LINUX_2022",
+            "UBUNTU",
+            "REDHAT_ENTERPRISE_LINUX",
+            "SUSE",
+            "CENTOS",
+            "ORACLE_LINUX",
+            "DEBIAN",
+            "MACOS",
+            "RASPBIAN",
+            "ROCKY_LINUX",
+            "ALMA_LINUX",
+            "AMAZON_LINUX_2023"
+          ]
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+        }
+      },
+      "GlobalFilters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PatchFilters": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ARCH",
+                          "ADVISORY_ID",
+                          "BUGZILLA_ID",
+                          "PATCH_SET",
+                          "PRODUCT",
+                          "PRODUCT_FAMILY",
+                          "CLASSIFICATION",
+                          "CVE_ID",
+                          "EPOCH",
+                          "MSRC_SEVERITY",
+                          "NAME",
+                          "PATCH_ID",
+                          "SECTION",
+                          "PRIORITY",
+                          "REPOSITORY",
+                          "RELEASE",
+                          "SEVERITY",
+                          "SECURITY",
+                          "VERSION"
+                        ]
+                      }
+                    },
+                    "Values": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ApprovalRules": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PatchRules": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "PatchFilterGroup": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PatchFilters": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ComplianceLevel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CRITICAL",
+                          "HIGH",
+                          "MEDIUM",
+                          "LOW",
+                          "INFORMATIONAL",
+                          "UNSPECIFIED"
+                        ]
+                      }
+                    },
+                    "ApproveAfterDays": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 360
+                      }
+                    },
+                    "ApproveUntilDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 10
+                      }
+                    },
+                    "EnableNonSecurity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ApprovedPatches": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 100
+          }
+        }
+      },
+      "ApprovedPatchesComplianceLevel": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFORMATIONAL",
+            "UNSPECIFIED"
+          ]
+        }
+      },
+      "ApprovedPatchesEnableNonSecurity": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "RejectedPatches": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 100
+          }
+        }
+      },
+      "RejectedPatchesAction": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALLOW_AS_DEPENDENCY",
+            "BLOCK"
+          ]
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "Sources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_\\-.]{3,50}$"
+                }
+              },
+              "Products": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 128
+                  }
+                }
+              },
+              "Configuration": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              }
+            }
+          }
+        }
+      },
+      "AvailableSecurityUpdatesComplianceStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COMPLIANT",
+            "NON_COMPLIANT"
+          ]
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "BaselineId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-:/]{20,128}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "IdempotentParameterMismatch",
+    "ResourceLimitExceededException",
+    "InternalServerError"
+  ]
+}

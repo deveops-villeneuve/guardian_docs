@@ -1,0 +1,142 @@
+{
+  "operation": "UpdateAgentStatus",
+  "service": "groundstation",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/agent/{agentId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "taskId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "aggregateStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SUCCESS",
+                  "FAILED",
+                  "ACTIVE",
+                  "INACTIVE"
+                ]
+              }
+            },
+            "signatureMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "String",
+                "$value": "Boolean"
+              }
+            }
+          }
+        }
+      },
+      "componentStatuses": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "componentType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_]{1,64}"
+                }
+              },
+              "capabilityArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUCCESS",
+                    "FAILED",
+                    "ACTIVE",
+                    "INACTIVE"
+                  ]
+                }
+              },
+              "bytesSent": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "bytesReceived": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "packetsDropped": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "dataflowId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "DependencyException",
+    "ResourceNotFoundException"
+  ]
+}

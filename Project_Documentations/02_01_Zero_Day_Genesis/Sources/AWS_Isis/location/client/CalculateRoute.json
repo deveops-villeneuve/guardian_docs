@@ -1,0 +1,362 @@
+{
+  "operation": "CalculateRoute",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/routes/v0/calculators/{CalculatorName}/calculate/route",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CalculatorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "DeparturePosition": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "float"
+          }
+        }
+      },
+      "DestinationPosition": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "float"
+          }
+        }
+      },
+      "WaypointPositions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "list",
+            "$member": {
+              "$type": "float"
+            }
+          }
+        }
+      },
+      "TravelMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Car",
+            "Truck",
+            "Walking",
+            "Bicycle",
+            "Motorcycle"
+          ]
+        }
+      },
+      "DepartureTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "DepartNow": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "DistanceUnit": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Kilometers",
+            "Miles"
+          ]
+        }
+      },
+      "IncludeLegGeometry": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "CarModeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AvoidFerries": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "AvoidTolls": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "TruckModeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AvoidFerries": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "AvoidTolls": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Dimensions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Length": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "Height": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "Width": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Meters",
+                        "Feet"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Weight": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Total": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Kilograms",
+                        "Pounds"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ArrivalTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "OptimizeFor": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FastestRoute",
+            "ShortestRoute"
+          ]
+        }
+      },
+      "Key": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Legs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "StartPosition": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "EndPosition": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "Distance": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "DurationSeconds": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Geometry": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "LineString": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Steps": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "StartPosition": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "EndPosition": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Distance": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "DurationSeconds": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "GeometryOffset": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Summary": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RouteBBox": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "float"
+                }
+              }
+            },
+            "DataSource": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "Distance": {
+              "required": true,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "DurationSeconds": {
+              "required": true,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "DistanceUnit": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Kilometers",
+                  "Miles"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "operation": "CreateSpendingLimit",
+  "service": "braket",
+  "http": {
+    "method": "POST",
+    "requestUri": "/spending-limit",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "deviceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "spendingLimit": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d+(\\.\\d{1,2})?"
+        }
+      },
+      "timePeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "startAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "endAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "spendingLimitArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:braket:[a-z0-9\\-]+:[0-9]{12}:spending-limit/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "DeviceRetiredException",
+    "InternalServiceException",
+    "ValidationException"
+  ]
+}

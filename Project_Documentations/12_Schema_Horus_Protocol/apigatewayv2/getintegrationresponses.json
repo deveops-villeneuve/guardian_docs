@@ -1,0 +1,127 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "apigatewayv2",
+    "resource": "getintegrationresponses",
+    "cantor_set": "apigatewayv2",
+    "generated_at": "2026-01-02T01:26:58.536256",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getintegrationresponsesId": "{{random_id:api-}}",
+    "Arn": "arn:aws:apigatewayv2:{{region}}:{{account}}:getintegrationresponses/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/apigatewayv2/getintegrationresponses",
+    "title": "GetIntegrationResponses",
+    "type": "object",
+    "properties": {
+      "Items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ContentHandlingStrategy": {
+              "type": "string",
+              "enum": [
+                "CONVERT_TO_BINARY",
+                "CONVERT_TO_TEXT"
+              ]
+            },
+            "IntegrationResponseId": {
+              "type": "string"
+            },
+            "IntegrationResponseKey": {
+              "type": "string"
+            },
+            "ResponseParameters": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "ResponseTemplates": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "TemplateSelectionExpression": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "IntegrationResponseKey"
+          ]
+        }
+      },
+      "NextToken": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "getintegrationresponsess": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getintegrationresponses": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

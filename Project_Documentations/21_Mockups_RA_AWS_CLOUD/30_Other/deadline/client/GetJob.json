@@ -1,0 +1,316 @@
+{
+  "operation": "GetJob",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "lifecycleStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATE_IN_PROGRESS",
+            "CREATE_FAILED",
+            "CREATE_COMPLETE",
+            "UPLOAD_IN_PROGRESS",
+            "UPLOAD_FAILED",
+            "UPDATE_IN_PROGRESS",
+            "UPDATE_FAILED",
+            "UPDATE_SUCCEEDED",
+            "ARCHIVED"
+          ]
+        }
+      },
+      "lifecycleStatusMessage": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "priority": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "createdBy": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "updatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updatedBy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "startedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "taskRunStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "READY",
+            "ASSIGNED",
+            "STARTING",
+            "SCHEDULED",
+            "INTERRUPTING",
+            "RUNNING",
+            "SUSPENDED",
+            "CANCELED",
+            "FAILED",
+            "SUCCEEDED",
+            "NOT_COMPATIBLE"
+          ]
+        }
+      },
+      "targetTaskRunStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "READY",
+            "FAILED",
+            "SUCCEEDED",
+            "CANCELED",
+            "SUSPENDED",
+            "PENDING"
+          ]
+        }
+      },
+      "taskRunStatusCounts": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TaskRunStatus",
+          "$value": "Integer"
+        }
+      },
+      "taskFailureRetryCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "storageProfileId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sp-[0-9a-f]{32}"
+        }
+      },
+      "maxFailedTasksCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "maxRetriesPerTask": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "parameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "JobParametersKeyString",
+          "$value": "JobParameter"
+        }
+      },
+      "attachments": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "manifests": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "fileSystemLocationName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9A-Za-z ]*"
+                      }
+                    },
+                    "rootPath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "rootPathFormat": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "windows",
+                          "posix"
+                        ]
+                      }
+                    },
+                    "outputRelativeDirectories": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "inputManifestPath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 512
+                      }
+                    },
+                    "inputManifestHash": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fileSystem": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COPIED",
+                  "VIRTUAL"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "maxWorkerCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": -1,
+          "$max": 2147483647
+        }
+      },
+      "sourceJobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

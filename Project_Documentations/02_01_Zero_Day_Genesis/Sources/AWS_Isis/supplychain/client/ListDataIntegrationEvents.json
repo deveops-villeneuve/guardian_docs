@@ -1,0 +1,188 @@
+{
+  "operation": "ListDataIntegrationEvents",
+  "service": "supplychain",
+  "http": {
+    "method": "GET",
+    "requestUri": "/api-data/data-integration/instance/{instanceId}/data-integration-events",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "instanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "eventType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "scn.data.forecast",
+            "scn.data.inventorylevel",
+            "scn.data.inboundorder",
+            "scn.data.inboundorderline",
+            "scn.data.inboundorderlineschedule",
+            "scn.data.outboundorderline",
+            "scn.data.outboundshipment",
+            "scn.data.processheader",
+            "scn.data.processoperation",
+            "scn.data.processproduct",
+            "scn.data.reservation",
+            "scn.data.shipment",
+            "scn.data.shipmentstop",
+            "scn.data.shipmentstoporder",
+            "scn.data.supplyplan",
+            "scn.data.dataset"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "events": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "instanceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "eventId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "eventType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "scn.data.forecast",
+                    "scn.data.inventorylevel",
+                    "scn.data.inboundorder",
+                    "scn.data.inboundorderline",
+                    "scn.data.inboundorderlineschedule",
+                    "scn.data.outboundorderline",
+                    "scn.data.outboundshipment",
+                    "scn.data.processheader",
+                    "scn.data.processoperation",
+                    "scn.data.processproduct",
+                    "scn.data.reservation",
+                    "scn.data.shipment",
+                    "scn.data.shipmentstop",
+                    "scn.data.shipmentstoporder",
+                    "scn.data.supplyplan",
+                    "scn.data.dataset"
+                  ]
+                }
+              },
+              "eventGroupId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "eventTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "datasetTargetDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "datasetIdentifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws:scn:([a-z0-9-]+):([0-9]+):instance/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})/namespaces/[^/]+/datasets/[^/]+"
+                      }
+                    },
+                    "operationType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "APPEND",
+                          "UPSERT",
+                          "DELETE"
+                        ]
+                      }
+                    },
+                    "datasetLoadExecution": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

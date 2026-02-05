@@ -1,0 +1,182 @@
+{
+  "operation": "GetScheduledQueryHistory",
+  "service": "logs",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w#+=/:,.@-]*"
+        }
+      },
+      "startTime": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "endTime": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "executionStatuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "Running",
+              "InvalidQuery",
+              "Complete",
+              "Failed",
+              "Timeout"
+            ]
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-/.#]+$"
+        }
+      },
+      "scheduledQueryArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "triggerHistory": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "queryId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "executionStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Running",
+                    "InvalidQuery",
+                    "Complete",
+                    "Failed",
+                    "Timeout"
+                  ]
+                }
+              },
+              "triggeredTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "destinations": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "destinationType": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "destinationIdentifier": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "status": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "processedIdentifier": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "errorMessage": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

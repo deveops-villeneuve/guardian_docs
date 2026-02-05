@@ -1,0 +1,67 @@
+{
+  "operation": "ModifyDocumentPermission",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-.]{3,128}$"
+        }
+      },
+      "PermissionType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Share"
+          ]
+        }
+      },
+      "AccountIdsToAdd": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?i)all|[0-9]{12}"
+          }
+        }
+      },
+      "AccountIdsToRemove": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?i)all|[0-9]{12}"
+          }
+        }
+      },
+      "SharedDocumentVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([$]LATEST|[$]DEFAULT|[$]ALL)"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidDocument",
+    "InvalidPermissionType",
+    "DocumentPermissionLimit",
+    "DocumentLimitExceeded"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "operation": "ValidatePolicy",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/policy/validation",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "locale": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DE",
+            "EN",
+            "ES",
+            "FR",
+            "IT",
+            "JA",
+            "KO",
+            "PT_BR",
+            "ZH_CN",
+            "ZH_TW"
+          ]
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "policyDocument": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "policyType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IDENTITY_POLICY",
+            "RESOURCE_POLICY",
+            "SERVICE_CONTROL_POLICY",
+            "RESOURCE_CONTROL_POLICY"
+          ]
+        }
+      },
+      "validatePolicyResourceType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AWS::S3::Bucket",
+            "AWS::S3::AccessPoint",
+            "AWS::S3::MultiRegionAccessPoint",
+            "AWS::S3ObjectLambda::AccessPoint",
+            "AWS::IAM::AssumeRolePolicyDocument",
+            "AWS::DynamoDB::Table"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "findings": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "findingDetails": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "findingType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ERROR",
+                    "SECURITY_WARNING",
+                    "SUGGESTION",
+                    "WARNING"
+                  ]
+                }
+              },
+              "issueCode": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "learnMoreLink": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "locations": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "path": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "span": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "operation": "ListBulkImportJobs",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/jobs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      },
+      "filter": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALL",
+            "PENDING",
+            "RUNNING",
+            "CANCELLED",
+            "FAILED",
+            "COMPLETED_WITH_FAILURES",
+            "COMPLETED"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "CANCELLED",
+                    "RUNNING",
+                    "COMPLETED",
+                    "FAILED",
+                    "COMPLETED_WITH_FAILURES"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

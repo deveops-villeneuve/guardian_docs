@@ -1,0 +1,181 @@
+{
+  "operation": "ListHandshakesForAccount",
+  "service": "organizations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ActionType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "INVITE",
+                  "ENABLE_ALL_FEATURES",
+                  "APPROVE_ALL_FEATURES",
+                  "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE",
+                  "TRANSFER_RESPONSIBILITY"
+                ]
+              }
+            },
+            "ParentHandshakeId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^h-[0-9a-z]{8,32}$"
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Handshakes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^h-[0-9a-z]{8,32}$"
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws:organizations::\\d{12}:handshake\\/o-[a-z0-9]{10,32}\\/[a-z_]{1,32}\\/h-[0-9a-z]{8,32}"
+                }
+              },
+              "Parties": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Id": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "State": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "REQUESTED",
+                    "OPEN",
+                    "CANCELED",
+                    "ACCEPTED",
+                    "DECLINED",
+                    "EXPIRED"
+                  ]
+                }
+              },
+              "RequestedTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ExpirationTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Action": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INVITE",
+                    "ENABLE_ALL_FEATURES",
+                    "APPROVE_ALL_FEATURES",
+                    "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE",
+                    "TRANSFER_RESPONSIBILITY"
+                  ]
+                }
+              },
+              "Resources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Value": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Resources": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConcurrentModificationException",
+    "InvalidInputException",
+    "ServiceException",
+    "TooManyRequestsException"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "operation": "ListUsers",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      },
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      },
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      },
+      "Users": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:\\S+"
+                }
+              },
+              "HomeDirectory": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(|/.*)"
+                }
+              },
+              "HomeDirectoryType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PATH",
+                    "LOGICAL"
+                  ]
+                }
+              },
+              "Role": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.*role/\\S+"
+                }
+              },
+              "SshPublicKeyCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "UserName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w][\\w@.-]{2,99}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "InvalidNextTokenException"
+  ]
+}

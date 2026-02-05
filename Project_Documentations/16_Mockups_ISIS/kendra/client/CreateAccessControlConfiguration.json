@@ -1,0 +1,146 @@
+{
+  "operation": "CreateAccessControlConfiguration",
+  "service": "kendra",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IndexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]*"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\P{C}*$"
+        }
+      },
+      "AccessControlList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\P{C}*$"
+                }
+              },
+              "Type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "USER",
+                    "GROUP"
+                  ]
+                }
+              },
+              "Access": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ALLOW",
+                    "DENY"
+                  ]
+                }
+              },
+              "DataSourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "HierarchicalAccessControlList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PrincipalList": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Access": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "DataSourceId": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

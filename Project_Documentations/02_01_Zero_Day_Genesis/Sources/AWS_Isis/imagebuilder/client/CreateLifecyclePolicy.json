@@ -1,0 +1,284 @@
+{
+  "operation": "CreateLifecyclePolicy",
+  "service": "imagebuilder",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/CreateLifecyclePolicy"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DISABLED",
+            "ENABLED"
+          ]
+        }
+      },
+      "executionRole": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?:arn:aws(?:-[a-z]+)*:iam::[0-9]{12}:role/)?[a-zA-Z_0-9+=,.@\\-_/]+$"
+        }
+      },
+      "resourceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AMI_IMAGE",
+            "CONTAINER_IMAGE"
+          ]
+        }
+      },
+      "policyDetails": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "action": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DELETE",
+                          "DEPRECATE",
+                          "DISABLE"
+                        ]
+                      }
+                    },
+                    "includeResources": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "amis": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "snapshots": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "containers": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "filter": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AGE",
+                          "COUNT"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 1000
+                      }
+                    },
+                    "unit": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DAYS",
+                          "WEEKS",
+                          "MONTHS",
+                          "YEARS"
+                        ]
+                      }
+                    },
+                    "retainAtLeast": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 10
+                      }
+                    }
+                  }
+                }
+              },
+              "exclusionRules": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "tagMap": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "TagKey",
+                        "$value": "TagValue"
+                      }
+                    },
+                    "amis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "isPublic": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "regions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sharedAccounts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lastLaunched": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tagMap": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resourceSelection": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "recipes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$"
+                      }
+                    },
+                    "semanticVersion": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "tagMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 36
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 36
+        }
+      },
+      "lifecyclePolicyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(?:-[a-z]+)*:imagebuilder:[a-z]{2,}(?:-[a-z]+)+-[0-9]+:(?:[0-9]{12}|aws):lifecycle-policy/[a-z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceException",
+    "ClientException",
+    "ServiceUnavailableException",
+    "InvalidRequestException",
+    "IdempotentParameterMismatchException",
+    "ForbiddenException",
+    "CallRateLimitExceededException",
+    "ResourceInUseException",
+    "ResourceAlreadyExistsException",
+    "ServiceQuotaExceededException"
+  ]
+}

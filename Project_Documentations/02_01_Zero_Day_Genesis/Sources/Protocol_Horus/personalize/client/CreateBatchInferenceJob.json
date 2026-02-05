@@ -1,0 +1,211 @@
+{
+  "operation": "CreateBatchInferenceJob",
+  "service": "personalize",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+        }
+      },
+      "solutionVersionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "filterArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "numResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "jobInput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3DataSource": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "path": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(s3|http|https)://.+"
+                    }
+                  },
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws.*:kms:.*:[0-9]{12}:key/.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "jobOutput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3DataDestination": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "path": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(s3|http|https)://.+"
+                    }
+                  },
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws.*:kms:.*:[0-9]{12}:key/.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "batchInferenceJobConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "itemExplorationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ParameterName",
+                "$value": "ParameterValue"
+              }
+            },
+            "rankingInfluence": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "RankingInfluenceType",
+                "$value": "RankingInfluenceWeight"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "tagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "tagValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "batchInferenceJobMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BATCH_INFERENCE",
+            "THEME_GENERATION"
+          ]
+        }
+      },
+      "themeGenerationConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "fieldsForThemeGeneration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "itemName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[A-Za-z_][A-Za-z\\d_]*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "batchInferenceJobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "LimitExceededException",
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "TooManyTagsException"
+  ]
+}

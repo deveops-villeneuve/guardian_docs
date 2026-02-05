@@ -1,0 +1,96 @@
+{
+  "operation": "AddNotificationChannel",
+  "service": "devops-guru",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/channels",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Config": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Sns": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TopicArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[a-z0-9-]*:sns:[a-z0-9-]+:\\d{12}:[^:]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "Filters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Severities": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "LOW",
+                          "MEDIUM",
+                          "HIGH"
+                        ]
+                      }
+                    }
+                  },
+                  "MessageTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "NEW_INSIGHT",
+                          "CLOSED_INSIGHT",
+                          "NEW_ASSOCIATION",
+                          "SEVERITY_UPGRADED",
+                          "NEW_RECOMMENDATION"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConflictException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

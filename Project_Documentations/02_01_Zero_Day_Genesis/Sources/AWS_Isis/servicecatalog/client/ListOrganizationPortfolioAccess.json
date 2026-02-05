@@ -1,0 +1,100 @@
+{
+  "operation": "ListOrganizationPortfolioAccess",
+  "service": "servicecatalog",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AcceptLanguage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 100
+        }
+      },
+      "PortfolioId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-]*"
+        }
+      },
+      "OrganizationNodeType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ORGANIZATION",
+            "ORGANIZATIONAL_UNIT",
+            "ACCOUNT"
+          ]
+        }
+      },
+      "PageToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000a\\u000d\\u0020-\\uD7FF\\uE000-\\uFFFD]*"
+        }
+      },
+      "PageSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationNodes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ORGANIZATION",
+                    "ORGANIZATIONAL_UNIT",
+                    "ACCOUNT"
+                  ]
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(^[0-9]{12}$)|(^arn:aws:organizations::\\d{12}:organization\\/o-[a-z0-9]{10,32})|(^o-[a-z0-9]{10,32}$)|(^arn:aws:organizations::\\d{12}:ou\\/o-[a-z0-9]{10,32}\\/ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}$)|(^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextPageToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000a\\u000d\\u0020-\\uD7FF\\uE000-\\uFFFD]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidParametersException",
+    "OperationNotSupportedException"
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "operation": "ListTestExecutionResultItems",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/testexecutions/{testExecutionId}/results",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "testExecutionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "resultFilterBy": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resultTypeFilter": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OverallTestResults",
+                  "ConversationLevelTestResults",
+                  "IntentClassificationTestResults",
+                  "SlotResolutionTestResults",
+                  "UtteranceLevelResults"
+                ]
+              }
+            },
+            "conversationLevelTestResultsFilterBy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "endToEndResult": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Matched",
+                        "Mismatched",
+                        "ExecutionError"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "testExecutionResults": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "overallTestResults": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "items": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "multiTurnConversation": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "totalResultCount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "speechTranscriptionResultCounts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "endToEndResultCounts": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "conversationLevelTestResults": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "items": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "conversationId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "endToEndResult": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "speechTranscriptionResult": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "intentClassificationResults": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "slotResolutionResults": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "intentClassificationTestResults": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "items": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "intentName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "multiTurnConversation": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "resultCounts": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "intentLevelSlotResolutionTestResults": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "items": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "intentName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "multiTurnConversation": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "slotResolutionResults": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "utteranceLevelTestResults": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "items": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "recordNumber": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "conversationId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "turnResult": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

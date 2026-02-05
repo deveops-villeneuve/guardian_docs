@@ -1,0 +1,186 @@
+{
+  "operation": "StartReadSetImportJob",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/sequencestore/{sequenceStoreId}/importjob",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sequenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sourceFiles": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "source1": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                      }
+                    },
+                    "source2": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                      }
+                    }
+                  }
+                }
+              },
+              "sourceFileType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FASTQ",
+                    "BAM",
+                    "CRAM",
+                    "UBAM"
+                  ]
+                }
+              },
+              "subjectId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "sampleId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "generatedFrom": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "referenceArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.+"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "sequenceStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "CANCELLING",
+            "CANCELLED",
+            "FAILED",
+            "COMPLETED",
+            "COMPLETED_WITH_FAILURES"
+          ]
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "RequestTimeoutException"
+  ]
+}

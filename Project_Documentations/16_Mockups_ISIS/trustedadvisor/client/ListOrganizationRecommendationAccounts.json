@@ -1,0 +1,145 @@
+{
+  "operation": "ListOrganizationRecommendationAccounts",
+  "service": "trustedadvisor",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v1/organization-recommendations/{organizationRecommendationIdentifier}/accounts",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "affectedAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d+$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 4,
+          "$max": 10000
+        }
+      },
+      "organizationRecommendationIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:[\\w-]+:trustedadvisor:::organization-recommendation\\/[\\w-]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "accountRecommendationLifecycleSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\d+$"
+                }
+              },
+              "accountRecommendationArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:[\\w-]+:trustedadvisor::\\d{12}:recommendation\\/[\\w-]+$"
+                }
+              },
+              "lastUpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lifecycleStage": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "in_progress",
+                    "pending_response",
+                    "dismissed",
+                    "resolved"
+                  ]
+                }
+              },
+              "updateReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\s\\S]*$"
+                }
+              },
+              "updateReasonCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "non_critical_account",
+                    "temporary_account",
+                    "valid_business_case",
+                    "other_methods_available",
+                    "low_priority",
+                    "not_applicable",
+                    "other"
+                  ]
+                }
+              },
+              "updatedOnBehalfOf": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "updatedOnBehalfOfJobTitle": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 4,
+          "$max": 10000
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

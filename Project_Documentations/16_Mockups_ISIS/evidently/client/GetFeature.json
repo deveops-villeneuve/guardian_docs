@@ -1,0 +1,211 @@
+{
+  "operation": "GetFeature",
+  "service": "evidently",
+  "http": {
+    "method": "GET",
+    "requestUri": "/projects/{project}/features/{feature}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "feature": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-a-zA-Z0-9._]*$"
+        }
+      },
+      "project": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "feature": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[-a-zA-Z0-9._]*/feature/[-a-zA-Z0-9._]*"
+              }
+            },
+            "createdTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "defaultVariation": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[-a-zA-Z0-9._]*$"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "entityOverrides": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "EntityId",
+                "$value": "VariationName"
+              }
+            },
+            "evaluationRules": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evaluationStrategy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL_RULES",
+                  "DEFAULT_VARIATION"
+                ]
+              }
+            },
+            "lastUpdatedTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[-a-zA-Z0-9._]*$"
+              }
+            },
+            "project": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[-a-zA-Z0-9._]*"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AVAILABLE",
+                  "UPDATING"
+                ]
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "valueType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STRING",
+                  "LONG",
+                  "DOUBLE",
+                  "BOOLEAN"
+                ]
+              }
+            },
+            "variations": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[-a-zA-Z0-9._]*$"
+                      }
+                    },
+                    "value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "boolValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "doubleValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "longValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "stringValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

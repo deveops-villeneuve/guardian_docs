@@ -1,0 +1,458 @@
+{
+  "operation": "CheckpointDurableExecution",
+  "service": "lambda",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DurableExecutionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)"
+        }
+      },
+      "CheckpointToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/]+={0,2}"
+        }
+      },
+      "Updates": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_]+"
+                }
+              },
+              "ParentId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_]+"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\x20-\\x7E]+"
+                }
+              },
+              "Type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EXECUTION",
+                    "CONTEXT",
+                    "STEP",
+                    "WAIT",
+                    "CALLBACK",
+                    "CHAINED_INVOKE"
+                  ]
+                }
+              },
+              "SubType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_]+"
+                }
+              },
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "START",
+                    "SUCCEED",
+                    "FAIL",
+                    "RETRY",
+                    "CANCEL"
+                  ]
+                }
+              },
+              "Payload": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 6291456
+                }
+              },
+              "Error": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ErrorMessage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ErrorType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ErrorData": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "StackTrace": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ContextOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ReplayChildren": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "StepOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "NextAttemptDelaySeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 31622400
+                      }
+                    }
+                  }
+                }
+              },
+              "WaitOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "WaitSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 31622400
+                      }
+                    }
+                  }
+                }
+              },
+              "CallbackOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TimeoutSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "HeartbeatTimeoutSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "ChainedInvokeOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FunctionName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_\\.]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?"
+                      }
+                    },
+                    "TenantId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9\\._:\\/=+\\-@ ]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\x21-\\x7E]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CheckpointToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/]+={0,2}"
+        }
+      },
+      "NewExecutionState": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Operations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9-_]+"
+                      }
+                    },
+                    "ParentId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9-_]+"
+                      }
+                    },
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\x20-\\x7E]+"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EXECUTION",
+                          "CONTEXT",
+                          "STEP",
+                          "WAIT",
+                          "CALLBACK",
+                          "CHAINED_INVOKE"
+                        ]
+                      }
+                    },
+                    "SubType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9-_]+"
+                      }
+                    },
+                    "StartTimestamp": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "EndTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "STARTED",
+                          "PENDING",
+                          "READY",
+                          "SUCCEEDED",
+                          "FAILED",
+                          "CANCELLED",
+                          "TIMED_OUT",
+                          "STOPPED"
+                        ]
+                      }
+                    },
+                    "ExecutionDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "InputPayload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ContextDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ReplayChildren": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Error": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "StepDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Attempt": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NextAttemptTimestamp": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Error": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "WaitDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ScheduledEndTimestamp": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CallbackDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CallbackId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Error": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ChainedInvokeDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Result": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Error": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "NextMarker": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterValueException",
+    "TooManyRequestsException",
+    "ServiceException"
+  ]
+}

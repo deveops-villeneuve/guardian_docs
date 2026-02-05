@@ -1,0 +1,250 @@
+{
+  "operation": "DetectModerationLabels",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Image": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MinConfidence": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "HumanLoopConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "HumanLoopName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z0-9](-*[a-z0-9])*"
+              }
+            },
+            "FlowDefinitionArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 256
+              }
+            },
+            "DataAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ContentClassifiers": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "FreeOfPersonallyIdentifiableInformation",
+                          "FreeOfAdultContent"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ProjectVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^arn:[a-z\\d-]+:rekognition:[a-z\\d-]+:\\d{12}:project\\/[a-zA-Z0-9_.\\-]{1,255}\\/version\\/[a-zA-Z0-9_.\\-]{1,255}\\/[0-9]+$)"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ModerationLabels": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Confidence": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ParentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "TaxonomyLevel": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "ModerationModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "HumanLoopActivationOutput": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "HumanLoopArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 256
+              }
+            },
+            "HumanLoopActivationReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "HumanLoopActivationConditionsEvaluationResults": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 10240
+              }
+            }
+          }
+        }
+      },
+      "ProjectVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^arn:[a-z\\d-]+:rekognition:[a-z\\d-]+:\\d{12}:project\\/[a-zA-Z0-9_.\\-]{1,255}\\/version\\/[a-zA-Z0-9_.\\-]{1,255}\\/[0-9]+$)"
+        }
+      },
+      "ContentTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Confidence": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidS3ObjectException",
+    "InvalidParameterException",
+    "ImageTooLargeException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "InvalidImageFormatException",
+    "HumanLoopQuotaExceededException",
+    "ResourceNotFoundException",
+    "ResourceNotReadyException"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "operation": "CreateLocationEfs",
+  "service": "datasync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Subdirectory": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-\\+\\./\\(\\)\\p{Zs}]*$"
+        }
+      },
+      "EfsFilesystemArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):elasticfilesystem:[a-z\\-0-9]+:[0-9]{12}:file-system/fs-[0-9a-f]{8,40}$"
+        }
+      },
+      "Ec2Config": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SubnetArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):ec2:[a-z\\-0-9]*:[0-9]{12}:subnet/subnet-[a-f0-9]+$"
+              }
+            },
+            "SecurityGroupArns": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):ec2:[a-z\\-0-9]*:[0-9]{12}:security-group/sg-[a-f0-9]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\s+=._:/-]+$"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\s+=._:@/-]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AccessPointArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):elasticfilesystem:[a-z\\-0-9]+:[0-9]{12}:access-point/fsap-[0-9a-f]{8,40}$"
+        }
+      },
+      "FileSystemAccessRoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):iam::[0-9]{12}:role/.*$"
+        }
+      },
+      "InTransitEncryption": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "TLS1_2"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LocationArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-us-gov|aws-eusc|aws-iso|aws-iso-b):datasync:[a-z\\-0-9]+:[0-9]{12}:location/loc-[0-9a-z]{17}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalException"
+  ]
+}

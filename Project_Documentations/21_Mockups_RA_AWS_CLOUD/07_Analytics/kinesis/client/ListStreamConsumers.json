@@ -1,0 +1,104 @@
+{
+  "operation": "ListStreamConsumers",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "StreamCreationTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Consumers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ConsumerName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.-]+"
+                }
+              },
+              "ConsumerARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+"
+                }
+              },
+              "ConsumerStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "DELETING",
+                    "ACTIVE"
+                  ]
+                }
+              },
+              "ConsumerCreationTimestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1048576
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "LimitExceededException",
+    "ExpiredNextTokenException",
+    "ResourceInUseException"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "operation": "CreateEvent",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/memories/{memoryId}/events",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "memoryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "actorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_/]*(?::[a-zA-Z0-9-_/]+)*[a-zA-Z0-9-_/]*"
+        }
+      },
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+        }
+      },
+      "eventTimestamp": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "payload": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "conversational": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "content": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "role": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ASSISTANT",
+                          "USER",
+                          "TOOL",
+                          "OTHER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "blob": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "branch": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "rootEventId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+#[a-fA-F0-9]+"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "metadata": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "MetadataKey",
+          "$value": "MetadataValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "event": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "memoryId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+              }
+            },
+            "actorId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_/]*(?::[a-zA-Z0-9-_/]+)*[a-zA-Z0-9-_/]*"
+              }
+            },
+            "sessionId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+              }
+            },
+            "eventId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+#[a-fA-F0-9]+"
+              }
+            },
+            "eventTimestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "payload": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "conversational": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "content": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "role": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "blob": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "branch": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rootEventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+#[a-fA-F0-9]+"
+                    }
+                  },
+                  "name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+                    }
+                  }
+                }
+              }
+            },
+            "metadata": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "MetadataKey",
+                "$value": "MetadataValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ThrottledException",
+    "ServiceException"
+  ]
+}

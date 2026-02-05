@@ -1,0 +1,154 @@
+{
+  "operation": "ListApplications",
+  "service": "emr-serverless",
+  "http": {
+    "method": "GET",
+    "requestUri": "/applications",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_=-]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "states": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "CREATING",
+              "CREATED",
+              "STARTING",
+              "STARTED",
+              "STOPPING",
+              "STOPPED",
+              "TERMINATED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "applications": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9._/#-]+"
+                }
+              },
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+"
+                }
+              },
+              "releaseLabel": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9._/-]+"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "state": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "CREATED",
+                    "STARTING",
+                    "STARTED",
+                    "STOPPING",
+                    "STOPPED",
+                    "TERMINATED"
+                  ]
+                }
+              },
+              "stateDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "architecture": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ARM64",
+                    "X86_64"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_=-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

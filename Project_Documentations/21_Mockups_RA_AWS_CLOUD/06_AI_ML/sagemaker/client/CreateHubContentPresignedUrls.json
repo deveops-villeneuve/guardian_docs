@@ -1,0 +1,121 @@
+{
+  "operation": "CreateHubContentPresignedUrls",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "HubName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:[a-z0-9-\\.]{1,63}:sagemaker:\\w+(?:-\\w+)+:(\\d{12}|aws):hub\\/)?[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "HubContentType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Model",
+            "Notebook",
+            "ModelReference",
+            "DataSet",
+            "JsonDoc"
+          ]
+        }
+      },
+      "HubContentName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "HubContentVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{1,4}.\\d{1,4}.\\d{1,4}"
+        }
+      },
+      "AccessConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AcceptEula": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "ExpectedS3Url": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AuthorizedUrlConfigs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Url": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                }
+              },
+              "LocalPath": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\/.*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": []
+}

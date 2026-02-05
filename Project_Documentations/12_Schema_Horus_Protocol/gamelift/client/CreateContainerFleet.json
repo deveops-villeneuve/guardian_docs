@@ -1,0 +1,589 @@
+{
+  "operation": "CreateContainerFleet",
+  "service": "gamelift",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FleetRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:.*:role\\/[\\w+=,.@-]+"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "GameServerContainerGroupDefinitionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\-]+$|^arn:.*:containergroupdefinition\\/[a-zA-Z0-9\\-]+(:[0-9]+)?$"
+        }
+      },
+      "PerInstanceContainerGroupDefinitionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\-]+$|^arn:.*:containergroupdefinition\\/[a-zA-Z0-9\\-]+(:[0-9]+)?$"
+        }
+      },
+      "InstanceConnectionPortRange": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FromPort": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 60000
+              }
+            },
+            "ToPort": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 60000
+              }
+            }
+          }
+        }
+      },
+      "InstanceInboundPermissions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FromPort": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 60000
+                }
+              },
+              "ToPort": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 60000
+                }
+              },
+              "IpRange": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\s]+"
+                }
+              },
+              "Protocol": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TCP",
+                    "UDP"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "GameServerContainerGroupsPerInstance": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 5000
+        }
+      },
+      "InstanceType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "BillingType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ON_DEMAND",
+            "SPOT"
+          ]
+        }
+      },
+      "Locations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Location": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[A-Za-z0-9\\-]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MetricGroups": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 255
+          }
+        }
+      },
+      "NewGameSessionProtectionPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NoProtection",
+            "FullProtection"
+          ]
+        }
+      },
+      "GameSessionCreationLimitPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "NewGameSessionsPerCreator": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "PolicyPeriodInMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "LogConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "LogDestination": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NONE",
+                  "CLOUDWATCH",
+                  "S3"
+                ]
+              }
+            },
+            "S3BucketName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "LogGroupArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/\\-\\*]+"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ContainerFleet": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FleetId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z]*fleet-[a-zA-Z0-9\\-]+"
+              }
+            },
+            "FleetArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:[a-z]*fleet\\/[a-z]*fleet-[a-zA-Z0-9\\-]+$"
+              }
+            },
+            "FleetRoleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:role\\/[\\w+=,.@-]+"
+              }
+            },
+            "GameServerContainerGroupDefinitionName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\-]+$"
+              }
+            },
+            "GameServerContainerGroupDefinitionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:containergroupdefinition\\/[a-zA-Z0-9\\-]+(:[0-9]+)?$"
+              }
+            },
+            "PerInstanceContainerGroupDefinitionName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\-]+$"
+              }
+            },
+            "PerInstanceContainerGroupDefinitionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:containergroupdefinition\\/[a-zA-Z0-9\\-]+(:[0-9]+)?$"
+              }
+            },
+            "InstanceConnectionPortRange": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "FromPort": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 60000
+                    }
+                  },
+                  "ToPort": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 60000
+                    }
+                  }
+                }
+              }
+            },
+            "InstanceInboundPermissions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "FromPort": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 60000
+                      }
+                    },
+                    "ToPort": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 60000
+                      }
+                    },
+                    "IpRange": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[^\\s]+"
+                      }
+                    },
+                    "Protocol": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TCP",
+                          "UDP"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "GameServerContainerGroupsPerInstance": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 5000
+              }
+            },
+            "MaximumGameServerContainerGroupsPerInstance": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 5000
+              }
+            },
+            "InstanceType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "BillingType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ON_DEMAND",
+                  "SPOT"
+                ]
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "MetricGroups": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              }
+            },
+            "NewGameSessionProtectionPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NoProtection",
+                  "FullProtection"
+                ]
+              }
+            },
+            "GameSessionCreationLimitPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "NewGameSessionsPerCreator": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "PolicyPeriodInMinutes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "CREATING",
+                  "CREATED",
+                  "ACTIVATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING"
+                ]
+              }
+            },
+            "DeploymentDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LatestDeploymentId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9\\-]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "LogConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LogDestination": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NONE",
+                        "CLOUDWATCH",
+                        "S3"
+                      ]
+                    }
+                  },
+                  "S3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "LogGroupArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9:/\\-\\*]+"
+                    }
+                  }
+                }
+              }
+            },
+            "LocationAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Location": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[A-Za-z0-9\\-]+"
+                      }
+                    },
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING",
+                          "CREATING",
+                          "CREATED",
+                          "ACTIVATING",
+                          "ACTIVE",
+                          "UPDATING",
+                          "DELETING"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServiceException",
+    "ConflictException",
+    "LimitExceededException",
+    "InvalidRequestException",
+    "UnauthorizedException",
+    "TaggingFailedException",
+    "UnsupportedRegionException"
+  ]
+}

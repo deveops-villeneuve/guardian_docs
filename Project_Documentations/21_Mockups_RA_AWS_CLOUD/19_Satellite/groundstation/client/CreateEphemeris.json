@@ -1,0 +1,252 @@
+{
+  "operation": "CreateEphemeris",
+  "service": "groundstation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/ephemeris",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "satelliteId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "enabled": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 99999
+        }
+      },
+      "expirationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[ a-zA-Z0-9_:-]{1,256}"
+        }
+      },
+      "kmsKeyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ephemeris": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tle": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "s3Object": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucket": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-z0-9.-]{3,63}"
+                          }
+                        },
+                        "key": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9!*'\\)\\(./_-]{1,1024}"
+                          }
+                        },
+                        "version": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\s\\S]{1,1024}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tleData": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "tleLine1": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "tleLine2": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "validTimeRange": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "oem": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "s3Object": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucket": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-z0-9.-]{3,63}"
+                          }
+                        },
+                        "key": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9!*'\\)\\(./_-]{1,1024}"
+                          }
+                        },
+                        "version": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\s\\S]{1,1024}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "oemData": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "azEl": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "groundStation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[ a-zA-Z0-9-._:=]{4,256}"
+                    }
+                  },
+                  "data": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3Object": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bucket": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "key": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "version": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "azElData": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "angleUnit": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "azElSegmentList": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ephemerisId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "DependencyException",
+    "ResourceNotFoundException"
+  ]
+}

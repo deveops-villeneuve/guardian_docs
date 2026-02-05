@@ -1,0 +1,168 @@
+{
+  "operation": "ListQueues",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "principalId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IDLE",
+            "SCHEDULING",
+            "SCHEDULING_BLOCKED"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "queues": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "farmId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "farm-[0-9a-f]{32}"
+                }
+              },
+              "queueId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "queue-[0-9a-f]{32}"
+                }
+              },
+              "displayName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IDLE",
+                    "SCHEDULING",
+                    "SCHEDULING_BLOCKED"
+                  ]
+                }
+              },
+              "defaultBudgetAction": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NONE",
+                    "STOP_SCHEDULING_AND_COMPLETE_TASKS",
+                    "STOP_SCHEDULING_AND_CANCEL_TASKS"
+                  ]
+                }
+              },
+              "blockedReason": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NO_BUDGET_CONFIGURED",
+                    "BUDGET_THRESHOLD_REACHED"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "createdBy": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

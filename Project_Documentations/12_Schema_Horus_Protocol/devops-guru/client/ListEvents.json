@@ -1,0 +1,275 @@
+{
+  "operation": "ListEvents",
+  "service": "devops-guru",
+  "http": {
+    "method": "POST",
+    "requestUri": "/events",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Filters": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InsightId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w-]*$"
+              }
+            },
+            "EventTimeRange": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "FromTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "ToTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "EventClass": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "INFRASTRUCTURE",
+                  "DEPLOYMENT",
+                  "SECURITY_CHANGE",
+                  "CONFIG_CHANGE",
+                  "SCHEMA_CHANGE"
+                ]
+              }
+            },
+            "EventSource": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z]+[a-z0-9]*\\.amazonaws\\.com|aws\\.events$"
+              }
+            },
+            "DataSource": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS_CLOUD_TRAIL",
+                  "AWS_CODE_DEPLOY"
+                ]
+              }
+            },
+            "ResourceCollection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CloudFormation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StackNames": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Tags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "AppBoundaryKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TagValues": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "AccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Events": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ResourceCollection": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudFormation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StackNames": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Time": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "EventSource": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-z]+[a-z0-9]*\\.amazonaws\\.com|aws\\.events$"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 50
+                }
+              },
+              "DataSource": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS_CLOUD_TRAIL",
+                    "AWS_CODE_DEPLOY"
+                  ]
+                }
+              },
+              "EventClass": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INFRASTRUCTURE",
+                    "DEPLOYMENT",
+                    "SECURITY_CHANGE",
+                    "CONFIG_CHANGE",
+                    "SCHEMA_CHANGE"
+                  ]
+                }
+              },
+              "Resources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Arn": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

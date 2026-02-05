@@ -1,0 +1,120 @@
+{
+  "operation": "PutConformancePack",
+  "service": "config",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ConformancePackName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][-a-zA-Z0-9]*"
+        }
+      },
+      "TemplateS3Uri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s3://.*"
+        }
+      },
+      "TemplateBody": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 51200
+        }
+      },
+      "DeliveryS3Bucket": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 63
+        }
+      },
+      "DeliveryS3KeyPrefix": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "ConformancePackInputParameters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ParameterName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 255
+                }
+              },
+              "ParameterValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 4096
+                }
+              }
+            }
+          }
+        }
+      },
+      "TemplateSSMDocumentDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DocumentName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9_\\-.:/]{3,200}$"
+              }
+            },
+            "DocumentVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([$]LATEST|[$]DEFAULT|^[1-9][0-9]*$)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ConformancePackArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "InsufficientPermissionsException",
+    "ConformancePackTemplateValidationException",
+    "ResourceInUseException",
+    "InvalidParameterValueException",
+    "MaxNumberOfConformancePacksExceededException"
+  ]
+}

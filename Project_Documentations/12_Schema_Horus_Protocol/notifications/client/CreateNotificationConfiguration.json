@@ -1,0 +1,79 @@
+{
+  "operation": "CreateNotificationConfiguration",
+  "service": "notifications",
+  "http": {
+    "method": "POST",
+    "requestUri": "/notification-configurations",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_\\-]+"
+        }
+      },
+      "description": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0001-\\u001F\\u007F-\\u009F]*"
+        }
+      },
+      "aggregationDuration": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "LONG",
+            "SHORT",
+            "NONE"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:notifications::[0-9]{12}:configuration/[a-z0-9]{27}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "PARTIALLY_ACTIVE",
+            "INACTIVE",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

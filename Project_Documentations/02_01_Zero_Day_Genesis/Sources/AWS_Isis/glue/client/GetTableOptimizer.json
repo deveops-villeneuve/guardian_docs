@@ -1,0 +1,432 @@
+{
+  "operation": "GetTableOptimizer",
+  "service": "glue",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CatalogId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "DatabaseName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "TableName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "compaction",
+            "retention",
+            "orphan_file_deletion"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CatalogId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "DatabaseName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "TableName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+        }
+      },
+      "TableOptimizer": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "compaction",
+                  "retention",
+                  "orphan_file_deletion"
+                ]
+              }
+            },
+            "configuration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "roleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 20,
+                      "$max": 2048
+                    }
+                  },
+                  "enabled": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "vpcConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "glueConnectionName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "compactionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "icebergConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "strategy": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "minInputFiles": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "deleteFileThreshold": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "retentionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "icebergConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "snapshotRetentionPeriodInDays": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "numberOfSnapshotsToRetain": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "cleanExpiredFiles": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "runRateInHours": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "orphanFileDeletionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "icebergConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "orphanFileRetentionPeriodInDays": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "location": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "runRateInHours": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "lastRun": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eventType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "starting",
+                        "completed",
+                        "failed",
+                        "in_progress"
+                      ]
+                    }
+                  },
+                  "startTimestamp": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "endTimestamp": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "metrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "NumberOfBytesCompacted": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "NumberOfFilesCompacted": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "NumberOfDpus": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "JobDurationInHour": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "error": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "compactionMetrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "IcebergMetrics": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "NumberOfBytesCompacted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfFilesCompacted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "DpuHours": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfDpus": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "JobDurationInHour": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "compactionStrategy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "binpack",
+                        "sort",
+                        "z-order"
+                      ]
+                    }
+                  },
+                  "retentionMetrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "IcebergMetrics": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "NumberOfDataFilesDeleted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfManifestFilesDeleted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfManifestListsDeleted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "DpuHours": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfDpus": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "JobDurationInHour": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "orphanFileDeletionMetrics": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "IcebergMetrics": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "NumberOfOrphanFilesDeleted": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "DpuHours": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "NumberOfDpus": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "JobDurationInHour": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "configurationSource": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "catalog",
+                  "table"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "EntityNotFoundException",
+    "InvalidInputException",
+    "AccessDeniedException",
+    "InternalServiceException",
+    "ThrottlingException"
+  ]
+}

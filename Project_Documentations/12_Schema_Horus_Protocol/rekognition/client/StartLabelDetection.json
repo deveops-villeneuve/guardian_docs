@@ -1,0 +1,185 @@
+{
+  "operation": "StartLabelDetection",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Video": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      },
+      "MinConfidence": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "NotificationChannel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SNSTopicArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^arn:aws:sns:.*:\\w{12}:.+$)"
+              }
+            },
+            "RoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+              }
+            }
+          }
+        }
+      },
+      "JobTag": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:+=\\/]+"
+        }
+      },
+      "Features": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "GENERAL_LABELS"
+            ]
+          }
+        }
+      },
+      "Settings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "GeneralLabels": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LabelInclusionFilters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9\u00e0\u00e2\u00e8\u00e7\u00f1\u00f3'-_(). ]*"
+                      }
+                    }
+                  },
+                  "LabelExclusionFilters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9\u00e0\u00e2\u00e8\u00e7\u00f1\u00f3'-_(). ]*"
+                      }
+                    }
+                  },
+                  "LabelCategoryInclusionFilters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9\u00e0\u00e2\u00e8\u00e7\u00f1\u00f3'-_(). ]*"
+                      }
+                    }
+                  },
+                  "LabelCategoryExclusionFilters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[A-Za-z0-9\u00e0\u00e2\u00e8\u00e7\u00f1\u00f3'-_(). ]*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "IdempotentParameterMismatchException",
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "InternalServerError",
+    "VideoTooLargeException",
+    "ProvisionedThroughputExceededException",
+    "LimitExceededException",
+    "ThrottlingException"
+  ]
+}

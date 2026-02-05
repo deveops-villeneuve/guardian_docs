@@ -1,0 +1,133 @@
+{
+  "operation": "CreateImpersonationRole",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\x21-\\x7e]+"
+        }
+      },
+      "OrganizationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00-\\x1F\\x7F\\x3C\\x3E\\x5C]+"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FULL_ACCESS",
+            "READ_ONLY"
+          ]
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F\\x3C\\x3E\\x5C]+"
+        }
+      },
+      "Rules": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ImpersonationRuleId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_-]+"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\x00-\\x1F\\x7F\\x3C\\x3E\\x5C]+"
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\x00-\\x09\\x0B\\x0C\\x0E-\\x1F\\x7F\\x3C\\x3E\\x5C]+"
+                }
+              },
+              "Effect": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ALLOW",
+                    "DENY"
+                  ]
+                }
+              },
+              "TargetUsers": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[a-zA-Z0-9._%+@-]+"
+                  }
+                }
+              },
+              "NotTargetUsers": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[a-zA-Z0-9._%+@-]+"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ImpersonationRoleId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "OrganizationNotFoundException",
+    "OrganizationStateException",
+    "EntityNotFoundException",
+    "EntityStateException",
+    "LimitExceededException"
+  ]
+}

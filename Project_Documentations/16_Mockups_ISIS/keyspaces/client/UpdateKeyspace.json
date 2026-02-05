@@ -1,0 +1,86 @@
+{
+  "operation": "UpdateKeyspace",
+  "service": "keyspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "keyspaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "replicationSpecification": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "replicationStrategy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SINGLE_REGION",
+                  "MULTI_REGION"
+                ]
+              }
+            },
+            "regionList": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 2,
+                  "$max": 25
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientSideTimestamps": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "resourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z0-9-]*):cassandra:.+.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

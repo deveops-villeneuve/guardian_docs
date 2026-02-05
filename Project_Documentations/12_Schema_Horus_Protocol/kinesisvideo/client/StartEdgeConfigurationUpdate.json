@@ -1,0 +1,389 @@
+{
+  "operation": "StartEdgeConfigurationUpdate",
+  "service": "kinesisvideo",
+  "http": {
+    "method": "POST",
+    "requestUri": "/startEdgeConfigurationUpdate"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+        }
+      },
+      "EdgeConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "HubDeviceArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[a-z\\d-]+:iot:[a-z0-9-]+:[0-9]+:thing/[a-zA-Z0-9_.-]+"
+              }
+            },
+            "RecorderConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MediaSourceConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MediaUriSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[a-z\\d-]+:secretsmanager:[a-z0-9-]+:[0-9]+:secret:[a-zA-Z0-9_.-]+"
+                          }
+                        },
+                        "MediaUriType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "RTSP_URI",
+                              "FILE_URI"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ScheduleConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ScheduleExpression": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\n]{11,100}"
+                          }
+                        },
+                        "DurationInSeconds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 60,
+                            "$max": 3600
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "UploaderConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ScheduleConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ScheduleExpression": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\n]{11,100}"
+                          }
+                        },
+                        "DurationInSeconds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 60,
+                            "$max": 3600
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DeletionConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EdgeRetentionInHours": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 720
+                    }
+                  },
+                  "LocalSizeConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MaxLocalMediaSizeInMB": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 64,
+                            "$max": 2000000
+                          }
+                        },
+                        "StrategyOnFullSize": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DELETE_OLDEST_MEDIA",
+                              "DENY_NEW_MEDIA"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DeleteAfterUpload": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+        }
+      },
+      "CreationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "SyncStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SYNCING",
+            "ACKNOWLEDGED",
+            "IN_SYNC",
+            "SYNC_FAILED",
+            "DELETING",
+            "DELETE_FAILED",
+            "DELETING_ACKNOWLEDGED"
+          ]
+        }
+      },
+      "FailedStatusDetails": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "EdgeConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "HubDeviceArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[a-z\\d-]+:iot:[a-z0-9-]+:[0-9]+:thing/[a-zA-Z0-9_.-]+"
+              }
+            },
+            "RecorderConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MediaSourceConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MediaUriSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[a-z\\d-]+:secretsmanager:[a-z0-9-]+:[0-9]+:secret:[a-zA-Z0-9_.-]+"
+                          }
+                        },
+                        "MediaUriType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "RTSP_URI",
+                              "FILE_URI"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ScheduleConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ScheduleExpression": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\n]{11,100}"
+                          }
+                        },
+                        "DurationInSeconds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 60,
+                            "$max": 3600
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "UploaderConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ScheduleConfig": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ScheduleExpression": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\n]{11,100}"
+                          }
+                        },
+                        "DurationInSeconds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 60,
+                            "$max": 3600
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DeletionConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EdgeRetentionInHours": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 720
+                    }
+                  },
+                  "LocalSizeConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MaxLocalMediaSizeInMB": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 64,
+                            "$max": 2000000
+                          }
+                        },
+                        "StrategyOnFullSize": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DELETE_OLDEST_MEDIA",
+                              "DENY_NEW_MEDIA"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DeleteAfterUpload": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ClientLimitExceededException",
+    "InvalidArgumentException",
+    "NoDataRetentionException",
+    "ResourceInUseException",
+    "ResourceNotFoundException"
+  ]
+}

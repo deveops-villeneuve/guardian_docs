@@ -1,0 +1,146 @@
+{
+  "operation": "ListAgentCollaborators",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "POST",
+    "requestUri": "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "agentVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentCollaboratorSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "agentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "agentVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(DRAFT|[0-9]{0,4}[1-9][0-9]{0,4})"
+                }
+              },
+              "collaboratorId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "agentDescriptor": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "aliasArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:agent-alias/[0-9a-zA-Z]{10}/[0-9a-zA-Z]{10}"
+                      }
+                    }
+                  }
+                }
+              },
+              "collaborationInstruction": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 4000
+                }
+              },
+              "relayConversationHistory": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TO_COLLABORATOR",
+                    "DISABLED"
+                  ]
+                }
+              },
+              "collaboratorName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

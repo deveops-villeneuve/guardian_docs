@@ -1,0 +1,143 @@
+{
+  "operation": "CreatePipeline",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PipelineName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}"
+        }
+      },
+      "PipelineDisplayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}"
+        }
+      },
+      "PipelineDefinition": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*(?:[ \\r\\n\\t].*)*"
+        }
+      },
+      "PipelineDefinitionS3Location": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bucket": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+              }
+            },
+            "ObjectKey": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".+"
+              }
+            },
+            "VersionId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".+"
+              }
+            }
+          }
+        }
+      },
+      "PipelineDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ClientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 32,
+          "$max": 128
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ParallelismConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MaxParallelExecutionSteps": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PipelineArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:pipeline/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFound",
+    "ResourceLimitExceeded"
+  ]
+}

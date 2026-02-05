@@ -1,0 +1,114 @@
+{
+  "operation": "BatchDeleteUniqueId",
+  "service": "entityresolution",
+  "http": {
+    "method": "DELETE",
+    "requestUri": "/matchingworkflows/{workflowName}/uniqueids",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9-]*"
+        }
+      },
+      "inputSource": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn):glue:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:(table/[a-zA-Z_0-9-]{1,255}/[a-zA-Z_0-9-]{1,255})"
+        }
+      },
+      "uniqueIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z_0-9-+=/,]*"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COMPLETED",
+            "ACCEPTED"
+          ]
+        }
+      },
+      "errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "uniqueId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9-+=/,]*"
+                }
+              },
+              "errorType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SERVICE_ERROR",
+                    "VALIDATION_ERROR"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "deleted": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "uniqueId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z_0-9-+=/,]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "disconnectedUniqueIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z_0-9-+=/,]*"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException"
+  ]
+}

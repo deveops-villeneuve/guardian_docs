@@ -1,0 +1,144 @@
+{
+  "operation": "GetMonitor",
+  "service": "networkflowmonitor",
+  "http": {
+    "method": "GET",
+    "requestUri": "/monitors/{monitorName}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "monitorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "monitorArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "monitorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "monitorStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "ACTIVE",
+            "INACTIVE",
+            "ERROR",
+            "DELETING"
+          ]
+        }
+      },
+      "localResources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS::EC2::VPC",
+                    "AWS::AvailabilityZone",
+                    "AWS::EC2::Subnet",
+                    "AWS::Region",
+                    "AWS::EKS::Cluster"
+                  ]
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "remoteResources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS::EC2::VPC",
+                    "AWS::AvailabilityZone",
+                    "AWS::EC2::Subnet",
+                    "AWS::AWSService",
+                    "AWS::Region"
+                  ]
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "modifiedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

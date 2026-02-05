@@ -1,0 +1,116 @@
+{
+  "operation": "BatchGetFreeTrialInfo",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/freetrialinfo/batchget",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accountIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": ".*[0-9]{12}.*"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "accounts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*[0-9]{12}.*"
+                }
+              },
+              "freeTrialInfo": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "type": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "start": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "end": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "status": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "failedAccounts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*[0-9]{12}.*"
+                }
+              },
+              "code": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACCESS_DENIED",
+                    "INTERNAL_ERROR"
+                  ]
+                }
+              },
+              "message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

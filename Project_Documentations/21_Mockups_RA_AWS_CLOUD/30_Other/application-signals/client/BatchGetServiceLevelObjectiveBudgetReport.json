@@ -1,0 +1,320 @@
+{
+  "operation": "BatchGetServiceLevelObjectiveBudgetReport",
+  "service": "application-signals",
+  "http": {
+    "method": "POST",
+    "requestUri": "/budget-report",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Timestamp": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "SloIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Timestamp": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Reports": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws|aws-us-gov):application-signals:[^:]*:[^:]*:slo/[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+                }
+              },
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+                }
+              },
+              "EvaluationType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PeriodBased",
+                    "RequestBased"
+                  ]
+                }
+              },
+              "BudgetStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OK",
+                    "WARNING",
+                    "BREACHED",
+                    "INSUFFICIENT_DATA"
+                  ]
+                }
+              },
+              "Attainment": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "TotalBudgetSeconds": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "BudgetSecondsRemaining": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "TotalBudgetRequests": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "BudgetRequestsRemaining": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Sli": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "SliMetric": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "KeyAttributes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OperationName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MetricType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "DependencyConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "MetricThreshold": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "ComparisonOperator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "GreaterThanOrEqualTo",
+                          "GreaterThan",
+                          "LessThan",
+                          "LessThanOrEqualTo"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "RequestBasedSli": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "RequestBasedSliMetric": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "KeyAttributes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OperationName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MetricType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TotalRequestCountMetric": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "MonitoredRequestCountMetric": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "DependencyConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "MetricThreshold": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "ComparisonOperator": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "GreaterThanOrEqualTo",
+                          "GreaterThan",
+                          "LessThan",
+                          "LessThanOrEqualTo"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "Goal": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Interval": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RollingInterval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CalendarInterval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AttainmentGoal": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "WarningThreshold": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+                }
+              },
+              "Arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:(aws|aws-us-gov):application-signals:[^:]*:[^:]*:slo/[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+                }
+              },
+              "ErrorCode": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ErrorMessage": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

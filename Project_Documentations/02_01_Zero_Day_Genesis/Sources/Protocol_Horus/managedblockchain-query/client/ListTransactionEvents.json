@@ -1,0 +1,231 @@
+{
+  "operation": "ListTransactionEvents",
+  "service": "managedblockchain-query",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-transaction-events",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "transactionHash": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(0x[A-Fa-f0-9]{64}|[A-Fa-f0-9]{64})"
+        }
+      },
+      "transactionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(0x[A-Fa-f0-9]{64}|[A-Fa-f0-9]{64})"
+        }
+      },
+      "network": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ETHEREUM_MAINNET",
+            "ETHEREUM_SEPOLIA_TESTNET",
+            "BITCOIN_MAINNET",
+            "BITCOIN_TESTNET"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131070
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "events": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "network": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ETHEREUM_MAINNET",
+                    "ETHEREUM_SEPOLIA_TESTNET",
+                    "BITCOIN_MAINNET",
+                    "BITCOIN_TESTNET"
+                  ]
+                }
+              },
+              "transactionHash": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(0x[A-Fa-f0-9]{64}|[A-Fa-f0-9]{64})"
+                }
+              },
+              "eventType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ERC20_TRANSFER",
+                    "ERC20_MINT",
+                    "ERC20_BURN",
+                    "ERC20_DEPOSIT",
+                    "ERC20_WITHDRAWAL",
+                    "ERC721_TRANSFER",
+                    "ERC1155_TRANSFER",
+                    "BITCOIN_VIN",
+                    "BITCOIN_VOUT",
+                    "INTERNAL_ETH_TRANSFER",
+                    "ETH_TRANSFER"
+                  ]
+                }
+              },
+              "from": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-A-Za-z0-9]{13,74}"
+                }
+              },
+              "to": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-A-Za-z0-9]{13,74}"
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "contractAddress": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-A-Za-z0-9]{13,74}"
+                }
+              },
+              "tokenId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]{1,66}"
+                }
+              },
+              "transactionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "voutIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "voutSpent": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "spentVoutTransactionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "spentVoutTransactionHash": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "spentVoutIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "blockchainInstant": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "time": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "confirmationStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FINAL",
+                    "NONFINAL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 131070
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceQuotaExceededException"
+  ]
+}

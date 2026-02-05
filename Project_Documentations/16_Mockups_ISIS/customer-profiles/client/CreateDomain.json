@@ -1,0 +1,758 @@
+{
+  "operation": "CreateDomain",
+  "service": "customer-profiles",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{DomainName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "DefaultExpirationDays": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1098
+        }
+      },
+      "DefaultEncryptionKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "DeadLetterQueueUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "Matching": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "JobSchedule": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DayOfTheWeek": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SUNDAY",
+                        "MONDAY",
+                        "TUESDAY",
+                        "WEDNESDAY",
+                        "THURSDAY",
+                        "FRIDAY",
+                        "SATURDAY"
+                      ]
+                    }
+                  },
+                  "Time": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                    }
+                  }
+                }
+              }
+            },
+            "AutoMerging": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "Consolidation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MatchingAttributesList": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ConflictResolution": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConflictResolvingModel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "RECENCY",
+                              "SOURCE"
+                            ]
+                          }
+                        },
+                        "SourceName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 255
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MinAllowedConfidenceScoreForMerging": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "ExportingConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Exporting": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9.-]+$"
+                          }
+                        },
+                        "S3KeyName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RuleBasedMatching": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "MatchingRules": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Rule": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MaxAllowedRuleLevelForMerging": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 15
+              }
+            },
+            "MaxAllowedRuleLevelForMatching": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 15
+              }
+            },
+            "AttributeTypesSelector": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AttributeMatchingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ONE_TO_ONE",
+                        "MANY_TO_MANY"
+                      ]
+                    }
+                  },
+                  "Address": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  },
+                  "PhoneNumber": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  },
+                  "EmailAddress": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ConflictResolution": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ConflictResolvingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "RECENCY",
+                        "SOURCE"
+                      ]
+                    }
+                  },
+                  "SourceName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            },
+            "ExportingConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Exporting": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9.-]+$"
+                          }
+                        },
+                        "S3KeyName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataStore": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "DefaultExpirationDays": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1098
+        }
+      },
+      "DefaultEncryptionKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "DeadLetterQueueUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 255
+        }
+      },
+      "Matching": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "JobSchedule": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DayOfTheWeek": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SUNDAY",
+                        "MONDAY",
+                        "TUESDAY",
+                        "WEDNESDAY",
+                        "THURSDAY",
+                        "FRIDAY",
+                        "SATURDAY"
+                      ]
+                    }
+                  },
+                  "Time": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                    }
+                  }
+                }
+              }
+            },
+            "AutoMerging": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "Consolidation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MatchingAttributesList": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ConflictResolution": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConflictResolvingModel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "RECENCY",
+                              "SOURCE"
+                            ]
+                          }
+                        },
+                        "SourceName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 255
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MinAllowedConfidenceScoreForMerging": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "ExportingConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Exporting": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9.-]+$"
+                          }
+                        },
+                        "S3KeyName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RuleBasedMatching": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "MatchingRules": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Rule": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "IN_PROGRESS",
+                  "ACTIVE"
+                ]
+              }
+            },
+            "MaxAllowedRuleLevelForMerging": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 15
+              }
+            },
+            "MaxAllowedRuleLevelForMatching": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 15
+              }
+            },
+            "AttributeTypesSelector": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AttributeMatchingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ONE_TO_ONE",
+                        "MANY_TO_MANY"
+                      ]
+                    }
+                  },
+                  "Address": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  },
+                  "PhoneNumber": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  },
+                  "EmailAddress": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ConflictResolution": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ConflictResolvingModel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "RECENCY",
+                        "SOURCE"
+                      ]
+                    }
+                  },
+                  "SourceName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 255
+                    }
+                  }
+                }
+              }
+            },
+            "ExportingConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Exporting": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9.-]+$"
+                          }
+                        },
+                        "S3KeyName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataStore": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Readiness": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ProgressPercentage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 100
+                    }
+                  },
+                  "Message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CreatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

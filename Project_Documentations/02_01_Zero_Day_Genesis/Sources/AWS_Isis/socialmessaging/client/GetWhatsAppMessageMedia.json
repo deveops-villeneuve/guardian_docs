@@ -1,0 +1,111 @@
+{
+  "operation": "GetWhatsAppMessageMedia",
+  "service": "socialmessaging",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/whatsapp/media/get",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "mediaId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9]+"
+        }
+      },
+      "originationPhoneNumberId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$).*"
+        }
+      },
+      "metadataOnly": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "destinationS3PresignedUrl": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "url": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "https://(.*)s3(.*).amazonaws.com/(.*)"
+              }
+            },
+            "headers": {
+              "required": true,
+              "shape": {
+                "$type": "map",
+                "$key": "String",
+                "$value": "String"
+              }
+            }
+          }
+        }
+      },
+      "destinationS3File": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9][a-z0-9.-]*[a-z0-9]"
+              }
+            },
+            "key": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "mimeType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "fileSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InvalidParametersException",
+    "ThrottledRequestException",
+    "AccessDeniedByMetaException",
+    "InternalServiceException",
+    "DependencyException"
+  ]
+}

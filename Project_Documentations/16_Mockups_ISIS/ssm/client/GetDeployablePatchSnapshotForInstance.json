@@ -1,0 +1,265 @@
+{
+  "operation": "GetDeployablePatchSnapshotForInstance",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "SnapshotId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "BaselineOverride": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OperatingSystem": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "WINDOWS",
+                  "AMAZON_LINUX",
+                  "AMAZON_LINUX_2",
+                  "AMAZON_LINUX_2022",
+                  "UBUNTU",
+                  "REDHAT_ENTERPRISE_LINUX",
+                  "SUSE",
+                  "CENTOS",
+                  "ORACLE_LINUX",
+                  "DEBIAN",
+                  "MACOS",
+                  "RASPBIAN",
+                  "ROCKY_LINUX",
+                  "ALMA_LINUX",
+                  "AMAZON_LINUX_2023"
+                ]
+              }
+            },
+            "GlobalFilters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PatchFilters": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApprovalRules": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PatchRules": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "PatchFilterGroup": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ComplianceLevel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ApproveAfterDays": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ApproveUntilDate": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EnableNonSecurity": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApprovedPatches": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            },
+            "ApprovedPatchesComplianceLevel": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CRITICAL",
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW",
+                  "INFORMATIONAL",
+                  "UNSPECIFIED"
+                ]
+              }
+            },
+            "RejectedPatches": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            },
+            "RejectedPatchesAction": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALLOW_AS_DEPENDENCY",
+                  "BLOCK"
+                ]
+              }
+            },
+            "ApprovedPatchesEnableNonSecurity": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Sources": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_\\-.]{3,50}$"
+                      }
+                    },
+                    "Products": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Configuration": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AvailableSecurityUpdatesComplianceStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COMPLIANT",
+                  "NON_COMPLIANT"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "UseS3DualStackEndpoint": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "SnapshotId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "SnapshotDownloadUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Product": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "UnsupportedOperatingSystem",
+    "UnsupportedFeatureRequiredException"
+  ]
+}

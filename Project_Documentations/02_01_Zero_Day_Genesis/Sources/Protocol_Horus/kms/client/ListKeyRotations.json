@@ -1,0 +1,159 @@
+{
+  "operation": "ListKeyRotations",
+  "service": "kms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "KeyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "IncludeKeyMaterial": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALL_KEY_MATERIAL",
+            "ROTATIONS_ONLY"
+          ]
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Rotations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "KeyId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              },
+              "KeyMaterialId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-f0-9]+$"
+                }
+              },
+              "KeyMaterialDescription": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9:/_\\s.-]+$"
+                }
+              },
+              "ImportState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IMPORTED",
+                    "PENDING_IMPORT"
+                  ]
+                }
+              },
+              "KeyMaterialState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NON_CURRENT",
+                    "CURRENT",
+                    "PENDING_ROTATION",
+                    "PENDING_MULTI_REGION_IMPORT_AND_ROTATION"
+                  ]
+                }
+              },
+              "ExpirationModel": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "KEY_MATERIAL_EXPIRES",
+                    "KEY_MATERIAL_DOES_NOT_EXPIRE"
+                  ]
+                }
+              },
+              "ValidTo": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "RotationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "RotationType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AUTOMATIC",
+                    "ON_DEMAND"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextMarker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]*"
+        }
+      },
+      "Truncated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "errors": [
+    "NotFoundException",
+    "InvalidArnException",
+    "InvalidMarkerException",
+    "KMSInternalException",
+    "KMSInvalidStateException",
+    "UnsupportedOperationException"
+  ]
+}

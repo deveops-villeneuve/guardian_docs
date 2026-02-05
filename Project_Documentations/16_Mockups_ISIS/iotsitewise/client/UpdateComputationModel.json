@@ -1,0 +1,160 @@
+{
+  "operation": "UpdateComputationModel",
+  "service": "iotsitewise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/computation-models/{computationModelId}",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "computationModelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "computationModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "computationModelDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "computationModelConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "anomalyDetection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inputProperties": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\$\\{[a-z][a-z0-9_]*\\}"
+                    }
+                  },
+                  "resultProperty": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\$\\{[a-z][a-z0-9_]*\\}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "computationModelDataBinding": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "ComputationModelDataBindingVariable",
+          "$value": "ComputationModelDataBindingValue"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S{36,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "computationModelStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VALIDATION_ERROR",
+                        "INTERNAL_FAILURE"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "details": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "LimitExceededException",
+    "ConflictingOperationException"
+  ]
+}

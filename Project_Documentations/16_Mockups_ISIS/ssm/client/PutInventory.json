@@ -1,0 +1,106 @@
+{
+  "operation": "PutInventory",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "Items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TypeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(AWS|Custom):.*$"
+                }
+              },
+              "SchemaVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([0-9]{1,6})(\\.[0-9]{1,6})$"
+                }
+              },
+              "CaptureTime": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$"
+                }
+              },
+              "ContentHash": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 256
+                }
+              },
+              "Content": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "map",
+                    "$key": "AttributeName",
+                    "$value": "AttributeValue"
+                  }
+                }
+              },
+              "Context": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "AttributeName",
+                  "$value": "AttributeValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Message": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidInstanceId",
+    "InvalidTypeNameException",
+    "InvalidItemContentException",
+    "TotalSizeLimitExceededException",
+    "ItemSizeLimitExceededException",
+    "ItemContentMismatchException",
+    "CustomSchemaCountLimitExceededException",
+    "UnsupportedInventorySchemaVersionException",
+    "UnsupportedInventoryItemContextException",
+    "InvalidInventoryItemContextException",
+    "SubTypeCountLimitExceededException"
+  ]
+}

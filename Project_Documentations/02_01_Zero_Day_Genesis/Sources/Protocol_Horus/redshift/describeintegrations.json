@@ -1,0 +1,169 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "redshift",
+    "resource": "describeintegrations",
+    "cantor_set": "redshift",
+    "generated_at": "2026-01-02T01:26:58.780580",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describeintegrationsId": "{{random_id:red-}}",
+    "Arn": "arn:aws:redshift:{{region}}:{{account}}:describeintegrations/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/redshift/describeintegrations",
+    "title": "DescribeIntegrations",
+    "type": "object",
+    "properties": {
+      "Marker": {
+        "type": "string"
+      },
+      "Integrations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "IntegrationArn": {
+              "type": "string"
+            },
+            "IntegrationName": {
+              "type": "string"
+            },
+            "SourceArn": {
+              "type": "string"
+            },
+            "TargetArn": {
+              "type": "string"
+            },
+            "Status": {
+              "type": "string",
+              "enum": [
+                "creating",
+                "active",
+                "modifying",
+                "failed",
+                "deleting",
+                "syncing",
+                "needs_attention"
+              ]
+            },
+            "Errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ErrorCode": {
+                    "type": "string"
+                  },
+                  "ErrorMessage": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ErrorCode"
+                ]
+              }
+            },
+            "CreateTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "Description": {
+              "type": "string"
+            },
+            "KMSKeyId": {
+              "type": "string"
+            },
+            "AdditionalEncryptionContext": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "Tags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Key": {
+                    "type": "string"
+                  },
+                  "Value": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeintegrationss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeintegrations": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

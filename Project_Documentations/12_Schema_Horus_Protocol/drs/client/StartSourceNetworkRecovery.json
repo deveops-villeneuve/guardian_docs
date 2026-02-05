@@ -1,0 +1,239 @@
+{
+  "operation": "StartSourceNetworkRecovery",
+  "service": "drs",
+  "http": {
+    "method": "POST",
+    "requestUri": "/StartSourceNetworkRecovery",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "deployAsNew": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "sourceNetworks": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "cfnStackName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z][-a-zA-Z0-9]*$"
+                }
+              },
+              "sourceNetworkID": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^sn-[0-9a-zA-Z]{17}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "job": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.{16,2044}$"
+              }
+            },
+            "creationDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$"
+              }
+            },
+            "endDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[1-9][0-9]*-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$"
+              }
+            },
+            "initiatedBy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "START_RECOVERY",
+                  "START_DRILL",
+                  "FAILBACK",
+                  "DIAGNOSTIC",
+                  "TERMINATE_RECOVERY_INSTANCES",
+                  "TARGET_ACCOUNT",
+                  "CREATE_NETWORK_RECOVERY",
+                  "UPDATE_NETWORK_RECOVERY",
+                  "ASSOCIATE_NETWORK_RECOVERY"
+                ]
+              }
+            },
+            "jobID": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^drsjob-[0-9a-zA-Z]{17}$"
+              }
+            },
+            "participatingResources": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "launchStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING",
+                          "IN_PROGRESS",
+                          "LAUNCHED",
+                          "FAILED",
+                          "TERMINATED"
+                        ]
+                      }
+                    },
+                    "participatingResourceID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "sourceNetworkID": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "participatingServers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "launchActionsStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "runs": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ssmAgentDiscoveryDatetime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "launchStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING",
+                          "IN_PROGRESS",
+                          "LAUNCHED",
+                          "FAILED",
+                          "TERMINATED"
+                        ]
+                      }
+                    },
+                    "recoveryInstanceID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^i-[0-9a-fA-F]{8,}$"
+                      }
+                    },
+                    "sourceServerID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^s-[0-9a-zA-Z]{17}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "STARTED",
+                  "COMPLETED"
+                ]
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "LAUNCH",
+                  "TERMINATE",
+                  "CREATE_CONVERTED_SNAPSHOT"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ConflictException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "UninitializedAccountException"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "operation": "CreateProfile",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "As2Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{Print}\\s]*"
+        }
+      },
+      "ProfileType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "LOCAL",
+            "PARTNER"
+          ]
+        }
+      },
+      "CertificateIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "cert-([0-9a-f]{17})"
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ProfileId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "p-([0-9a-f]{17})"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalServiceError",
+    "ServiceUnavailableException"
+  ]
+}

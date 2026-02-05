@@ -1,0 +1,119 @@
+{
+  "operation": "StartReplay",
+  "service": "events",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ReplayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_A-Za-z0-9]+"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "EventSourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$"
+        }
+      },
+      "EventStartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EventEndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Destination": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1600
+              }
+            },
+            "FilterArns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1600
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ReplayArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/[\\.\\-_A-Za-z0-9]+$"
+        }
+      },
+      "State": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "STARTING",
+            "RUNNING",
+            "CANCELLING",
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED"
+          ]
+        }
+      },
+      "StateReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ReplayStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ResourceAlreadyExistsException",
+    "InvalidEventPatternException",
+    "LimitExceededException",
+    "InternalException"
+  ]
+}

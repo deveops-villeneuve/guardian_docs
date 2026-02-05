@@ -1,0 +1,222 @@
+{
+  "operation": "QueryLineage",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StartArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:(experiment|experiment-trial-component|artifact|action|context)/.*"
+          }
+        }
+      },
+      "Direction": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Both",
+            "Ascendants",
+            "Descendants"
+          ]
+        }
+      },
+      "IncludeEdges": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Types": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 40
+                }
+              }
+            },
+            "LineageTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "TrialComponent",
+                    "Artifact",
+                    "Context",
+                    "Action"
+                  ]
+                }
+              }
+            },
+            "CreatedBefore": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "CreatedAfter": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ModifiedBefore": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ModifiedAfter": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Properties": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "String256",
+                "$value": "String256"
+              }
+            }
+          }
+        }
+      },
+      "MaxDepth": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": 10
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Vertices": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:(experiment|experiment-trial-component|artifact|action|context)/.*"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 40
+                }
+              },
+              "LineageType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TrialComponent",
+                    "Artifact",
+                    "Context",
+                    "Action"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Edges": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "SourceArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:(experiment|experiment-trial-component|artifact|action|context)/.*"
+                }
+              },
+              "DestinationArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:(experiment|experiment-trial-component|artifact|action|context)/.*"
+                }
+              },
+              "AssociationType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ContributedTo",
+                    "AssociatedWith",
+                    "DerivedFrom",
+                    "Produced",
+                    "SameAs"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 8192
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound"
+  ]
+}

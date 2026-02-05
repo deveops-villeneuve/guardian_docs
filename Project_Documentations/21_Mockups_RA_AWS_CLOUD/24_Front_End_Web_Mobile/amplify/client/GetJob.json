@@ -1,0 +1,257 @@
+{
+  "operation": "GetJob",
+  "service": "amplify",
+  "http": {
+    "method": "GET",
+    "requestUri": "/apps/{appId}/branches/{branchName}/jobs/{jobId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "appId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "d[a-z0-9]+"
+        }
+      },
+      "branchName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).+"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "job": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "summary": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "jobArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": 1000
+                    }
+                  },
+                  "jobId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "commitId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?s).*"
+                    }
+                  },
+                  "commitMessage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?s).*"
+                    }
+                  },
+                  "commitTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "startTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "status": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CREATED",
+                        "PENDING",
+                        "PROVISIONING",
+                        "RUNNING",
+                        "FAILED",
+                        "SUCCEED",
+                        "CANCELLING",
+                        "CANCELLED"
+                      ]
+                    }
+                  },
+                  "endTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "jobType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "RELEASE",
+                        "RETRY",
+                        "MANUAL",
+                        "WEB_HOOK"
+                      ]
+                    }
+                  },
+                  "sourceUrl": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(s3|https|http)://.*"
+                    }
+                  },
+                  "sourceUrlType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ZIP",
+                        "BUCKET_PREFIX"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "steps": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "stepName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 255
+                      }
+                    },
+                    "startTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATED",
+                          "PENDING",
+                          "PROVISIONING",
+                          "RUNNING",
+                          "FAILED",
+                          "SUCCEED",
+                          "CANCELLING",
+                          "CANCELLED"
+                        ]
+                      }
+                    },
+                    "endTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "logUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    },
+                    "artifactsUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    },
+                    "testArtifactsUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    },
+                    "testConfigUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    },
+                    "screenshots": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "ThumbnailName",
+                        "$value": "ThumbnailUrl"
+                      }
+                    },
+                    "statusReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    },
+                    "context": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "UnauthorizedException",
+    "InternalFailureException",
+    "NotFoundException",
+    "LimitExceededException"
+  ]
+}

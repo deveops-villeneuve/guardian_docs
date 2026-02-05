@@ -1,0 +1,110 @@
+{
+  "operation": "GetGroupConfiguration",
+  "service": "resource-groups",
+  "http": {
+    "method": "POST",
+    "requestUri": "/get-group-configuration"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Group": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26}|arn:aws(-[a-z]+)*:resource-groups:[a-z]{2}(-[a-z]+)+-\\d{1}:[0-9]{12}:group/([a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "GroupConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Configuration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "AWS::[a-zA-Z0-9]+::[a-zA-Z0-9]+"
+                      }
+                    },
+                    "Parameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ProposedConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "AWS::[a-zA-Z0-9]+::[a-zA-Z0-9]+"
+                      }
+                    },
+                    "Parameters": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "UPDATING",
+                  "UPDATE_COMPLETE",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "FailureReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ForbiddenException",
+    "NotFoundException",
+    "MethodNotAllowedException",
+    "TooManyRequestsException",
+    "InternalServerErrorException"
+  ]
+}

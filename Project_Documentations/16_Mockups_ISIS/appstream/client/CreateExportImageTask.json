@@ -1,0 +1,160 @@
+{
+  "operation": "CreateExportImageTask",
+  "service": "appstream",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ImageName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$"
+        }
+      },
+      "AmiName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9().\\-/_]{3,128}$"
+        }
+      },
+      "IamRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
+        }
+      },
+      "TagSpecifications": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "AmiDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 256
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ExportImageTask": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TaskId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "ImageArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
+              }
+            },
+            "AmiName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9().\\-/_]{3,128}$"
+              }
+            },
+            "CreatedDate": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "AmiDescription": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 256
+              }
+            },
+            "State": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EXPORTING",
+                  "COMPLETED",
+                  "FAILED"
+                ]
+              }
+            },
+            "AmiId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^ami-[a-z0-9]{8,17}$"
+              }
+            },
+            "TagSpecifications": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "ErrorDetails": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ErrorCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "ErrorMessage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "InvalidRoleException",
+    "InvalidAccountStatusException",
+    "OperationNotPermittedException",
+    "ResourceNotFoundException",
+    "ConcurrentModificationException",
+    "ResourceNotAvailableException"
+  ]
+}

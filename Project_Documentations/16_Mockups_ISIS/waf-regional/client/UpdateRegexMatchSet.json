@@ -1,0 +1,115 @@
+{
+  "operation": "UpdateRegexMatchSet",
+  "service": "waf-regional",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "RegexMatchSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "Updates": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INSERT",
+                    "DELETE"
+                  ]
+                }
+              },
+              "RegexMatchTuple": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FieldToMatch": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Data": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TextTransformation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "COMPRESS_WHITE_SPACE",
+                          "HTML_ENTITY_DECODE",
+                          "LOWERCASE",
+                          "CMD_LINE",
+                          "URL_DECODE"
+                        ]
+                      }
+                    },
+                    "RegexPatternSetId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ChangeToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ChangeToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFStaleDataException",
+    "WAFInternalErrorException",
+    "WAFDisallowedNameException",
+    "WAFLimitsExceededException",
+    "WAFNonexistentItemException",
+    "WAFNonexistentContainerException",
+    "WAFInvalidOperationException",
+    "WAFInvalidAccountException"
+  ]
+}

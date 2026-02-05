@@ -1,0 +1,457 @@
+{
+  "operation": "StartExperiment",
+  "service": "fis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/experiments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      },
+      "experimentTemplateId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      },
+      "experimentOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "actionsMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "skip-all",
+                  "run-all"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "experiment": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\S]+"
+              }
+            },
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\S]+"
+              }
+            },
+            "experimentTemplateId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\S]+"
+              }
+            },
+            "roleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\S]+"
+              }
+            },
+            "state": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "status": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "pending",
+                        "initiating",
+                        "running",
+                        "completed",
+                        "stopping",
+                        "stopped",
+                        "failed",
+                        "cancelled"
+                      ]
+                    }
+                  },
+                  "reason": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  },
+                  "error": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "accountId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "code": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\S]+"
+                          }
+                        },
+                        "location": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "targets": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExperimentTargetName",
+                "$value": "ExperimentTarget"
+              }
+            },
+            "actions": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExperimentActionName",
+                "$value": "ExperimentAction"
+              }
+            },
+            "stopConditions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "source": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\S]+"
+                      }
+                    },
+                    "value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]+"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "creationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "startTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "endTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "logConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "cloudWatchLogsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "logGroupArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\S]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "s3Configuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucketName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\S]+"
+                          }
+                        },
+                        "prefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\s\\S]+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "logSchemaVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "experimentOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "accountTargeting": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "single-account",
+                        "multi-account"
+                      ]
+                    }
+                  },
+                  "emptyTargetResolutionMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "fail",
+                        "skip"
+                      ]
+                    }
+                  },
+                  "actionsMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "skip-all",
+                        "run-all"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "targetAccountConfigurationsCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "experimentReportConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "outputs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3Configuration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bucketName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "prefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "dataSources": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "cloudWatchDashboards": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "preExperimentDuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\S]+"
+                    }
+                  },
+                  "postExperimentDuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "experimentReport": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "state": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "status": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "pending",
+                              "running",
+                              "completed",
+                              "cancelled",
+                              "failed"
+                            ]
+                          }
+                        },
+                        "reason": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\s\\S]+"
+                          }
+                        },
+                        "error": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "code": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "s3Reports": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "reportType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException"
+  ]
+}

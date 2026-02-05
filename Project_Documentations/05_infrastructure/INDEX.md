@@ -1,0 +1,24 @@
+# 📂 03 Infrastructure
+
+> Location: `03_infrastructure`
+
+## 📁 Subdirectories
+
+- [NotebookLM](./NotebookLM/)
+- [antigravity](./antigravity/)
+
+## 📄 Documents
+
+- [APPLICATION_MAPPING.md](./APPLICATION_MAPPING.md)
+- [CONTAINER_BUILD_STRATEGY.md](./CONTAINER_BUILD_STRATEGY.md)
+- [DATABASE_INITIALIZATION.md](./DATABASE_INITIALIZATION.md)
+- [DATABASE_STRUCTURE.md](./DATABASE_STRUCTURE.md)
+- [DEVSECOPS_INFRASTRUCTURE.md](./DEVSECOPS_INFRASTRUCTURE.md)
+- [DOMAIN_ORGANIZATION.md](./DOMAIN_ORGANIZATION.md)
+- [INFRASTRUCTURE_ANALYSIS.md](./INFRASTRUCTURE_ANALYSIS.md)
+- [INFRASTRUCTURE_CLEANUP_PLAN.md](./INFRASTRUCTURE_CLEANUP_PLAN.md)
+- [K8S_LAB_SETUP.md](./K8S_LAB_SETUP.md)
+- [K8S_TO_PODMAN_MIGRATION_11.md](./K8S_TO_PODMAN_MIGRATION_11.md)
+- [SOVEREIGN_PODMAN_DEPLOYMENT.md](./SOVEREIGN_PODMAN_DEPLOYMENT.md)
+- [Seeds K8S.md](./Seeds K8S.md)
+- [memory_deploy_podman.md](./memory_deploy_podman.md) - Memory & Blueprint: Deploy Sovereign com Podman

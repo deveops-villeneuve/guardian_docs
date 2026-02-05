@@ -1,0 +1,344 @@
+{
+  "operation": "SearchImageSets",
+  "service": "medical-imaging",
+  "http": {
+    "method": "POST",
+    "requestUri": "/datastore/{datastoreId}/searchImageSets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "searchCriteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "filters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "values": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "operator": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EQUAL",
+                          "BETWEEN"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sort": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sortOrder": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ASC",
+                        "DESC"
+                      ]
+                    }
+                  },
+                  "sortField": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "updatedAt",
+                        "createdAt",
+                        "DICOMStudyDateAndTime"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "imageSetsMetadataSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "imageSetId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]{32}"
+                }
+              },
+              "version": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastAccessedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "storageTier": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FREQUENT_ACCESS",
+                    "ARCHIVE_INSTANT_ACCESS"
+                  ]
+                }
+              },
+              "DICOMTags": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "DICOMPatientId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "DICOMPatientName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "DICOMPatientBirthDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 18
+                      }
+                    },
+                    "DICOMPatientSex": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 16
+                      }
+                    },
+                    "DICOMStudyInstanceUID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(?:[0-9][0-9]*|0)(\\.(?:[0-9][0-9]*|0))*"
+                      }
+                    },
+                    "DICOMStudyId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "DICOMStudyDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "DICOMNumberOfStudyRelatedSeries": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 1000000
+                      }
+                    },
+                    "DICOMNumberOfStudyRelatedInstances": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 1000000
+                      }
+                    },
+                    "DICOMAccessionNumber": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    },
+                    "DICOMSeriesInstanceUID": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(?:[0-9][0-9]*|0)(\\.(?:[0-9][0-9]*|0))*"
+                      }
+                    },
+                    "DICOMSeriesModality": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 16
+                      }
+                    },
+                    "DICOMSeriesBodyPart": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 64
+                      }
+                    },
+                    "DICOMSeriesNumber": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": -2147483648,
+                        "$max": 2147483647
+                      }
+                    },
+                    "DICOMStudyDate": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 18
+                      }
+                    },
+                    "DICOMStudyTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 28
+                      }
+                    }
+                  }
+                }
+              },
+              "isPrimary": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sortOrder": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASC",
+                  "DESC"
+                ]
+              }
+            },
+            "sortField": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "updatedAt",
+                  "createdAt",
+                  "DICOMStudyDateAndTime"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

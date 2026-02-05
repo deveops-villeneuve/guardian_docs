@@ -1,0 +1,203 @@
+{
+  "operation": "CreateBrowser",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/browsers",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "executionRoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "networkConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "networkMode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PUBLIC",
+                  "VPC"
+                ]
+              }
+            },
+            "vpcConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "securityGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "sg-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  },
+                  "subnets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "subnet-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "recording": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "s3Location": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]"
+                    }
+                  },
+                  "prefix": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "versionId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 3,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "browserSigning": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "browserId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(aws\\.browser\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "browserArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:(aws|[0-9]{12}):browser(-custom)?/(aws\\.browser\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "CREATE_FAILED",
+            "READY",
+            "DELETING",
+            "DELETE_FAILED",
+            "DELETED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

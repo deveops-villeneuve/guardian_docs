@@ -1,0 +1,54 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "id": "DEC-001",
+    "name": "🛡️ S3 Encryption Mandate",
+    "description": "Enforce server-side encryption on all S3 buckets. Non-compliant buckets will have AES-256 encryption automatically enabled.",
+    "category": "SECURITY",
+    "issuer": "guardian_admin",
+    "target_resource": "s3_bucket",
+    "trigger_condition": {
+        "$or": [
+            {
+                "ServerSideEncryptionConfiguration": null
+            },
+            {
+                "SecurityIssues": {
+                    "$in": [
+                        "DISABLED_ENCRYPTION"
+                    ]
+                }
+            }
+        ],
+        "ComplianceScore": {
+            "$lt": 80
+        }
+    },
+    "action": "AUTO_REMEDIATE",
+    "priority": "CRITICAL",
+    "status": "ACTIVE",
+    "tier_required": "STANDARD",
+    "remediation": {
+        "operation": "PutBucketEncryption",
+        "parameters": {
+            "ServerSideEncryptionConfiguration": {
+                "Rules": [
+                    {
+                        "ApplyServerSideEncryptionByDefault": {
+                            "SSEAlgorithm": "AES256"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack"
+        ],
+        "recipients": [
+            "security@company.com"
+        ]
+    }
+}

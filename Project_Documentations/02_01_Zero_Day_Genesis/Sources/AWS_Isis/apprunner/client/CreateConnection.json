@@ -1,0 +1,115 @@
+{
+  "operation": "CreateConnection",
+  "service": "apprunner",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ConnectionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}"
+        }
+      },
+      "ProviderType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "GITHUB",
+            "BITBUCKET"
+          ]
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!aws:).+"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Connection": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ConnectionName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9][A-Za-z0-9\\-_]{3,31}"
+              }
+            },
+            "ConnectionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[\\w]+)*:[a-z0-9-\\\\.]{0,63}:[a-z0-9-\\\\.]{0,63}:[0-9]{12}:(\\w|\\/|-){1,1011}"
+              }
+            },
+            "ProviderType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "GITHUB",
+                  "BITBUCKET"
+                ]
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING_HANDSHAKE",
+                  "AVAILABLE",
+                  "ERROR",
+                  "DELETED"
+                ]
+              }
+            },
+            "CreatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalServiceErrorException",
+    "ServiceQuotaExceededException"
+  ]
+}

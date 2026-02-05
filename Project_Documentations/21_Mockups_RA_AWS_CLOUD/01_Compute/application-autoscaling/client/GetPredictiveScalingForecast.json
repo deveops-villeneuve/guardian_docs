@@ -1,0 +1,262 @@
+{
+  "operation": "GetPredictiveScalingForecast",
+  "service": "application-autoscaling",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceNamespace": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ecs",
+            "elasticmapreduce",
+            "ec2",
+            "appstream",
+            "dynamodb",
+            "rds",
+            "sagemaker",
+            "custom-resource",
+            "comprehend",
+            "lambda",
+            "cassandra",
+            "kafka",
+            "elasticache",
+            "neptune",
+            "workspaces"
+          ]
+        }
+      },
+      "ResourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+        }
+      },
+      "ScalableDimension": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ecs:service:DesiredCount",
+            "ec2:spot-fleet-request:TargetCapacity",
+            "elasticmapreduce:instancegroup:InstanceCount",
+            "appstream:fleet:DesiredCapacity",
+            "dynamodb:table:ReadCapacityUnits",
+            "dynamodb:table:WriteCapacityUnits",
+            "dynamodb:index:ReadCapacityUnits",
+            "dynamodb:index:WriteCapacityUnits",
+            "rds:cluster:ReadReplicaCount",
+            "sagemaker:variant:DesiredInstanceCount",
+            "custom-resource:ResourceType:Property",
+            "comprehend:document-classifier-endpoint:DesiredInferenceUnits",
+            "comprehend:entity-recognizer-endpoint:DesiredInferenceUnits",
+            "lambda:function:ProvisionedConcurrency",
+            "cassandra:table:ReadCapacityUnits",
+            "cassandra:table:WriteCapacityUnits",
+            "kafka:broker-storage:VolumeSize",
+            "elasticache:cache-cluster:Nodes",
+            "elasticache:replication-group:NodeGroups",
+            "elasticache:replication-group:Replicas",
+            "neptune:cluster:ReadReplicaCount",
+            "sagemaker:variant:DesiredProvisionedConcurrency",
+            "sagemaker:inference-component:DesiredCopyCount",
+            "workspaces:workspacespool:DesiredUserSessions"
+          ]
+        }
+      },
+      "PolicyName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{Print}+"
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LoadForecast": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Timestamps": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "timestamp"
+                  }
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "MetricSpecification": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "TargetValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "PredefinedMetricPairSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "PredefinedScalingMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "PredefinedLoadMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PredefinedMetricType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceLabel": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedScalingMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedLoadMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CustomizedCapacityMetricSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "MetricDataQueries": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CapacityForecast": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Timestamps": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "timestamp"
+                }
+              }
+            },
+            "Values": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "float"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UpdateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServiceException"
+  ]
+}

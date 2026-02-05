@@ -1,0 +1,212 @@
+{
+  "operation": "UpdateInferenceExperiment",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+        }
+      },
+      "Schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ModelVariants": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ModelName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "VariantName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "InfrastructureConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "InfrastructureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RealTimeInference"
+                        ]
+                      }
+                    },
+                    "RealTimeInferenceConfig": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "InstanceType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceCount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataStorageConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Destination": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/])/?(.*)"
+              }
+            },
+            "KmsKey": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "ContentType": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CsvContentTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*\\/[a-zA-Z0-9](-*[a-zA-Z0-9.])*"
+                      }
+                    }
+                  },
+                  "JsonContentTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9])*\\/[a-zA-Z0-9](-*[a-zA-Z0-9.])*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ShadowModeConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SourceModelVariantName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+              }
+            },
+            "ShadowModelVariants": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ShadowModelVariantName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                      }
+                    },
+                    "SamplingPercentage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InferenceExperimentArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:inference-experiment/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFound"
+  ]
+}

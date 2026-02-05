@@ -1,0 +1,192 @@
+{
+  "operation": "TranslateKeyMaterial",
+  "service": "payment-cryptography-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/keymaterial/translate",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "IncomingKeyMaterial": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DiffieHellmanTr31KeyBlock": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PrivateKeyIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                    }
+                  },
+                  "CertificateAuthorityPublicKeyIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                    }
+                  },
+                  "PublicKeyCertificate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\\[;\\]<>]+"
+                    }
+                  },
+                  "DeriveKeyAlgorithm": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TDES_2KEY",
+                        "TDES_3KEY",
+                        "AES_128",
+                        "AES_192",
+                        "AES_256",
+                        "HMAC_SHA256",
+                        "HMAC_SHA384",
+                        "HMAC_SHA512",
+                        "HMAC_SHA224"
+                      ]
+                    }
+                  },
+                  "KeyDerivationFunction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NIST_SP800",
+                        "ANSI_X963"
+                      ]
+                    }
+                  },
+                  "KeyDerivationHashAlgorithm": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SHA_256",
+                        "SHA_384",
+                        "SHA_512"
+                      ]
+                    }
+                  },
+                  "DerivationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SharedInformation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "WrappedKeyBlock": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutgoingKeyMaterial": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Tr31KeyBlock": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "WrappingKeyIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "KeyCheckValueAlgorithm": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CMAC",
+            "ANSI_X9_24",
+            "HMAC",
+            "SHA_1"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WrappedKey": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WrappedKeyMaterial": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 32,
+                "$max": 16384
+              }
+            },
+            "KeyCheckValue": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-fA-F]+"
+              }
+            },
+            "WrappedKeyMaterialFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KEY_CRYPTOGRAM",
+                  "TR31_KEY_BLOCK",
+                  "TR34_KEY_BLOCK"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

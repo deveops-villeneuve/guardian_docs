@@ -1,0 +1,99 @@
+{
+  "operation": "CreateCustomMetric",
+  "service": "iot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/custom-metric/{metricName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "metricName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]+"
+        }
+      },
+      "displayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{Graph}\\x20]*"
+        }
+      },
+      "metricType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "string-list",
+            "ip-address-list",
+            "number-list",
+            "number"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "metricName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]+"
+        }
+      },
+      "metricArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "LimitExceededException",
+    "ResourceAlreadyExistsException",
+    "ThrottlingException",
+    "InternalFailureException"
+  ]
+}

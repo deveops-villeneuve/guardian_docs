@@ -1,0 +1,91 @@
+{
+  "operation": "CreateOrganization",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DirectoryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^d-[0-9a-f]{10}$"
+        }
+      },
+      "Alias": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!d-)([\\da-zA-Z]+)([-][\\da-zA-Z]+)*"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\x21-\\x7e]+"
+        }
+      },
+      "Domains": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DomainName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.-]+"
+                }
+              },
+              "HostedZoneId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^/\\\\]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "KmsKeyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:kms:[a-z0-9-]*:[a-z0-9-]+:[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,1023}"
+        }
+      },
+      "EnableInteroperability": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "DirectoryInUseException",
+    "DirectoryUnavailableException",
+    "LimitExceededException",
+    "NameAvailabilityException"
+  ]
+}

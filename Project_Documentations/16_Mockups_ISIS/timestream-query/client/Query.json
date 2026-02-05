@@ -1,0 +1,374 @@
+{
+  "operation": "Query",
+  "service": "timestream-query",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "QueryString": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 262144
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 32,
+          "$max": 128
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "MaxRows": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "QueryInsights": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Mode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED_WITH_RATE_CONTROL",
+                  "DISABLED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "QueryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "Rows": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Data": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ScalarValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "TimeSeriesValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ArrayValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "RowValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "NullValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ColumnInfo": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Type": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ScalarType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VARCHAR",
+                          "BOOLEAN",
+                          "BIGINT",
+                          "DOUBLE",
+                          "TIMESTAMP",
+                          "DATE",
+                          "TIME",
+                          "INTERVAL_DAY_TO_SECOND",
+                          "INTERVAL_YEAR_TO_MONTH",
+                          "UNKNOWN",
+                          "INTEGER"
+                        ]
+                      }
+                    },
+                    "ArrayColumnInfo": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TimeSeriesMeasureValueColumnInfo": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RowColumnInfo": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "QueryStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ProgressPercentage": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "CumulativeBytesScanned": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "CumulativeBytesMetered": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "QueryInsightsResponse": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "QuerySpatialCoverage": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Max": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Value": {
+                          "required": false,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "TableArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2048
+                          }
+                        },
+                        "PartitionKey": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "QueryTemporalRange": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Max": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Value": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "TableArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2048
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "QueryTableCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "OutputRows": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "OutputBytes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "UnloadPartitionCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "UnloadWrittenRows": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "UnloadWrittenBytes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConflictException",
+    "InternalServerException",
+    "QueryExecutionException",
+    "ThrottlingException",
+    "ValidationException",
+    "InvalidEndpointException"
+  ]
+}

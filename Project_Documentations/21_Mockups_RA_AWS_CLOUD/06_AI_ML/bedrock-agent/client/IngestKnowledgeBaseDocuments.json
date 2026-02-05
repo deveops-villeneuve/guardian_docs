@@ -1,0 +1,255 @@
+{
+  "operation": "IngestKnowledgeBaseDocuments",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "dataSourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "documents": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "metadata": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "IN_LINE_ATTRIBUTE",
+                          "S3_LOCATION"
+                        ]
+                      }
+                    },
+                    "inlineAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "s3Location": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "uri": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "bucketOwnerAccountId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataSourceType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CUSTOM",
+                          "S3"
+                        ]
+                      }
+                    },
+                    "custom": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "customDocumentIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "sourceType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "s3Location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "inlineContent": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "s3": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "s3Location": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "documentDetails": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "knowledgeBaseId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "dataSourceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{10}"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INDEXED",
+                    "PARTIALLY_INDEXED",
+                    "PENDING",
+                    "FAILED",
+                    "METADATA_PARTIALLY_INDEXED",
+                    "METADATA_UPDATE_FAILED",
+                    "IGNORED",
+                    "NOT_FOUND",
+                    "STARTING",
+                    "IN_PROGRESS",
+                    "DELETING",
+                    "DELETE_IN_PROGRESS"
+                  ]
+                }
+              },
+              "identifier": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataSourceType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CUSTOM",
+                          "S3"
+                        ]
+                      }
+                    },
+                    "s3": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "uri": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "custom": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "statusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException"
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "operation": "UpdateRelatedItems",
+  "service": "ssm-incidents",
+  "http": {
+    "method": "POST",
+    "requestUri": "/updateRelatedItems",
+    "responseCode": 204
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 128
+        }
+      },
+      "incidentRecordArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+        }
+      },
+      "relatedItemsUpdate": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "itemToAdd": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "generatedId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^related-item/(ANALYSIS|INCIDENT|METRIC|PARENT|ATTACHMENT|OTHER|AUTOMATION|INVOLVED_RESOURCE|TASK)/([0-9]|[A-F]){32}$"
+                    }
+                  },
+                  "identifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ANALYSIS",
+                              "INCIDENT",
+                              "METRIC",
+                              "PARENT",
+                              "ATTACHMENT",
+                              "OTHER",
+                              "AUTOMATION",
+                              "INVOLVED_RESOURCE",
+                              "TASK"
+                            ]
+                          }
+                        },
+                        "value": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "arn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "metricDefinition": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "pagerDutyIncidentDetail": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "url": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "title": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 200
+                    }
+                  }
+                }
+              }
+            },
+            "itemToRemove": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ANALYSIS",
+                        "INCIDENT",
+                        "METRIC",
+                        "PARENT",
+                        "ATTACHMENT",
+                        "OTHER",
+                        "AUTOMATION",
+                        "INVOLVED_RESOURCE",
+                        "TASK"
+                      ]
+                    }
+                  },
+                  "value": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "arn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws(-cn|-us-gov)?:[a-z0-9-]*:[a-z0-9-]*:([0-9]{12})?:.+$"
+                          }
+                        },
+                        "metricDefinition": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 0,
+                            "$max": 4000
+                          }
+                        },
+                        "pagerDutyIncidentDetail": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "autoResolve": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "id": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "secretId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "url": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 0,
+                            "$max": 1000
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException"
+  ]
+}

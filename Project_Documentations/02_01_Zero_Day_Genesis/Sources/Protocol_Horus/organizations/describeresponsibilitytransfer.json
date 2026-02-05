@@ -1,0 +1,152 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "organizations",
+    "resource": "describeresponsibilitytransfer",
+    "cantor_set": "organizations",
+    "generated_at": "2026-01-02T01:26:58.690927",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describeresponsibilitytransferId": "{{random_id:org-}}",
+    "Arn": "arn:aws:organizations:{{region}}:{{account}}:describeresponsibilitytransfer/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/organizations/describeresponsibilitytransfer",
+    "title": "DescribeResponsibilityTransfer",
+    "type": "object",
+    "properties": {
+      "ResponsibilityTransfer": {
+        "type": "object",
+        "properties": {
+          "Arn": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Id": {
+            "type": "string"
+          },
+          "Type": {
+            "type": "string",
+            "enum": [
+              "BILLING"
+            ]
+          },
+          "Status": {
+            "type": "string",
+            "enum": [
+              "REQUESTED",
+              "DECLINED",
+              "CANCELED",
+              "EXPIRED",
+              "ACCEPTED",
+              "WITHDRAWN"
+            ]
+          },
+          "Source": {
+            "type": "object",
+            "properties": {
+              "ManagementAccountId": {
+                "type": "string"
+              },
+              "ManagementAccountEmail": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "Target": {
+            "type": "object",
+            "properties": {
+              "ManagementAccountId": {
+                "type": "string"
+              },
+              "ManagementAccountEmail": {
+                "type": "string"
+              }
+            },
+            "required": []
+          },
+          "StartTimestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "EndTimestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ActiveHandshakeId": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeresponsibilitytransfers": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeresponsibilitytransfer": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

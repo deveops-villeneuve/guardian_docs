@@ -1,0 +1,105 @@
+{
+  "operation": "GetAccessPreview",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "GET",
+    "requestUri": "/access-preview/{accessPreviewId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accessPreviewId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "analyzerArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "accessPreview": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "analyzerArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}"
+              }
+            },
+            "configurations": {
+              "required": true,
+              "shape": {
+                "$type": "map",
+                "$key": "ConfigurationsMapKey",
+                "$value": "Configuration"
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COMPLETED",
+                  "CREATING",
+                  "FAILED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "INTERNAL_ERROR",
+                        "INVALID_CONFIGURATION"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "operation": "ListPackageVersionAssets",
+  "service": "codeartifact",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/package/version/assets"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domain": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z][a-z0-9\\-]{0,48}[a-z0-9]"
+        }
+      },
+      "domainOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repository": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{1,99}"
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "npm",
+            "pypi",
+            "maven",
+            "nuget",
+            "generic",
+            "ruby",
+            "swift",
+            "cargo"
+          ]
+        }
+      },
+      "namespace": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "package": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "packageVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "format": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "npm",
+            "pypi",
+            "maven",
+            "nuget",
+            "generic",
+            "ruby",
+            "swift",
+            "cargo"
+          ]
+        }
+      },
+      "namespace": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "package": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "version": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^#/\\s]+"
+        }
+      },
+      "versionRevision": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      },
+      "assets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\P{C}+"
+                }
+              },
+              "size": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "hashes": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "HashAlgorithm",
+                  "$value": "HashValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

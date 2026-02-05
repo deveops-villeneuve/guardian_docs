@@ -1,0 +1,152 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "stepfunctions",
+    "resource": "listexecutions",
+    "cantor_set": "stepfunctions",
+    "generated_at": "2026-01-02T01:26:58.909304",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "listexecutionsId": "{{random_id:ste-}}",
+    "Arn": "arn:aws:stepfunctions:{{region}}:{{account}}:listexecutions/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/stepfunctions/listexecutions",
+    "title": "ListExecutions",
+    "type": "object",
+    "properties": {
+      "executions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "executionArn": {
+              "type": "string"
+            },
+            "stateMachineArn": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "RUNNING",
+                "SUCCEEDED",
+                "FAILED",
+                "TIMED_OUT",
+                "ABORTED",
+                "PENDING_REDRIVE"
+              ]
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "stopDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "mapRunArn": {
+              "type": "string"
+            },
+            "itemCount": {
+              "type": "integer"
+            },
+            "stateMachineVersionArn": {
+              "type": "string"
+            },
+            "stateMachineAliasArn": {
+              "type": "string"
+            },
+            "redriveCount": {
+              "type": "integer"
+            },
+            "redriveDate": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "executionArn",
+            "stateMachineArn",
+            "name",
+            "status",
+            "startDate"
+          ]
+        }
+      },
+      "nextToken": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "executions"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "listexecutionss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "listexecutions": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

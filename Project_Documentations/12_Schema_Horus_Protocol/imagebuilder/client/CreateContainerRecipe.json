@@ -1,0 +1,348 @@
+{
+  "operation": "CreateContainerRecipe",
+  "service": "imagebuilder",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/CreateContainerRecipe"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "containerType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DOCKER"
+          ]
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "semanticVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?:[0-9]+|x)\\.(?:[0-9]+|x)\\.(?:[0-9]+|x)$"
+        }
+      },
+      "components": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "componentArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):component/[a-z0-9-_]+/(?:(?:([0-9]+|x)\\.([0-9]+|x)\\.([0-9]+|x))|(?:[0-9]+\\.[0-9]+\\.[0-9]+/[0-9]+))$"
+                }
+              },
+              "parameters": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "instanceConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "image": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "blockDeviceMappings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "deviceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "ebs": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "encrypted": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "deleteOnTermination": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "iops": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "kmsKeyId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "snapshotId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "volumeSize": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "volumeType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "throughput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "virtualName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "noDevice": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dockerfileTemplateData": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00]+"
+        }
+      },
+      "dockerfileTemplateUri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "platformOverride": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Windows",
+            "Linux",
+            "macOS"
+          ]
+        }
+      },
+      "imageOsVersionOverride": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "parentImage": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "workingDirectory": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "targetRepository": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "service": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ECR"
+                ]
+              }
+            },
+            "repositoryName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      },
+      "kmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 36
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "requestId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 36
+        }
+      },
+      "containerRecipeArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):container-recipe/[a-z0-9-_]+/(?:[0-9]+|x)\\.(?:[0-9]+|x)\\.(?:[0-9]+|x)$"
+        }
+      },
+      "latestVersionReferences": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "latestVersionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):(?:image-recipe|container-recipe|infrastructure-configuration|distribution-configuration|component|image|image-pipeline|lifecycle-policy|workflow\\/(?:build|test|distribution))/[a-z0-9-_]+(?:/(?:(?:x|[0-9]+)\\.(?:x|[0-9]+)\\.(?:x|[0-9]+))(?:/[0-9]+)?)?$"
+              }
+            },
+            "latestMajorVersionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):(?:image-recipe|container-recipe|infrastructure-configuration|distribution-configuration|component|image|image-pipeline|lifecycle-policy|workflow\\/(?:build|test|distribution))/[a-z0-9-_]+(?:/(?:(?:x|[0-9]+)\\.(?:x|[0-9]+)\\.(?:x|[0-9]+))(?:/[0-9]+)?)?$"
+              }
+            },
+            "latestMinorVersionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):(?:image-recipe|container-recipe|infrastructure-configuration|distribution-configuration|component|image|image-pipeline|lifecycle-policy|workflow\\/(?:build|test|distribution))/[a-z0-9-_]+(?:/(?:(?:x|[0-9]+)\\.(?:x|[0-9]+)\\.(?:x|[0-9]+))(?:/[0-9]+)?)?$"
+              }
+            },
+            "latestPatchVersionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):(?:image-recipe|container-recipe|infrastructure-configuration|distribution-configuration|component|image|image-pipeline|lifecycle-policy|workflow\\/(?:build|test|distribution))/[a-z0-9-_]+(?:/(?:(?:x|[0-9]+)\\.(?:x|[0-9]+)\\.(?:x|[0-9]+))(?:/[0-9]+)?)?$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceException",
+    "ClientException",
+    "ServiceUnavailableException",
+    "InvalidRequestException",
+    "IdempotentParameterMismatchException",
+    "ForbiddenException",
+    "CallRateLimitExceededException",
+    "InvalidVersionNumberException",
+    "ResourceInUseException",
+    "ResourceAlreadyExistsException",
+    "ServiceQuotaExceededException"
+  ]
+}

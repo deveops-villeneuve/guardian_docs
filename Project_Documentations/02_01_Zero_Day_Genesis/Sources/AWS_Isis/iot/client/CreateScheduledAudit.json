@@ -1,0 +1,111 @@
+{
+  "operation": "CreateScheduledAudit",
+  "service": "iot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/audit/scheduledaudits/{scheduledAuditName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "frequency": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DAILY",
+            "WEEKLY",
+            "BIWEEKLY",
+            "MONTHLY"
+          ]
+        }
+      },
+      "dayOfMonth": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([1-9]|[12][0-9]|3[01])$|^LAST$"
+        }
+      },
+      "dayOfWeek": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUN",
+            "MON",
+            "TUE",
+            "WED",
+            "THU",
+            "FRI",
+            "SAT"
+          ]
+        }
+      },
+      "targetCheckNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      },
+      "scheduledAuditName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "scheduledAuditArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "ThrottlingException",
+    "InternalFailureException",
+    "LimitExceededException"
+  ]
+}

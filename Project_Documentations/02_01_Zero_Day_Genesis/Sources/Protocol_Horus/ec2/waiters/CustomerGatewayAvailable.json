@@ -1,0 +1,27 @@
+{
+  "waiter": "CustomerGatewayAvailable",
+  "service": "ec2",
+  "delay": 15,
+  "operation": "DescribeCustomerGateways",
+  "maxAttempts": 40,
+  "acceptors": [
+    {
+      "expected": "available",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "CustomerGateways[].State"
+    },
+    {
+      "expected": "deleted",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "CustomerGateways[].State"
+    },
+    {
+      "expected": "deleting",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "CustomerGateways[].State"
+    }
+  ]
+}

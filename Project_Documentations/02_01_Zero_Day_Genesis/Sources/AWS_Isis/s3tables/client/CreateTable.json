@@ -1,0 +1,162 @@
+{
+  "operation": "CreateTable",
+  "service": "s3tables",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/tables/{tableBucketARN}/{namespace}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "tableBucketARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})"
+        }
+      },
+      "namespace": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z_]*"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z_]*"
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ICEBERG"
+          ]
+        }
+      },
+      "metadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "iceberg": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "schema": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "fields": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "properties": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "String",
+                      "$value": "String"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "encryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sseAlgorithm": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AES256",
+                  "aws:kms"
+                ]
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)"
+              }
+            }
+          }
+        }
+      },
+      "storageClassConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "storageClass": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STANDARD",
+                  "INTELLIGENT_TIERING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "tableARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})"
+        }
+      },
+      "versionToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerErrorException",
+    "ForbiddenException",
+    "NotFoundException",
+    "TooManyRequestsException",
+    "ConflictException",
+    "BadRequestException"
+  ]
+}

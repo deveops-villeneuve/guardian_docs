@@ -1,0 +1,416 @@
+{
+  "operation": "CreateLabelingJob",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "LabelingJobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "LabelAttributeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,126}"
+        }
+      },
+      "InputConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DataSource": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3DataSource": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ManifestS3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SnsDataSource": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SnsTopicArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws[a-z\\-]*:sns:[a-z0-9\\-]*:[0-9]{12}:[a-zA-Z0-9_.-]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DataAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ContentClassifiers": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "FreeOfPersonallyIdentifiableInformation",
+                          "FreeOfAdultContent"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutputConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3OutputPath": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "SnsTopicArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:sns:[a-z0-9\\-]*:[0-9]{12}:[a-zA-Z0-9_.-]+"
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "LabelCategoryConfigS3Uri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(https|s3)://([^/]+)/?(.*)"
+        }
+      },
+      "StoppingConditions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MaxHumanLabeledObjectCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "MaxPercentageOfInputDatasetLabeled": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 100
+              }
+            }
+          }
+        }
+      },
+      "LabelingJobAlgorithmsConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "LabelingJobAlgorithmSpecificationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*"
+              }
+            },
+            "InitialActiveLearningModelArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model/.*"
+              }
+            },
+            "LabelingJobResourceConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VolumeKmsKeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9:/_-]*"
+                    }
+                  },
+                  "VpcConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SecurityGroupIds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Subnets": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "HumanTaskConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WorkteamArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:workteam/.*"
+              }
+            },
+            "UiConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "UiTemplateS3Uri": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                    }
+                  },
+                  "HumanTaskUiArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:human-task-ui/.*"
+                    }
+                  }
+                }
+              }
+            },
+            "PreHumanTaskLambdaArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:lambda:[a-z0-9\\-]*:[0-9]{12}:function:.*"
+              }
+            },
+            "TaskKeywords": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9]+( [A-Za-z0-9]+)*"
+                }
+              }
+            },
+            "TaskTitle": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\t\\n\\r -\\uD7FF\\uE000-\\uFFFD]*"
+              }
+            },
+            "TaskDescription": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".+"
+              }
+            },
+            "NumberOfHumanWorkersPerDataObject": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 9
+              }
+            },
+            "TaskTimeLimitInSeconds": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 30,
+                "$max": null
+              }
+            },
+            "TaskAvailabilityLifetimeInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": null
+              }
+            },
+            "MaxConcurrentTaskCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 5000
+              }
+            },
+            "AnnotationConsolidationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AnnotationConsolidationLambdaArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[a-z\\-]*:lambda:[a-z0-9\\-]*:[0-9]{12}:function:.*"
+                    }
+                  }
+                }
+              }
+            },
+            "PublicWorkforceTaskPrice": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AmountInUsd": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Dollars": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 2
+                          }
+                        },
+                        "Cents": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 99
+                          }
+                        },
+                        "TenthFractionsOfACent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 9
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LabelingJobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:labeling-job/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceInUse",
+    "ResourceLimitExceeded"
+  ]
+}

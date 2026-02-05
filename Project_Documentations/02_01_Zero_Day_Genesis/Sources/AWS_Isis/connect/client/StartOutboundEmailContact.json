@@ -1,0 +1,237 @@
+{
+  "operation": "StartOutboundEmailContact",
+  "service": "connect",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/contact/outbound-email"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "ContactId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "FromEmailAddress": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EmailAddress": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+"
+              }
+            },
+            "DisplayName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 256
+              }
+            }
+          }
+        }
+      },
+      "DestinationEmailAddress": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EmailAddress": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+"
+              }
+            },
+            "DisplayName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 256
+              }
+            }
+          }
+        }
+      },
+      "AdditionalRecipients": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CcEmailAddresses": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "EmailAddress": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+"
+                      }
+                    },
+                    "DisplayName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "EmailMessage": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MessageSourceType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TEMPLATE",
+                  "RAW"
+                ]
+              }
+            },
+            "TemplatedMessageConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KnowledgeBaseId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 500
+                    }
+                  },
+                  "MessageTemplateId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 500
+                    }
+                  },
+                  "TemplateAttributes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CustomAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "AttributeName",
+                            "$value": "AttributeValue"
+                          }
+                        },
+                        "CustomerProfileAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RawMessage": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Subject": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 998
+                    }
+                  },
+                  "Body": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 5242880
+                    }
+                  },
+                  "ContentType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ContactId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServiceException",
+    "IdempotencyException"
+  ]
+}

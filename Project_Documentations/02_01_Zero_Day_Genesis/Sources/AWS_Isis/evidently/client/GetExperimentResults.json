@@ -1,0 +1,222 @@
+{
+  "operation": "GetExperimentResults",
+  "service": "evidently",
+  "http": {
+    "method": "POST",
+    "requestUri": "/projects/{project}/experiments/{experiment}/results",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "baseStat": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Mean"
+          ]
+        }
+      },
+      "endTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "experiment": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[-a-zA-Z0-9._]*$"
+        }
+      },
+      "metricNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[\\S]+$"
+          }
+        }
+      },
+      "period": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 300,
+          "$max": 90000
+        }
+      },
+      "project": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^[a-zA-Z0-9._-]*$)|(arn:[^:]*:[^:]*:[^:]*:[^:]*:project/[a-zA-Z0-9._-]*)"
+        }
+      },
+      "reportNames": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "BayesianInference"
+            ]
+          }
+        }
+      },
+      "resultStats": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "BaseStat",
+              "TreatmentEffect",
+              "ConfidenceInterval",
+              "PValue"
+            ]
+          }
+        }
+      },
+      "startTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "treatmentNames": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[-a-zA-Z0-9._]*$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "details": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "reports": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "content": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "metricName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S]+$"
+                }
+              },
+              "reportName": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "BayesianInference"
+                  ]
+                }
+              },
+              "treatmentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "resultsData": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "metricName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S]+$"
+                }
+              },
+              "resultStat": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Mean",
+                    "TreatmentEffect",
+                    "ConfidenceIntervalUpperBound",
+                    "ConfidenceIntervalLowerBound",
+                    "PValue"
+                  ]
+                }
+              },
+              "treatmentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-a-zA-Z0-9._]*$"
+                }
+              },
+              "values": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "timestamps": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "timestamp"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

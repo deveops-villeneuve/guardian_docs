@@ -1,0 +1,89 @@
+{
+  "operation": "GetWebIdentityToken",
+  "service": "sts",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Audience": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 1000
+          }
+        }
+      },
+      "DurationSeconds": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 60,
+          "$max": 3600
+        }
+      },
+      "SigningAlgorithm": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 5,
+          "$max": 5
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WebIdentityToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Expiration": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "SessionDurationEscalationException",
+    "OutboundWebIdentityFederationDisabledException",
+    "JWTPayloadSizeExceededException"
+  ]
+}

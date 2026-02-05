@@ -1,0 +1,98 @@
+{
+  "operation": "UpdateRecommender",
+  "service": "customer-profiles",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/domains/{DomainName}/recommenders/{RecommenderName}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "RecommenderName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "RecommenderConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EventsConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EventParametersList": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "EventType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EventValueThreshold": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TrainingFrequency": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 7,
+                "$max": 7
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "RecommenderName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "BadRequestException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

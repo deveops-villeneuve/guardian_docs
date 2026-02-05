@@ -1,0 +1,121 @@
+{
+  "operation": "CreateFaceLivenessSession",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "KmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+        }
+      },
+      "Settings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OutputConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "S3KeyPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "\\S*"
+                    }
+                  }
+                }
+              }
+            },
+            "AuditImagesLimit": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4
+              }
+            },
+            "ChallengePreferences": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FaceMovementAndLightChallenge",
+                          "FaceMovementChallenge"
+                        ]
+                      }
+                    },
+                    "Versions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Minimum": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Maximum": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerError",
+    "InvalidParameterException",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException"
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "operation": "StartAnnotationImportJob",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/import/annotation",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "destinationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*)"
+        }
+      },
+      "items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "source": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                }
+              }
+            }
+          }
+        }
+      },
+      "versionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "formatOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tsvOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "readOptions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "sep": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 20
+                          }
+                        },
+                        "encoding": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 20
+                          }
+                        },
+                        "quote": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1
+                          }
+                        },
+                        "quoteAll": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "escape": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1
+                          }
+                        },
+                        "escapeQuotes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "comment": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1
+                          }
+                        },
+                        "header": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "lineSep": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 20
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "vcfOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ignoreQualField": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ignoreFilterField": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "runLeftNormalization": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "annotationFields": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "AnnotationFieldMapKeyString",
+          "$value": "AnnotationFieldMapValueString"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "glacier",
+    "resource": "listjobs",
+    "cantor_set": "glacier",
+    "generated_at": "2026-01-02T01:26:58.628650",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "listjobsId": "{{random_id:gla-}}",
+    "Arn": "arn:aws:glacier:{{region}}:{{account}}:listjobs/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/glacier/listjobs",
+    "title": "ListJobs",
+    "type": "object",
+    "properties": {
+      "JobList": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "JobId": {
+              "type": "string"
+            },
+            "JobDescription": {
+              "type": "string"
+            },
+            "Action": {
+              "type": "string",
+              "enum": [
+                "ArchiveRetrieval",
+                "InventoryRetrieval",
+                "Select"
+              ]
+            },
+            "ArchiveId": {
+              "type": "string"
+            },
+            "VaultARN": {
+              "type": "string"
+            },
+            "CreationDate": {
+              "type": "string"
+            },
+            "Completed": {
+              "type": "boolean"
+            },
+            "StatusCode": {
+              "type": "string",
+              "enum": [
+                "InProgress",
+                "Succeeded",
+                "Failed"
+              ]
+            },
+            "StatusMessage": {
+              "type": "string"
+            },
+            "ArchiveSizeInBytes": {
+              "type": "integer"
+            },
+            "InventorySizeInBytes": {
+              "type": "integer"
+            },
+            "SNSTopic": {
+              "type": "string"
+            },
+            "CompletionDate": {
+              "type": "string"
+            },
+            "SHA256TreeHash": {
+              "type": "string"
+            },
+            "ArchiveSHA256TreeHash": {
+              "type": "string"
+            },
+            "RetrievalByteRange": {
+              "type": "string"
+            },
+            "Tier": {
+              "type": "string"
+            },
+            "InventoryRetrievalParameters": {
+              "type": "object",
+              "properties": {
+                "Format": {
+                  "type": "string"
+                },
+                "StartDate": {
+                  "type": "string"
+                },
+                "EndDate": {
+                  "type": "string"
+                },
+                "Limit": {
+                  "type": "string"
+                },
+                "Marker": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "JobOutputPath": {
+              "type": "string"
+            },
+            "SelectParameters": {
+              "type": "object",
+              "properties": {
+                "InputSerialization": {
+                  "type": "object",
+                  "properties": {
+                    "csv": {
+                      "type": "object",
+                      "properties": {
+                        "FileHeaderInfo": {
+                          "type": "object",
+                          "description": "Reference to FileHeaderInfo"
+                        },
+                        "Comments": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "QuoteEscapeCharacter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "RecordDelimiter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "FieldDelimiter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "QuoteCharacter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                },
+                "ExpressionType": {
+                  "type": "string",
+                  "enum": [
+                    "SQL"
+                  ]
+                },
+                "Expression": {
+                  "type": "string"
+                },
+                "OutputSerialization": {
+                  "type": "object",
+                  "properties": {
+                    "csv": {
+                      "type": "object",
+                      "properties": {
+                        "QuoteFields": {
+                          "type": "object",
+                          "description": "Reference to QuoteFields"
+                        },
+                        "QuoteEscapeCharacter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "RecordDelimiter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "FieldDelimiter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "QuoteCharacter": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "required": []
+                }
+              },
+              "required": []
+            },
+            "OutputLocation": {
+              "type": "object",
+              "properties": {
+                "S3": {
+                  "type": "object",
+                  "properties": {
+                    "BucketName": {
+                      "type": "string"
+                    },
+                    "Prefix": {
+                      "type": "string"
+                    },
+                    "Encryption": {
+                      "type": "object",
+                      "properties": {
+                        "EncryptionType": {
+                          "type": "object",
+                          "description": "Reference to EncryptionType"
+                        },
+                        "KMSKeyId": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        },
+                        "KMSContext": {
+                          "type": "object",
+                          "description": "Reference to string"
+                        }
+                      },
+                      "required": []
+                    },
+                    "CannedACL": {
+                      "type": "string",
+                      "enum": [
+                        "private",
+                        "public-read",
+                        "public-read-write",
+                        "aws-exec-read",
+                        "authenticated-read",
+                        "bucket-owner-read",
+                        "bucket-owner-full-control"
+                      ]
+                    },
+                    "AccessControlList": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "description": "Reference to Grant"
+                      }
+                    },
+                    "Tagging": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "UserMetadata": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "StorageClass": {
+                      "type": "string",
+                      "enum": [
+                        "STANDARD",
+                        "REDUCED_REDUNDANCY",
+                        "STANDARD_IA"
+                      ]
+                    }
+                  },
+                  "required": []
+                }
+              },
+              "required": []
+            }
+          },
+          "required": []
+        }
+      },
+      "Marker": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "listjobss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "listjobs": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

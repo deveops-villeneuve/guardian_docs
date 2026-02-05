@@ -1,0 +1,146 @@
+{
+  "operation": "ListDatasets",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/datasets"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sourceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "KENDRA"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 250
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+                }
+              },
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+                }
+              },
+              "description": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+                }
+              },
+              "creationDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdateDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "state": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CREATING",
+                          "ACTIVE",
+                          "UPDATING",
+                          "DELETING",
+                          "FAILED"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "details": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ThrottlingException"
+  ]
+}

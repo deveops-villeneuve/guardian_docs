@@ -1,0 +1,164 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "batchgetrepositories",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.578718",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "batchgetrepositoriesId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:batchgetrepositories/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/batchgetrepositories",
+    "title": "BatchGetRepositories",
+    "type": "object",
+    "properties": {
+      "repositories": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "accountId": {
+              "type": "string"
+            },
+            "repositoryId": {
+              "type": "string"
+            },
+            "repositoryName": {
+              "type": "string"
+            },
+            "repositoryDescription": {
+              "type": "string"
+            },
+            "defaultBranch": {
+              "type": "string"
+            },
+            "lastModifiedDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "creationDate": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "cloneUrlHttp": {
+              "type": "string"
+            },
+            "cloneUrlSsh": {
+              "type": "string"
+            },
+            "Arn": {
+              "type": "string"
+            },
+            "kmsKeyId": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "repositoriesNotFound": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "repositoryId": {
+              "type": "string"
+            },
+            "repositoryName": {
+              "type": "string"
+            },
+            "errorCode": {
+              "type": "string",
+              "enum": [
+                "EncryptionIntegrityChecksFailedException",
+                "EncryptionKeyAccessDeniedException",
+                "EncryptionKeyDisabledException",
+                "EncryptionKeyNotFoundException",
+                "EncryptionKeyUnavailableException",
+                "RepositoryDoesNotExistException"
+              ]
+            },
+            "errorMessage": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "batchgetrepositoriess": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "batchgetrepositories": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

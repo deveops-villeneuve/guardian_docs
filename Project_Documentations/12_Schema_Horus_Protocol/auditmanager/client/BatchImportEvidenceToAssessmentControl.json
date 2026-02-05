@@ -1,0 +1,132 @@
+{
+  "operation": "BatchImportEvidenceToAssessmentControl",
+  "service": "auditmanager",
+  "http": {
+    "method": "POST",
+    "requestUri": "/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}/evidence"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "controlSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\W\\s\\S]*$"
+        }
+      },
+      "controlId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "manualEvidence": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "s3ResourcePath": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)\\'\\*\\_\\!\\=\\+\\@\\:\\s\\,\\?\\/]+$"
+                }
+              },
+              "textResponse": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w\\W\\s\\S]*$"
+                }
+              },
+              "evidenceFileName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\/]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "manualEvidence": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3ResourcePath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)\\'\\*\\_\\!\\=\\+\\@\\:\\s\\,\\?\\/]+$"
+                      }
+                    },
+                    "textResponse": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\w\\W\\s\\S]*$"
+                      }
+                    },
+                    "evidenceFileName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[^\\/]*"
+                      }
+                    }
+                  }
+                }
+              },
+              "errorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{3}"
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w\\W\\s\\S]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

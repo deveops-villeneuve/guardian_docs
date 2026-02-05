@@ -1,0 +1,198 @@
+{
+  "operation": "StartEngagementFromOpportunityTask",
+  "service": "partnercentral-selling",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]+"
+        }
+      },
+      "ClientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".{1,255}"
+        }
+      },
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "O[0-9]{1,19}"
+        }
+      },
+      "AwsSubmission": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InvolvementType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "For Visibility Only",
+                  "Co-Sell"
+                ]
+              }
+            },
+            "Visibility": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Full",
+                  "Limited"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?=.{1,128}$)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?=.{0,256}$)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TaskId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*task-[0-9a-z]{13}"
+        }
+      },
+      "TaskArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "StartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "TaskStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "COMPLETE",
+            "FAILED"
+          ]
+        }
+      },
+      "Message": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ReasonCode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "InvitationAccessDenied",
+            "InvitationValidationFailed",
+            "EngagementAccessDenied",
+            "OpportunityAccessDenied",
+            "ResourceSnapshotJobAccessDenied",
+            "ResourceSnapshotJobValidationFailed",
+            "ResourceSnapshotJobConflict",
+            "EngagementValidationFailed",
+            "EngagementConflict",
+            "OpportunitySubmissionFailed",
+            "EngagementInvitationConflict",
+            "InternalError",
+            "OpportunityValidationFailed",
+            "OpportunityConflict",
+            "ResourceSnapshotAccessDenied",
+            "ResourceSnapshotValidationFailed",
+            "ResourceSnapshotConflict",
+            "ServiceQuotaExceeded",
+            "RequestThrottled",
+            "ContextNotFound",
+            "CustomerProjectContextNotPermitted",
+            "DisqualifiedLeadNotPermitted"
+          ]
+        }
+      },
+      "OpportunityId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "O[0-9]{1,19}"
+        }
+      },
+      "ResourceSnapshotJobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-z]{13}"
+        }
+      },
+      "EngagementId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "eng-[0-9a-z]{14}"
+        }
+      },
+      "EngagementInvitationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "engi-[0-9,a-z]{13}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "operation": "StartInstanceOnboardingJob",
+  "service": "connectcampaignsv2",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/v2/connect-instance/{connectInstanceId}/onboarding",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "connectInstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-_.a-zA-Z0-9]+"
+        }
+      },
+      "encryptionConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "encryptionType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KMS"
+                ]
+              }
+            },
+            "keyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 500
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "connectInstanceOnboardingJobStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "connectInstanceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[-_.a-zA-Z0-9]+"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "FAILED"
+                ]
+              }
+            },
+            "failureCode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EVENT_BRIDGE_ACCESS_DENIED",
+                  "EVENT_BRIDGE_MANAGED_RULE_LIMIT_EXCEEDED",
+                  "IAM_ACCESS_DENIED",
+                  "KMS_ACCESS_DENIED",
+                  "KMS_KEY_NOT_FOUND",
+                  "INTERNAL_FAILURE"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

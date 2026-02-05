@@ -1,0 +1,269 @@
+{
+  "operation": "StartMatchBackfill",
+  "service": "gamelift",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TicketId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-\\.]*"
+        }
+      },
+      "ConfigurationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-\\.]*|^arn:.*:matchmakingconfiguration\\/[a-zA-Z0-9-\\.]*"
+        }
+      },
+      "GameSessionArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/-]+"
+        }
+      },
+      "Players": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PlayerId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "PlayerAttributes": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "NonZeroAndMaxString",
+                  "$value": "AttributeValue"
+                }
+              },
+              "Team": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "LatencyInMs": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "NonEmptyString",
+                  "$value": "PositiveInteger"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MatchmakingTicket": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TicketId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-\\.]*"
+              }
+            },
+            "ConfigurationName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-\\.]*"
+              }
+            },
+            "ConfigurationArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:matchmakingconfiguration\\/[a-zA-Z0-9-\\.]*"
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CANCELLED",
+                  "COMPLETED",
+                  "FAILED",
+                  "PLACING",
+                  "QUEUED",
+                  "REQUIRES_ACCEPTANCE",
+                  "SEARCHING",
+                  "TIMED_OUT"
+                ]
+              }
+            },
+            "StatusReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "StatusMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "StartTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Players": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "PlayerId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "PlayerAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "NonZeroAndMaxString",
+                        "$value": "AttributeValue"
+                      }
+                    },
+                    "Team": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "LatencyInMs": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "NonEmptyString",
+                        "$value": "PositiveInteger"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "GameSessionConnectionInfo": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "GameSessionArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9:/-]+"
+                    }
+                  },
+                  "IpAddress": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9A-Fa-f\\:\\.]+"
+                    }
+                  },
+                  "DnsName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "Port": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "MatchedPlayerSessions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "PlayerId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "PlayerSessionId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EstimatedWaitTime": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "NotFoundException",
+    "InternalServiceException",
+    "UnsupportedRegionException"
+  ]
+}

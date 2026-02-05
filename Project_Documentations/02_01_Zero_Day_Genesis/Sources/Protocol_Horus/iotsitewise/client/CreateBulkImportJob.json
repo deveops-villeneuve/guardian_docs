@@ -1,0 +1,179 @@
+{
+  "operation": "CreateBulkImportJob",
+  "service": "iotsitewise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/jobs",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "jobRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+        }
+      },
+      "files": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "bucket": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 63
+                }
+              },
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "versionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "errorReportLocation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bucket": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 3,
+                "$max": 63
+              }
+            },
+            "prefix": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "jobConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "fileFormat": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "csv": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "columnNames": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "parquet": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "adaptiveIngestion": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "deleteFilesAfterImport": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "jobStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "CANCELLED",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED",
+            "COMPLETED_WITH_FAILURES"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "LimitExceededException",
+    "ConflictingOperationException"
+  ]
+}

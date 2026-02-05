@@ -1,0 +1,84 @@
+{
+  "operation": "DescribeDefaultEncryptionConfiguration",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/configuration/account/encryption"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "encryptionType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SITEWISE_DEFAULT_ENCRYPTION",
+            "KMS_BASED_ENCRYPTION"
+          ]
+        }
+      },
+      "kmsKeyArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+        }
+      },
+      "configurationStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "UPDATE_IN_PROGRESS",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VALIDATION_ERROR",
+                        "INTERNAL_FAILURE"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ThrottlingException"
+  ]
+}

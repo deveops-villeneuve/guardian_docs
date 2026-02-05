@@ -1,0 +1,459 @@
+{
+  "operation": "InvokeCodeInterpreter",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/code-interpreters/{codeInterpreterIdentifier}/tools/invoke",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "codeInterpreterIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{1,40}"
+        }
+      },
+      "traceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "traceParent": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "executeCode",
+            "executeCommand",
+            "readFiles",
+            "listFiles",
+            "removeFiles",
+            "writeFiles",
+            "startCommandExecution",
+            "getTask",
+            "stopTask"
+          ]
+        }
+      },
+      "arguments": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "code": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100000000
+              }
+            },
+            "language": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "python",
+                  "javascript",
+                  "typescript"
+                ]
+              }
+            },
+            "clearContext": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "command": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100000000
+              }
+            },
+            "path": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100000000
+              }
+            },
+            "paths": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 100000000
+                }
+              }
+            },
+            "content": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "path": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 100000000
+                      }
+                    },
+                    "text": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 100000000
+                      }
+                    },
+                    "blob": {
+                      "required": false,
+                      "shape": {
+                        "$type": "blob",
+                        "$streaming": false
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "directoryPath": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100000000
+              }
+            },
+            "taskId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100000000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{1,40}"
+        }
+      },
+      "stream": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "result": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "content": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "data": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "mimeType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "uri": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "size": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "resource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "structuredContent": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "taskId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "taskStatus": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "submitted",
+                              "working",
+                              "completed",
+                              "canceled",
+                              "failed"
+                            ]
+                          }
+                        },
+                        "stdout": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "stderr": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "exitCode": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "executionTime": {
+                          "required": false,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "isError": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "accessDeniedException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "conflictException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "internalServerException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "resourceNotFoundException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "serviceQuotaExceededException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "throttlingException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]+"
+                    }
+                  }
+                }
+              }
+            },
+            "validationException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "reason": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CannotParse",
+                        "FieldValidationFailed",
+                        "IdempotentParameterMismatchException",
+                        "EventInOtherSession",
+                        "ResourceConflict"
+                      ]
+                    }
+                  },
+                  "fieldList": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

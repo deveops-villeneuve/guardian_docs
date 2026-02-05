@@ -1,0 +1,37 @@
+{
+  "waiter": "InputDeleted",
+  "service": "mediaconnect",
+  "description": "Wait until the Input is deleted",
+  "delay": 3,
+  "maxAttempts": 40,
+  "operation": "GetRouterInput",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "retry",
+      "expected": "DELETING"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "InternalServerErrorException"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "ServiceUnavailableException"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterInput.State",
+      "state": "failure",
+      "expected": "ERROR"
+    },
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "NotFoundException"
+    }
+  ]
+}

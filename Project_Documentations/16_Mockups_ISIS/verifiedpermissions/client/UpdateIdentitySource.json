@@ -1,0 +1,207 @@
+{
+  "operation": "UpdateIdentitySource",
+  "service": "verifiedpermissions",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-/_]*"
+        }
+      },
+      "identitySourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]*"
+        }
+      },
+      "updateConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "cognitoUserPoolConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "userPoolArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[a-zA-Z0-9-]+:cognito-idp:(([a-zA-Z0-9-]+:\\d{12}:userpool/[\\w-]+_[0-9a-zA-Z]+))"
+                    }
+                  },
+                  "clientIds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    }
+                  },
+                  "groupConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "groupEntityType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "([_a-zA-Z][_a-zA-Z0-9]*::)*[_a-zA-Z][_a-zA-Z0-9]*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "openIdConnectConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "issuer": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https://.*"
+                    }
+                  },
+                  "entityIdPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 100
+                    }
+                  },
+                  "groupConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "groupClaim": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "groupEntityType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "([_a-zA-Z][_a-zA-Z0-9]*::)*[_a-zA-Z][_a-zA-Z0-9]*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tokenSelection": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "accessTokenOnly": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "principalIdClaim": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "audiences": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "identityTokenOnly": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "principalIdClaim": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "clientIds": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "principalEntityType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "createdDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "identitySourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]*"
+        }
+      },
+      "lastUpdatedDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "policyStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-/_]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

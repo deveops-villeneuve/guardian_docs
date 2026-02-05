@@ -1,0 +1,235 @@
+{
+  "operation": "UpdateJob",
+  "service": "iot",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/jobs/{jobId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\p{C}]+"
+        }
+      },
+      "presignedUrlConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "roleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 20,
+                "$max": 2048
+              }
+            },
+            "expiresInSec": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 3600
+              }
+            }
+          }
+        }
+      },
+      "jobExecutionsRolloutConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "maximumPerMinute": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "exponentialRate": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "baseRatePerMinute": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  },
+                  "incrementFactor": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "rateIncreaseCriteria": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "numberOfNotifiedThings": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "numberOfSucceededThings": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "abortConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "criteriaList": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "failureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "REJECTED",
+                          "TIMED_OUT",
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CANCEL"
+                        ]
+                      }
+                    },
+                    "thresholdPercentage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "minNumberOfExecutedThings": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "timeoutConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "inProgressTimeoutInMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "namespaceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "jobExecutionsRetryConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "criteriaList": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "failureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "TIMED_OUT",
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "numberOfRetries": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 10
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceUnavailableException"
+  ]
+}

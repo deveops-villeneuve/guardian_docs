@@ -1,0 +1,805 @@
+{
+  "operation": "IndexFaces",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-]+"
+        }
+      },
+      "Image": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExternalImageId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:]+"
+        }
+      },
+      "DetectionAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "DEFAULT",
+              "ALL",
+              "AGE_RANGE",
+              "BEARD",
+              "EMOTIONS",
+              "EYE_DIRECTION",
+              "EYEGLASSES",
+              "EYES_OPEN",
+              "GENDER",
+              "MOUTH_OPEN",
+              "MUSTACHE",
+              "FACE_OCCLUDED",
+              "SMILE",
+              "SUNGLASSES"
+            ]
+          }
+        }
+      },
+      "MaxFaces": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "QualityFilter": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "AUTO",
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "FaceRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Face": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FaceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                      }
+                    },
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ImageId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                      }
+                    },
+                    "ExternalImageId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                      }
+                    },
+                    "Confidence": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "IndexFacesModelVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9\\.]+"
+                      }
+                    },
+                    "UserId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "FaceDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AgeRange": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Low": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "High": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Smile": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Eyeglasses": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Sunglasses": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Gender": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Beard": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Mustache": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "EyesOpen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "MouthOpen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Emotions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Landmarks": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Pose": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Roll": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Yaw": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Pitch": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Quality": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Brightness": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Sharpness": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Confidence": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "FaceOccluded": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "EyeDirection": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Yaw": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Pitch": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OrientationCorrection": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ROTATE_0",
+            "ROTATE_90",
+            "ROTATE_180",
+            "ROTATE_270"
+          ]
+        }
+      },
+      "FaceModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "UnindexedFaces": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Reasons": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "EXCEEDS_MAX_FACES",
+                      "EXTREME_POSE",
+                      "LOW_BRIGHTNESS",
+                      "LOW_SHARPNESS",
+                      "LOW_CONFIDENCE",
+                      "SMALL_BOUNDING_BOX",
+                      "LOW_FACE_QUALITY"
+                    ]
+                  }
+                }
+              },
+              "FaceDetail": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AgeRange": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Low": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "High": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Smile": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Eyeglasses": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Sunglasses": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Gender": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Beard": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Mustache": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "EyesOpen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "MouthOpen": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Emotions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Landmarks": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Pose": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Roll": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Yaw": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Pitch": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Quality": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Brightness": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Sharpness": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Confidence": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "FaceOccluded": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "EyeDirection": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Yaw": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Pitch": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Confidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidS3ObjectException",
+    "InvalidParameterException",
+    "ImageTooLargeException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException",
+    "ProvisionedThroughputExceededException",
+    "ResourceNotFoundException",
+    "InvalidImageFormatException",
+    "ServiceQuotaExceededException"
+  ]
+}

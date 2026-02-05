@@ -1,0 +1,104 @@
+{
+  "operation": "PutRecord",
+  "service": "sagemaker-featurestore-runtime",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/FeatureGroup/{FeatureGroupName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FeatureGroupName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:feature-group/)?([a-zA-Z0-9]([-_]*[a-zA-Z0-9]){0,63})"
+        }
+      },
+      "Record": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FeatureName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9]([-_]*[a-zA-Z0-9]){0,63}"
+                }
+              },
+              "ValueAsString": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "ValueAsStringList": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": ".*"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "TargetStores": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "OnlineStore",
+              "OfflineStore"
+            ]
+          }
+        }
+      },
+      "TtlDuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Unit": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Seconds",
+                  "Minutes",
+                  "Hours",
+                  "Days",
+                  "Weeks"
+                ]
+              }
+            },
+            "Value": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "ValidationError",
+    "InternalFailure",
+    "ServiceUnavailable",
+    "AccessForbidden"
+  ]
+}

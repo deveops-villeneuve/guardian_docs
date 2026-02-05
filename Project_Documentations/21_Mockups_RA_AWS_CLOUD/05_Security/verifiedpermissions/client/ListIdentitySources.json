@@ -1,0 +1,210 @@
+{
+  "operation": "ListIdentitySources",
+  "service": "verifiedpermissions",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyStoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-/_]*"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_=+/\\.]*"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "principalEntityType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_=+/\\.]*"
+        }
+      },
+      "identitySources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "createdDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "details": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "clientIds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "userPoolArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[a-zA-Z0-9-]+:cognito-idp:(([a-zA-Z0-9-]+:\\d{12}:userpool/[\\w-]+_[0-9a-zA-Z]+))"
+                      }
+                    },
+                    "discoveryUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "https://.*"
+                      }
+                    },
+                    "openIdIssuer": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "COGNITO"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "identitySourceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-]*"
+                }
+              },
+              "lastUpdatedDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "policyStoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-/_]*"
+                }
+              },
+              "principalEntityType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "configuration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "cognitoUserPoolConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "userPoolArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "clientIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "issuer": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "groupConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "openIdConnectConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "issuer": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "entityIdPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "groupConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tokenSelection": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

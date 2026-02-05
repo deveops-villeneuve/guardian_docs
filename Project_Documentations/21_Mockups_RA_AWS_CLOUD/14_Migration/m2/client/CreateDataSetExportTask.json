@@ -1,0 +1,102 @@
+{
+  "operation": "CreateDataSetExportTask",
+  "service": "m2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/applications/{applicationId}/dataset-export-task",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "applicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,80}$"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[!-~]+$"
+        }
+      },
+      "exportConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dataSets": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "datasetName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^\\S{1,200}$"
+                      }
+                    },
+                    "externalLocation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "s3Location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "s3Location": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "kmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9:/_-]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "taskId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,80}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

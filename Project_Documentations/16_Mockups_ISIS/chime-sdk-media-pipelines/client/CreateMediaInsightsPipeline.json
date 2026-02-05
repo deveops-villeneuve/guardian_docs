@@ -1,0 +1,465 @@
+{
+  "operation": "CreateMediaInsightsPipeline",
+  "service": "chime-sdk-media-pipelines",
+  "http": {
+    "method": "POST",
+    "requestUri": "/media-insights-pipelines",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MediaInsightsPipelineConfigurationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$"
+        }
+      },
+      "KinesisVideoStreamSourceRuntimeConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Streams": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "StreamArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+                      }
+                    },
+                    "FragmentNumber": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]+$"
+                      }
+                    },
+                    "StreamChannelDefinition": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "NumberOfChannels": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ChannelDefinitions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MediaEncoding": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "pcm"
+                ]
+              }
+            },
+            "MediaSampleRate": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 8000,
+                "$max": 48000
+              }
+            }
+          }
+        }
+      },
+      "MediaInsightsRuntimeMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "NonEmptyString",
+          "$value": "String"
+        }
+      },
+      "KinesisVideoStreamRecordingSourceRuntimeConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Streams": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "StreamArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "FragmentSelector": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "FragmentSelectorType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ProducerTimestamp",
+                        "ServerTimestamp"
+                      ]
+                    }
+                  },
+                  "TimestampRange": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StartTimestamp": {
+                          "required": true,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "EndTimestamp": {
+                          "required": true,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "S3RecordingSinkRuntimeConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Destination": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$"
+              }
+            },
+            "RecordingFileFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Wav",
+                  "Opus"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-_a-zA-Z0-9]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MediaInsightsPipeline": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MediaPipelineId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}"
+              }
+            },
+            "MediaPipelineArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$"
+              }
+            },
+            "MediaInsightsPipelineConfigurationArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$"
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Initializing",
+                  "InProgress",
+                  "Failed",
+                  "Stopping",
+                  "Stopped",
+                  "Paused",
+                  "NotStarted"
+                ]
+              }
+            },
+            "KinesisVideoStreamSourceRuntimeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Streams": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "StreamArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "FragmentNumber": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "StreamChannelDefinition": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MediaEncoding": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "pcm"
+                      ]
+                    }
+                  },
+                  "MediaSampleRate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 8000,
+                      "$max": 48000
+                    }
+                  }
+                }
+              }
+            },
+            "MediaInsightsRuntimeMetadata": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "NonEmptyString",
+                "$value": "String"
+              }
+            },
+            "KinesisVideoStreamRecordingSourceRuntimeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Streams": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "StreamArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "FragmentSelector": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "FragmentSelectorType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ProducerTimestamp",
+                              "ServerTimestamp"
+                            ]
+                          }
+                        },
+                        "TimestampRange": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "StartTimestamp": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "EndTimestamp": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "S3RecordingSinkRuntimeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Destination": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn[\\/\\:\\-\\_\\.a-zA-Z0-9]+$"
+                    }
+                  },
+                  "RecordingFileFormat": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Wav",
+                        "Opus"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "CreatedTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ElementStatuses": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AmazonTranscribeCallAnalyticsProcessor",
+                          "VoiceAnalyticsProcessor",
+                          "AmazonTranscribeProcessor",
+                          "KinesisDataStreamSink",
+                          "LambdaFunctionSink",
+                          "SqsQueueSink",
+                          "SnsTopicSink",
+                          "S3RecordingSink",
+                          "VoiceEnhancementSink"
+                        ]
+                      }
+                    },
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NotStarted",
+                          "NotSupported",
+                          "Initializing",
+                          "InProgress",
+                          "Failed",
+                          "Stopping",
+                          "Stopped",
+                          "Paused"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ForbiddenException",
+    "UnauthorizedClientException",
+    "ThrottledClientException",
+    "ResourceLimitExceededException",
+    "NotFoundException",
+    "ServiceUnavailableException",
+    "ServiceFailureException"
+  ]
+}

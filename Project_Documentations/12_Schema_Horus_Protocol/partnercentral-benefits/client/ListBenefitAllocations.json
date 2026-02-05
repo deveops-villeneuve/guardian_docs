@@ -1,0 +1,213 @@
+{
+  "operation": "ListBenefitAllocations",
+  "service": "partnercentral-benefits",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_-]+"
+        }
+      },
+      "FulfillmentTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "CREDITS",
+              "CASH",
+              "ACCESS"
+            ]
+          }
+        }
+      },
+      "BenefitIdentifiers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(arn:.+|ben-[0-9a-z]{14})"
+          }
+        }
+      },
+      "BenefitApplicationIdentifiers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(arn:.+|benappl-[0-9a-z]{14})"
+          }
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "ACTIVE",
+              "INACTIVE",
+              "FULFILLED"
+            ]
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "BenefitAllocationSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "benalloc-[0-9a-z]{14}"
+                }
+              },
+              "Catalog": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9_-]+"
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "INACTIVE",
+                    "FULFILLED"
+                  ]
+                }
+              },
+              "StatusReason": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "BenefitId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(arn:.+|ben-[0-9a-z]{14})"
+                }
+              },
+              "BenefitApplicationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "benappl-[0-9a-z]{14}"
+                }
+              },
+              "FulfillmentTypes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "CREDITS",
+                      "CASH",
+                      "ACCESS"
+                    ]
+                  }
+                }
+              },
+              "CreatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ExpiresAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ApplicableBenefitIds": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "(arn:.+|ben-[0-9a-z]{14})"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

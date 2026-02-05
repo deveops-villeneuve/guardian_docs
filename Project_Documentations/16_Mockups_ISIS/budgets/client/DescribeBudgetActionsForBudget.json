@@ -1,0 +1,254 @@
+{
+  "operation": "DescribeBudgetActionsForBudget",
+  "service": "budgets",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "BudgetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Actions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ActionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+                }
+              },
+              "BudgetName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+                }
+              },
+              "NotificationType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTUAL",
+                    "FORECASTED"
+                  ]
+                }
+              },
+              "ActionType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "APPLY_IAM_POLICY",
+                    "APPLY_SCP_POLICY",
+                    "RUN_SSM_DOCUMENTS"
+                  ]
+                }
+              },
+              "ActionThreshold": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ActionThresholdValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "ActionThresholdType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PERCENTAGE",
+                          "ABSOLUTE_VALUE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "Definition": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IamActionDefinition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PolicyArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Roles": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Groups": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Users": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ScpActionDefinition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "PolicyId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "TargetIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SsmActionDefinition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ActionSubType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Region": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ExecutionRoleArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::\\d{12}:role(\\u002F[\\u0021-\\u007F]+\\u002F|\\u002F)[\\w+=,.@-]+$"
+                }
+              },
+              "ApprovalModel": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AUTOMATIC",
+                    "MANUAL"
+                  ]
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STANDBY",
+                    "PENDING",
+                    "EXECUTION_IN_PROGRESS",
+                    "EXECUTION_SUCCESS",
+                    "EXECUTION_FAILURE",
+                    "REVERSE_IN_PROGRESS",
+                    "REVERSE_SUCCESS",
+                    "REVERSE_FAILURE",
+                    "RESET_IN_PROGRESS",
+                    "RESET_FAILURE"
+                  ]
+                }
+              },
+              "Subscribers": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "SubscriptionType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Address": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalErrorException",
+    "InvalidParameterException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "InvalidNextTokenException",
+    "ThrottlingException"
+  ]
+}

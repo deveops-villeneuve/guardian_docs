@@ -1,0 +1,107 @@
+{
+  "operation": "UpdateRule",
+  "service": "waf-regional",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "RuleId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "ChangeToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "Updates": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INSERT",
+                    "DELETE"
+                  ]
+                }
+              },
+              "Predicate": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Negated": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "IPMatch",
+                          "ByteMatch",
+                          "SqlInjectionMatch",
+                          "GeoMatch",
+                          "SizeConstraint",
+                          "XssMatch",
+                          "RegexMatch"
+                        ]
+                      }
+                    },
+                    "DataId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ChangeToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFStaleDataException",
+    "WAFInternalErrorException",
+    "WAFInvalidAccountException",
+    "WAFInvalidOperationException",
+    "WAFInvalidParameterException",
+    "WAFNonexistentContainerException",
+    "WAFNonexistentItemException",
+    "WAFReferencedItemException",
+    "WAFLimitsExceededException"
+  ]
+}

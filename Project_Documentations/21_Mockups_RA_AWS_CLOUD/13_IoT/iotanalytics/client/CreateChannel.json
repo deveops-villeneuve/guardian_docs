@@ -1,0 +1,165 @@
+{
+  "operation": "CreateChannel",
+  "service": "iotanalytics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/channels",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "channelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "channelStorage": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "serviceManagedS3": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {}
+              }
+            },
+            "customerManagedS3": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9.\\-_]*$"
+                    }
+                  },
+                  "keyPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9!_.*'()/{}:-]*/$"
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 20,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "channelName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "channelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException",
+    "LimitExceededException"
+  ]
+}

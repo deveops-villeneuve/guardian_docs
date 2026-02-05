@@ -1,0 +1,191 @@
+{
+  "operation": "UpdateDataset",
+  "service": "iotsitewise",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/datasets/{datasetId}",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datasetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "datasetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "datasetDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "datasetSource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sourceType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KENDRA"
+                ]
+              }
+            },
+            "sourceFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KNOWLEDGE_BASE"
+                ]
+              }
+            },
+            "sourceDetail": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "kendra": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "knowledgeBaseArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+                          }
+                        },
+                        "roleArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S{36,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "datasetArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+        }
+      },
+      "datasetStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VALIDATION_ERROR",
+                        "INTERNAL_FAILURE"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "details": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "LimitExceededException",
+    "ThrottlingException",
+    "ConflictingOperationException"
+  ]
+}

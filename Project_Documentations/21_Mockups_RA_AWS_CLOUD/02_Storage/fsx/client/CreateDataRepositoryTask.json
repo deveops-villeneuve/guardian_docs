@@ -1,0 +1,425 @@
+{
+  "operation": "CreateDataRepositoryTask",
+  "service": "fsx",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EXPORT_TO_REPOSITORY",
+            "IMPORT_METADATA_FROM_REPOSITORY",
+            "RELEASE_DATA_FROM_FILESYSTEM",
+            "AUTO_RELEASE_DATA"
+          ]
+        }
+      },
+      "Paths": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{0,4096}$"
+          }
+        }
+      },
+      "FileSystemId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(fs-[0-9a-f]{8,})$"
+        }
+      },
+      "Report": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Path": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{3,4357}$"
+              }
+            },
+            "Format": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "REPORT_CSV_20191124"
+                ]
+              }
+            },
+            "Scope": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FAILED_FILES_ONLY"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-za-z0-9_.-]{0,63}$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "CapacityToRelease": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 2147483647
+        }
+      },
+      "ReleaseConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DurationSinceLastAccess": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Unit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DAYS"
+                      ]
+                    }
+                  },
+                  "Value": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DataRepositoryTask": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TaskId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(task-[0-9a-f]{17,})$"
+              }
+            },
+            "Lifecycle": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "EXECUTING",
+                  "FAILED",
+                  "SUCCEEDED",
+                  "CANCELED",
+                  "CANCELING"
+                ]
+              }
+            },
+            "Type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EXPORT_TO_REPOSITORY",
+                  "IMPORT_METADATA_FROM_REPOSITORY",
+                  "RELEASE_DATA_FROM_FILESYSTEM",
+                  "AUTO_RELEASE_DATA"
+                ]
+              }
+            },
+            "CreationTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "StartTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ResourceARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(?=[^:]+:fsx:[^:]+:\\d{12}:)((|(?=[a-z0-9-.]{1,63})(?!\\d{1,3}(\\.\\d{1,3}){3})(?![^:]*-{2})(?![^:]*-\\.)(?![^:]*\\.-)[a-z0-9].*(?<!-)):){4}(?!/).{0,1024}$"
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "FileSystemId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(fs-[0-9a-f]{8,})$"
+              }
+            },
+            "Paths": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{0,4096}$"
+                }
+              }
+            },
+            "FailureDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TotalCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "SucceededCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "FailedCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "LastUpdatedTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "ReleasedCapacity": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "Report": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "Path": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{3,4357}$"
+                    }
+                  },
+                  "Format": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "REPORT_CSV_20191124"
+                      ]
+                    }
+                  },
+                  "Scope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "FAILED_FILES_ONLY"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "CapacityToRelease": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 2147483647
+              }
+            },
+            "FileCacheId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(fc-[0-9a-f]{8,})$"
+              }
+            },
+            "ReleaseConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DurationSinceLastAccess": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Unit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DAYS"
+                            ]
+                          }
+                        },
+                        "Value": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequest",
+    "UnsupportedOperation",
+    "FileSystemNotFound",
+    "IncompatibleParameterError",
+    "ServiceLimitExceeded",
+    "InternalServerError",
+    "DataRepositoryTaskExecuting"
+  ]
+}

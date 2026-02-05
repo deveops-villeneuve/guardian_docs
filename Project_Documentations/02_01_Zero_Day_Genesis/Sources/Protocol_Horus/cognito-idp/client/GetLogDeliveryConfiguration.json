@@ -1,0 +1,114 @@
+{
+  "operation": "GetLogDeliveryConfiguration",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LogDeliveryConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "UserPoolId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+              }
+            },
+            "LogConfigurations": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "LogLevel": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ERROR",
+                          "INFO"
+                        ]
+                      }
+                    },
+                    "EventSource": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "userNotification",
+                          "userAuthEvents"
+                        ]
+                      }
+                    },
+                    "CloudWatchLogsConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "LogGroupArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "S3Configuration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "BucketArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "FirehoseConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StreamArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "InternalErrorException",
+    "TooManyRequestsException",
+    "NotAuthorizedException",
+    "ResourceNotFoundException"
+  ]
+}

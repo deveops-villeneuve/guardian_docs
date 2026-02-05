@@ -1,0 +1,155 @@
+{
+  "operation": "GetFederationToken",
+  "service": "sts",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+=,.@-]*"
+        }
+      },
+      "Policy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+        }
+      },
+      "PolicyArns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DurationSeconds": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 900,
+          "$max": 129600
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Credentials": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AccessKeyId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w]*"
+              }
+            },
+            "SecretAccessKey": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "SessionToken": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "Expiration": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "FederatedUser": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FederatedUserId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w+=,.@\\:-]*"
+              }
+            },
+            "Arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+"
+              }
+            }
+          }
+        }
+      },
+      "PackedPolicySize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "MalformedPolicyDocumentException",
+    "PackedPolicyTooLargeException",
+    "RegionDisabledException"
+  ]
+}

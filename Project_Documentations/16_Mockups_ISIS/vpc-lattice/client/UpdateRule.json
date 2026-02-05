@@ -1,0 +1,348 @@
+{
+  "operation": "UpdateRule",
+  "service": "vpc-lattice",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/services/{serviceIdentifier}/listeners/{listenerIdentifier}/rules/{ruleIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "serviceIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((svc-[0-9a-z]{17})|(arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}))"
+        }
+      },
+      "listenerIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((listener-[0-9a-z]{17})|(^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}/listener/listener-[0-9a-z]{17}$))"
+        }
+      },
+      "ruleIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((rule-[0-9a-z]{17})|(^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}/listener/listener-[0-9a-z]{17}/rule/rule-[0-9a-z]{17}$))"
+        }
+      },
+      "match": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "httpMatch": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "method": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 16
+                    }
+                  },
+                  "pathMatch": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "match": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "exact": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "prefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "caseSensitive": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "headerMatches": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "match": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "caseSensitive": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 2000
+        }
+      },
+      "action": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "forward": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "targetGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetGroupIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "weight": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fixedResponse": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 100,
+                      "$max": 599
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}/listener/listener-[0-9a-z]{17}/rule/rule-[0-9a-z]{17}"
+        }
+      },
+      "id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "rule-[0-9a-z]{17}"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!rule-)(?![-])(?!.*[-]$)(?!.*[-]{2})[a-z0-9-]+"
+        }
+      },
+      "isDefault": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "match": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "httpMatch": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "method": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 16
+                    }
+                  },
+                  "pathMatch": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "match": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "exact": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "prefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "caseSensitive": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "headerMatches": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "match": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "caseSensitive": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "priority": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 2000
+        }
+      },
+      "action": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "forward": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "targetGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetGroupIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "weight": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fixedResponse": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 100,
+                      "$max": 599
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException"
+  ]
+}

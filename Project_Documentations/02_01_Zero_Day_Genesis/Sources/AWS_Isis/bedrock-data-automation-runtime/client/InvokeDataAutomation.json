@@ -1,0 +1,186 @@
+{
+  "operation": "InvokeDataAutomation",
+  "service": "bedrock-data-automation-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "inputConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "s3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/[^\\x00-\\x1F\\x7F\\{^}%`\\]\">\\[~<#|]*)?"
+              }
+            }
+          }
+        }
+      },
+      "dataAutomationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dataAutomationProjectArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-project/[a-zA-Z0-9-_]+"
+              }
+            },
+            "stage": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "LIVE",
+                  "DEVELOPMENT"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "blueprints": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "blueprintArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(bedrock-data-insights-public-[a-zA-Z0-9-_]{1,30}|bedrock-data-automation-public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})"
+                }
+              },
+              "version": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]*"
+                }
+              },
+              "stage": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "DEVELOPMENT",
+                    "LIVE"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataAutomationProfileArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-profile/[a-zA-Z0-9-_.]+"
+        }
+      },
+      "encryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "kmsKeyId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]+"
+              }
+            },
+            "kmsEncryptionContext": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "EncryptionContextKey",
+                "$value": "EncryptionContextValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "semanticModality": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DOCUMENT",
+            "IMAGE",
+            "AUDIO",
+            "VIDEO"
+          ]
+        }
+      },
+      "outputSegments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "customOutputStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "MATCH",
+                    "NO_MATCH"
+                  ]
+                }
+              },
+              "customOutput": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "standardOutput": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceUnavailableException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

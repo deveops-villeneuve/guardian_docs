@@ -1,0 +1,103 @@
+{
+  "operation": "ListMailboxPermissions",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      },
+      "EntityId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9._%+@-]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*|[a-zA-Z0-9/+=]{1,1024}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Permissions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "GranteeId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 12,
+                  "$max": 256
+                }
+              },
+              "GranteeType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "GROUP",
+                    "USER"
+                  ]
+                }
+              },
+              "PermissionValues": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "FULL_ACCESS",
+                      "SEND_AS",
+                      "SEND_ON_BEHALF"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*|[a-zA-Z0-9/+=]{1,1024}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "EntityNotFoundException",
+    "InvalidParameterException",
+    "OrganizationNotFoundException",
+    "OrganizationStateException"
+  ]
+}

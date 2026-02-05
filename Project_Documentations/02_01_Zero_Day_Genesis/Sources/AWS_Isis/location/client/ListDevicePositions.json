@@ -1,0 +1,132 @@
+{
+  "operation": "ListDevicePositions",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/tracking/v0/trackers/{TrackerName}/list-positions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TrackerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2000
+        }
+      },
+      "FilterGeometry": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Polygon": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "list",
+                    "$member": "{{...}}"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Entries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DeviceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-._\\p{L}\\p{N}]+"
+                }
+              },
+              "SampleTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "Accuracy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Horizontal": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "PositionProperties": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "PositionPropertyMapKeyString",
+                  "$value": "PositionPropertyMapValueString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2000
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

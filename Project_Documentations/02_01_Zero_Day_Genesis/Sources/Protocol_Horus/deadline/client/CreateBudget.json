@@ -1,0 +1,149 @@
+{
+  "operation": "CreateBudget",
+  "service": "deadline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2023-10-12/farms/{farmId}/budgets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "usageTrackingResource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "queueId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "queue-[0-9a-f]{32}"
+              }
+            }
+          }
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "approximateDollarLimit": {
+        "required": true,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "actions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STOP_SCHEDULING_AND_COMPLETE_TASKS",
+                    "STOP_SCHEDULING_AND_CANCEL_TASKS"
+                  ]
+                }
+              },
+              "thresholdPercentage": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      },
+      "schedule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "fixed": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "startTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "endTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "budgetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "budget-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

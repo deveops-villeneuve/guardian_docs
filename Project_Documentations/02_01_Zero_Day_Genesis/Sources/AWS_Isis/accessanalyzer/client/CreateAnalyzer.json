@@ -1,0 +1,159 @@
+{
+  "operation": "CreateAnalyzer",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/analyzer",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "analyzerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z][A-Za-z0-9_.-]*"
+        }
+      },
+      "type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACCOUNT",
+            "ORGANIZATION",
+            "ACCOUNT_UNUSED_ACCESS",
+            "ORGANIZATION_UNUSED_ACCESS",
+            "ACCOUNT_INTERNAL_ACCESS",
+            "ORGANIZATION_INTERNAL_ACCESS"
+          ]
+        }
+      },
+      "archiveRules": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ruleName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z][A-Za-z0-9_.-]*"
+                }
+              },
+              "filter": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "Criterion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "configuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unusedAccess": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "unusedAccessAge": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "analysisRule": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "exclusions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "internalAccess": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "analysisRule": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "inclusions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

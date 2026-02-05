@@ -1,0 +1,127 @@
+{
+  "operation": "ListOrders",
+  "service": "outposts",
+  "http": {
+    "method": "GET",
+    "requestUri": "/list-orders"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OutpostIdentifierFilter": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/)?op-[a-f0-9]{17}$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Orders": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "OutpostId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^op-[a-f0-9]{17}$"
+                }
+              },
+              "OrderId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "oo-[a-f0-9]{17}$"
+                }
+              },
+              "OrderType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OUTPOST",
+                    "REPLACEMENT"
+                  ]
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RECEIVED",
+                    "PENDING",
+                    "PROCESSING",
+                    "INSTALLING",
+                    "FULFILLED",
+                    "CANCELLED",
+                    "PREPARING",
+                    "IN_PROGRESS",
+                    "DELIVERED",
+                    "COMPLETED",
+                    "ERROR"
+                  ]
+                }
+              },
+              "LineItemCountsByStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "LineItemStatus",
+                  "$value": "LineItemQuantity"
+                }
+              },
+              "OrderSubmissionDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "OrderFulfilledDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(\\d+)##(\\S+)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

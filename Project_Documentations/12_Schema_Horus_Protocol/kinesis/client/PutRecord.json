@@ -1,0 +1,98 @@
+{
+  "operation": "PutRecord",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "Data": {
+        "required": true,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "PartitionKey": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "ExplicitHashKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "0|([1-9]\\d{0,38})"
+        }
+      },
+      "SequenceNumberForOrdering": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "0|([1-9]\\d{0,128})"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ShardId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "SequenceNumber": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "0|([1-9]\\d{0,128})"
+        }
+      },
+      "EncryptionType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "KMS"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "ProvisionedThroughputExceededException",
+    "KMSDisabledException",
+    "KMSInvalidStateException",
+    "KMSAccessDeniedException",
+    "KMSNotFoundException",
+    "KMSOptInRequired",
+    "KMSThrottlingException",
+    "AccessDeniedException",
+    "InternalFailureException"
+  ]
+}

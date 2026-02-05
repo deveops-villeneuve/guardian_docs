@@ -1,0 +1,132 @@
+{
+  "operation": "CreateMicrosoftAD",
+  "service": "ds",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([a-zA-Z0-9]+[\\\\.-])+([a-zA-Z0-9])+$"
+        }
+      },
+      "ShortName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[^\\\\/:*?\"<>|.]+[^\\\\/:*?\"<>|]*$"
+        }
+      },
+      "Password": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?=^.{8,64}$)((?=.*\\d)(?=.*[A-Z])(?=.*[a-z])|(?=.*\\d)(?=.*[^A-Za-z0-9\\s])(?=.*[a-z])|(?=.*[^A-Za-z0-9\\s])(?=.*[A-Z])(?=.*[a-z])|(?=.*\\d)(?=.*[A-Z])(?=.*[^A-Za-z0-9\\s]))^.*"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([a-zA-Z0-9_])[\\\\a-zA-Z0-9_@#%*+=:?./!\\s-]*$"
+        }
+      },
+      "VpcSettings": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VpcId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(vpc-[0-9a-f]{8}|vpc-[0-9a-f]{17})$"
+              }
+            },
+            "SubnetIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^(subnet-[0-9a-f]{8}|subnet-[0-9a-f]{17})$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Edition": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Enterprise",
+            "Standard",
+            "Hybrid"
+          ]
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NetworkType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Dual-stack",
+            "IPv4",
+            "IPv6"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DirectoryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^d-[0-9a-f]{10}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "DirectoryLimitExceededException",
+    "InvalidParameterException",
+    "ClientException",
+    "ServiceException",
+    "UnsupportedOperationException"
+  ]
+}

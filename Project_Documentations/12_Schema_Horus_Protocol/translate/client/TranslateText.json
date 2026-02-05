@@ -1,0 +1,193 @@
+{
+  "operation": "TranslateText",
+  "service": "translate",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Text": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\P{M}\\p{M}]{1,10000}"
+        }
+      },
+      "TerminologyNames": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^([A-Za-z0-9-]_?)+$"
+          }
+        }
+      },
+      "SourceLanguageCode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 2,
+          "$max": 5
+        }
+      },
+      "TargetLanguageCode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 2,
+          "$max": 5
+        }
+      },
+      "Settings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Formality": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FORMAL",
+                  "INFORMAL"
+                ]
+              }
+            },
+            "Profanity": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MASK"
+                ]
+              }
+            },
+            "Brevity": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ON"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TranslatedText": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\P{M}\\p{M}]{0,20000}"
+        }
+      },
+      "SourceLanguageCode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 2,
+          "$max": 5
+        }
+      },
+      "TargetLanguageCode": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 2,
+          "$max": 5
+        }
+      },
+      "AppliedTerminologies": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([A-Za-z0-9-]_?)+$"
+                }
+              },
+              "Terms": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "SourceText": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "TargetText": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AppliedSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Formality": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FORMAL",
+                  "INFORMAL"
+                ]
+              }
+            },
+            "Profanity": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "MASK"
+                ]
+              }
+            },
+            "Brevity": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ON"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "TextSizeLimitExceededException",
+    "TooManyRequestsException",
+    "UnsupportedLanguagePairException",
+    "DetectedLanguageLowConfidenceException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ServiceUnavailableException"
+  ]
+}

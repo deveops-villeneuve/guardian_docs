@@ -1,0 +1,221 @@
+{
+  "operation": "DescribeComputationModel",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/computation-models/{computationModelId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "computationModelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "computationModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(LATEST|ACTIVE|[1-9]{1}\\d{0,9})$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "computationModelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "computationModelArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+        }
+      },
+      "computationModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "computationModelDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9 _\\-#$*!@]+$"
+        }
+      },
+      "computationModelConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "anomalyDetection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inputProperties": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\$\\{[a-z][a-z0-9_]*\\}"
+                    }
+                  },
+                  "resultProperty": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\$\\{[a-z][a-z0-9_]*\\}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "computationModelDataBinding": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "ComputationModelDataBindingVariable",
+          "$value": "ComputationModelDataBindingValue"
+        }
+      },
+      "computationModelCreationDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "computationModelLastUpdateDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "computationModelStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VALIDATION_ERROR",
+                        "INTERNAL_FAILURE"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "details": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "message": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "computationModelVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(0|([1-9]{1}\\d*))$"
+        }
+      },
+      "actionDefinitions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "actionDefinitionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "actionName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              },
+              "actionType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException"
+  ]
+}

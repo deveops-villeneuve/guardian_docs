@@ -1,0 +1,88 @@
+{
+  "operation": "UpdateReportDefinition",
+  "service": "applicationcostprofiler",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/reportDefinition/{reportId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "reportId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9A-Za-z\\.\\-_]+$"
+        }
+      },
+      "reportDescription": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "reportFrequency": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "MONTHLY",
+            "DAILY",
+            "ALL"
+          ]
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CSV",
+            "PARQUET"
+          ]
+        }
+      },
+      "destinationS3Location": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "bucket": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(?=^.{3,63}$)(?!^(\\d+\\.)+\\d+$)(^(([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])\\.)*([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$)"
+              }
+            },
+            "prefix": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "reportId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9A-Za-z\\.\\-_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

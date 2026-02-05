@@ -1,0 +1,227 @@
+{
+  "operation": "CreatePortal",
+  "service": "iotsitewise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/portals",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "portalName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "portalDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "portalContactEmail": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-\\.\\+]+@[a-zA-Z0-9_\\-\\.\\+]+\\.[a-zA-Z]{2,}$"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S{36,64}"
+        }
+      },
+      "portalLogoImageFile": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "data": {
+              "required": true,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PNG"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.\\+=,@]+$"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "portalAuthMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IAM",
+            "SSO"
+          ]
+        }
+      },
+      "notificationSenderEmail": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-\\.\\+]+@[a-zA-Z0-9_\\-\\.\\+]+\\.[a-zA-Z]{2,}$"
+        }
+      },
+      "alarms": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "alarmRoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.\\+=,@]+$"
+              }
+            },
+            "notificationLambdaArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+              }
+            }
+          }
+        }
+      },
+      "portalType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SITEWISE_PORTAL_V1",
+            "SITEWISE_PORTAL_V2"
+          ]
+        }
+      },
+      "portalTypeConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "PortalTypeKey",
+          "$value": "PortalTypeEntry"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "portalId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "portalArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(-cn|-us-gov)?:[a-zA-Z0-9-:\\/_\\.]+$"
+        }
+      },
+      "portalStartUrl": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(http|https)\\://\\S+"
+        }
+      },
+      "portalStatus": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "state": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "PENDING",
+                  "UPDATING",
+                  "DELETING",
+                  "ACTIVE",
+                  "FAILED"
+                ]
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "code": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "INTERNAL_FAILURE",
+                        "VALIDATION_ERROR",
+                        "LIMIT_EXCEEDED"
+                      ]
+                    }
+                  },
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ssoApplicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[!-~]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "LimitExceededException"
+  ]
+}

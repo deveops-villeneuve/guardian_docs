@@ -1,0 +1,47 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "$comment": "Template: Auto-Remediate - Correção automática de recursos não-compliance",
+    "name": "[CUSTOMIZE] Auto-Remediate Policy",
+    "description": "Automatically remediates non-compliant resources by applying the specified AWS operation",
+    "category": "SECURITY",
+    "target_resource": "s3_bucket",
+    "trigger_condition": {
+        "$comment": "CUSTOMIZE: MongoDB query para trigger",
+        "ComplianceScore": {
+            "$lt": 50
+        }
+    },
+    "action": "AUTO_REMEDIATE",
+    "priority": "HIGH",
+    "status": "DRAFT",
+    "tier_required": "PREMIUM",
+    "remediation": {
+        "operation": "PutBucketEncryption",
+        "parameters": {
+            "ServerSideEncryptionConfiguration": {
+                "Rules": [
+                    {
+                        "ApplyServerSideEncryptionByDefault": {
+                            "SSEAlgorithm": "AES256"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack"
+        ],
+        "recipients": [
+            "security@company.com"
+        ]
+    },
+    "schedule": {
+        "cron": "0 */6 * * *",
+        "timezone": "UTC"
+    },
+    "is_demo": false
+}

@@ -1,0 +1,137 @@
+{
+  "operation": "ListSessionsForWorker",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/sessions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "fleetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "fleet-[0-9a-f]{32}"
+        }
+      },
+      "workerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "worker-[0-9a-f]{32}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "sessions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "sessionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "session-[0-9a-f]{32}"
+                }
+              },
+              "queueId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "queue-[0-9a-f]{32}"
+                }
+              },
+              "jobId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "job-[0-9a-f]{32}"
+                }
+              },
+              "startedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lifecycleStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STARTED",
+                    "UPDATE_IN_PROGRESS",
+                    "UPDATE_SUCCEEDED",
+                    "UPDATE_FAILED",
+                    "ENDED"
+                  ]
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "targetLifecycleStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENDED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "waiter": "WaitForReplicationSetActive",
+  "service": "ssm-incidents",
+  "description": "Wait for a replication set to become ACTIVE",
+  "delay": 30,
+  "maxAttempts": 5,
+  "operation": "GetReplicationSet",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "success",
+      "expected": "ACTIVE"
+    },
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "retry",
+      "expected": "CREATING"
+    },
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "retry",
+      "expected": "UPDATING"
+    },
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "failure",
+      "expected": "FAILED"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "operation": "SearchUsers",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-]+"
+        }
+      },
+      "UserId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:]+"
+        }
+      },
+      "FaceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "UserMatchThreshold": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "MaxUsers": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "UserMatches": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Similarity": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "User": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "UserId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.\\-:]+"
+                      }
+                    },
+                    "UserStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACTIVE",
+                          "UPDATING",
+                          "CREATING",
+                          "CREATED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FaceModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "SearchedFace": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FaceId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            }
+          }
+        }
+      },
+      "SearchedUser": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "UserId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.\\-:]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "ResourceNotFoundException",
+    "ProvisionedThroughputExceededException",
+    "AccessDeniedException",
+    "InternalServerError",
+    "ThrottlingException"
+  ]
+}

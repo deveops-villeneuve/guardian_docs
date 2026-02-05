@@ -1,0 +1,175 @@
+{
+  "operation": "UpdateOrganizationConfiguration",
+  "service": "guardduty",
+  "http": {
+    "method": "POST",
+    "requestUri": "/detector/{detectorId}/admin",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DetectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 300
+        }
+      },
+      "AutoEnable": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "DataSources": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Logs": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AutoEnable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "Kubernetes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AuditLogs": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AutoEnable": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MalwareProtection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ScanEc2InstanceWithFindings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EbsVolumes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "AutoEnable": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Features": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "S3_DATA_EVENTS",
+                    "EKS_AUDIT_LOGS",
+                    "EBS_MALWARE_PROTECTION",
+                    "RDS_LOGIN_EVENTS",
+                    "EKS_RUNTIME_MONITORING",
+                    "LAMBDA_NETWORK_LOGS",
+                    "RUNTIME_MONITORING"
+                  ]
+                }
+              },
+              "AutoEnable": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NEW",
+                    "NONE",
+                    "ALL"
+                  ]
+                }
+              },
+              "AdditionalConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "AutoEnable": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AutoEnableOrganizationMembers": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NEW",
+            "ALL",
+            "NONE"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "BadRequestException",
+    "InternalServerErrorException"
+  ]
+}

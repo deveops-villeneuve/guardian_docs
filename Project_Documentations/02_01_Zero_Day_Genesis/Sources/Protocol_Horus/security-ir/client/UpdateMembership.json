@@ -1,0 +1,171 @@
+{
+  "operation": "UpdateMembership",
+  "service": "security-ir",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/v1/membership/{membershipId}/update-membership",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "membershipId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "m-[a-z0-9]{10,32}"
+        }
+      },
+      "membershipName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 50
+        }
+      },
+      "incidentResponseTeam": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 50
+                }
+              },
+              "jobTitle": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              },
+              "email": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*"
+                }
+              },
+              "communicationPreferences": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "Case Created",
+                      "Case Updated",
+                      "Case Acknowledged",
+                      "Case Closed",
+                      "Case Updated To Service Managed",
+                      "Case Status Updated",
+                      "Case Pending Customer Action Reminder",
+                      "Case Attachment Url Uploaded",
+                      "Case Comment Added",
+                      "Case Comment Updated",
+                      "Membership Created",
+                      "Membership Updated",
+                      "Membership Cancelled",
+                      "Register Delegated Administrator",
+                      "Deregister Delegated Administrator",
+                      "Disable AWS Service Access"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "optInFeatures": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "featureName": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Triage"
+                  ]
+                }
+              },
+              "isEnabled": {
+                "required": true,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "membershipAccountsConfigurationsUpdate": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "coverEntireOrganization": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "organizationalUnitsToAdd": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}"
+                }
+              }
+            },
+            "organizationalUnitsToRemove": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "undoMembershipCancellation": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

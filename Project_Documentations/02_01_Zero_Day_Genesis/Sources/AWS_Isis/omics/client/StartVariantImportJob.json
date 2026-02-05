@@ -1,0 +1,80 @@
+{
+  "operation": "StartVariantImportJob",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/import/variant",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "destinationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*)"
+        }
+      },
+      "items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "source": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                }
+              }
+            }
+          }
+        }
+      },
+      "runLeftNormalization": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "annotationFields": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "AnnotationFieldMapKeyString",
+          "$value": "AnnotationFieldMapValueString"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

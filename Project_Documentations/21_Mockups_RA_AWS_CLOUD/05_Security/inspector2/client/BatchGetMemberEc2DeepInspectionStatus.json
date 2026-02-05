@@ -1,0 +1,113 @@
+{
+  "operation": "BatchGetMemberEc2DeepInspectionStatus",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/ec2deepinspectionstatus/member/batch/get",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "\\d{12}"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "accountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVATED",
+                    "DEACTIVATED",
+                    "PENDING",
+                    "FAILED"
+                  ]
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "failedAccountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "ec2ScanStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENABLING",
+                    "ENABLED",
+                    "DISABLING",
+                    "DISABLED",
+                    "SUSPENDING",
+                    "SUSPENDED"
+                  ]
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

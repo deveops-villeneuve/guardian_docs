@@ -1,0 +1,26 @@
+{
+  "waiter": "ControlPanelDeleted",
+  "service": "route53-recovery-control-config",
+  "description": "Wait until a control panel is deleted",
+  "operation": "DescribeControlPanel",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "status",
+      "expected": 404
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "ControlPanel.Status",
+      "expected": "PENDING_DELETION"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

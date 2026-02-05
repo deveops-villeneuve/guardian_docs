@@ -1,0 +1,92 @@
+{
+  "operation": "CreateTableBucket",
+  "service": "s3tables",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/buckets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z-]*"
+        }
+      },
+      "encryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sseAlgorithm": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AES256",
+                  "aws:kms"
+                ]
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)"
+              }
+            }
+          }
+        }
+      },
+      "storageClassConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "storageClass": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STANDARD",
+                  "INTELLIGENT_TIERING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerErrorException",
+    "ForbiddenException",
+    "NotFoundException",
+    "TooManyRequestsException",
+    "ConflictException",
+    "BadRequestException"
+  ]
+}

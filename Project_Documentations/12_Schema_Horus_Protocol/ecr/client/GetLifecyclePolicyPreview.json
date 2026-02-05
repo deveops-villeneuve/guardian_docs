@@ -1,0 +1,268 @@
+{
+  "operation": "GetLifecyclePolicyPreview",
+  "service": "ecr",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "registryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+        }
+      },
+      "imageIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "imageDigest": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "imageTag": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 300
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tagStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TAGGED",
+                  "UNTAGGED",
+                  "ANY"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "registryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repositoryName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+        }
+      },
+      "lifecyclePolicyText": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 100,
+          "$max": 30720
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "COMPLETE",
+            "EXPIRED",
+            "FAILED"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "previewResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "imageTags": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 300
+                  }
+                }
+              },
+              "imageDigest": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "imagePushedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "action": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EXPIRE",
+                          "TRANSITION"
+                        ]
+                      }
+                    },
+                    "targetStorageClass": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ARCHIVE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "appliedRulePriority": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "storageClass": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ARCHIVE",
+                    "STANDARD"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "expiringImageTotalCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "transitioningImageTotalCounts": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "targetStorageClass": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ARCHIVE"
+                        ]
+                      }
+                    },
+                    "imageTotalCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServerException",
+    "InvalidParameterException",
+    "RepositoryNotFoundException",
+    "LifecyclePolicyPreviewNotFoundException",
+    "ValidationException"
+  ]
+}

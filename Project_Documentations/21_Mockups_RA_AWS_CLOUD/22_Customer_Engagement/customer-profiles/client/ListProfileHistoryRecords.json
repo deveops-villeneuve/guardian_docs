@@ -1,0 +1,165 @@
+{
+  "operation": "ListProfileHistoryRecords",
+  "service": "customer-profiles",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{DomainName}/profiles/history-records"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "ProfileId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{32}"
+        }
+      },
+      "ObjectTypeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "ActionType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ADDED_PROFILE_KEY",
+            "DELETED_PROFILE_KEY",
+            "CREATED",
+            "UPDATED",
+            "INGESTED",
+            "DELETED_BY_CUSTOMER",
+            "EXPIRED",
+            "MERGED",
+            "DELETED_BY_MERGE"
+          ]
+        }
+      },
+      "PerformedBy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ProfileHistoryRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{32}"
+                }
+              },
+              "ObjectTypeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+                }
+              },
+              "CreatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "LastUpdatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ActionType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ADDED_PROFILE_KEY",
+                    "DELETED_PROFILE_KEY",
+                    "CREATED",
+                    "UPDATED",
+                    "INGESTED",
+                    "DELETED_BY_CUSTOMER",
+                    "EXPIRED",
+                    "MERGED",
+                    "DELETED_BY_MERGE"
+                  ]
+                }
+              },
+              "ProfileObjectUniqueKey": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "PerformedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

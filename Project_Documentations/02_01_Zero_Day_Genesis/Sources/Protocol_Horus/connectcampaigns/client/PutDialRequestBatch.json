@@ -1,0 +1,135 @@
+{
+  "operation": "PutDialRequestBatch",
+  "service": "connectcampaigns",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/campaigns/{id}/dial-requests",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]*"
+        }
+      },
+      "dialRequests": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "clientToken": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\-.]*"
+                }
+              },
+              "phoneNumber": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\d\\-+]*"
+                }
+              },
+              "expirationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "attributes": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "AttributeName",
+                  "$value": "AttributeValue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "successfulRequests": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "clientToken": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\-.]*"
+                }
+              },
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\-.]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "failedRequests": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "clientToken": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\-.]*"
+                }
+              },
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_\\-.]*"
+                }
+              },
+              "failureCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "InvalidInput",
+                    "RequestThrottled",
+                    "UnknownError"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ConflictException",
+    "InvalidCampaignStateException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

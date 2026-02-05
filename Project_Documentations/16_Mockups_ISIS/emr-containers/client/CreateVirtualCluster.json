@@ -1,0 +1,128 @@
+{
+  "operation": "CreateVirtualCluster",
+  "service": "emr-containers",
+  "http": {
+    "method": "POST",
+    "requestUri": "/virtualclusters"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "containerProvider": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EKS"
+                ]
+              }
+            },
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9A-Za-z][A-Za-z0-9\\-_]*"
+              }
+            },
+            "info": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eksInfo": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "namespace": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-z0-9]([-a-z0-9]*[a-z0-9])?"
+                          }
+                        },
+                        "nodeLabel": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String128",
+          "$value": "StringEmpty256"
+        }
+      },
+      "securityConfigurationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "EKSRequestThrottledException"
+  ]
+}

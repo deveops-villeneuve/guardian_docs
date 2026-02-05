@@ -1,0 +1,193 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "organizations",
+    "resource": "listhandshakesfororganization",
+    "cantor_set": "organizations",
+    "generated_at": "2026-01-02T01:26:58.711143",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "listhandshakesfororganizationId": "{{random_id:org-}}",
+    "Arn": "arn:aws:organizations:{{region}}:{{account}}:listhandshakesfororganization/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/organizations/listhandshakesfororganization",
+    "title": "ListHandshakesForOrganization",
+    "type": "object",
+    "properties": {
+      "Handshakes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Id": {
+              "type": "string"
+            },
+            "Arn": {
+              "type": "string"
+            },
+            "Parties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Id": {
+                    "type": "string"
+                  },
+                  "Type": {
+                    "type": "string",
+                    "enum": [
+                      "ACCOUNT",
+                      "ORGANIZATION",
+                      "EMAIL"
+                    ]
+                  }
+                },
+                "required": [
+                  "Id",
+                  "Type"
+                ]
+              }
+            },
+            "State": {
+              "type": "string",
+              "enum": [
+                "REQUESTED",
+                "OPEN",
+                "CANCELED",
+                "ACCEPTED",
+                "DECLINED",
+                "EXPIRED"
+              ]
+            },
+            "RequestedTimestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ExpirationTimestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "Action": {
+              "type": "string",
+              "enum": [
+                "INVITE",
+                "ENABLE_ALL_FEATURES",
+                "APPROVE_ALL_FEATURES",
+                "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE",
+                "TRANSFER_RESPONSIBILITY"
+              ]
+            },
+            "Resources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Value": {
+                    "type": "string"
+                  },
+                  "Type": {
+                    "type": "string",
+                    "enum": [
+                      "ACCOUNT",
+                      "ORGANIZATION",
+                      "ORGANIZATION_FEATURE_SET",
+                      "EMAIL",
+                      "MASTER_EMAIL",
+                      "MASTER_NAME",
+                      "NOTES",
+                      "PARENT_HANDSHAKE",
+                      "RESPONSIBILITY_TRANSFER",
+                      "TRANSFER_START_TIMESTAMP",
+                      "TRANSFER_TYPE",
+                      "MANAGEMENT_ACCOUNT",
+                      "MANAGEMENT_EMAIL",
+                      "MANAGEMENT_NAME"
+                    ]
+                  },
+                  "Resources": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to HandshakeResource"
+                    }
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": []
+        }
+      },
+      "NextToken": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "listhandshakesfororganizations": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "listhandshakesfororganization": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

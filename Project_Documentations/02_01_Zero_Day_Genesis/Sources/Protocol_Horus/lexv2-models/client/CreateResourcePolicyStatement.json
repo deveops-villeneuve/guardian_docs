@@ -1,0 +1,118 @@
+{
+  "operation": "CreateResourcePolicyStatement",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/policy/{resourceArn}/statements/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "resourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1011
+        }
+      },
+      "statementId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+        }
+      },
+      "effect": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Allow",
+            "Deny"
+          ]
+        }
+      },
+      "principal": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "service": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-zA-Z_.]+$"
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws:iam::[0-9]{12}:(root|(user|role)/.*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "action": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "lex:[a-zA-Z*]+$"
+          }
+        }
+      },
+      "condition": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "ConditionOperator",
+          "$value": "ConditionKeyValueMap"
+        }
+      },
+      "expectedRevisionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "resourceArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1011
+        }
+      },
+      "revisionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ServiceQuotaExceededException",
+    "PreconditionFailedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

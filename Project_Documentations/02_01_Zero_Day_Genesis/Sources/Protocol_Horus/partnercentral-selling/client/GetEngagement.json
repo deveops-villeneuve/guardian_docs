@@ -1,0 +1,173 @@
+{
+  "operation": "GetEngagement",
+  "service": "partnercentral-selling",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]+"
+        }
+      },
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:.*|eng-[0-9a-z]{14})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "eng-[0-9a-z]{14}"
+        }
+      },
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "Title": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).{1,40}"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?s).{0,255}"
+        }
+      },
+      "CreatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CreatedBy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9]{12}|\\w{1,12})"
+        }
+      },
+      "MemberCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "ModifiedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ModifiedBy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9]{12}|\\w{1,12})"
+        }
+      },
+      "Contexts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?s).{1,3}"
+                }
+              },
+              "Type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CustomerProject",
+                    "Lead"
+                  ]
+                }
+              },
+              "Payload": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CustomerProject": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Customer": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Project": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Lead": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "QualificationStatus": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Customer": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Interactions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ResourceNotFoundException"
+  ]
+}

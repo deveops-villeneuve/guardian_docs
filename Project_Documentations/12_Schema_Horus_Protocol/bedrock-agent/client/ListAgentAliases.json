@@ -1,0 +1,143 @@
+{
+  "operation": "ListAgentAliases",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "POST",
+    "requestUri": "/agents/{agentId}/agentaliases/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "agentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "agentAliasSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "agentAliasId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(\\bTSTALIASID\\b|[0-9a-zA-Z]+)"
+                }
+              },
+              "agentAliasName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "routingConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "agentVersion": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "provisionedThroughput": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "agentAliasStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "PREPARED",
+                    "FAILED",
+                    "UPDATING",
+                    "DELETING",
+                    "DISSOCIATED"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "aliasInvocationState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACCEPT_INVOCATIONS",
+                    "REJECT_INVOCATIONS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

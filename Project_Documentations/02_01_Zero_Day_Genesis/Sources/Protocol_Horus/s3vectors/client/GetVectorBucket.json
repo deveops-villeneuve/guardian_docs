@@ -1,0 +1,97 @@
+{
+  "operation": "GetVectorBucket",
+  "service": "s3vectors",
+  "http": {
+    "method": "POST",
+    "requestUri": "/GetVectorBucket",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "vectorBucketName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 63
+        }
+      },
+      "vectorBucketArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "vectorBucket": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vectorBucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 3,
+                "$max": 63
+              }
+            },
+            "vectorBucketArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+              }
+            },
+            "creationTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "encryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sseType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AES256",
+                        "aws:kms"
+                      ]
+                    }
+                  },
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceUnavailableException",
+    "TooManyRequestsException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "RequestTimeoutException",
+    "NotFoundException"
+  ]
+}

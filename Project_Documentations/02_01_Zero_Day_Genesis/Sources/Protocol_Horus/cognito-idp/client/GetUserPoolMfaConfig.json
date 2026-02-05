@@ -1,0 +1,151 @@
+{
+  "operation": "GetUserPoolMfaConfig",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SmsMfaConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SmsAuthenticationMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\{####\\}.*"
+              }
+            },
+            "SmsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SnsCallerArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?"
+                    }
+                  },
+                  "ExternalId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 131072
+                    }
+                  },
+                  "SnsRegion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 5,
+                      "$max": 32
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SoftwareTokenMfaConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "EmailMfaConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\s*]*\\{####\\}[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\s*]*"
+              }
+            },
+            "Subject": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\s]+"
+              }
+            }
+          }
+        }
+      },
+      "MfaConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OFF",
+            "ON",
+            "OPTIONAL"
+          ]
+        }
+      },
+      "WebAuthnConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RelyingPartyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 127
+              }
+            },
+            "UserVerification": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "required",
+                  "preferred"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "TooManyRequestsException",
+    "ResourceNotFoundException",
+    "NotAuthorizedException",
+    "InternalErrorException"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "operation": "ListUsersInGroup",
+  "service": "cognito-idp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserPoolId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+_[0-9a-zA-Z]+"
+        }
+      },
+      "GroupName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+"
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 60
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Users": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Username": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+"
+                }
+              },
+              "Attributes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "UserCreateDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UserLastModifiedDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Enabled": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "UserStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "UNCONFIRMED",
+                    "CONFIRMED",
+                    "ARCHIVED",
+                    "COMPROMISED",
+                    "UNKNOWN",
+                    "RESET_REQUIRED",
+                    "FORCE_CHANGE_PASSWORD",
+                    "EXTERNAL_PROVIDER"
+                  ]
+                }
+              },
+              "MFAOptions": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "DeliveryMedium": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "AttributeName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "ResourceNotFoundException",
+    "TooManyRequestsException",
+    "NotAuthorizedException",
+    "InternalErrorException"
+  ]
+}

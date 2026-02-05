@@ -1,0 +1,169 @@
+{
+  "operation": "ListExecutions",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      },
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "w-([a-z0-9]{17})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 6144
+        }
+      },
+      "WorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "w-([a-z0-9]{17})"
+        }
+      },
+      "Executions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ExecutionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}"
+                }
+              },
+              "InitialFileLocation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "S3FileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Bucket": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Key": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VersionId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Etag": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "EfsFileLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "FileSystemId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Path": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ServiceMetadata": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "UserDetails": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "UserName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ServerId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "SessionId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_PROGRESS",
+                    "COMPLETED",
+                    "EXCEPTION",
+                    "HANDLING_EXCEPTION"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "InvalidNextTokenException"
+  ]
+}

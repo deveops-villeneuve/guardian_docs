@@ -1,0 +1,110 @@
+{
+  "operation": "ListPoliciesGrantingServiceAccess",
+  "service": "iam",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]+"
+        }
+      },
+      "Arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 2048
+        }
+      },
+      "ServiceNamespaces": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[\\w-]*"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PoliciesGrantingServiceAccess": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ServiceNamespace": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w-]*"
+                }
+              },
+              "Policies": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "PolicyName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "PolicyType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "PolicyArn": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EntityType": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EntityName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "IsTruncated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "NoSuchEntityException",
+    "InvalidInputException"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "operation": "UpdateWorkspaceConfiguration",
+  "service": "amp",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/workspaces/{workspaceId}/configuration",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9A-Za-z][-.0-9A-Z_a-z]*.*"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]+"
+        }
+      },
+      "limitsPerLabelSet": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "limits": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "maxSeries": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "labelSet": {
+                "required": true,
+                "shape": {
+                  "$type": "map",
+                  "$key": "LabelName",
+                  "$value": "LabelValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "retentionPeriodInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "statusCode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "UPDATING",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceQuotaExceededException"
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "operation": "Search",
+  "service": "datazone",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v2/domains/{domainIdentifier}/search",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "additionalAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "FORMS",
+              "TIME_SERIES_DATA_POINT_FORMS",
+              "TEXT_MATCH_RATIONALE"
+            ]
+          }
+        }
+      },
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "and": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "and": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "filter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "attribute": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "or": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "filter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "attribute": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  },
+                  "value": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  }
+                }
+              }
+            },
+            "or": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "and": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "filter": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "attribute": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "or": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "owningProjectIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "searchIn": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "attribute": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              }
+            }
+          }
+        }
+      },
+      "searchScope": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASSET",
+            "GLOSSARY",
+            "GLOSSARY_TERM",
+            "DATA_PRODUCT"
+          ]
+        }
+      },
+      "searchText": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 512
+        }
+      },
+      "sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attribute": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 128
+              }
+            },
+            "order": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "assetItem": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "additionalAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "formsOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "latestTimeSeriesDataPointFormsOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "matchRationale": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "readOnlyFormsOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "createdAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "createdBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 2048
+                      }
+                    },
+                    "domainId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "externalIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 600
+                      }
+                    },
+                    "firstRevisionCreatedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "firstRevisionCreatedBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "glossaryTerms": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "governedGlossaryTerms": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "identifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "owningProjectId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "typeIdentifier": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(?!\\.)[\\w\\.]*\\w$"
+                      }
+                    },
+                    "typeRevision": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 64
+                      }
+                    }
+                  }
+                }
+              },
+              "dataProductItem": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "additionalAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "matchRationale": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "createdAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "createdBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 4096
+                      }
+                    },
+                    "domainId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "firstRevisionCreatedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "firstRevisionCreatedBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "glossaryTerms": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 64
+                      }
+                    },
+                    "owningProjectId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "glossaryItem": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "additionalAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "matchRationale": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "createdAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "createdBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 4096
+                      }
+                    },
+                    "domainId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "owningProjectId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DISABLED",
+                          "ENABLED"
+                        ]
+                      }
+                    },
+                    "updatedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "updatedBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "usageRestrictions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "glossaryTermItem": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "additionalAttributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "matchRationale": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "createdAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "createdBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "domainId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "glossaryId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                      }
+                    },
+                    "longDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 4096
+                      }
+                    },
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "shortDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    },
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLED",
+                          "DISABLED"
+                        ]
+                      }
+                    },
+                    "termRelations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "classifies": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "isA": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "updatedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "updatedBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "usageRestrictions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8192
+        }
+      },
+      "totalMatchCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

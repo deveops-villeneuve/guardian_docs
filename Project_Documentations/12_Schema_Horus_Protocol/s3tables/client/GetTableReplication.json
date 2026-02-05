@@ -1,0 +1,76 @@
+{
+  "operation": "GetTableReplication",
+  "service": "s3tables",
+  "http": {
+    "method": "GET",
+    "requestUri": "/table-replication",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "tableArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "versionToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "role": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+:iam::[0-9]{12}:role/.+"
+              }
+            },
+            "rules": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "destinations": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerErrorException",
+    "ForbiddenException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "TooManyRequestsException",
+    "ConflictException",
+    "BadRequestException"
+  ]
+}

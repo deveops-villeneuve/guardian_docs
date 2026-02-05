@@ -1,0 +1,257 @@
+{
+  "operation": "DiscoverInputSchema",
+  "service": "kinesisanalytics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ResourceARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "RoleARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "InputStartingPositionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InputStartingPosition": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NOW",
+                  "TRIM_HORIZON",
+                  "LAST_STOPPED_POINT"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "S3Configuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RoleARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+              }
+            },
+            "BucketARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*"
+              }
+            },
+            "FileKey": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            }
+          }
+        }
+      },
+      "InputProcessingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InputLambdaProcessor": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ResourceARN": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:.*"
+                    }
+                  },
+                  "RoleARN": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InputSchema": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RecordFormat": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RecordFormatType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "JSON",
+                        "CSV"
+                      ]
+                    }
+                  },
+                  "MappingParameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "JSONMappingParameters": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RecordRowPath": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "CSVMappingParameters": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RecordRowDelimiter": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "RecordColumnDelimiter": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RecordEncoding": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "UTF-8"
+              }
+            },
+            "RecordColumns": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Mapping": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SqlType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ParsedInputRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "list",
+            "$member": {
+              "$type": "string",
+              "$min": null,
+              "$max": null
+            }
+          }
+        }
+      },
+      "ProcessedInputRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      },
+      "RawInputRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidArgumentException",
+    "UnableToDetectSchemaException",
+    "ResourceProvisionedThroughputExceededException",
+    "ServiceUnavailableException"
+  ]
+}

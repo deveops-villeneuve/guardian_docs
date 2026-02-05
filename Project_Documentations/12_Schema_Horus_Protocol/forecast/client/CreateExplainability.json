@@ -1,0 +1,195 @@
+{
+  "operation": "CreateExplainability",
+  "service": "forecast",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ExplainabilityName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+        }
+      },
+      "ResourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      },
+      "ExplainabilityConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TimeSeriesGranularity": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL",
+                  "SPECIFIC"
+                ]
+              }
+            },
+            "TimePointGranularity": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ALL",
+                  "SPECIFIC"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "DataSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Config": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Path": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^s3://[a-z0-9].+$"
+                    }
+                  },
+                  "RoleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+                    }
+                  },
+                  "KMSKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:kms:.*:key/.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Schema": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Attributes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "AttributeName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+                      }
+                    },
+                    "AttributeType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "string",
+                          "integer",
+                          "float",
+                          "timestamp",
+                          "geolocation"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "EnableVisualization": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "StartDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+        }
+      },
+      "EndDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ExplainabilityArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "LimitExceededException"
+  ]
+}

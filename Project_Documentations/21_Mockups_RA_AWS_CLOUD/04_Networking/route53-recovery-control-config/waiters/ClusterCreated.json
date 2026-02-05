@@ -1,0 +1,27 @@
+{
+  "waiter": "ClusterCreated",
+  "service": "route53-recovery-control-config",
+  "description": "Wait until a cluster is created",
+  "operation": "DescribeCluster",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "path",
+      "argument": "Cluster.Status",
+      "expected": "DEPLOYED"
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "Cluster.Status",
+      "expected": "PENDING"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

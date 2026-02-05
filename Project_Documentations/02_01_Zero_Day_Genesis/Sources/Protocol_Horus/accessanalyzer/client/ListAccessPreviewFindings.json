@@ -1,0 +1,252 @@
+{
+  "operation": "ListAccessPreviewFindings",
+  "service": "accessanalyzer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/access-preview/{accessPreviewId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accessPreviewId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "analyzerArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:analyzer/.{1,255}"
+        }
+      },
+      "filter": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "Criterion"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "findings": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "existingFindingId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "existingFindingStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "ARCHIVED",
+                    "RESOLVED"
+                  ]
+                }
+              },
+              "principal": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "action": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "condition": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "String"
+                }
+              },
+              "resource": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "isPublic": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "resourceType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS::S3::Bucket",
+                    "AWS::IAM::Role",
+                    "AWS::SQS::Queue",
+                    "AWS::Lambda::Function",
+                    "AWS::Lambda::LayerVersion",
+                    "AWS::KMS::Key",
+                    "AWS::SecretsManager::Secret",
+                    "AWS::EFS::FileSystem",
+                    "AWS::EC2::Snapshot",
+                    "AWS::ECR::Repository",
+                    "AWS::RDS::DBSnapshot",
+                    "AWS::RDS::DBClusterSnapshot",
+                    "AWS::SNS::Topic",
+                    "AWS::S3Express::DirectoryBucket",
+                    "AWS::DynamoDB::Table",
+                    "AWS::DynamoDB::Stream",
+                    "AWS::IAM::User"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "changeType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CHANGED",
+                    "NEW",
+                    "UNCHANGED"
+                  ]
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "ARCHIVED",
+                    "RESOLVED"
+                  ]
+                }
+              },
+              "resourceOwnerAccount": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "error": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "sources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "type": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "detail": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "resourceControlPolicyRestriction": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "APPLICABLE",
+                    "FAILED_TO_EVALUATE_RCP",
+                    "NOT_APPLICABLE",
+                    "APPLIED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

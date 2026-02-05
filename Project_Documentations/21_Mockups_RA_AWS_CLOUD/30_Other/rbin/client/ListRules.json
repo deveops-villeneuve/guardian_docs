@@ -1,0 +1,185 @@
+{
+  "operation": "ListRules",
+  "service": "rbin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-rules",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9+/=]{1,2048}$"
+        }
+      },
+      "ResourceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EBS_SNAPSHOT",
+            "EC2_IMAGE",
+            "EBS_VOLUME"
+          ]
+        }
+      },
+      "ResourceTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ResourceTagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S\\s]{1,128}$"
+                }
+              },
+              "ResourceTagValue": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S\\s]{0,256}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "LockState": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "locked",
+            "pending_unlock",
+            "unlocked"
+          ]
+        }
+      },
+      "ExcludeResourceTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ResourceTagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S\\s]{1,128}$"
+                }
+              },
+              "ResourceTagValue": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S\\s]{0,256}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Rules": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Identifier": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z]{11}"
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\S ]{0,255}$"
+                }
+              },
+              "RetentionPeriod": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "RetentionPeriodValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 3650
+                      }
+                    },
+                    "RetentionPeriodUnit": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DAYS"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "LockState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "locked",
+                    "pending_unlock",
+                    "unlocked"
+                  ]
+                }
+              },
+              "RuleArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:\\S+:rbin:[a-z\\-0-9]{0,63}:[0-9]{12}:rule/[0-9a-zA-Z]{11}{0,1011}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9+/=]{1,2048}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

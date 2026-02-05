@@ -1,0 +1,195 @@
+{
+  "operation": "CreateKxChangeset",
+  "service": "finspace",
+  "http": {
+    "method": "POST",
+    "requestUri": "/kx/environments/{environmentId}/databases/{databaseName}/changesets"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "environmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "databaseName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "changeRequests": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "changeType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PUT",
+                    "DELETE"
+                  ]
+                }
+              },
+              "s3Path": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^s3:\\/\\/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]\\/([^\\/]+\\/)*[^\\/]*$"
+                }
+              },
+              "dbPath": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(\\*)*[\\/\\?\\*]([^\\/]+\\/){0,2}[^\\/]*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "changesetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]+$"
+        }
+      },
+      "databaseName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "environmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "changeRequests": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "changeType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PUT",
+                    "DELETE"
+                  ]
+                }
+              },
+              "s3Path": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^s3:\\/\\/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]\\/([^\\/]+\\/)*[^\\/]*$"
+                }
+              },
+              "dbPath": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(\\*)*[\\/\\?\\*]([^\\/]+\\/){0,2}[^\\/]*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "createdTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "lastModifiedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "PROCESSING",
+            "FAILED",
+            "COMPLETED"
+          ]
+        }
+      },
+      "errorInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "errorMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "errorType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "The inputs to this request are invalid.",
+                  "Service limits have been exceeded.",
+                  "Missing required permission to perform this request.",
+                  "One or more inputs to this request were not found.",
+                  "The system temporarily lacks sufficient resources to process the request.",
+                  "An internal error has occurred.",
+                  "Cancelled",
+                  "A user recoverable error has occurred"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "LimitExceededException"
+  ]
+}

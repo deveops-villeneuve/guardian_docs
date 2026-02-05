@@ -1,0 +1,93 @@
+{
+  "operation": "GetWorkflowDefinition",
+  "service": "nova-act",
+  "http": {
+    "method": "GET",
+    "requestUri": "/workflow-definitions/{workflowDefinitionName}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowDefinitionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,40}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,40}"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-cn|aws-us-gov):nova-act:[a-z0-9-]+:[0-9]{12}:workflow-definition/[a-zA-Z0-9_-]{1,40}"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4000
+        }
+      },
+      "exportConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3BucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z0-9][a-z0-9.-]*[a-z0-9]"
+              }
+            },
+            "s3KeyPrefix": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9!\\-_.*'()]+(?:/[a-zA-Z0-9!\\-_.*'()]+)*"
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

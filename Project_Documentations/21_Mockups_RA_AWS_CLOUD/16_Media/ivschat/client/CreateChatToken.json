@@ -1,0 +1,90 @@
+{
+  "operation": "CreateChatToken",
+  "service": "ivschat",
+  "http": {
+    "method": "POST",
+    "requestUri": "/CreateChatToken",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "roomIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:ivschat:[a-z0-9-]+:[0-9]+:room/[a-zA-Z0-9-]+"
+        }
+      },
+      "userId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "capabilities": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "SEND_MESSAGE",
+              "DISCONNECT_USER",
+              "DELETE_MESSAGE"
+            ]
+          }
+        }
+      },
+      "sessionDurationInMinutes": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 180
+        }
+      },
+      "attributes": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "token": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "tokenExpirationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "sessionExpirationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "PendingVerification",
+    "ValidationException"
+  ]
+}

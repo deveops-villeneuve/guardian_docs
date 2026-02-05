@@ -1,0 +1,118 @@
+{
+  "operation": "UpdateCluster",
+  "service": "dsql",
+  "http": {
+    "method": "POST",
+    "requestUri": "/cluster/{identifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{26}"
+        }
+      },
+      "deletionProtectionEnabled": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "kmsEncryptionKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/_-]+"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]+"
+        }
+      },
+      "multiRegionProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "witnessRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "clusters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{26}"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "ACTIVE",
+            "IDLE",
+            "INACTIVE",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "FAILED",
+            "PENDING_SETUP",
+            "PENDING_DELETE"
+          ]
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException"
+  ]
+}

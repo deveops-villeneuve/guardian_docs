@@ -1,0 +1,176 @@
+{
+  "operation": "GetSequenceStore",
+  "service": "omics",
+  "http": {
+    "method": "GET",
+    "requestUri": "/sequencestore/{id}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.+"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "sseConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KMS"
+                ]
+              }
+            },
+            "keyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*).*"
+              }
+            }
+          }
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "fallbackLocation": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "$|^s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/?((.{1,1024})/)?"
+        }
+      },
+      "s3Access": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+              }
+            },
+            "s3AccessPointArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]*:s3:[^:]*:[^:]*:accesspoint/.*"
+              }
+            },
+            "accessLogLocation": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "$|^s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/?((.{1,800})/)?"
+              }
+            }
+          }
+        }
+      },
+      "eTagAlgorithmFamily": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "MD5up",
+            "SHA256up",
+            "SHA512up"
+          ]
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "ACTIVE",
+            "UPDATING",
+            "DELETING",
+            "FAILED"
+          ]
+        }
+      },
+      "statusMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}||\\p{M}||\\p{Z}||\\p{S}||\\p{N}||\\p{P}]+"
+        }
+      },
+      "propagatedSetLevelTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 128
+          }
+        }
+      },
+      "updateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "RequestTimeoutException"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "operation": "CreateIpAccessSettings",
+  "service": "workspaces-web",
+  "http": {
+    "method": "POST",
+    "requestUri": "/ipAccessSettings",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "displayName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "customerManagedKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[\\w+=\\/,.@-]+:kms:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:key\\/[a-zA-Z0-9-]+"
+        }
+      },
+      "additionalEncryptionContext": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "StringType",
+          "$value": "StringType"
+        }
+      },
+      "ipRules": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ipRange": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(?:/([0-9]|[12][0-9]|3[0-2])|)"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 512
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ipAccessSettingsArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[\\w+=\\/,.@-]+:[a-zA-Z0-9\\-]+:[a-zA-Z0-9\\-]*:[a-zA-Z0-9]{1,12}:[a-zA-Z]+(\\/[a-fA-F0-9\\-]{36})+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ConflictException"
+  ]
+}

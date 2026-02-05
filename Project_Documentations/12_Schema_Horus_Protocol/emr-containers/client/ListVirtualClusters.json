@@ -1,0 +1,194 @@
+{
+  "operation": "ListVirtualClusters",
+  "service": "emr-containers",
+  "http": {
+    "method": "GET",
+    "requestUri": "/virtualclusters"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "containerProviderId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "containerProviderType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EKS"
+          ]
+        }
+      },
+      "createdAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "createdBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "states": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "RUNNING",
+              "TERMINATING",
+              "TERMINATED",
+              "ARRESTED"
+            ]
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "eksAccessEntryIntegrated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "virtualClusters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+$"
+                }
+              },
+              "state": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RUNNING",
+                    "TERMINATING",
+                    "TERMINATED",
+                    "ARRESTED"
+                  ]
+                }
+              },
+              "containerProvider": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EKS"
+                        ]
+                      }
+                    },
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9A-Za-z][A-Za-z0-9\\-_]*"
+                      }
+                    },
+                    "info": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "eksInfo": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String128",
+                  "$value": "StringEmpty256"
+                }
+              },
+              "securityConfigurationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

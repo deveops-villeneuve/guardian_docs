@@ -1,0 +1,27 @@
+{
+  "waiter": "TasksRunning",
+  "service": "ecs",
+  "delay": 6,
+  "operation": "DescribeTasks",
+  "maxAttempts": 100,
+  "acceptors": [
+    {
+      "expected": "STOPPED",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "tasks[].lastStatus"
+    },
+    {
+      "expected": "MISSING",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "failures[].reason"
+    },
+    {
+      "expected": "RUNNING",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "tasks[].lastStatus"
+    }
+  ]
+}

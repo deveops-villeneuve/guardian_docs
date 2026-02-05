@@ -1,0 +1,136 @@
+{
+  "operation": "GetSyncBlockerSummary",
+  "service": "codestar-connections",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SyncType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CFN_STACK_SYNC"
+          ]
+        }
+      },
+      "ResourceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9A-Za-z]+[0-9A-Za-z_\\\\-]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SyncBlockerSummary": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourceName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9A-Za-z]+[0-9A-Za-z_\\\\-]*$"
+              }
+            },
+            "ParentResourceName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9A-Za-z]+[0-9A-Za-z_\\\\-]*$"
+              }
+            },
+            "LatestBlockers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 50
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AUTOMATED"
+                        ]
+                      }
+                    },
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACTIVE",
+                          "RESOLVED"
+                        ]
+                      }
+                    },
+                    "CreatedReason": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "CreatedAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Contexts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ResolvedReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 250
+                      }
+                    },
+                    "ResolvedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

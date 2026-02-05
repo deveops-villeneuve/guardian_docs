@@ -1,0 +1,278 @@
+{
+  "operation": "ListSlots",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(DRAFT|[0-9]+)$"
+        }
+      },
+      "localeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "intentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attribute": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SlotName",
+                  "LastUpdatedDateTime"
+                ]
+              }
+            },
+            "order": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Ascending",
+                  "Descending"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SlotName"
+                  ]
+                }
+              },
+              "values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[0-9a-zA-Z_()\\s-]+$"
+                  }
+                }
+              },
+              "operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CO",
+                    "EQ"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(DRAFT|[0-9]+)$"
+        }
+      },
+      "localeId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "intentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "slotSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "slotId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-zA-Z]+$"
+                }
+              },
+              "slotName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2000
+                }
+              },
+              "slotConstraint": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Required",
+                    "Optional"
+                  ]
+                }
+              },
+              "slotTypeId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^((AMAZON\\.)[a-zA-Z_]+?|[0-9a-zA-Z]+)$"
+                }
+              },
+              "valueElicitationPromptSpecification": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "messageGroups": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "maxRetries": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 5
+                      }
+                    },
+                    "allowInterrupt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "messageSelectionStrategy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Random",
+                          "Ordered"
+                        ]
+                      }
+                    },
+                    "promptAttemptsSpecification": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "PromptAttempt",
+                        "$value": "PromptAttemptSpecification"
+                      }
+                    }
+                  }
+                }
+              },
+              "lastUpdatedDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

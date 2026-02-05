@@ -1,0 +1,253 @@
+{
+  "operation": "ListSessions",
+  "service": "mpa",
+  "http": {
+    "method": "POST",
+    "requestUri": "/approval-teams/{ApprovalTeamArn}/sessions/?List",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApprovalTeamArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 4096
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "FieldName": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ActionName",
+                    "ApprovalTeamName",
+                    "VotingTime",
+                    "Vote",
+                    "SessionStatus",
+                    "InitiationTime"
+                  ]
+                }
+              },
+              "Operator": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EQ",
+                    "NE",
+                    "GT",
+                    "LT",
+                    "GTE",
+                    "LTE",
+                    "CONTAINS",
+                    "NOT_CONTAINS",
+                    "BETWEEN"
+                  ]
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 4096
+        }
+      },
+      "Sessions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "SessionArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+"
+                }
+              },
+              "ApprovalTeamName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9._-]+"
+                }
+              },
+              "ApprovalTeamArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+"
+                }
+              },
+              "InitiationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ExpirationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "CompletionTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "ActionName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 500
+                }
+              },
+              "ProtectedResourceArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              },
+              "RequesterServicePrincipal": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "RequesterPrincipalArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1000
+                }
+              },
+              "RequesterRegion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 100
+                }
+              },
+              "RequesterAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "CANCELLED",
+                    "APPROVED",
+                    "FAILED",
+                    "CREATING"
+                  ]
+                }
+              },
+              "StatusCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "REJECTED",
+                    "EXPIRED",
+                    "CONFIGURATION_CHANGED"
+                  ]
+                }
+              },
+              "StatusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 500
+                }
+              },
+              "ActionCompletionStrategy": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AUTO_COMPLETION_UPON_APPROVAL"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,771 @@
+{
+  "operation": "StartImport",
+  "service": "lexv2-models",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/imports/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "importId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "resourceSpecification": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "botImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws:iam::[0-9]{12}:role/.*$"
+                    }
+                  },
+                  "dataPrivacy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "childDirected": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "errorLogSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "idleSessionTTLInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 60,
+                      "$max": 86400
+                    }
+                  },
+                  "botTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  },
+                  "testBotAliasTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            },
+            "botLocaleImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9a-zA-Z]+$"
+                    }
+                  },
+                  "botVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^DRAFT$"
+                    }
+                  },
+                  "localeId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "nluIntentConfidenceThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "voiceSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "engine": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "standard",
+                              "neural",
+                              "long-form",
+                              "generative"
+                            ]
+                          }
+                        },
+                        "voiceId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "speechRecognitionSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "speechModelPreference": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "Standard",
+                              "Neural",
+                              "Deepgram"
+                            ]
+                          }
+                        },
+                        "speechModelConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "deepgramConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "speechDetectionSensitivity": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Default",
+                        "HighNoiseTolerance",
+                        "MaximumNoiseTolerance"
+                      ]
+                    }
+                  },
+                  "unifiedSpeechSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "speechFoundationModel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "modelArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "voiceId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "customVocabularyImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9a-zA-Z]+$"
+                    }
+                  },
+                  "botVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^DRAFT$"
+                    }
+                  },
+                  "localeId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "testSetImportResourceSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "testSetName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                    }
+                  },
+                  "description": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 2000
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws:iam::[0-9]{12}:role/.*$"
+                    }
+                  },
+                  "storageLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        },
+                        "kmsKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:[\\w\\-]+:kms:[\\w\\-]+:[\\d]{12}:(?:key\\/[\\w\\-]+|alias\\/[a-zA-Z0-9:\\/_\\-]{1,256})$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "importInputLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "modality": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Text",
+                        "Audio"
+                      ]
+                    }
+                  },
+                  "testSetTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "mergeStrategy": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Overwrite",
+            "FailOnConflict",
+            "Append"
+          ]
+        }
+      },
+      "filePassword": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "importId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "resourceSpecification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "botImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws:iam::[0-9]{12}:role/.*$"
+                    }
+                  },
+                  "dataPrivacy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "childDirected": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "errorLogSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "idleSessionTTLInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 60,
+                      "$max": 86400
+                    }
+                  },
+                  "botTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  },
+                  "testBotAliasTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            },
+            "botLocaleImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9a-zA-Z]+$"
+                    }
+                  },
+                  "botVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^DRAFT$"
+                    }
+                  },
+                  "localeId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "nluIntentConfidenceThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "voiceSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "engine": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "standard",
+                              "neural",
+                              "long-form",
+                              "generative"
+                            ]
+                          }
+                        },
+                        "voiceId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "speechRecognitionSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "speechModelPreference": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "Standard",
+                              "Neural",
+                              "Deepgram"
+                            ]
+                          }
+                        },
+                        "speechModelConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "deepgramConfig": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "speechDetectionSensitivity": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Default",
+                        "HighNoiseTolerance",
+                        "MaximumNoiseTolerance"
+                      ]
+                    }
+                  },
+                  "unifiedSpeechSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "speechFoundationModel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "modelArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "voiceId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "customVocabularyImportSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "botId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9a-zA-Z]+$"
+                    }
+                  },
+                  "botVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^DRAFT$"
+                    }
+                  },
+                  "localeId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "testSetImportResourceSpecification": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "testSetName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                    }
+                  },
+                  "description": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 2000
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws:iam::[0-9]{12}:role/.*$"
+                    }
+                  },
+                  "storageLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        },
+                        "kmsKeyArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:[\\w\\-]+:kms:[\\w\\-]+:[\\d]{12}:(?:key\\/[\\w\\-]+|alias\\/[a-zA-Z0-9:\\/_\\-]{1,256})$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "importInputLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3BucketName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                          }
+                        },
+                        "s3Path": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "modality": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Text",
+                        "Audio"
+                      ]
+                    }
+                  },
+                  "testSetTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "mergeStrategy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Overwrite",
+            "FailOnConflict",
+            "Append"
+          ]
+        }
+      },
+      "importStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "InProgress",
+            "Completed",
+            "Failed",
+            "Deleting"
+          ]
+        }
+      },
+      "creationDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "operation": "ListBatchJobExecutions",
+  "service": "m2",
+  "http": {
+    "method": "GET",
+    "requestUri": "/applications/{applicationId}/batch-job-executions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "applicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,80}$"
+        }
+      },
+      "executionIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^\\S{1,80}$"
+          }
+        }
+      },
+      "jobName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,100}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 2000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      },
+      "startedAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "startedBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Submitting",
+            "Holding",
+            "Dispatching",
+            "Running",
+            "Cancelling",
+            "Cancelled",
+            "Succeeded",
+            "Failed",
+            "Purged",
+            "Succeeded With Warning"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "batchJobExecutions": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "applicationId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,80}$"
+                }
+              },
+              "batchJobIdentifier": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "fileBatchJobIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "fileName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "folderPath": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "restartBatchJobIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "executionId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "jobStepRestartMarker": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "s3BatchJobIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "bucket": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "identifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "keyPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "scriptBatchJobIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "scriptName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "endTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "executionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,80}$"
+                }
+              },
+              "jobId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,100}$"
+                }
+              },
+              "jobName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,100}$"
+                }
+              },
+              "jobType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VSE",
+                    "JES2",
+                    "JES3"
+                  ]
+                }
+              },
+              "returnCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "startTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Submitting",
+                    "Holding",
+                    "Dispatching",
+                    "Running",
+                    "Cancelling",
+                    "Cancelled",
+                    "Succeeded",
+                    "Failed",
+                    "Purged",
+                    "Succeeded With Warning"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

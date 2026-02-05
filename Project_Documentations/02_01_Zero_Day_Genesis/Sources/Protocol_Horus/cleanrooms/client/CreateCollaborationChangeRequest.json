@@ -1,0 +1,201 @@
+{
+  "operation": "CreateCollaborationChangeRequest",
+  "service": "cleanrooms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/collaborations/{collaborationIdentifier}/changeRequests",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "collaborationIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "changes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "specificationType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "MEMBER",
+                    "COLLABORATION"
+                  ]
+                }
+              },
+              "specification": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "member": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "accountId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "memberAbilities": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "displayName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "collaboration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "autoApprovedChangeTypes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "collaborationChangeRequest": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "collaborationId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "createTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "APPROVED",
+                  "CANCELLED",
+                  "DENIED",
+                  "COMMITTED"
+                ]
+              }
+            },
+            "isAutoApproved": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "changes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "specificationType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "MEMBER",
+                          "COLLABORATION"
+                        ]
+                      }
+                    },
+                    "specification": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "member": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "collaboration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "types": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "approvals": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "AccountId",
+                "$value": "ApprovalStatusDetails"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

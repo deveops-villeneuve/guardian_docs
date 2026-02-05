@@ -1,0 +1,131 @@
+{
+  "operation": "PutSolNetworkPackageContent",
+  "service": "tnb",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/sol/nsd/v1/ns_descriptors/{nsdInfoId}/nsd_content",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "contentType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "application/zip"
+          ]
+        }
+      },
+      "file": {
+        "required": true,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "nsdInfoId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^np-[a-f0-9]{17}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-b|aws-us-gov):tnb:([a-z]{2}(-(gov|isob|iso))?-(east|west|north|south|central){1,2}-[0-9]):\\d{12}:(network-package/np-[a-f0-9]{17})$"
+        }
+      },
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^np-[a-f0-9]{17}$"
+        }
+      },
+      "metadata": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "nsd": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "overrides": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "defaultValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nsdId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "nsdName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "nsdVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "vnfPkgIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^fp-[a-f0-9]{17}$"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

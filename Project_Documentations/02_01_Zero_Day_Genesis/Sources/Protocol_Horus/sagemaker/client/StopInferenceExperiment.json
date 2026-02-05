@@ -1,0 +1,119 @@
+{
+  "operation": "StopInferenceExperiment",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+        }
+      },
+      "ModelVariantActions": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "ModelVariantName",
+          "$value": "ModelVariantAction"
+        }
+      },
+      "DesiredModelVariants": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ModelName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "VariantName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+                }
+              },
+              "InfrastructureConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "InfrastructureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RealTimeInference"
+                        ]
+                      }
+                    },
+                    "RealTimeInferenceConfig": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "InstanceType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceCount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DesiredState": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Completed",
+            "Cancelled"
+          ]
+        }
+      },
+      "Reason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InferenceExperimentArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:inference-experiment/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFound"
+  ]
+}

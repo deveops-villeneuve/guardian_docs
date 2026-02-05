@@ -1,0 +1,33 @@
+{
+  "waiter": "ClusterCreated",
+  "service": "medialive",
+  "description": "Wait until a cluster has been created",
+  "operation": "DescribeCluster",
+  "delay": 3,
+  "maxAttempts": 5,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "ACTIVE"
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "CREATING"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    },
+    {
+      "state": "failure",
+      "matcher": "path",
+      "argument": "State",
+      "expected": "CREATE_FAILED"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "operation": "ListFHIRDatastores",
+  "service": "healthlake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Filter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DatastoreName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+              }
+            },
+            "DatastoreStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "DELETING",
+                  "DELETED",
+                  "CREATE_FAILED"
+                ]
+              }
+            },
+            "CreatedBefore": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "CreatedAfter": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 500
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DatastorePropertiesList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DatastoreId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+                }
+              },
+              "DatastoreArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:healthlake:[a-zA-Z0-9-]+:[0-9]{12}:datastore/.+?"
+                }
+              },
+              "DatastoreName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+                }
+              },
+              "DatastoreStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATING",
+                    "ACTIVE",
+                    "DELETING",
+                    "DELETED",
+                    "CREATE_FAILED"
+                  ]
+                }
+              },
+              "CreatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DatastoreTypeVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "R4"
+                  ]
+                }
+              },
+              "DatastoreEndpoint": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\P{M}\\p{M}]{0,10000}"
+                }
+              },
+              "SseConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "KmsEncryptionConfig": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CmkType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "KmsKeyId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "PreloadDataConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "PreloadDataType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SYNTHEA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "IdentityProviderConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "AuthorizationStrategy": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SMART_ON_FHIR_V1",
+                          "SMART_ON_FHIR",
+                          "AWS_AUTH"
+                        ]
+                      }
+                    },
+                    "FineGrainedAuthorizationEnabled": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "Metadata": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "IdpLambdaArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws:lambda:[a-z]{2}-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9\\-_\\.]+(:(\\$LATEST|[a-zA-Z0-9\\-_]+))?"
+                      }
+                    }
+                  }
+                }
+              },
+              "ErrorCause": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ErrorMessage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 4096
+                      }
+                    },
+                    "ErrorCategory": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "RETRYABLE_ERROR",
+                          "NON_RETRYABLE_ERROR"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

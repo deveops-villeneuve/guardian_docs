@@ -1,0 +1,249 @@
+{
+  "operation": "PollForJobs",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "actionTypeId": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "category": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Source",
+                  "Build",
+                  "Deploy",
+                  "Test",
+                  "Invoke",
+                  "Approval",
+                  "Compute"
+                ]
+              }
+            },
+            "owner": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS",
+                  "ThirdParty",
+                  "Custom"
+                ]
+              }
+            },
+            "provider": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z_-]+"
+              }
+            },
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z_-]+"
+              }
+            }
+          }
+        }
+      },
+      "maxBatchSize": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "queryParam": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "ActionConfigurationKey",
+          "$value": "ActionConfigurationQueryableValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              },
+              "data": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "actionTypeId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "category": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "owner": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "provider": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "version": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "actionConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "configuration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "pipelineContext": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "pipelineName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "stage": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "action": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pipelineArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "pipelineExecutionId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "inputArtifacts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "outputArtifacts": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "artifactCredentials": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "accessKeyId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "secretAccessKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "sessionToken": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "continuationToken": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2048
+                      }
+                    },
+                    "encryptionKey": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "nonce": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              },
+              "accountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9]{12}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ActionTypeNotFoundException"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "getcommentsforcomparedcommit",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.597643",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getcommentsforcomparedcommitId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:getcommentsforcomparedcommit/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/getcommentsforcomparedcommit",
+    "title": "GetCommentsForComparedCommit",
+    "type": "object",
+    "properties": {
+      "commentsForComparedCommitData": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "repositoryName": {
+              "type": "string"
+            },
+            "beforeCommitId": {
+              "type": "string"
+            },
+            "afterCommitId": {
+              "type": "string"
+            },
+            "beforeBlobId": {
+              "type": "string"
+            },
+            "afterBlobId": {
+              "type": "string"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "filePath": {
+                  "type": "string"
+                },
+                "filePosition": {
+                  "type": "integer"
+                },
+                "relativeFileVersion": {
+                  "type": "string",
+                  "enum": [
+                    "BEFORE",
+                    "AFTER"
+                  ]
+                }
+              },
+              "required": []
+            },
+            "comments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "commentId": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "inReplyTo": {
+                    "type": "string"
+                  },
+                  "creationDate": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "lastModifiedDate": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "authorArn": {
+                    "type": "string"
+                  },
+                  "deleted": {
+                    "type": "boolean"
+                  },
+                  "clientRequestToken": {
+                    "type": "string"
+                  },
+                  "callerReactions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "description": "Reference to ReactionValue"
+                    }
+                  },
+                  "reactionCounts": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": []
+        }
+      },
+      "nextToken": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "getcommentsforcomparedcommits": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getcommentsforcomparedcommit": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "operation": "SendConnectorEvent",
+  "service": "iot-managed-integrations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/connector-event/{ConnectorId}",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ConnectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_]+"
+        }
+      },
+      "UserId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.,@-]+"
+        }
+      },
+      "Operation": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DEVICE_COMMAND_RESPONSE",
+            "DEVICE_DISCOVERY",
+            "DEVICE_EVENT",
+            "DEVICE_COMMAND_REQUEST"
+          ]
+        }
+      },
+      "OperationVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9.]+"
+        }
+      },
+      "StatusCode": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 100,
+          "$max": 550
+        }
+      },
+      "Message": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\sa-zA-Z0-9_.,@-]+"
+        }
+      },
+      "DeviceDiscoveryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9]+"
+        }
+      },
+      "ConnectorDeviceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.,@-]+"
+        }
+      },
+      "TraceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:=_-]+"
+        }
+      },
+      "Devices": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ConnectorDeviceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.,@-]+"
+                }
+              },
+              "ConnectorDeviceName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{N} ._-]+"
+                }
+              },
+              "CapabilityReport": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "version": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "1\\.0\\.0"
+                      }
+                    },
+                    "nodeId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9=_.,@\\+\\-/]+"
+                      }
+                    },
+                    "endpoints": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "CapabilitySchemas": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Format": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "CapabilityId": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "ExtrinsicId": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "ExtrinsicVersion": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Schema": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DeviceMetadata": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "MatterEndpoint": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]+"
+              }
+            },
+            "clusters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "0[xX][0-9a-fA-F]+$|^[0-9]+"
+                      }
+                    },
+                    "attributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {}
+                      }
+                    },
+                    "commands": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "MatterCommandId",
+                        "$value": "MatterFields"
+                      }
+                    },
+                    "events": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "MatterEventId",
+                        "$value": "MatterFields"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ConnectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceUnavailableException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

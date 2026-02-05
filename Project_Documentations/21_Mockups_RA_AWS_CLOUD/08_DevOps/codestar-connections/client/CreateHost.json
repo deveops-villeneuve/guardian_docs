@@ -1,0 +1,147 @@
+{
+  "operation": "CreateHost",
+  "service": "codestar-connections",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "ProviderType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Bitbucket",
+            "GitHub",
+            "GitHubEnterpriseServer",
+            "GitLab",
+            "GitLabSelfManaged"
+          ]
+        }
+      },
+      "ProviderEndpoint": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "VpcConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VpcId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "vpc-\\w{8}(\\w{9})?"
+              }
+            },
+            "SubnetIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "subnet-\\w{8}(\\w{9})?"
+                }
+              }
+            },
+            "SecurityGroupIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "sg-\\w{8}(\\w{9})?"
+                }
+              }
+            },
+            "TlsCertificate": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\s\\S]*"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "HostArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[\\w]+)*:codestar-connections:.+:[0-9]{12}:host\\/.+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException"
+  ]
+}

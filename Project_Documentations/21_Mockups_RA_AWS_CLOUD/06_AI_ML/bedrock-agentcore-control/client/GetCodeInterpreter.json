@@ -1,0 +1,150 @@
+{
+  "operation": "GetCodeInterpreter",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "GET",
+    "requestUri": "/code-interpreters/{codeInterpreterId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "codeInterpreterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(aws\\.codeinterpreter\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "codeInterpreterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(aws\\.codeinterpreter\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "codeInterpreterArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:(aws|[0-9]{12}):code-interpreter(-custom)?/(aws\\.codeinterpreter\\.v1|[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9_]{0,47}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "executionRoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "networkConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "networkMode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PUBLIC",
+                  "SANDBOX",
+                  "VPC"
+                ]
+              }
+            },
+            "vpcConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "securityGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "sg-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  },
+                  "subnets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "subnet-[0-9a-zA-Z]{8,17}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "CREATE_FAILED",
+            "READY",
+            "DELETING",
+            "DELETE_FAILED",
+            "DELETED"
+          ]
+        }
+      },
+      "failureReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "lastUpdatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

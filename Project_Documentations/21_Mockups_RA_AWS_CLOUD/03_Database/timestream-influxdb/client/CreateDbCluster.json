@@ -1,0 +1,233 @@
+{
+  "operation": "CreateDbCluster",
+  "service": "timestream-influxdb",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*"
+        }
+      },
+      "username": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "password": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "organization": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "bucket": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^_\"][^\"]*"
+        }
+      },
+      "port": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1024,
+          "$max": 65535
+        }
+      },
+      "dbParameterGroupIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "dbInstanceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "db.influx.medium",
+            "db.influx.large",
+            "db.influx.xlarge",
+            "db.influx.2xlarge",
+            "db.influx.4xlarge",
+            "db.influx.8xlarge",
+            "db.influx.12xlarge",
+            "db.influx.16xlarge",
+            "db.influx.24xlarge"
+          ]
+        }
+      },
+      "dbStorageType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "InfluxIOIncludedT1",
+            "InfluxIOIncludedT2",
+            "InfluxIOIncludedT3"
+          ]
+        }
+      },
+      "allocatedStorage": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 20,
+          "$max": 15360
+        }
+      },
+      "networkType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IPV4",
+            "DUAL"
+          ]
+        }
+      },
+      "publiclyAccessible": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "vpcSubnetIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "subnet-[a-z0-9]+"
+          }
+        }
+      },
+      "vpcSecurityGroupIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "sg-[a-z0-9]+"
+          }
+        }
+      },
+      "deploymentType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "MULTI_NODE_READ_REPLICAS"
+          ]
+        }
+      },
+      "failoverMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AUTOMATIC",
+            "NO_FAILOVER"
+          ]
+        }
+      },
+      "logDeliveryConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Configuration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucketName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-z]+[0-9a-z\\.\\-]*[0-9a-z]+"
+                    }
+                  },
+                  "enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dbClusterId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+"
+        }
+      },
+      "dbClusterStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "AVAILABLE",
+            "FAILED",
+            "DELETED",
+            "MAINTENANCE",
+            "UPDATING_INSTANCE_TYPE",
+            "REBOOTING",
+            "REBOOT_FAILED",
+            "PARTIALLY_AVAILABLE"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

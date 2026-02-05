@@ -1,0 +1,32 @@
+{
+  "waiter": "OutputRouted",
+  "service": "mediaconnect",
+  "description": "Wait until the Output is ROUTED",
+  "delay": 3,
+  "maxAttempts": 40,
+  "operation": "GetRouterOutput",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "RouterOutput.RoutedState",
+      "state": "success",
+      "expected": "ROUTED"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterOutput.RoutedState",
+      "state": "retry",
+      "expected": "ROUTING"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "InternalServerErrorException"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "ServiceUnavailableException"
+    }
+  ]
+}

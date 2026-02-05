@@ -1,0 +1,647 @@
+openapi: 3.0.3
+info:
+  title: Guardian Agent Enterprise API
+  description: |
+    API REST para o Guardian Agent Enterprise - Plataforma de Segurança AWS
+
+    ## Autenticação
+
+    A API usa JWT Bearer tokens. Obtenha um token via:
+    - **Device Flow** (CLI): `/auth/device/authorization`
+    - **Login direto**: `/auth/login`
+
+    ## Tiers
+
+    | Tier | Acesso |
+    |------|--------|
+    | Demo | LocalStack (simulação) |
+    | Pro | AWS Real + AI Features |
+    | Enterprise | Multi-account + Remediation |
+
+  version: 2.0.0
+  contact:
+    name: Guardian Agent Team
+    email: support@guardian-agent.io
+  license:
+    name: Proprietary
+
+servers:
+  - url: http://localhost:8000
+    description: Development
+  - url: https://api.guardian-agent.io
+    description: Production
+
+tags:
+  - name: Authentication
+    description: Identity and access management
+  - name: Scans
+    description: Security scanning operations
+  - name: Findings
+    description: Security findings management
+  - name: Resources
+    description: AWS resource inventory
+  - name: Reports
+    description: Compliance reporting
+
+paths:
+  # ==================== AUTHENTICATION ====================
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login with email
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/device/authorization:
+    post:
+      tags: [Authentication]
+      summary: Start Device Flow (RFC 8628)
+      operationId: deviceAuthorization
+      parameters:
+        - name: client_id
+          in: query
+          schema:
+            type: string
+            default: guardian-cli
+      responses:
+        '200':
+          description: Device code generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceAuthResponse'
+
+  /auth/device/token:
+    post:
+      tags: [Authentication]
+      summary: Poll for token (Device Flow)
+      operationId: deviceToken
+      parameters:
+        - name: device_code
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Token issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Authorization pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceTokenError'
+
+  /auth/entitlements:
+    get:
+      tags: [Authentication]
+      summary: Get user entitlements
+      operationId: getEntitlements
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User entitlements
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserEntitlements'
+
+  # ==================== SCANS ====================
+  /scans:
+    post:
+      tags: [Scans]
+      summary: Start new scan
+      operationId: startScan
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScanRequest'
+      responses:
+        '202':
+          description: Scan initiated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScanResponse'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+    get:
+      tags: [Scans]
+      summary: List scans
+      operationId: listScans
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - name: account_id
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/ScanStatusEnum'
+      responses:
+        '200':
+          description: Scan list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScanListResponse'
+
+  /scans/{job_id}:
+    get:
+      tags: [Scans]
+      summary: Get scan status
+      operationId: getScanStatus
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/jobId'
+      responses:
+        '200':
+          description: Scan status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScanStatus'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags: [Scans]
+      summary: Cancel scan
+      operationId: cancelScan
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/jobId'
+      responses:
+        '200':
+          description: Scan cancelled
+
+  /scans/{job_id}/logs:
+    get:
+      tags: [Scans]
+      summary: Stream scan logs
+      operationId: getScanLogs
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/jobId'
+      responses:
+        '200':
+          description: Log stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+
+  # ==================== FINDINGS ====================
+  /findings:
+    get:
+      tags: [Findings]
+      summary: List findings
+      operationId: listFindings
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - name: service
+          in: query
+          schema:
+            type: string
+          example: ec2
+        - name: severity
+          in: query
+          schema:
+            $ref: '#/components/schemas/SeverityEnum'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/FindingStatusEnum'
+      responses:
+        '200':
+          description: Findings list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindingsResponse'
+
+  /findings/{finding_id}:
+    get:
+      tags: [Findings]
+      summary: Get finding details
+      operationId: getFindingDetails
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: finding_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Finding details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FindingDetails'
+
+  /findings/summary/by-severity:
+    get:
+      tags: [Findings]
+      summary: Findings by severity
+      operationId: findingsBySeverity
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Severity summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeveritySummary'
+
+  /findings/summary/by-service:
+    get:
+      tags: [Findings]
+      summary: Findings by service
+      operationId: findingsByService
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Service summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceSummary'
+
+  # ==================== RESOURCES ====================
+  /resources:
+    get:
+      tags: [Resources]
+      summary: List resources
+      operationId: listResources
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - name: service
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Resource list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourcesResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 1000
+        default: 100
+    offset:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    jobId:
+      name: job_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    Unauthorized:
+      description: Invalid or missing token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    # Auth
+    LoginRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+        csr_pem:
+          type: string
+          description: CSR for mTLS (Enterprise)
+
+    LoginResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          default: Bearer
+        expires_in:
+          type: integer
+        tier:
+          $ref: '#/components/schemas/TierEnum'
+
+    DeviceAuthResponse:
+      type: object
+      properties:
+        device_code:
+          type: string
+        user_code:
+          type: string
+          example: XXXX-YYYY
+        verification_uri:
+          type: string
+          format: uri
+        expires_in:
+          type: integer
+          default: 600
+        interval:
+          type: integer
+          default: 5
+
+    DeviceTokenError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: [authorization_pending, slow_down, access_denied, expired_token]
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+
+    UserEntitlements:
+      type: object
+      properties:
+        tier:
+          $ref: '#/components/schemas/TierEnum'
+        entitlements:
+          type: array
+          items:
+            type: string
+            enum:
+              - sandbox_access
+              - cloud_access
+              - oracle_view
+              - remediation
+              - multi_account
+
+    # Scans
+    ScanRequest:
+      type: object
+      required: [account_id, services]
+      properties:
+        account_id:
+          type: string
+          pattern: '^[0-9]{12}$'
+        services:
+          type: array
+          items:
+            type: string
+        regions:
+          type: array
+          items:
+            type: string
+          default: [us-east-1]
+        scan_type:
+          type: string
+          enum: [full_discovery, quick_scan, compliance_check]
+          default: full_discovery
+        compliance_framework:
+          type: string
+          enum: [cis, soc2, pci-dss, hipaa]
+          default: cis
+        priority:
+          type: string
+          enum: [low, normal, high]
+          default: normal
+
+    ScanResponse:
+      type: object
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        status:
+          $ref: '#/components/schemas/ScanStatusEnum'
+        message:
+          type: string
+        estimated_duration:
+          type: string
+
+    ScanStatus:
+      type: object
+      properties:
+        job_id:
+          type: string
+        status:
+          $ref: '#/components/schemas/ScanStatusEnum'
+        started_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+        progress:
+          type: object
+          properties:
+            percentage:
+              type: integer
+            current_service:
+              type: string
+        summary:
+          type: object
+          properties:
+            total_resources:
+              type: integer
+            findings_count:
+              type: integer
+            compliance_score:
+              type: number
+
+    ScanListResponse:
+      type: object
+      properties:
+        scans:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScanStatus'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    # Findings
+    FindingDetails:
+      type: object
+      properties:
+        finding_id:
+          type: string
+        job_id:
+          type: string
+        service:
+          type: string
+        resource_arn:
+          type: string
+        severity:
+          $ref: '#/components/schemas/SeverityEnum'
+        title:
+          type: string
+        description:
+          type: string
+        remediation:
+          type: string
+        compliance_score:
+          type: number
+        status:
+          $ref: '#/components/schemas/FindingStatusEnum'
+
+    FindingsResponse:
+      type: object
+      properties:
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/FindingDetails'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        summary:
+          $ref: '#/components/schemas/SeveritySummary'
+
+    SeveritySummary:
+      type: object
+      properties:
+        critical:
+          type: integer
+        high:
+          type: integer
+        medium:
+          type: integer
+        low:
+          type: integer
+
+    ServiceSummary:
+      type: object
+      additionalProperties:
+        type: integer
+
+    # Resources
+    ResourcesResponse:
+      type: object
+      properties:
+        resources:
+          type: array
+          items:
+            type: object
+            properties:
+              resource_id:
+                type: string
+              arn:
+                type: string
+              service:
+                type: string
+              region:
+                type: string
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    # Common
+    Pagination:
+      type: object
+      properties:
+        total_items:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+        has_more:
+          type: boolean
+
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+
+    TierEnum:
+      type: string
+      enum: [demo, pro, enterprise]
+
+    ScanStatusEnum:
+      type: string
+      enum: [PENDING, RUNNING, COMPLETED, FAILED, CANCELLED]
+
+    SeverityEnum:
+      type: string
+      enum: [CRITICAL, HIGH, MEDIUM, LOW]
+
+    FindingStatusEnum:
+      type: string
+      enum: [OPEN, RESOLVED, SUPPRESSED, FALSE_POSITIVE]

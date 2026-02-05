@@ -1,0 +1,84 @@
+{
+  "operation": "CreatePerformanceAnalysisReport",
+  "service": "pi",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RDS",
+            "DOCDB"
+          ]
+        }
+      },
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^.*$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^.*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AnalysisReportId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "report-[0-9a-f]{17}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidArgumentException",
+    "InternalServiceError",
+    "NotAuthorizedException"
+  ]
+}

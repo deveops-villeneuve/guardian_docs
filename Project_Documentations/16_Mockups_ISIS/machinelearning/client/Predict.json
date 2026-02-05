@@ -1,0 +1,85 @@
+{
+  "operation": "Predict",
+  "service": "machinelearning",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MLModelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "Record": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "VariableName",
+          "$value": "VariableValue"
+        }
+      },
+      "PredictEndpoint": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "https://[a-zA-Z0-9-.]*\\.amazon(aws)?\\.com[/]?"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Prediction": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "predictedLabel": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "predictedValue": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "predictedScores": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "Label",
+                "$value": "ScoreValue"
+              }
+            },
+            "details": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "DetailsAttributes",
+                "$value": "DetailsValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "LimitExceededException",
+    "InternalServerException",
+    "PredictorNotMountedException"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "operation": "QueryAssistant",
+  "service": "wisdom",
+  "http": {
+    "method": "POST",
+    "requestUri": "/assistants/{assistantId}/query",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assistantId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})?$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "queryText": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "results": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "document": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "contentReference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "contentArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "knowledgeBaseArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "knowledgeBaseId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "excerpt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "title": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "highlights": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "relevanceScore": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "resultId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "RequestTimeoutException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

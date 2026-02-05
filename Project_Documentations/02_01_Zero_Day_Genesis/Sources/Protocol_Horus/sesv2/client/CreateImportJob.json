@@ -1,0 +1,108 @@
+{
+  "operation": "CreateImportJob",
+  "service": "sesv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v2/email/import-jobs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ImportDestination": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SuppressionListDestination": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SuppressionListImportAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DELETE",
+                        "PUT"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ContactListDestination": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ContactListName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "ContactListImportAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DELETE",
+                        "PUT"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ImportDataSource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Url": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^s3:\\/\\/([^\\/]+)\\/(.*?([^\\/]+)\\/?)$"
+              }
+            },
+            "DataFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CSV",
+                  "JSON"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "LimitExceededException",
+    "TooManyRequestsException"
+  ]
+}

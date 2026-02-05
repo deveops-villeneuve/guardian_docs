@@ -1,0 +1,118 @@
+{
+  "operation": "BatchDeleteDocument",
+  "service": "qbusiness",
+  "http": {
+    "method": "POST",
+    "requestUri": "/applications/{applicationId}/indices/{indexId}/documents/delete",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "applicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "indexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "documents": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "documentId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\P{C}*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataSourceSyncId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "failedDocuments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\P{C}*"
+                }
+              },
+              "error": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "errorMessage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*"
+                      }
+                    },
+                    "errorCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "InternalError",
+                          "InvalidRequest",
+                          "ResourceInactive",
+                          "ResourceNotFound"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "dataSourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

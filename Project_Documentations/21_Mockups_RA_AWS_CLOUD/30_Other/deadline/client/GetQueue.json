@@ -1,0 +1,242 @@
+{
+  "operation": "GetQueue",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IDLE",
+            "SCHEDULING",
+            "SCHEDULING_BLOCKED"
+          ]
+        }
+      },
+      "defaultBudgetAction": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "STOP_SCHEDULING_AND_COMPLETE_TASKS",
+            "STOP_SCHEDULING_AND_CANCEL_TASKS"
+          ]
+        }
+      },
+      "blockedReason": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NO_BUDGET_CONFIGURED",
+            "BUDGET_THRESHOLD_REACHED"
+          ]
+        }
+      },
+      "jobAttachmentSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3BucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            },
+            "rootPrefix": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-_/]+"
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+"
+        }
+      },
+      "requiredFileSystemLocationNames": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[0-9A-Za-z ]*"
+          }
+        }
+      },
+      "allowedStorageProfileIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "sp-[0-9a-f]{32}"
+          }
+        }
+      },
+      "jobRunAsUser": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "posix": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "user": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[a-z][a-z0-9-]{0,30})?"
+                    }
+                  },
+                  "group": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:[a-z][a-z0-9-]{0,30})?"
+                    }
+                  }
+                }
+              }
+            },
+            "windows": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "user": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[^\"'/\\[\\]:;|=,+*?<>\\s]*"
+                    }
+                  },
+                  "passwordArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws[a-zA-Z-]*):secretsmanager:[a-z]{2}((-gov)|(-iso(b?)))?-[a-z]+-\\d{1}:\\d{12}:secret:[a-zA-Z0-9-/_+=.@]{1,2028}"
+                    }
+                  }
+                }
+              }
+            },
+            "runAs": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "QUEUE_CONFIGURED_USER",
+                  "WORKER_AGENT_USER"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "createdBy": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "updatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updatedBy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

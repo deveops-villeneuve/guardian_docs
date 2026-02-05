@@ -1,0 +1,238 @@
+{
+  "operation": "CreateRelationship",
+  "service": "partnercentral-channel",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]*"
+        }
+      },
+      "associationType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DOWNSTREAM_SELLER",
+            "END_CUSTOMER",
+            "INTERNAL"
+          ]
+        }
+      },
+      "programManagementAccountIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[a-zA-Z]+/program-management-account/)?pma-[a-z0-9]{13}"
+        }
+      },
+      "associatedAccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]*"
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\x00-\\x1F\\x7F]*"
+        }
+      },
+      "resaleAccountModel": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DISTRIBUTOR",
+            "END_CUSTOMER",
+            "SOLUTION_PROVIDER"
+          ]
+        }
+      },
+      "sector": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COMMERCIAL",
+            "GOVERNMENT",
+            "GOVERNMENT_EXCEPTION"
+          ]
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "requestedSupportPlan": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resoldBusiness": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "coverage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENTIRE_ORGANIZATION",
+                        "MANAGEMENT_ACCOUNT_ONLY"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "resoldEnterprise": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "coverage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENTIRE_ORGANIZATION",
+                        "MANAGEMENT_ACCOUNT_ONLY"
+                      ]
+                    }
+                  },
+                  "tamLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "chargeAccountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]*"
+                    }
+                  }
+                }
+              }
+            },
+            "partnerLedSupport": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "coverage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENTIRE_ORGANIZATION",
+                        "MANAGEMENT_ACCOUNT_ONLY"
+                      ]
+                    }
+                  },
+                  "provider": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DISTRIBUTOR",
+                        "DISTRIBUTION_SELLER"
+                      ]
+                    }
+                  },
+                  "tamLocation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "relationshipDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1011
+              }
+            },
+            "id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "rs-[a-z0-9]{13}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

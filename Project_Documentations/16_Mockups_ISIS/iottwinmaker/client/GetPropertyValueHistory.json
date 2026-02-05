@@ -1,0 +1,342 @@
+{
+  "operation": "GetPropertyValueHistory",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/entity-properties/history",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "entityId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+        }
+      },
+      "componentName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_\\-0-9]+"
+        }
+      },
+      "componentPath": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_\\-0-9/]+"
+        }
+      },
+      "componentTypeId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_\\.\\-0-9:]+"
+        }
+      },
+      "selectedProperties": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": ".*"
+          }
+        }
+      },
+      "propertyFilters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "propertyName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "operator": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "booleanValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "doubleValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "integerValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "longValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "stringValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "listValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "mapValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "String",
+                        "$value": "DataValue"
+                      }
+                    },
+                    "relationshipValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetEntityId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "targetComponentName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "expression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(^\\$\\{Parameters\\.[a-zA-z]+([a-zA-z_0-9]*)}$)"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "startDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endDateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "interpolation": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "interpolationType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "LINEAR"
+                ]
+              }
+            },
+            "intervalInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 200
+        }
+      },
+      "orderByTime": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASCENDING",
+            "DESCENDING"
+          ]
+        }
+      },
+      "startTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 35
+        }
+      },
+      "endTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 35
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "propertyValues": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entityPropertyReference": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "componentName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9]+"
+                      }
+                    },
+                    "componentPath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9/]+"
+                      }
+                    },
+                    "externalIdProperty": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "String",
+                        "$value": "String"
+                      }
+                    },
+                    "entityId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+                      }
+                    },
+                    "propertyName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "values": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "timestamp": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "time": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ConnectorFailureException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConnectorTimeoutException"
+  ]
+}

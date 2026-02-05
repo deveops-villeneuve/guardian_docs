@@ -1,0 +1,123 @@
+{
+  "operation": "ListAvailableResourceDimensions",
+  "service": "pi",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RDS",
+            "DOCDB"
+          ]
+        }
+      },
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "Metrics": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9-_\\.:/*)( ]+$"
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 25
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_=-]+$"
+        }
+      },
+      "AuthorizedActions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "DescribeDimensionKeys",
+              "GetDimensionKeyDetails",
+              "GetResourceMetrics"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MetricDimensions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Metric": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "Groups": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Group": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Dimensions": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_=-]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidArgumentException",
+    "InternalServiceError",
+    "NotAuthorizedException"
+  ]
+}

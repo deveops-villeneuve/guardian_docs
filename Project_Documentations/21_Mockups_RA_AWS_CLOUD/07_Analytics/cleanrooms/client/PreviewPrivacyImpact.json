@@ -1,0 +1,100 @@
+{
+  "operation": "PreviewPrivacyImpact",
+  "service": "cleanrooms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/memberships/{membershipIdentifier}/previewprivacyimpact",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "membershipIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "parameters": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "differentialPrivacy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "epsilon": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 20
+                    }
+                  },
+                  "usersNoisePerQuery": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 10,
+                      "$max": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "privacyImpact": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "differentialPrivacy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "aggregations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "maxCount": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

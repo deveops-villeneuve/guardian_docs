@@ -1,0 +1,218 @@
+{
+  "operation": "UpdateAppAuthorization",
+  "service": "appfabric",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/appbundles/{appBundleIdentifier}/appauthorizations/{appAuthorizationIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "appBundleIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.+$|^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "appAuthorizationIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.+$|^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "credential": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "oauth2Credential": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "clientId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  },
+                  "clientSecret": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            },
+            "apiKeyCredential": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "apiKey": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tenant": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tenantIdentifier": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "tenantDisplayName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2048
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "appAuthorization": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "appAuthorizationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            },
+            "appBundleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            },
+            "app": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            },
+            "tenant": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "tenantIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "tenantDisplayName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            },
+            "authType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "oauth2",
+                  "apiKey"
+                ]
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PendingConnect",
+                  "Connected",
+                  "ConnectionValidationFailed",
+                  "TokenAutoRotationFailed"
+                ]
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "persona": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "admin",
+                  "endUser"
+                ]
+              }
+            },
+            "authUrl": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

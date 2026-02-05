@@ -1,0 +1,26 @@
+{
+  "waiter": "ClusterDeleted",
+  "service": "route53-recovery-control-config",
+  "description": "Wait for a cluster to be deleted",
+  "operation": "DescribeCluster",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "status",
+      "expected": 404
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "Cluster.Status",
+      "expected": "PENDING_DELETION"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

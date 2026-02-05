@@ -1,0 +1,96 @@
+{
+  "operation": "GetMedia",
+  "service": "kinesis-video-media",
+  "http": {
+    "method": "POST",
+    "requestUri": "/getMedia"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+        }
+      },
+      "StartSelector": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartSelectorType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FRAGMENT_NUMBER",
+                  "SERVER_TIMESTAMP",
+                  "PRODUCER_TIMESTAMP",
+                  "NOW",
+                  "EARLIEST",
+                  "CONTINUATION_TOKEN"
+                ]
+              }
+            },
+            "AfterFragmentNumber": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9]+$"
+              }
+            },
+            "StartTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ContinuationToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9_\\.\\-]+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ContentType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\.\\-]+$"
+        }
+      },
+      "Payload": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": true
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "NotAuthorizedException",
+    "InvalidEndpointException",
+    "ClientLimitExceededException",
+    "ConnectionLimitExceededException",
+    "InvalidArgumentException"
+  ]
+}

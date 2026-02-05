@@ -1,0 +1,511 @@
+{
+  "operation": "CreateCodeReview",
+  "service": "codeguru-reviewer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/codereviews"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-_]*"
+        }
+      },
+      "RepositoryAssociationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:\\s]*:codeguru-reviewer:[^:\\s]+:[\\d]{12}:association:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RepositoryAnalysis": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RepositoryHead": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "BranchName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 256
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SourceCodeType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CommitDiff": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "SourceCommit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "DestinationCommit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "MergeBaseCommit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "RepositoryHead": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BranchName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "BranchDiff": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "SourceBranchName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "DestinationBranchName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "S3BucketRepository": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Details": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "RequestMetadata": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RequestId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Requester": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "EventInfo": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "VendorName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AnalysisTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "Security",
+                    "CodeQuality"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w-]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CodeReview": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\S[\\w.-]*$"
+              }
+            },
+            "CodeReviewArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:\\s]*:codeguru-reviewer:[^:\\s]+:[\\d]{12}:[a-z-]+:[\\w-]+$"
+              }
+            },
+            "RepositoryName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\S[\\w.-]*$"
+              }
+            },
+            "Owner": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\S(.*\\S)?$"
+              }
+            },
+            "ProviderType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CodeCommit",
+                  "GitHub",
+                  "Bitbucket",
+                  "GitHubEnterpriseServer",
+                  "S3Bucket"
+                ]
+              }
+            },
+            "State": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Completed",
+                  "Pending",
+                  "Failed",
+                  "Deleting"
+                ]
+              }
+            },
+            "StateReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 256
+              }
+            },
+            "CreatedTimeStamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdatedTimeStamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PullRequest",
+                  "RepositoryAnalysis"
+                ]
+              }
+            },
+            "PullRequestId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 64
+              }
+            },
+            "SourceCodeType": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CommitDiff": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SourceCommit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 6,
+                            "$max": 64
+                          }
+                        },
+                        "DestinationCommit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 6,
+                            "$max": 64
+                          }
+                        },
+                        "MergeBaseCommit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 6,
+                            "$max": 64
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "RepositoryHead": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "BranchName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 256
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "BranchDiff": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SourceBranchName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 256
+                          }
+                        },
+                        "DestinationBranchName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 256
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3BucketRepository": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\S[\\w.-]*$"
+                          }
+                        },
+                        "Details": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BucketName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CodeArtifacts": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "RequestMetadata": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RequestId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 64
+                          }
+                        },
+                        "Requester": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\S(.*\\S)?$"
+                          }
+                        },
+                        "EventInfo": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Name": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "State": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "VendorName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "GitHub",
+                              "GitLab",
+                              "NativeS3"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AssociationArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:\\s]*:codeguru-reviewer:[^:\\s]+:[\\d]{12}:association:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            },
+            "Metrics": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MeteredLinesOfCodeCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "SuppressedLinesOfCodeCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "FindingsCount": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "AnalysisTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "Security",
+                    "CodeQuality"
+                  ]
+                }
+              }
+            },
+            "ConfigFileState": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Present",
+                  "Absent",
+                  "PresentWithErrors"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ThrottlingException"
+  ]
+}

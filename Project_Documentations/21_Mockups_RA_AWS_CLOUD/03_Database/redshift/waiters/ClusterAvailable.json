@@ -1,0 +1,26 @@
+{
+  "waiter": "ClusterAvailable",
+  "service": "redshift",
+  "delay": 60,
+  "operation": "DescribeClusters",
+  "maxAttempts": 30,
+  "acceptors": [
+    {
+      "expected": "available",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "Clusters[].ClusterStatus"
+    },
+    {
+      "expected": "deleting",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Clusters[].ClusterStatus"
+    },
+    {
+      "expected": "ClusterNotFound",
+      "matcher": "error",
+      "state": "retry"
+    }
+  ]
+}

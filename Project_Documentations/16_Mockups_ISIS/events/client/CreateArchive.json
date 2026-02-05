@@ -1,0 +1,104 @@
+{
+  "operation": "CreateArchive",
+  "service": "events",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ArchiveName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_A-Za-z0-9]+"
+        }
+      },
+      "EventSourceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "EventPattern": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 4096
+        }
+      },
+      "RetentionDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "KmsKeyIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\-/:]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ArchiveArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws([a-z]|\\-)*:events:([a-z]|\\d|\\-)*:([0-9]{12})?:.+\\/.+$"
+        }
+      },
+      "State": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED",
+            "CREATING",
+            "UPDATING",
+            "CREATE_FAILED",
+            "UPDATE_FAILED"
+          ]
+        }
+      },
+      "StateReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      },
+      "CreationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConcurrentModificationException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "InternalException",
+    "LimitExceededException",
+    "InvalidEventPatternException"
+  ]
+}

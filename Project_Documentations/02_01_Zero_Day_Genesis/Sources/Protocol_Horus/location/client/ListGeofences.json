@@ -1,0 +1,148 @@
+{
+  "operation": "ListGeofences",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/geofencing/v0/collections/{CollectionName}/list-geofences",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CollectionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 60000
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Entries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "GeofenceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-._\\p{L}\\p{N}]+"
+                }
+              },
+              "Geometry": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Circle": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Center": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Radius": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Geobuf": {
+                      "required": false,
+                      "shape": {
+                        "$type": "blob",
+                        "$streaming": false
+                      }
+                    },
+                    "MultiPolygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "CreateTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "UpdateTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "GeofenceProperties": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "PropertyMapKeyString",
+                  "$value": "PropertyMapValueString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 60000
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

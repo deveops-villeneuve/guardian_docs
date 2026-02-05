@@ -1,0 +1,359 @@
+{
+  "operation": "GetServiceLevelObjective",
+  "service": "application-signals",
+  "http": {
+    "method": "GET",
+    "requestUri": "/slo/{Id}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]$|^arn:(aws|aws-us-gov):application-signals:[^:]*:[^:]*:slo/[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Slo": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:(aws|aws-us-gov):application-signals:[^:]*:[^:]*:slo/[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+              }
+            },
+            "Name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9A-Za-z][-._0-9A-Za-z ]{0,126}[0-9A-Za-z]"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "CreatedTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdatedTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Sli": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SliMetric": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KeyAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "KeyAttributeName",
+                            "$value": "KeyAttributeValue"
+                          }
+                        },
+                        "OperationName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 255
+                          }
+                        },
+                        "MetricType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "LATENCY",
+                              "AVAILABILITY"
+                            ]
+                          }
+                        },
+                        "MetricDataQueries": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "DependencyConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "DependencyKeyAttributes": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "DependencyOperationName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MetricThreshold": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "ComparisonOperator": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GreaterThanOrEqualTo",
+                        "GreaterThan",
+                        "LessThan",
+                        "LessThanOrEqualTo"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "RequestBasedSli": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RequestBasedSliMetric": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KeyAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "KeyAttributeName",
+                            "$value": "KeyAttributeValue"
+                          }
+                        },
+                        "OperationName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 255
+                          }
+                        },
+                        "MetricType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "LATENCY",
+                              "AVAILABILITY"
+                            ]
+                          }
+                        },
+                        "TotalRequestCountMetric": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "MonitoredRequestCountMetric": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "GoodCountMetric": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "BadCountMetric": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "DependencyConfig": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "DependencyKeyAttributes": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "DependencyOperationName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MetricThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "ComparisonOperator": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GreaterThanOrEqualTo",
+                        "GreaterThan",
+                        "LessThan",
+                        "LessThanOrEqualTo"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "EvaluationType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PeriodBased",
+                  "RequestBased"
+                ]
+              }
+            },
+            "Goal": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Interval": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RollingInterval": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "DurationUnit": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Duration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "CalendarInterval": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "StartTime": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "DurationUnit": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Duration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "AttainmentGoal": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "WarningThreshold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "BurnRateConfigurations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "LookBackWindowMinutes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 10080
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "MetricSourceType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ServiceOperation",
+                  "CloudWatchMetric",
+                  "ServiceDependency"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

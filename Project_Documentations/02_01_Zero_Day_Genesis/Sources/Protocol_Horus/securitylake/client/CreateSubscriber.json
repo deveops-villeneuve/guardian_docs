@@ -1,0 +1,387 @@
+{
+  "operation": "CreateSubscriber",
+  "service": "securitylake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/subscribers",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accessTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "LAKEFORMATION",
+              "S3"
+            ]
+          }
+        }
+      },
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "awsLogSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sourceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ROUTE53",
+                          "VPC_FLOW",
+                          "SH_FINDINGS",
+                          "CLOUD_TRAIL_MGMT",
+                          "LAMBDA_EXECUTION",
+                          "S3_DATA",
+                          "EKS_AUDIT",
+                          "WAF"
+                        ]
+                      }
+                    },
+                    "sourceVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(latest|[0-9]\\.[0-9])$"
+                      }
+                    }
+                  }
+                }
+              },
+              "customLogSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "attributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "crawlerArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "databaseArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tableArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "provider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "sourceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\w\\-\\_\\:\\.]*$"
+                      }
+                    },
+                    "sourceVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[A-Za-z0-9\\-\\.\\_]*$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "subscriberDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\\\\\w\\s\\-_:/,.@=+]*$"
+        }
+      },
+      "subscriberIdentity": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "externalId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\w+=,.@:\\/-]*$"
+              }
+            },
+            "principal": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([0-9]{12}|[a-z0-9\\.\\-]*\\.(amazonaws|amazon)\\.com)$"
+              }
+            }
+          }
+        }
+      },
+      "subscriberName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 64
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "subscriber": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "accessTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "LAKEFORMATION",
+                    "S3"
+                  ]
+                }
+              }
+            },
+            "createdAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "resourceShareArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "resourceShareName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^LakeFormation(?:-V[0-9]+)-([a-zA-Z0-9]+)-([\\\\\\w\\-_:/.@=+]*)$"
+              }
+            },
+            "roleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+              }
+            },
+            "s3BucketArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "sources": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "awsLogSource": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "sourceName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceVersion": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "customLogSource": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "attributes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "provider": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceVersion": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "subscriberArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(aws|aws-us-gov|aws-cn):securitylake:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9_/.\\-]{0,63}:[A-Za-z0-9][A-Za-z0-9_/.\\-]{0,127}$"
+              }
+            },
+            "subscriberDescription": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\\\\\w\\-_:/.@=+]*$"
+              }
+            },
+            "subscriberEndpoint": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\\\\\w\\-_:/.@=+]*$"
+              }
+            },
+            "subscriberId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            },
+            "subscriberIdentity": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "externalId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\w+=,.@:\\/-]*$"
+                    }
+                  },
+                  "principal": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9]{12}|[a-z0-9\\.\\-]*\\.(amazonaws|amazon)\\.com)$"
+                    }
+                  }
+                }
+              }
+            },
+            "subscriberName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\\\\\w\\-_:/.@=+]*$"
+              }
+            },
+            "subscriberStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "DEACTIVATED",
+                  "PENDING",
+                  "READY"
+                ]
+              }
+            },
+            "updatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

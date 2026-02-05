@@ -1,0 +1,90 @@
+{
+  "operation": "ListAllowedRepositoriesForGroup",
+  "service": "codeartifact",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v1/package-group-allowed-repositories"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "domain": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z][a-z0-9\\-]{0,48}[a-z0-9]"
+        }
+      },
+      "domainOwner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "packageGroup": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\p{C}\\p{IsWhitespace}]+"
+        }
+      },
+      "originRestrictionType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "EXTERNAL_UPSTREAM",
+            "INTERNAL_UPSTREAM",
+            "PUBLISH"
+          ]
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "allowedRepositories": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[A-Za-z0-9][A-Za-z0-9._\\-]{1,99}"
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException"
+  ]
+}

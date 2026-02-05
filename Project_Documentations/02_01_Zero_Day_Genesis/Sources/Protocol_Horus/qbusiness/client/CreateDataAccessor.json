@@ -1,0 +1,230 @@
+{
+  "operation": "CreateDataAccessor",
+  "service": "qbusiness",
+  "http": {
+    "method": "POST",
+    "requestUri": "/applications/{applicationId}/dataaccessors",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "applicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "principal": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam::[0-9]{12}:role/[a-zA-Z0-9_/+=,.@-]+"
+        }
+      },
+      "actionConfigurations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "action": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "qbusiness:[a-zA-Z]+"
+                }
+              },
+              "filterConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "documentAttributeFilter": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "andAllFilters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "orAllFilters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "notFilter": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "equalsTo": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "containsAll": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "containsAny": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "greaterThan": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "greaterThanOrEquals": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lessThan": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lessThanOrEquals": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+        }
+      },
+      "authenticationDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "authenticationType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS_IAM_IDC_TTI",
+                  "AWS_IAM_IDC_AUTH_CODE"
+                ]
+              }
+            },
+            "authenticationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "idcTrustedTokenIssuerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "idcTrustedTokenIssuerArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:sso::[0-9]{12}:trustedTokenIssuer/(sso)?ins-[a-zA-Z0-9-.]{16}/tti-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "externalIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dataAccessorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "idcApplicationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:application/(sso)?ins-[a-zA-Z0-9-.]{16}/apl-[a-zA-Z0-9]{16}"
+        }
+      },
+      "dataAccessorArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

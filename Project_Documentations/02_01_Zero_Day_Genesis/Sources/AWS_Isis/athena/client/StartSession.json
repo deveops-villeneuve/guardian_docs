@@ -1,0 +1,296 @@
+{
+  "operation": "StartSession",
+  "service": "athena",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "WorkGroup": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9._-]{1,128}"
+        }
+      },
+      "EngineConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CoordinatorDpuSize": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1
+              }
+            },
+            "MaxConcurrentDpus": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 2,
+                "$max": 5000
+              }
+            },
+            "DefaultExecutorDpuSize": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1
+              }
+            },
+            "AdditionalConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "KeyString",
+                "$value": "ParametersMapValue"
+              }
+            },
+            "SparkProperties": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "KeyString",
+                "$value": "ParametersMapValue"
+              }
+            },
+            "Classifications": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "Properties": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "KeyString",
+                        "$value": "ParametersMapValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExecutionRole": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+        }
+      },
+      "MonitoringConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CloudWatchLoggingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "LogGroup": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9._/-]+$"
+                    }
+                  },
+                  "LogStreamNamePrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[^:*]*$"
+                    }
+                  },
+                  "LogTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "LogTypeKey",
+                      "$value": "LogTypeValuesList"
+                    }
+                  }
+                }
+              }
+            },
+            "ManagedLoggingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "KmsKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                    }
+                  }
+                }
+              }
+            },
+            "S3LoggingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "KmsKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                    }
+                  },
+                  "LogLocation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^s3://[a-z0-9][a-z0-9\\-]*[a-z0-9](/.*)?$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NotebookVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "SessionIdleTimeoutInMinutes": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 480
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 32,
+          "$max": 128
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "CopyWorkGroupTags": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "State": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "CREATED",
+            "IDLE",
+            "BUSY",
+            "TERMINATING",
+            "TERMINATED",
+            "DEGRADED",
+            "FAILED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "SessionAlreadyExistsException",
+    "TooManyRequestsException"
+  ]
+}

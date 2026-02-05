@@ -1,0 +1,1248 @@
+{
+  "operation": "UpdateDataSource",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "dataSourceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "dataSourceConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "S3",
+                  "WEB",
+                  "CONFLUENCE",
+                  "SALESFORCE",
+                  "SHAREPOINT",
+                  "CUSTOM",
+                  "REDSHIFT_METADATA"
+                ]
+              }
+            },
+            "s3Configuration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucketArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]"
+                    }
+                  },
+                  "inclusionPrefixes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 300
+                      }
+                    }
+                  },
+                  "bucketOwnerAccountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]{12}"
+                    }
+                  }
+                }
+              }
+            },
+            "webConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sourceConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "urlConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "seedUrls": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "crawlerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "crawlerLimits": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "rateLimit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "maxPages": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "inclusionFilters": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "exclusionFilters": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "scope": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "HOST_ONLY",
+                              "SUBDOMAINS"
+                            ]
+                          }
+                        },
+                        "userAgent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 15,
+                            "$max": 40
+                          }
+                        },
+                        "userAgentHeader": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 61,
+                            "$max": 86
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "confluenceConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sourceConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "hostUrl": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "https://[A-Za-z0-9][^\\s]*"
+                          }
+                        },
+                        "hostType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SAAS"
+                            ]
+                          }
+                        },
+                        "authType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "BASIC",
+                              "OAUTH2_CLIENT_CREDENTIALS"
+                            ]
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "crawlerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "filterConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "patternObjectFilter": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "salesforceConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sourceConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "hostUrl": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "https://[A-Za-z0-9][^\\s]*"
+                          }
+                        },
+                        "authType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "OAUTH2_CLIENT_CREDENTIALS"
+                            ]
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "crawlerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "filterConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "patternObjectFilter": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sharePointConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sourceConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "tenantId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                          }
+                        },
+                        "domain": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 50
+                          }
+                        },
+                        "siteUrls": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "hostType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ONLINE"
+                            ]
+                          }
+                        },
+                        "authType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "OAUTH2_CLIENT_CREDENTIALS",
+                              "OAUTH2_SHAREPOINT_APP_ONLY_CLIENT_CREDENTIALS"
+                            ]
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "crawlerConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "filterConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "patternObjectFilter": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataDeletionPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RETAIN",
+            "DELETE"
+          ]
+        }
+      },
+      "serverSideEncryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+              }
+            }
+          }
+        }
+      },
+      "vectorIngestionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "chunkingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "chunkingStrategy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "FIXED_SIZE",
+                        "NONE",
+                        "HIERARCHICAL",
+                        "SEMANTIC"
+                      ]
+                    }
+                  },
+                  "fixedSizeChunkingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "maxTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "overlapPercentage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 99
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "hierarchicalChunkingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "levelConfigurations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "overlapTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "semanticChunkingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "maxTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "bufferSize": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 1
+                          }
+                        },
+                        "breakpointPercentileThreshold": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 50,
+                            "$max": 99
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "customTransformationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "intermediateStorage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3Location": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "uri": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "transformations": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "transformationFunction": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "stepToApply": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "parsingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "parsingStrategy": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "BEDROCK_FOUNDATION_MODEL",
+                        "BEDROCK_DATA_AUTOMATION"
+                      ]
+                    }
+                  },
+                  "bedrockFoundationModelConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "modelArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:aws(-[^:]{1,12})?:(bedrock):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?"
+                          }
+                        },
+                        "parsingPrompt": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "parsingPromptText": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "parsingModality": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "MULTIMODAL"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "bedrockDataAutomationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "parsingModality": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "MULTIMODAL"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "contextEnrichmentConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "BEDROCK_FOUNDATION_MODEL"
+                      ]
+                    }
+                  },
+                  "bedrockFoundationModelConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "enrichmentStrategyConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "method": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "modelArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:aws(-[^:]{1,12})?:(bedrock):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dataSource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "knowledgeBaseId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]{10}"
+              }
+            },
+            "dataSourceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]{10}"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AVAILABLE",
+                  "DELETING",
+                  "DELETE_UNSUCCESSFUL"
+                ]
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200
+              }
+            },
+            "dataSourceConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "S3",
+                        "WEB",
+                        "CONFLUENCE",
+                        "SALESFORCE",
+                        "SHAREPOINT",
+                        "CUSTOM",
+                        "REDSHIFT_METADATA"
+                      ]
+                    }
+                  },
+                  "s3Configuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucketArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]"
+                          }
+                        },
+                        "inclusionPrefixes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "bucketOwnerAccountId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[0-9]{12}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "webConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "sourceConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "urlConfiguration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "crawlerConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "crawlerLimits": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "inclusionFilters": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "exclusionFilters": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "scope": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "userAgent": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "userAgentHeader": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "confluenceConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "sourceConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "hostUrl": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "hostType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "authType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "credentialsSecretArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "crawlerConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "filterConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "salesforceConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "sourceConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "hostUrl": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "authType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "credentialsSecretArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "crawlerConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "filterConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "sharePointConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "sourceConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "tenantId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "domain": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "siteUrls": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "hostType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "authType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "credentialsSecretArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "crawlerConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "filterConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "serverSideEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+                    }
+                  }
+                }
+              }
+            },
+            "vectorIngestionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "chunkingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "chunkingStrategy": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "FIXED_SIZE",
+                              "NONE",
+                              "HIERARCHICAL",
+                              "SEMANTIC"
+                            ]
+                          }
+                        },
+                        "fixedSizeChunkingConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "maxTokens": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "overlapPercentage": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "hierarchicalChunkingConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "levelConfigurations": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "overlapTokens": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "semanticChunkingConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "maxTokens": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "bufferSize": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "breakpointPercentileThreshold": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "customTransformationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "intermediateStorage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "s3Location": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "transformations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "parsingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "parsingStrategy": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "BEDROCK_FOUNDATION_MODEL",
+                              "BEDROCK_DATA_AUTOMATION"
+                            ]
+                          }
+                        },
+                        "bedrockFoundationModelConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "modelArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "parsingPrompt": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "parsingModality": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "bedrockDataAutomationConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "parsingModality": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "contextEnrichmentConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "BEDROCK_FOUNDATION_MODEL"
+                            ]
+                          }
+                        },
+                        "bedrockFoundationModelConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "enrichmentStrategyConfiguration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "modelArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "dataDeletionPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RETAIN",
+                  "DELETE"
+                ]
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "failureReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "waiter": "OutputDeleted",
+  "service": "mediaconnect",
+  "description": "Wait until the Output is deleted",
+  "delay": 3,
+  "maxAttempts": 40,
+  "operation": "GetRouterOutput",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "RouterOutput.State",
+      "state": "retry",
+      "expected": "DELETING"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "InternalServerErrorException"
+    },
+    {
+      "matcher": "error",
+      "state": "retry",
+      "expected": "ServiceUnavailableException"
+    },
+    {
+      "matcher": "path",
+      "argument": "RouterOutput.State",
+      "state": "failure",
+      "expected": "ERROR"
+    },
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "NotFoundException"
+    }
+  ]
+}

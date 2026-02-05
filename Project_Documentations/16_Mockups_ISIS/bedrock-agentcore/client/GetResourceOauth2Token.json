@@ -1,0 +1,132 @@
+{
+  "operation": "GetResourceOauth2Token",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/identities/oauth2/token",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workloadIdentityToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 131072
+        }
+      },
+      "resourceCredentialProviderName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\-_]+"
+        }
+      },
+      "scopes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 128
+          }
+        }
+      },
+      "oauth2Flow": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "USER_FEDERATION",
+            "M2M"
+          ]
+        }
+      },
+      "sessionUri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "urn:ietf:params:oauth:request_uri:[a-zA-Z0-9-._~]+"
+        }
+      },
+      "resourceOauth2ReturnUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\w+:(\\/?\\/?)[^\\s]+"
+        }
+      },
+      "forceAuthentication": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "customParameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "CustomRequestKeyType",
+          "$value": "CustomRequestValueType"
+        }
+      },
+      "customState": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "authorizationUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "accessToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 131072
+        }
+      },
+      "sessionUri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "urn:ietf:params:oauth:request_uri:[a-zA-Z0-9-._~]+"
+        }
+      },
+      "sessionStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "FAILED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnauthorizedException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

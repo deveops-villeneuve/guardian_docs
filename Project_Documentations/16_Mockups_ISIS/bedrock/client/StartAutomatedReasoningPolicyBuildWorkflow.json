@@ -1,0 +1,211 @@
+{
+  "operation": "StartAutomatedReasoningPolicyBuildWorkflow",
+  "service": "bedrock",
+  "http": {
+    "method": "POST",
+    "requestUri": "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowType}/start",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "buildWorkflowType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INGEST_CONTENT",
+            "REFINE_POLICY",
+            "IMPORT_POLICY"
+          ]
+        }
+      },
+      "clientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([-a-zA-Z0-9]{0,254}[a-zA-Z0-9])?"
+        }
+      },
+      "sourceContent": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "policyDefinition": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "types": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "rules": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "expression": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "alternateExpression": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "variables": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "workflowContent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "documents": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "document": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "documentContentType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "documentName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "documentDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "policyRepairAssets": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "annotations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "buildWorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-?[a-f0-9]{4}-?4[a-f0-9]{3}-?[89ab][a-f0-9]{3}-?[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ResourceInUseException",
+    "ThrottlingException"
+  ]
+}

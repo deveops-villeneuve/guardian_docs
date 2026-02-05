@@ -1,0 +1,134 @@
+{
+  "operation": "CreateTrustedTokenIssuer",
+  "service": "sso-admin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+=,.@-]+"
+        }
+      },
+      "TrustedTokenIssuerType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OIDC_JWT"
+          ]
+        }
+      },
+      "TrustedTokenIssuerConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OidcJwtConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IssuerUrl": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https?:\\/\\/[-a-zA-Z0-9+&@\\/%=~_|!:,.;]*[-a-zA-Z0-9+&@\\/%=~_|]"
+                    }
+                  },
+                  "ClaimAttributePath": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "\\p{L}+(?:(\\.|\\_)\\p{L}+){0,2}"
+                    }
+                  },
+                  "IdentityStoreAttributePath": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "\\p{L}+(?:\\.\\p{L}+){0,2}"
+                    }
+                  },
+                  "JwksRetrievalOption": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "OPEN_ID_DISCOVERY"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TrustedTokenIssuerArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:trustedTokenIssuer/(sso)?ins-[a-zA-Z0-9-.]{16}/tti-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException"
+  ]
+}

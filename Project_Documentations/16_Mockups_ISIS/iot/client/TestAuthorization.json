@@ -1,0 +1,211 @@
+{
+  "operation": "TestAuthorization",
+  "service": "iot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/test-authorization"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "principal": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "cognitoIdentityPoolId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "authInfos": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "actionType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PUBLISH",
+                    "SUBSCRIBE",
+                    "RECEIVE",
+                    "CONNECT"
+                  ]
+                }
+              },
+              "resources": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[\\s\\S]*"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "policyNamesToAdd": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[\\w+=,.@-]+"
+          }
+        }
+      },
+      "policyNamesToSkip": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[\\w+=,.@-]+"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "authResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "authInfo": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "actionType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PUBLISH",
+                          "SUBSCRIBE",
+                          "RECEIVE",
+                          "CONNECT"
+                        ]
+                      }
+                    },
+                    "resources": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "allowed": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "policies": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "denied": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "implicitDeny": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "policies": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "explicitDeny": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "policies": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "authDecision": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ALLOWED",
+                    "EXPLICIT_DENY",
+                    "IMPLICIT_DENY"
+                  ]
+                }
+              },
+              "missingContextValues": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "ThrottlingException",
+    "UnauthorizedException",
+    "ServiceUnavailableException",
+    "InternalFailureException",
+    "LimitExceededException"
+  ]
+}

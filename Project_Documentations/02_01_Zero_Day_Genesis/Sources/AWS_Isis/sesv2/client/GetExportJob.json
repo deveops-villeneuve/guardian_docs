@@ -1,0 +1,339 @@
+{
+  "operation": "GetExportJob",
+  "service": "sesv2",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/email/export-jobs/{JobId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "ExportSourceType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "METRICS_DATA",
+            "MESSAGE_INSIGHTS"
+          ]
+        }
+      },
+      "JobStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATED",
+            "PROCESSING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        }
+      },
+      "ExportDestination": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DataFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CSV",
+                  "JSON"
+                ]
+              }
+            },
+            "S3Url": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^s3:\\/\\/([^\\/]+)\\/(.*?([^\\/]+)\\/?)$"
+              }
+            }
+          }
+        }
+      },
+      "ExportDataSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MetricsDataSource": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Dimensions": {
+                    "required": true,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "MetricDimensionName",
+                      "$value": "ExportDimensionValue"
+                    }
+                  },
+                  "Namespace": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VDM"
+                      ]
+                    }
+                  },
+                  "Metrics": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Aggregation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "StartDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "EndDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "MessageInsightsDataSource": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "StartDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "EndDate": {
+                    "required": true,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "Include": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "FromEmailAddress": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Destination": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Subject": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Isp": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "LastDeliveryEvent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "LastEngagementEvent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Exclude": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "FromEmailAddress": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Destination": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Subject": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Isp": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "LastDeliveryEvent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "LastEngagementEvent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MaxResults": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 10000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CreatedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CompletedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "FailureInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FailedRecordsS3Url": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ErrorMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "Statistics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ProcessedRecordsCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ExportedRecordsCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "NotFoundException",
+    "TooManyRequestsException"
+  ]
+}

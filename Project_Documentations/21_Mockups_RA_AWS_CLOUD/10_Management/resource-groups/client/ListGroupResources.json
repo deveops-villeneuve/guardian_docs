@@ -1,0 +1,199 @@
+{
+  "operation": "ListGroupResources",
+  "service": "resource-groups",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-group-resources"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "GroupName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26}"
+        }
+      },
+      "Group": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26}|arn:aws(-[a-z]+)*:resource-groups:[a-z]{2}(-[a-z]+)+-\\d{1}:[0-9]{12}:group/([a-zA-Z0-9_\\.-]{1,300}|[a-zA-Z0-9_\\.-]{1,150}/[a-z0-9]{26})"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "resource-type"
+                  ]
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "AWS::[a-zA-Z0-9]+::[a-zA-Z0-9]+"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9+/]*={0,2}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Resources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Identifier": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ResourceArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws(-[a-z]+)*:[a-z0-9\\-]*:([a-z]{2}(-[a-z]+)+-\\d{1})?:([0-9]{12})?:.+"
+                      }
+                    },
+                    "ResourceType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "AWS::[a-zA-Z0-9]+::\\w+"
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ResourceIdentifiers": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ResourceArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[a-z]+)*:[a-z0-9\\-]*:([a-z]{2}(-[a-z]+)+-\\d{1})?:([0-9]{12})?:.+"
+                }
+              },
+              "ResourceType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "AWS::[a-zA-Z0-9]+::\\w+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9+/]*={0,2}$"
+        }
+      },
+      "QueryErrors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ErrorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CLOUDFORMATION_STACK_INACTIVE",
+                    "CLOUDFORMATION_STACK_NOT_EXISTING",
+                    "CLOUDFORMATION_STACK_UNASSUMABLE_ROLE",
+                    "RESOURCE_TYPE_NOT_SUPPORTED"
+                  ]
+                }
+              },
+              "Message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "UnauthorizedException",
+    "BadRequestException",
+    "ForbiddenException",
+    "NotFoundException",
+    "MethodNotAllowedException",
+    "TooManyRequestsException",
+    "InternalServerErrorException"
+  ]
+}

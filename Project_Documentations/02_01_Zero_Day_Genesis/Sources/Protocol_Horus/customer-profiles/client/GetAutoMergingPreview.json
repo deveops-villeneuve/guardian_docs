@@ -1,0 +1,117 @@
+{
+  "operation": "GetAutoMergingPreview",
+  "service": "customer-profiles",
+  "http": {
+    "method": "POST",
+    "requestUri": "/domains/{DomainName}/identity-resolution-jobs/auto-merging-preview"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "Consolidation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MatchingAttributesList": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ConflictResolution": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ConflictResolvingModel": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "RECENCY",
+                  "SOURCE"
+                ]
+              }
+            },
+            "SourceName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            }
+          }
+        }
+      },
+      "MinAllowedConfidenceScoreForMerging": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "NumberOfMatchesInSample": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "NumberOfProfilesInSample": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "NumberOfProfilesWillBeMerged": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

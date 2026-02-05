@@ -1,0 +1,92 @@
+{
+  "operation": "GetTableRecordExpirationJobStatus",
+  "service": "s3tables",
+  "http": {
+    "method": "GET",
+    "requestUri": "/table-record-expiration-job-status",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "tableArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NotYetRun",
+            "Successful",
+            "Failed",
+            "Disabled"
+          ]
+        }
+      },
+      "lastRunTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "failureMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "metrics": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "deletedDataFiles": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "deletedRecords": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "removedFilesSize": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerErrorException",
+    "MethodNotAllowedException",
+    "ForbiddenException",
+    "NotFoundException",
+    "TooManyRequestsException",
+    "BadRequestException"
+  ]
+}

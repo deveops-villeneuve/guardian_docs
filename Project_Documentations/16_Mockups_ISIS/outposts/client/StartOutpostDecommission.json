@@ -1,0 +1,67 @@
+{
+  "operation": "StartOutpostDecommission",
+  "service": "outposts",
+  "http": {
+    "method": "POST",
+    "requestUri": "/outposts/{OutpostId}/decommission"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OutpostIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn:aws([a-z-]+)?:outposts:[a-z\\d-]+:\\d{12}:outpost/)?op-[a-f0-9]{17}$"
+        }
+      },
+      "ValidateOnly": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SKIPPED",
+            "BLOCKED",
+            "REQUESTED"
+          ]
+        }
+      },
+      "BlockingResourceTypes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "EC2_INSTANCE",
+              "OUTPOST_RAM_SHARE",
+              "LGW_ROUTING_DOMAIN",
+              "LGW_ROUTE_TABLE",
+              "LGW_VIRTUAL_INTERFACE_GROUP",
+              "OUTPOST_ORDER_CANCELLABLE",
+              "OUTPOST_ORDER_INTERVENTION_REQUIRED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ConflictException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

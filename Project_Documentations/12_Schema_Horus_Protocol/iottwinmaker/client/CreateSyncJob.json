@@ -1,0 +1,82 @@
+{
+  "operation": "CreateSyncJob",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/sync-jobs/{syncSource}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "syncSource": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9]+"
+        }
+      },
+      "syncRole": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:((aws)|(aws-cn)|(aws-us-gov)):iam::[0-9]{12}:role/.*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:((aws)|(aws-cn)|(aws-us-gov)):iottwinmaker:[a-z0-9-]+:[0-9]{12}:[\\/a-zA-Z0-9_\\-\\.:]+"
+        }
+      },
+      "creationDateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "state": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "INITIALIZING",
+            "ACTIVE",
+            "DELETING",
+            "ERROR"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

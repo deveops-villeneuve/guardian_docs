@@ -1,0 +1,110 @@
+{
+  "operation": "ProvisionPermissionSet",
+  "service": "sso-admin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}"
+        }
+      },
+      "PermissionSetArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
+        }
+      },
+      "TargetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "TargetType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AWS_ACCOUNT",
+            "ALL_PROVISIONED_ACCOUNTS"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PermissionSetProvisioningStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "FAILED",
+                  "SUCCEEDED"
+                ]
+              }
+            },
+            "RequestId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "\\b[0-9a-f]{8}\\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\\b[0-9a-f]{12}\\b"
+              }
+            },
+            "AccountId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "\\d{12}"
+              }
+            },
+            "PermissionSetArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::permissionSet/(sso)?ins-[a-zA-Z0-9-.]{16}/ps-[a-zA-Z0-9-./]{16}"
+              }
+            },
+            "FailureReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*"
+              }
+            },
+            "CreatedDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ConflictException"
+  ]
+}

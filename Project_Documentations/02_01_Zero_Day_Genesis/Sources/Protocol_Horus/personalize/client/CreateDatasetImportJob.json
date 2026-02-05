@@ -1,0 +1,110 @@
+{
+  "operation": "CreateDatasetImportJob",
+  "service": "personalize",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-_]*"
+        }
+      },
+      "datasetArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      },
+      "dataSource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dataLocation": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(s3|http|https)://.+"
+              }
+            }
+          }
+        }
+      },
+      "roleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "tagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "tagValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "importMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FULL",
+            "INCREMENTAL"
+          ]
+        }
+      },
+      "publishAttributionMetricsToS3": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetImportJobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):personalize:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ResourceAlreadyExistsException",
+    "LimitExceededException",
+    "ResourceInUseException",
+    "TooManyTagsException"
+  ]
+}

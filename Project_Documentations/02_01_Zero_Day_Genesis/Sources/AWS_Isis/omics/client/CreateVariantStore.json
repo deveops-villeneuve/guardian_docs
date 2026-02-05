@@ -1,0 +1,139 @@
+{
+  "operation": "CreateVariantStore",
+  "service": "omics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/variantStore",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "reference": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "referenceArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            }
+          }
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 500
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "sseConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "KMS"
+                ]
+              }
+            },
+            "keyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*).*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "reference": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "referenceArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.+"
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "DELETING",
+            "ACTIVE",
+            "FAILED"
+          ]
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

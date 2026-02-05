@@ -1,0 +1,143 @@
+{
+  "operation": "ExecuteQuery",
+  "service": "iotsitewise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/queries/execution"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "queryStatement": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\s\\S]+$"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S{36,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "columns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "scalarType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "BOOLEAN",
+                          "INT",
+                          "DOUBLE",
+                          "TIMESTAMP",
+                          "STRING"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rows": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "data": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "scalarValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "arrayValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "rowValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "nullValue": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 4096
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "QueryTimeoutException",
+    "InternalFailureException",
+    "ServiceUnavailableException"
+  ]
+}

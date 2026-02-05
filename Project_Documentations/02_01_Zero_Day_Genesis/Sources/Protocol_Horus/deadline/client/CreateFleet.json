@@ -1,0 +1,450 @@
+{
+  "operation": "CreateFleet",
+  "service": "deadline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2023-10-12/farms/{farmId}/fleets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*):iam::\\d{12}:role(/[!-.0-~]+)*/[\\w+=,.@-]+"
+        }
+      },
+      "minWorkerCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "maxWorkerCount": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "customerManaged": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "mode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NO_SCALING",
+                        "EVENT_BASED_AUTO_SCALING"
+                      ]
+                    }
+                  },
+                  "workerCapabilities": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vCpuCount": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "memoryMiB": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "acceleratorTypes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "acceleratorCount": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "acceleratorTotalMemoryMiB": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "osFamily": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "WINDOWS",
+                              "LINUX",
+                              "MACOS"
+                            ]
+                          }
+                        },
+                        "cpuArchitectureType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "x86_64",
+                              "arm64"
+                            ]
+                          }
+                        },
+                        "customAmounts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "customAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "storageProfileId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "sp-[0-9a-f]{32}"
+                    }
+                  },
+                  "tagPropagationMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NO_PROPAGATION",
+                        "PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "serviceManagedEc2": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "instanceCapabilities": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vCpuCount": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "memoryMiB": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "min": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "max": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "osFamily": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "WINDOWS",
+                              "LINUX"
+                            ]
+                          }
+                        },
+                        "cpuArchitectureType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "x86_64",
+                              "arm64"
+                            ]
+                          }
+                        },
+                        "rootEbsVolume": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "sizeGiB": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "iops": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "throughputMiB": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "acceleratorCapabilities": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "selections": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "count": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "allowedInstanceTypes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "excludedInstanceTypes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "customAmounts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "customAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "instanceMarketOptions": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "on-demand",
+                              "spot",
+                              "wait-and-save"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "vpcConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "resourceConfigurationArns": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "storageProfileId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "sp-[0-9a-f]{32}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      },
+      "hostConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scriptBody": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 15000
+              }
+            },
+            "scriptTimeoutSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 300,
+                "$max": 3600
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "fleetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "fleet-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

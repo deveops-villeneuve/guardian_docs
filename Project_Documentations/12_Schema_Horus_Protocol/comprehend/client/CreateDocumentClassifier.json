@@ -1,0 +1,369 @@
+{
+  "operation": "CreateDocumentClassifier",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DocumentClassifierName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+        }
+      },
+      "VersionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+        }
+      },
+      "DataAccessRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "InputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DataFormat": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COMPREHEND_CSV",
+                  "AUGMENTED_MANIFEST"
+                ]
+              }
+            },
+            "S3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "TestS3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "LabelDelimiter": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[ ~!@#$%^*\\-_+=|\\\\:;\\t>?/]$"
+              }
+            },
+            "AugmentedManifests": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "S3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "Split": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "TRAIN",
+                          "TEST"
+                        ]
+                      }
+                    },
+                    "AttributeNames": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "AnnotationDataS3Uri": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "SourceDocumentsS3Uri": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "DocumentType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PLAIN_TEXT_DOCUMENT",
+                          "SEMI_STRUCTURED_DOCUMENT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DocumentType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PLAIN_TEXT_DOCUMENT",
+                  "SEMI_STRUCTURED_DOCUMENT"
+                ]
+              }
+            },
+            "Documents": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                    }
+                  },
+                  "TestS3Uri": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                    }
+                  }
+                }
+              }
+            },
+            "DocumentReaderConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DocumentReadAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TEXTRACT_DETECT_DOCUMENT_TEXT",
+                        "TEXTRACT_ANALYZE_DOCUMENT"
+                      ]
+                    }
+                  },
+                  "DocumentReadMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SERVICE_DEFAULT",
+                        "FORCE_DOCUMENT_READ_ACTION"
+                      ]
+                    }
+                  },
+                  "FeatureTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "TABLES",
+                          "FORMS"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutputDataConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Uri": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\p{ASCII}+$"
+              }
+            },
+            "FlywheelStatsS3Prefix": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "LanguageCode": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ar",
+            "hi",
+            "ja",
+            "ko",
+            "zh",
+            "zh-TW"
+          ]
+        }
+      },
+      "VolumeKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\p{ASCII}+$"
+        }
+      },
+      "VpcConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SecurityGroupIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            },
+            "Subnets": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Mode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "MULTI_CLASS",
+            "MULTI_LABEL"
+          ]
+        }
+      },
+      "ModelKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\p{ASCII}+$"
+        }
+      },
+      "ModelPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DocumentClassifierArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:document-classifier/[a-zA-Z0-9](-*[a-zA-Z0-9])*(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceInUseException",
+    "TooManyTagsException",
+    "TooManyRequestsException",
+    "ResourceLimitExceededException",
+    "UnsupportedLanguageException",
+    "KmsKeyValidationException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "operation": "AssociateWhatsAppBusinessAccount",
+  "service": "socialmessaging",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/whatsapp/signup",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "signupCallback": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "accessToken": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1000
+              }
+            },
+            "callbackUrl": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 100
+              }
+            }
+          }
+        }
+      },
+      "setupFinalization": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "associateInProgressToken": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "phoneNumbers": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 100
+                      }
+                    },
+                    "twoFactorPin": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 6
+                      }
+                    },
+                    "dataLocalizationRegion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[A-Z]{2}"
+                      }
+                    },
+                    "tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "phoneNumberParent": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*(^waba-.*$)|(^arn:.*:waba/[0-9a-zA-Z]+$).*"
+              }
+            },
+            "waba": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "id": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 100
+                    }
+                  },
+                  "eventDestinations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "eventDestinationArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "signupCallbackResult": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "associateInProgressToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "linkedAccountsWithIncompleteSetup": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "WhatsAppBusinessAccountId",
+                "$value": "LinkedWhatsAppBusinessAccountIdMetaData"
+              }
+            }
+          }
+        }
+      },
+      "statusCode": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "LimitExceededException",
+    "AccessDeniedException",
+    "InvalidParametersException",
+    "ThrottledRequestException",
+    "DependencyException"
+  ]
+}

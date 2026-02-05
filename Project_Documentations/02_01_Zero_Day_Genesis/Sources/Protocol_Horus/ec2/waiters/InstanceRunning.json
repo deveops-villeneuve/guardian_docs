@@ -1,0 +1,38 @@
+{
+  "waiter": "InstanceRunning",
+  "service": "ec2",
+  "delay": 15,
+  "operation": "DescribeInstances",
+  "maxAttempts": 40,
+  "acceptors": [
+    {
+      "expected": "running",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "expected": "shutting-down",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "expected": "terminated",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "expected": "stopping",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "matcher": "error",
+      "expected": "InvalidInstanceID.NotFound",
+      "state": "retry"
+    }
+  ]
+}

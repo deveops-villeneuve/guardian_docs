@@ -1,0 +1,108 @@
+{
+  "operation": "BatchDeleteRumMetricDefinitions",
+  "service": "rum",
+  "http": {
+    "method": "DELETE",
+    "requestUri": "/rummetrics/{AppMonitorName}/metrics",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AppMonitorName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!\\.)[\\.\\-_#A-Za-z0-9]+"
+        }
+      },
+      "Destination": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CloudWatch",
+            "Evidently"
+          ]
+        }
+      },
+      "DestinationArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*arn:[^:]*:[^:]*:[^:]*:[^:]*:.*"
+        }
+      },
+      "MetricDefinitionIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 255
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "MetricDefinitionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 255
+                }
+              },
+              "ErrorCode": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ErrorMessage": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "MetricDefinitionIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 255
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

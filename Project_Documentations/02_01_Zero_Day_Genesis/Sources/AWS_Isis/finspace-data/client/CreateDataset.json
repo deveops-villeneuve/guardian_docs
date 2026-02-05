@@ -1,0 +1,184 @@
+{
+  "operation": "CreateDataset",
+  "service": "finspace-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/datasetsv2"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "datasetTitle": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "kind": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TABULAR",
+            "NON_TABULAR"
+          ]
+        }
+      },
+      "datasetDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "ownerInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "phoneNumber": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\+0-9\\#\\,\\(][\\+0-9\\-\\.\\/\\(\\)\\,\\#\\s]+$"
+              }
+            },
+            "email": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}"
+              }
+            }
+          }
+        }
+      },
+      "permissionGroupParams": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "permissionGroupId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "datasetPermissions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "permission": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]*\\S[\\s\\S]*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "alias": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^alias\\/\\S+"
+        }
+      },
+      "schemaDefinition": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tabularSchemaConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "columns": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "dataType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "columnName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "columnDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "primaryKeyColumns": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datasetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 26
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "LimitExceededException",
+    "ConflictException",
+    "ResourceNotFoundException"
+  ]
+}

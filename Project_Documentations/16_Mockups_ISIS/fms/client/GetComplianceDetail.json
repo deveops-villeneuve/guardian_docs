@@ -1,0 +1,158 @@
+{
+  "operation": "GetComplianceDetail",
+  "service": "fms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PolicyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9A-Z-]{36}$"
+        }
+      },
+      "MemberAccount": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PolicyComplianceDetail": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PolicyOwner": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9]+$"
+              }
+            },
+            "PolicyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z0-9A-Z-]{36}$"
+              }
+            },
+            "MemberAccount": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9]+$"
+              }
+            },
+            "Violators": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ResourceId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    },
+                    "ViolationReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "WEB_ACL_MISSING_RULE_GROUP",
+                          "RESOURCE_MISSING_WEB_ACL",
+                          "RESOURCE_INCORRECT_WEB_ACL",
+                          "RESOURCE_MISSING_SHIELD_PROTECTION",
+                          "RESOURCE_MISSING_WEB_ACL_OR_SHIELD_PROTECTION",
+                          "RESOURCE_MISSING_SECURITY_GROUP",
+                          "RESOURCE_VIOLATES_AUDIT_SECURITY_GROUP",
+                          "SECURITY_GROUP_UNUSED",
+                          "SECURITY_GROUP_REDUNDANT",
+                          "FMS_CREATED_SECURITY_GROUP_EDITED",
+                          "MISSING_FIREWALL",
+                          "MISSING_FIREWALL_SUBNET_IN_AZ",
+                          "MISSING_EXPECTED_ROUTE_TABLE",
+                          "NETWORK_FIREWALL_POLICY_MODIFIED",
+                          "FIREWALL_SUBNET_IS_OUT_OF_SCOPE",
+                          "INTERNET_GATEWAY_MISSING_EXPECTED_ROUTE",
+                          "FIREWALL_SUBNET_MISSING_EXPECTED_ROUTE",
+                          "UNEXPECTED_FIREWALL_ROUTES",
+                          "UNEXPECTED_TARGET_GATEWAY_ROUTES",
+                          "TRAFFIC_INSPECTION_CROSSES_AZ_BOUNDARY",
+                          "INVALID_ROUTE_CONFIGURATION",
+                          "MISSING_TARGET_GATEWAY",
+                          "INTERNET_TRAFFIC_NOT_INSPECTED",
+                          "BLACK_HOLE_ROUTE_DETECTED",
+                          "BLACK_HOLE_ROUTE_DETECTED_IN_FIREWALL_SUBNET",
+                          "RESOURCE_MISSING_DNS_FIREWALL",
+                          "ROUTE_HAS_OUT_OF_SCOPE_ENDPOINT",
+                          "FIREWALL_SUBNET_MISSING_VPCE_ENDPOINT",
+                          "INVALID_NETWORK_ACL_ENTRY",
+                          "WEB_ACL_CONFIGURATION_OR_SCOPE_OF_USE"
+                        ]
+                      }
+                    },
+                    "ResourceType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    },
+                    "Metadata": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "LengthBoundedString",
+                        "$value": "LengthBoundedString"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EvaluationLimitExceeded": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "ExpiredAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "IssueInfoMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "DependentServiceName",
+                "$value": "DetailedInfo"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalErrorException",
+    "InvalidInputException",
+    "InvalidOperationException"
+  ]
+}

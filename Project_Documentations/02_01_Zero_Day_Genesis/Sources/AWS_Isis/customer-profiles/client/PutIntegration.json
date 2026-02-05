@@ -1,0 +1,472 @@
+{
+  "operation": "PutIntegration",
+  "service": "customer-profiles",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/domains/{DomainName}/integrations"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "Uri": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "ObjectTypeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "ObjectTypeNames": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "string1To255",
+          "$value": "typeName"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "FlowDefinition": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w!@#\\-.?,\\s]*"
+              }
+            },
+            "FlowName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9][\\w!@#.-]+"
+              }
+            },
+            "KmsArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:kms:.*:[0-9]+:.*"
+              }
+            },
+            "SourceFlowConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ConnectorProfileName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\w/!@#+=.-]+"
+                    }
+                  },
+                  "ConnectorType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Salesforce",
+                        "Marketo",
+                        "Zendesk",
+                        "Servicenow",
+                        "S3"
+                      ]
+                    }
+                  },
+                  "IncrementalPullConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "DatetimeTypeFieldName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SourceConnectorProperties": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Marketo": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Object": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "S3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BucketName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "BucketPrefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Salesforce": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Object": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "EnableDynamicFieldUpdate": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "IncludeDeletedRecords": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "ServiceNow": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Object": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Zendesk": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Object": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Tasks": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ConnectorOperator": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Marketo": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Salesforce": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ServiceNow": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Zendesk": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "DestinationField": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "SourceFields": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "TaskProperties": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "OperatorPropertiesKeys",
+                        "$value": "Property"
+                      }
+                    },
+                    "TaskType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Arithmetic",
+                          "Filter",
+                          "Map",
+                          "Mask",
+                          "Merge",
+                          "Truncate",
+                          "Validate"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TriggerConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TriggerType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Scheduled",
+                        "Event",
+                        "OnDemand"
+                      ]
+                    }
+                  },
+                  "TriggerProperties": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Scheduled": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ScheduleExpression": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "DataPullMode": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ScheduleStartTime": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ScheduleEndTime": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Timezone": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ScheduleOffset": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "FirstExecutionFrom": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam:.*:[0-9]+:.*"
+        }
+      },
+      "EventTriggerNames": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9_-]+$"
+          }
+        }
+      },
+      "Scope": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PROFILE",
+            "DOMAIN"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DomainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "Uri": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "ObjectTypeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z_][a-zA-Z_0-9-]*$"
+        }
+      },
+      "CreatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "ObjectTypeNames": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "string1To255",
+          "$value": "typeName"
+        }
+      },
+      "WorkflowId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "IsUnstructured": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iam:.*:[0-9]+:.*"
+        }
+      },
+      "EventTriggerNames": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9_-]+$"
+          }
+        }
+      },
+      "Scope": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PROFILE",
+            "DOMAIN"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

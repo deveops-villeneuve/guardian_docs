@@ -1,0 +1,38 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "id": "DEC-009",
+    "name": "🌍 Region Restriction Policy",
+    "description": "Resources are only allowed in approved regions: us-east-1, us-west-2, eu-west-1. Resources in other regions will be terminated.",
+    "category": "GOVERNANCE",
+    "issuer": "guardian_admin",
+    "target_resource": "ec2_instance",
+    "trigger_condition": {
+        "Region": {
+            "$nin": [
+                "us-east-1",
+                "us-west-2",
+                "eu-west-1"
+            ]
+        }
+    },
+    "action": "TERMINATE",
+    "priority": "CRITICAL",
+    "status": "ACTIVE",
+    "tier_required": "PLATINUM",
+    "remediation": {
+        "operation": "TerminateInstances",
+        "parameters": {}
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack",
+            "sns"
+        ],
+        "recipients": [
+            "governance@company.com",
+            "security@company.com"
+        ]
+    }
+}

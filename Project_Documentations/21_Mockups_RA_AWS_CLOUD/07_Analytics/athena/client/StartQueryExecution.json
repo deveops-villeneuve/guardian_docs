@@ -1,0 +1,259 @@
+{
+  "operation": "StartQueryExecution",
+  "service": "athena",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "QueryString": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 262144
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 32,
+          "$max": 128
+        }
+      },
+      "QueryExecutionContext": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Database": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            },
+            "Catalog": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+              }
+            }
+          }
+        }
+      },
+      "ResultConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OutputLocation": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "EncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EncryptionOption": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SSE_S3",
+                        "SSE_KMS",
+                        "CSE_KMS"
+                      ]
+                    }
+                  },
+                  "KmsKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ExpectedBucketOwner": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9]+$"
+              }
+            },
+            "AclConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3AclOption": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "BUCKET_OWNER_FULL_CONTROL"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WorkGroup": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9._-]{1,128}"
+        }
+      },
+      "ExecutionParameters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 1024
+          }
+        }
+      },
+      "ResultReuseConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResultReuseByAgeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "MaxAgeInMinutes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 10080
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "EngineConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CoordinatorDpuSize": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1
+              }
+            },
+            "MaxConcurrentDpus": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 2,
+                "$max": 5000
+              }
+            },
+            "DefaultExecutorDpuSize": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 1
+              }
+            },
+            "AdditionalConfigs": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "KeyString",
+                "$value": "ParametersMapValue"
+              }
+            },
+            "SparkProperties": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "KeyString",
+                "$value": "ParametersMapValue"
+              }
+            },
+            "Classifications": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "Properties": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "KeyString",
+                        "$value": "ParametersMapValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "QueryExecutionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "InvalidRequestException",
+    "TooManyRequestsException"
+  ]
+}

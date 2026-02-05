@@ -1,0 +1,482 @@
+{
+  "operation": "CreateTransformJob",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TransformJobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "ModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+        }
+      },
+      "MaxConcurrentTransforms": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "ModelClientConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InvocationsTimeoutInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 3600
+              }
+            },
+            "InvocationsMaxRetries": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 3
+              }
+            }
+          }
+        }
+      },
+      "MaxPayloadInMB": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "BatchStrategy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "MultiRecord",
+            "SingleRecord"
+          ]
+        }
+      },
+      "Environment": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TransformEnvironmentKey",
+          "$value": "TransformEnvironmentValue"
+        }
+      },
+      "TransformInput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DataSource": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3DataSource": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3DataType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ManifestFile",
+                              "S3Prefix",
+                              "AugmentedManifestFile",
+                              "Converse"
+                            ]
+                          }
+                        },
+                        "S3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ContentType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "CompressionType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "None",
+                  "Gzip"
+                ]
+              }
+            },
+            "SplitType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "None",
+                  "Line",
+                  "RecordIO",
+                  "TFRecord"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "TransformOutput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3OutputPath": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            },
+            "Accept": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "AssembleWith": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "None",
+                  "Line"
+                ]
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            }
+          }
+        }
+      },
+      "DataCaptureConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DestinationS3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "GenerateInferenceId": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "TransformResources": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InstanceType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ml.m4.xlarge",
+                  "ml.m4.2xlarge",
+                  "ml.m4.4xlarge",
+                  "ml.m4.10xlarge",
+                  "ml.m4.16xlarge",
+                  "ml.c4.xlarge",
+                  "ml.c4.2xlarge",
+                  "ml.c4.4xlarge",
+                  "ml.c4.8xlarge",
+                  "ml.p2.xlarge",
+                  "ml.p2.8xlarge",
+                  "ml.p2.16xlarge",
+                  "ml.p3.2xlarge",
+                  "ml.p3.8xlarge",
+                  "ml.p3.16xlarge",
+                  "ml.c5.xlarge",
+                  "ml.c5.2xlarge",
+                  "ml.c5.4xlarge",
+                  "ml.c5.9xlarge",
+                  "ml.c5.18xlarge",
+                  "ml.m5.large",
+                  "ml.m5.xlarge",
+                  "ml.m5.2xlarge",
+                  "ml.m5.4xlarge",
+                  "ml.m5.12xlarge",
+                  "ml.m5.24xlarge",
+                  "ml.m6i.large",
+                  "ml.m6i.xlarge",
+                  "ml.m6i.2xlarge",
+                  "ml.m6i.4xlarge",
+                  "ml.m6i.8xlarge",
+                  "ml.m6i.12xlarge",
+                  "ml.m6i.16xlarge",
+                  "ml.m6i.24xlarge",
+                  "ml.m6i.32xlarge",
+                  "ml.c6i.large",
+                  "ml.c6i.xlarge",
+                  "ml.c6i.2xlarge",
+                  "ml.c6i.4xlarge",
+                  "ml.c6i.8xlarge",
+                  "ml.c6i.12xlarge",
+                  "ml.c6i.16xlarge",
+                  "ml.c6i.24xlarge",
+                  "ml.c6i.32xlarge",
+                  "ml.r6i.large",
+                  "ml.r6i.xlarge",
+                  "ml.r6i.2xlarge",
+                  "ml.r6i.4xlarge",
+                  "ml.r6i.8xlarge",
+                  "ml.r6i.12xlarge",
+                  "ml.r6i.16xlarge",
+                  "ml.r6i.24xlarge",
+                  "ml.r6i.32xlarge",
+                  "ml.m7i.large",
+                  "ml.m7i.xlarge",
+                  "ml.m7i.2xlarge",
+                  "ml.m7i.4xlarge",
+                  "ml.m7i.8xlarge",
+                  "ml.m7i.12xlarge",
+                  "ml.m7i.16xlarge",
+                  "ml.m7i.24xlarge",
+                  "ml.m7i.48xlarge",
+                  "ml.c7i.large",
+                  "ml.c7i.xlarge",
+                  "ml.c7i.2xlarge",
+                  "ml.c7i.4xlarge",
+                  "ml.c7i.8xlarge",
+                  "ml.c7i.12xlarge",
+                  "ml.c7i.16xlarge",
+                  "ml.c7i.24xlarge",
+                  "ml.c7i.48xlarge",
+                  "ml.r7i.large",
+                  "ml.r7i.xlarge",
+                  "ml.r7i.2xlarge",
+                  "ml.r7i.4xlarge",
+                  "ml.r7i.8xlarge",
+                  "ml.r7i.12xlarge",
+                  "ml.r7i.16xlarge",
+                  "ml.r7i.24xlarge",
+                  "ml.r7i.48xlarge",
+                  "ml.g4dn.xlarge",
+                  "ml.g4dn.2xlarge",
+                  "ml.g4dn.4xlarge",
+                  "ml.g4dn.8xlarge",
+                  "ml.g4dn.12xlarge",
+                  "ml.g4dn.16xlarge",
+                  "ml.g5.xlarge",
+                  "ml.g5.2xlarge",
+                  "ml.g5.4xlarge",
+                  "ml.g5.8xlarge",
+                  "ml.g5.12xlarge",
+                  "ml.g5.16xlarge",
+                  "ml.g5.24xlarge",
+                  "ml.g5.48xlarge",
+                  "ml.trn1.2xlarge",
+                  "ml.trn1.32xlarge",
+                  "ml.inf2.xlarge",
+                  "ml.inf2.8xlarge",
+                  "ml.inf2.24xlarge",
+                  "ml.inf2.48xlarge",
+                  "ml.g6.xlarge",
+                  "ml.g6.2xlarge",
+                  "ml.g6.4xlarge",
+                  "ml.g6.8xlarge",
+                  "ml.g6.12xlarge",
+                  "ml.g6.16xlarge",
+                  "ml.g6.24xlarge",
+                  "ml.g6.48xlarge"
+                ]
+              }
+            },
+            "InstanceCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "VolumeKmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "TransformAmiVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*"
+              }
+            }
+          }
+        }
+      },
+      "DataProcessing": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InputFilter": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 63
+              }
+            },
+            "OutputFilter": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 63
+              }
+            },
+            "JoinSource": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Input",
+                  "None"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExperimentConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ExperimentName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+              }
+            },
+            "TrialName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+              }
+            },
+            "TrialComponentDisplayName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+              }
+            },
+            "RunName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,119}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TransformJobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:transform-job/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound",
+    "ResourceInUse",
+    "ResourceLimitExceeded"
+  ]
+}

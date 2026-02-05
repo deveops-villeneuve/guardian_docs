@@ -1,0 +1,107 @@
+{
+  "operation": "ListSigningCertificates",
+  "service": "iam",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "UserName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+=,.@-]+"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]+"
+        }
+      },
+      "MaxItems": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Certificates": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "UserName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w+=,.@-]+"
+                }
+              },
+              "CertificateId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w]+"
+                }
+              },
+              "CertificateBody": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Active",
+                    "Inactive",
+                    "Expired"
+                  ]
+                }
+              },
+              "UploadDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "IsTruncated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "NoSuchEntityException",
+    "ServiceFailureException"
+  ]
+}

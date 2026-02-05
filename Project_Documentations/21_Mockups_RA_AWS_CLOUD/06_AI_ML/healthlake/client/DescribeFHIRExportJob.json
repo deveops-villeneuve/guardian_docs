@@ -1,0 +1,141 @@
+{
+  "operation": "DescribeFHIRExportJob",
+  "service": "healthlake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DatastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ExportJobProperties": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "JobId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+              }
+            },
+            "JobName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+              }
+            },
+            "JobStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SUBMITTED",
+                  "QUEUED",
+                  "IN_PROGRESS",
+                  "COMPLETED_WITH_ERRORS",
+                  "COMPLETED",
+                  "FAILED",
+                  "CANCEL_SUBMITTED",
+                  "CANCEL_IN_PROGRESS",
+                  "CANCEL_COMPLETED",
+                  "CANCEL_FAILED"
+                ]
+              }
+            },
+            "SubmitTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "DatastoreId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+              }
+            },
+            "OutputDataConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Configuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Uri": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                          }
+                        },
+                        "KmsKeyId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:aws((-us-gov)|(-iso)|(-iso-b)|(-cn))?:kms:)?([a-z]{2}-[a-z]+(-[a-z]+)?-\\d:)?(\\d{12}:)?(((key/)?[a-zA-Z0-9-_]+)|(alias/[a-zA-Z0-9:/_-]+))"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DataAccessRoleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+              }
+            },
+            "Message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

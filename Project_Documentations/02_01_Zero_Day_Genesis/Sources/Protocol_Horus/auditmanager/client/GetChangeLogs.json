@@ -1,0 +1,127 @@
+{
+  "operation": "GetChangeLogs",
+  "service": "auditmanager",
+  "http": {
+    "method": "GET",
+    "requestUri": "/assessments/{assessmentId}/changelogs"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "controlSetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\W\\s\\S]*$"
+        }
+      },
+      "controlId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9+\\/=]*$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "changeLogs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "objectType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ASSESSMENT",
+                    "CONTROL_SET",
+                    "CONTROL",
+                    "DELEGATION",
+                    "ASSESSMENT_REPORT"
+                  ]
+                }
+              },
+              "objectName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "action": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATE",
+                    "UPDATE_METADATA",
+                    "ACTIVE",
+                    "INACTIVE",
+                    "DELETE",
+                    "UNDER_REVIEW",
+                    "REVIEWED",
+                    "IMPORT_EVIDENCE"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "createdBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:.*:iam:.*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9+\\/=]*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

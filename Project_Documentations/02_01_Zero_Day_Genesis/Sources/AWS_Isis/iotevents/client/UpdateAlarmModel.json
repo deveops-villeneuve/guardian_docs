@@ -1,0 +1,439 @@
+{
+  "operation": "UpdateAlarmModel",
+  "service": "iotevents",
+  "http": {
+    "method": "POST",
+    "requestUri": "/alarm-models/{alarmModelName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "alarmModelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "alarmModelDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 1024
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      },
+      "severity": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "alarmRule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "simpleRule": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inputProperty": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 512
+                    }
+                  },
+                  "comparisonOperator": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GREATER",
+                        "GREATER_OR_EQUAL",
+                        "LESS",
+                        "LESS_OR_EQUAL",
+                        "EQUAL",
+                        "NOT_EQUAL"
+                      ]
+                    }
+                  },
+                  "threshold": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 512
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "alarmNotification": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "notificationActions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "lambdaAction": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "smsConfigurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "emailConfigurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "alarmEventActions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "alarmActions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "sns": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "iotTopicPublish": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "mqttTopic": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "lambda": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "functionArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "iotEvents": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "inputName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "sqs": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "queueUrl": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "useBase64": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "firehose": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "deliveryStreamName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "separator": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "dynamoDB": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "hashKeyType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "hashKeyField": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "hashKeyValue": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "rangeKeyType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "rangeKeyField": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "rangeKeyValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "operation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "payloadField": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "tableName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "dynamoDBv2": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "tableName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "payload": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "iotSiteWise": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "entryId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "assetId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "propertyId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "propertyAlias": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "propertyValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "alarmCapabilities": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "initializationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "disabledOnInitialization": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "acknowledgeFlow": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "creationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "alarmModelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "alarmModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "lastUpdateTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "ACTIVATING",
+            "INACTIVE",
+            "FAILED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceInUseException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalFailureException",
+    "ServiceUnavailableException"
+  ]
+}

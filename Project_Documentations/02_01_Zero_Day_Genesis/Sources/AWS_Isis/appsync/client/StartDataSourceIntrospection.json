@@ -1,0 +1,81 @@
+{
+  "operation": "StartDataSourceIntrospection",
+  "service": "appsync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/datasources/introspections"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "rdsDataApiConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "resourceArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:[a-z-]*:rds:[a-z0-9-]*:\\d{12}:cluster:[0-9A-Za-z_/-]*$"
+              }
+            },
+            "secretArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:[a-z-]*:secretsmanager:[a-z0-9-]*:\\d{12}:secret:[0-9A-Za-z_/+=.@!-]*$"
+              }
+            },
+            "databaseName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 128
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "introspectionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "introspectionStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PROCESSING",
+            "FAILED",
+            "SUCCESS"
+          ]
+        }
+      },
+      "introspectionStatusDetail": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "NotFoundException",
+    "UnauthorizedException",
+    "InternalFailureException",
+    "BadRequestException"
+  ]
+}

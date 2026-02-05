@@ -1,0 +1,168 @@
+{
+  "operation": "GetKnowledgeBase",
+  "service": "wisdom",
+  "http": {
+    "method": "GET",
+    "requestUri": "/knowledgeBases/{knowledgeBaseId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBaseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$|^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})?$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBase": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\s_.,-]+"
+              }
+            },
+            "knowledgeBaseArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:[a-z-]*?:wisdom:[a-z0-9-]*?:[0-9]{12}:[a-z-]*?/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})?$"
+              }
+            },
+            "knowledgeBaseId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+              }
+            },
+            "knowledgeBaseType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EXTERNAL",
+                  "CUSTOM",
+                  "QUICK_RESPONSES"
+                ]
+              }
+            },
+            "lastContentModificationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\s_.,-]+"
+              }
+            },
+            "renderingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "templateUri": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 4096
+                    }
+                  }
+                }
+              }
+            },
+            "serverSideEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "kmsKeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 4096
+                    }
+                  }
+                }
+              }
+            },
+            "sourceConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "appIntegrations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "appIntegrationArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:[a-z-]+?:[a-z-]+?:[a-z0-9-]*?:([0-9]{12})?:[a-zA-Z0-9-:/]+$"
+                          }
+                        },
+                        "objectFields": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATE_IN_PROGRESS",
+                  "CREATE_FAILED",
+                  "ACTIVE",
+                  "DELETE_IN_PROGRESS",
+                  "DELETE_FAILED",
+                  "DELETED"
+                ]
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

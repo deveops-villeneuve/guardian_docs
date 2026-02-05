@@ -1,0 +1,413 @@
+{
+  "operation": "UpdateKxEnvironmentNetwork",
+  "service": "finspace",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/kx/environments/{environmentId}/network"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "environmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]{1,26}$"
+        }
+      },
+      "transitGatewayConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "transitGatewayID": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 32
+              }
+            },
+            "routableCIDRSpace": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "attachmentNetworkAclConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ruleNumber": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 32766
+                      }
+                    },
+                    "protocol": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^-1|[0-9]+$"
+                      }
+                    },
+                    "ruleAction": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "allow",
+                          "deny"
+                        ]
+                      }
+                    },
+                    "portRange": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "from": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "to": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "icmpTypeCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "cidrBlock": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(?:\\d{1,3}\\.){3}\\d{1,3}(?:\\/(?:3[0-2]|[12]\\d|\\d))$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "customDNSConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "customDNSServerName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])(\\.([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9]))*$"
+                }
+              },
+              "customDNSServerIP": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "environmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]{1,26}$"
+        }
+      },
+      "awsAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]{1,26}$"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATE_REQUESTED",
+            "CREATING",
+            "CREATED",
+            "DELETE_REQUESTED",
+            "DELETING",
+            "DELETED",
+            "FAILED_CREATION",
+            "RETRY_DELETION",
+            "FAILED_DELETION",
+            "UPDATE_NETWORK_REQUESTED",
+            "UPDATING_NETWORK",
+            "FAILED_UPDATING_NETWORK",
+            "SUSPENDED"
+          ]
+        }
+      },
+      "tgwStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "UPDATE_REQUESTED",
+            "UPDATING",
+            "FAILED_UPDATE",
+            "SUCCESSFULLY_UPDATED"
+          ]
+        }
+      },
+      "dnsStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "NONE",
+            "UPDATE_REQUESTED",
+            "UPDATING",
+            "FAILED_UPDATE",
+            "SUCCESSFULLY_UPDATED"
+          ]
+        }
+      },
+      "errorMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9. ]{1,1000}$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9. ]{1,1000}$"
+        }
+      },
+      "environmentArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws:finspace:[A-Za-z0-9_/.-]{0,63}:\\d+:environment/[0-9A-Za-z_-]{1,128}$"
+        }
+      },
+      "kmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z-0-9-:\\/]*$"
+        }
+      },
+      "dedicatedServiceAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]{1,26}$"
+        }
+      },
+      "transitGatewayConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "transitGatewayID": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 32
+              }
+            },
+            "routableCIDRSpace": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "attachmentNetworkAclConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ruleNumber": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 32766
+                      }
+                    },
+                    "protocol": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^-1|[0-9]+$"
+                      }
+                    },
+                    "ruleAction": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "allow",
+                          "deny"
+                        ]
+                      }
+                    },
+                    "portRange": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "from": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "to": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "icmpTypeCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "code": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "cidrBlock": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^(?:\\d{1,3}\\.){3}\\d{1,3}(?:\\/(?:3[0-2]|[12]\\d|\\d))$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "customDNSConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "customDNSServerName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9])(\\.([a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]{0,61}[a-zA-Z0-9]))*$"
+                }
+              },
+              "customDNSServerIP": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "creationTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updateTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "availabilityZoneIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9-]+$"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException"
+  ]
+}

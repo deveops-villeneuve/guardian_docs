@@ -1,0 +1,152 @@
+{
+  "operation": "ListDataAutomationProjects",
+  "service": "bedrock-data-automation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/data-automation-projects/",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "projectStageFilter": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DEVELOPMENT",
+            "LIVE",
+            "ALL"
+          ]
+        }
+      },
+      "blueprintFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "blueprintArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(bedrock-data-automation-public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})"
+              }
+            },
+            "blueprintVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]*"
+              }
+            },
+            "blueprintStage": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DEVELOPMENT",
+                  "LIVE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "resourceOwner": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SERVICE",
+            "ACCOUNT"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "projects": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "projectArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(|-cn|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-project/[a-zA-Z0-9-]{12,36}"
+                }
+              },
+              "projectStage": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "DEVELOPMENT",
+                    "LIVE"
+                  ]
+                }
+              },
+              "projectType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ASYNC",
+                    "SYNC"
+                  ]
+                }
+              },
+              "projectName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-_]+"
+                }
+              },
+              "creationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

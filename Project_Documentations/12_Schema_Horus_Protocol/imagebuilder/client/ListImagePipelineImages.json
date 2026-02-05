@@ -1,0 +1,290 @@
+{
+  "operation": "ListImagePipelineImages",
+  "service": "imagebuilder",
+  "http": {
+    "method": "POST",
+    "requestUri": "/ListImagePipelineImages"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "imagePipelineArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):image-pipeline/[a-z0-9-_]+$"
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z]{1,1024}$"
+                }
+              },
+              "values": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[0-9a-zA-Z./_ :,{}\"-]{1,1024}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 25
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "requestId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "imageSummaryList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):(?:image-recipe|container-recipe|infrastructure-configuration|distribution-configuration|component|image|image-pipeline|lifecycle-policy|workflow\\/(?:build|test|distribution))/[a-z0-9-_]+(?:/(?:(?:x|[0-9]+)\\.(?:x|[0-9]+)\\.(?:x|[0-9]+))(?:/[0-9]+)?)?$"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$"
+                }
+              },
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AMI",
+                    "DOCKER"
+                  ]
+                }
+              },
+              "version": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                }
+              },
+              "platform": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Windows",
+                    "Linux",
+                    "macOS"
+                  ]
+                }
+              },
+              "osVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "state": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PENDING",
+                          "CREATING",
+                          "BUILDING",
+                          "TESTING",
+                          "DISTRIBUTING",
+                          "INTEGRATING",
+                          "AVAILABLE",
+                          "CANCELLED",
+                          "FAILED",
+                          "DEPRECATED",
+                          "DELETED",
+                          "DISABLED"
+                        ]
+                      }
+                    },
+                    "reason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              },
+              "owner": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "dateCreated": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "outputResources": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "amis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "containers": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "TagKey",
+                  "$value": "TagValue"
+                }
+              },
+              "buildType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "USER_INITIATED",
+                    "SCHEDULED",
+                    "IMPORT",
+                    "IMPORT_ISO"
+                  ]
+                }
+              },
+              "imageSource": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AMAZON_MANAGED",
+                    "AWS_MARKETPLACE",
+                    "IMPORTED",
+                    "CUSTOM"
+                  ]
+                }
+              },
+              "deprecationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lifecycleExecutionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^lce-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                }
+              },
+              "loggingConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "logGroupName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9\\-_/\\.]{1,512}$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 65535
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceException",
+    "ClientException",
+    "ServiceUnavailableException",
+    "InvalidRequestException",
+    "InvalidPaginationTokenException",
+    "ResourceNotFoundException",
+    "ForbiddenException",
+    "CallRateLimitExceededException"
+  ]
+}

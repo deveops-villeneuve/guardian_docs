@@ -1,0 +1,233 @@
+{
+  "operation": "StartTopicsDetectionJob",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "InputFormat": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ONE_DOC_PER_FILE",
+                  "ONE_DOC_PER_LINE"
+                ]
+              }
+            },
+            "DocumentReaderConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DocumentReadAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "TEXTRACT_DETECT_DOCUMENT_TEXT",
+                        "TEXTRACT_ANALYZE_DOCUMENT"
+                      ]
+                    }
+                  },
+                  "DocumentReadMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SERVICE_DEFAULT",
+                        "FORCE_DOCUMENT_READ_ACTION"
+                      ]
+                    }
+                  },
+                  "FeatureTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "TABLES",
+                          "FORMS"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\p{ASCII}+$"
+              }
+            }
+          }
+        }
+      },
+      "DataAccessRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "JobName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "NumberOfTopics": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "VolumeKmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\p{ASCII}+$"
+        }
+      },
+      "VpcConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SecurityGroupIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            },
+            "Subnets": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$"
+        }
+      },
+      "JobArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:[a-zA-Z0-9-]{1,64}/[a-zA-Z0-9](-*[a-zA-Z0-9])*((/dataset/[a-zA-Z0-9](-*[a-zA-Z0-9])*)|(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*))?"
+        }
+      },
+      "JobStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "FAILED",
+            "STOP_REQUESTED",
+            "STOPPED"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "TooManyRequestsException",
+    "KmsKeyValidationException",
+    "TooManyTagsException",
+    "ResourceInUseException",
+    "InternalServerException"
+  ]
+}

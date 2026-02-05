@@ -1,0 +1,717 @@
+{
+  "operation": "RecognizeText",
+  "service": "lexv2-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/text"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botAliasId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "localeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z._:-]+"
+        }
+      },
+      "text": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "sessionState": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dialogAction": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Close",
+                        "ConfirmIntent",
+                        "Delegate",
+                        "ElicitIntent",
+                        "ElicitSlot",
+                        "None"
+                      ]
+                    }
+                  },
+                  "slotToElicit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "slotElicitationStyle": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Default",
+                        "SpellByLetter",
+                        "SpellByWord"
+                      ]
+                    }
+                  },
+                  "subSlotToElicit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "subSlotToElicit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "subSlotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "intent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "slots": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "NonEmptyString",
+                      "$value": "Slot"
+                    }
+                  },
+                  "state": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Failed",
+                        "Fulfilled",
+                        "InProgress",
+                        "ReadyForFulfillment",
+                        "Waiting",
+                        "FulfillmentInProgress"
+                      ]
+                    }
+                  },
+                  "confirmationState": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Confirmed",
+                        "Denied",
+                        "None"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "activeContexts": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([A-Za-z0-9]_?)+$"
+                      }
+                    },
+                    "timeToLive": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "timeToLiveInSeconds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "turnsToLive": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "contextAttributes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "ParameterName",
+                        "$value": "Text"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sessionAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "NonEmptyString",
+                "$value": "String"
+              }
+            },
+            "originatingRequestId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "runtimeHints": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "slotHints": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "Name",
+                      "$value": "SlotHintsSlotMap"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "requestAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "NonEmptyString",
+          "$value": "String"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "messages": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "content": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "contentType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CustomPayload",
+                    "ImageResponseCard",
+                    "PlainText",
+                    "SSML"
+                  ]
+                }
+              },
+              "imageResponseCard": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "title": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 250
+                      }
+                    },
+                    "subtitle": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 250
+                      }
+                    },
+                    "imageUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 250
+                      }
+                    },
+                    "buttons": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sessionState": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "dialogAction": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Close",
+                        "ConfirmIntent",
+                        "Delegate",
+                        "ElicitIntent",
+                        "ElicitSlot",
+                        "None"
+                      ]
+                    }
+                  },
+                  "slotToElicit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "slotElicitationStyle": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Default",
+                        "SpellByLetter",
+                        "SpellByWord"
+                      ]
+                    }
+                  },
+                  "subSlotToElicit": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "subSlotToElicit": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "subSlotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "intent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "name": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "slots": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "NonEmptyString",
+                      "$value": "Slot"
+                    }
+                  },
+                  "state": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Failed",
+                        "Fulfilled",
+                        "InProgress",
+                        "ReadyForFulfillment",
+                        "Waiting",
+                        "FulfillmentInProgress"
+                      ]
+                    }
+                  },
+                  "confirmationState": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Confirmed",
+                        "Denied",
+                        "None"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "activeContexts": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([A-Za-z0-9]_?)+$"
+                      }
+                    },
+                    "timeToLive": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "timeToLiveInSeconds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "turnsToLive": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "contextAttributes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "ParameterName",
+                        "$value": "Text"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sessionAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "NonEmptyString",
+                "$value": "String"
+              }
+            },
+            "originatingRequestId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "runtimeHints": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "slotHints": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "Name",
+                      "$value": "SlotHintsSlotMap"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "interpretations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "nluConfidence": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "score": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "sentimentResponse": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sentiment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "MIXED",
+                          "NEGATIVE",
+                          "NEUTRAL",
+                          "POSITIVE"
+                        ]
+                      }
+                    },
+                    "sentimentScore": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "positive": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "negative": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "neutral": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "mixed": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "intent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "slots": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "NonEmptyString",
+                        "$value": "Slot"
+                      }
+                    },
+                    "state": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Failed",
+                          "Fulfilled",
+                          "InProgress",
+                          "ReadyForFulfillment",
+                          "Waiting",
+                          "FulfillmentInProgress"
+                        ]
+                      }
+                    },
+                    "confirmationState": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Confirmed",
+                          "Denied",
+                          "None"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "interpretationSource": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Bedrock",
+                    "Lex"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "requestAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "NonEmptyString",
+          "$value": "String"
+        }
+      },
+      "sessionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z._:-]+"
+        }
+      },
+      "recognizedBotMember": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "botId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9a-zA-Z]+$"
+              }
+            },
+            "botName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([0-9a-zA-Z][_-]?)+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException",
+    "ConflictException",
+    "DependencyFailedException",
+    "BadGatewayException"
+  ]
+}

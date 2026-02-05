@@ -1,0 +1,128 @@
+{
+  "operation": "UpdateByteMatchSet",
+  "service": "waf-regional",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ByteMatchSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "ChangeToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "Updates": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INSERT",
+                    "DELETE"
+                  ]
+                }
+              },
+              "ByteMatchTuple": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FieldToMatch": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Data": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TargetString": {
+                      "required": true,
+                      "shape": {
+                        "$type": "blob",
+                        "$streaming": false
+                      }
+                    },
+                    "TextTransformation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "COMPRESS_WHITE_SPACE",
+                          "HTML_ENTITY_DECODE",
+                          "LOWERCASE",
+                          "CMD_LINE",
+                          "URL_DECODE"
+                        ]
+                      }
+                    },
+                    "PositionalConstraint": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "EXACTLY",
+                          "STARTS_WITH",
+                          "ENDS_WITH",
+                          "CONTAINS",
+                          "CONTAINS_WORD"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ChangeToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFInternalErrorException",
+    "WAFInvalidAccountException",
+    "WAFInvalidOperationException",
+    "WAFInvalidParameterException",
+    "WAFNonexistentContainerException",
+    "WAFNonexistentItemException",
+    "WAFStaleDataException",
+    "WAFLimitsExceededException"
+  ]
+}

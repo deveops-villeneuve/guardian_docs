@@ -1,0 +1,127 @@
+{
+  "operation": "ListLinkedWhatsAppBusinessAccounts",
+  "service": "socialmessaging",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v1/whatsapp/waba/list",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 600
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "linkedAccounts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.*:waba/[0-9a-zA-Z]+"
+                }
+              },
+              "id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*(^waba-.*$)|(^arn:.*:waba/[0-9a-zA-Z]+$).*"
+                }
+              },
+              "wabaId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              },
+              "registrationStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "COMPLETE",
+                    "INCOMPLETE"
+                  ]
+                }
+              },
+              "linkDate": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "wabaName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 200
+                }
+              },
+              "eventDestinations": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "eventDestinationArn": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "roleArn": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 600
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InvalidParametersException",
+    "ThrottledRequestException",
+    "InternalServiceException"
+  ]
+}

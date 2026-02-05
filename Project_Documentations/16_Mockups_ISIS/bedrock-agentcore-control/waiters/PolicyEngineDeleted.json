@@ -1,0 +1,27 @@
+{
+  "waiter": "PolicyEngineDeleted",
+  "service": "bedrock-agentcore-control",
+  "description": "Wait until a PolicyEngine is deleted",
+  "delay": 2,
+  "maxAttempts": 60,
+  "operation": "GetPolicyEngine",
+  "acceptors": [
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "status",
+      "state": "retry",
+      "expected": "DELETING"
+    },
+    {
+      "matcher": "path",
+      "argument": "status",
+      "state": "failure",
+      "expected": "DELETE_FAILED"
+    }
+  ]
+}

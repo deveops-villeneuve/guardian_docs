@@ -1,0 +1,111 @@
+{
+  "operation": "CreateQueryLoggingConfiguration",
+  "service": "amp",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/logging/query",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[0-9A-Za-z][-.0-9A-Z_a-z]*.*"
+        }
+      },
+      "destinations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "cloudWatchLogs": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "logGroupArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws[a-z0-9-]*:logs:[a-z0-9-]+:[0-9]{12}:log-group:[A-Za-z0-9\\.\\-\\_\\#/]{1,512}\\:\\*"
+                      }
+                    }
+                  }
+                }
+              },
+              "filters": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "qspThreshold": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "statusCode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "CREATION_FAILED",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

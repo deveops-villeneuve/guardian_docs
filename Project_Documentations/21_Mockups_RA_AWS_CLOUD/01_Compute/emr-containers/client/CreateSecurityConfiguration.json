@@ -1,0 +1,193 @@
+{
+  "operation": "CreateSecurityConfiguration",
+  "service": "emr-containers",
+  "http": {
+    "method": "POST",
+    "requestUri": "/securityconfigurations"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "containerProvider": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EKS"
+                ]
+              }
+            },
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9A-Za-z][A-Za-z0-9\\-_]*"
+              }
+            },
+            "info": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eksInfo": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "namespace": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-z0-9]([-a-z0-9]*[a-z0-9])?"
+                          }
+                        },
+                        "nodeLabel": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "securityConfigurationData": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "authorizationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "lakeFormationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "authorizedSessionTagValue": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\.\\-_/#A-Za-z0-9 ]+"
+                          }
+                        },
+                        "secureNamespaceInfo": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "clusterId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "namespace": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "queryEngineRoleArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "encryptionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "inTransitEncryptionConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "tlsCertificateConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String128",
+          "$value": "StringEmpty256"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/securityconfigurations\\/[0-9a-zA-Z]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

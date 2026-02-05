@@ -1,0 +1,187 @@
+{
+  "operation": "StartTextDetection",
+  "service": "rekognition",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Video": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      },
+      "NotificationChannel": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SNSTopicArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(^arn:aws:sns:.*:\\w{12}:.+$)"
+              }
+            },
+            "RoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+              }
+            }
+          }
+        }
+      },
+      "JobTag": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.\\-:+=\\/]+"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WordFilter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MinConfidence": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "MinBoundingBoxHeight": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "MinBoundingBoxWidth": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "RegionsOfInterest": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "IdempotentParameterMismatchException",
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "InternalServerError",
+    "VideoTooLargeException",
+    "ProvisionedThroughputExceededException",
+    "LimitExceededException",
+    "ThrottlingException"
+  ]
+}

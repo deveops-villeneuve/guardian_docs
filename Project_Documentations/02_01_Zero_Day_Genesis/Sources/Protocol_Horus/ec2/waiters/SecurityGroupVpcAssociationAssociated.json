@@ -1,0 +1,27 @@
+{
+  "waiter": "SecurityGroupVpcAssociationAssociated",
+  "service": "ec2",
+  "delay": 10,
+  "maxAttempts": 7,
+  "operation": "DescribeSecurityGroupVpcAssociations",
+  "acceptors": [
+    {
+      "expected": "associated",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "SecurityGroupVpcAssociations[].State"
+    },
+    {
+      "expected": "associating",
+      "matcher": "pathAny",
+      "state": "retry",
+      "argument": "SecurityGroupVpcAssociations[].State"
+    },
+    {
+      "expected": "association-failed",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "SecurityGroupVpcAssociations[].State"
+    }
+  ]
+}

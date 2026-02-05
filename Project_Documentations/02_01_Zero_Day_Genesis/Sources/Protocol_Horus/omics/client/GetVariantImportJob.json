@@ -1,0 +1,148 @@
+{
+  "operation": "GetVariantImportJob",
+  "service": "omics",
+  "http": {
+    "method": "GET",
+    "requestUri": "/import/variant/{jobId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "destinationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([a-z]){1}([a-z0-9_]){2,254}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([^: ]*):([^: ]*):([^: ]*):([0-9]{12}):([^: ]*)"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SUBMITTED",
+            "IN_PROGRESS",
+            "CANCELLED",
+            "COMPLETED",
+            "FAILED",
+            "COMPLETED_WITH_FAILURES"
+          ]
+        }
+      },
+      "statusMessage": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "completionTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "items": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "source": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "s3://([a-z0-9][a-z0-9-.]{1,61}[a-z0-9])/(.{1,1024})"
+                }
+              },
+              "jobStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUBMITTED",
+                    "IN_PROGRESS",
+                    "CANCELLED",
+                    "COMPLETED",
+                    "FAILED",
+                    "COMPLETED_WITH_FAILURES"
+                  ]
+                }
+              },
+              "statusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "runLeftNormalization": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "annotationFields": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "AnnotationFieldMapKeyString",
+          "$value": "AnnotationFieldMapValueString"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

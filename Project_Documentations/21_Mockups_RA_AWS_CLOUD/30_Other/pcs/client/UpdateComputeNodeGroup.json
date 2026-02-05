@@ -1,0 +1,431 @@
+{
+  "operation": "UpdateComputeNodeGroup",
+  "service": "pcs",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clusterIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(pcs_[a-zA-Z0-9]+|[A-Za-z][A-Za-z0-9-]{2,40})"
+        }
+      },
+      "computeNodeGroupIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(pcs_[a-zA-Z0-9]+|[A-Za-z][A-Za-z0-9-]{2,25})"
+        }
+      },
+      "amiId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "ami-[a-z0-9]+"
+        }
+      },
+      "subnetIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": null,
+            "$max": null
+          }
+        }
+      },
+      "customLaunchTemplate": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "purchaseOption": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ONDEMAND",
+            "SPOT",
+            "CAPACITY_BLOCK"
+          ]
+        }
+      },
+      "spotOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "allocationStrategy": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "lowest-price",
+                  "capacity-optimized",
+                  "price-capacity-optimized"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "scalingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minInstanceCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "maxInstanceCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "iamInstanceProfileArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws([a-zA-Z-]{0,10})?:iam::[0-9]{12}:instance-profile/([!-~]{1,510}/)?([\\w+=,.@-]{1,128})"
+        }
+      },
+      "slurmConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "slurmCustomSettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "parameterName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "parameterValue": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 8,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "computeNodeGroup": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(?!pcs_)^[A-Za-z][A-Za-z0-9-]+"
+              }
+            },
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "clusterId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "modifiedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "UPDATING",
+                  "DELETING",
+                  "CREATE_FAILED",
+                  "DELETE_FAILED",
+                  "UPDATE_FAILED",
+                  "DELETED",
+                  "SUSPENDING",
+                  "SUSPENDED"
+                ]
+              }
+            },
+            "amiId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "ami-[a-z0-9]+"
+              }
+            },
+            "subnetIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "subnet-\\w{8,17}"
+                }
+              }
+            },
+            "purchaseOption": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ONDEMAND",
+                  "SPOT",
+                  "CAPACITY_BLOCK"
+                ]
+              }
+            },
+            "customLaunchTemplate": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "id": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "version": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "iamInstanceProfileArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws([a-zA-Z-]{0,10})?:iam::[0-9]{12}:instance-profile/([!-~]{1,510}/)?([\\w+=,.@-]{1,128})"
+              }
+            },
+            "scalingConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "minInstanceCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "maxInstanceCount": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "instanceConfigs": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "instanceType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "spotOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "allocationStrategy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "lowest-price",
+                        "capacity-optimized",
+                        "price-capacity-optimized"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "slurmConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "slurmCustomSettings": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "parameterName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "parameterValue": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "errorInfo": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "code": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "message": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException"
+  ]
+}

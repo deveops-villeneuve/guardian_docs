@@ -1,0 +1,198 @@
+{
+  "operation": "UpdateListener",
+  "service": "vpc-lattice",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/services/{serviceIdentifier}/listeners/{listenerIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "serviceIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((svc-[0-9a-z]{17})|(arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}))"
+        }
+      },
+      "listenerIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "((listener-[0-9a-z]{17})|(^arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}/listener/listener-[0-9a-z]{17}$))"
+        }
+      },
+      "defaultAction": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "forward": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "targetGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetGroupIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "weight": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fixedResponse": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 100,
+                      "$max": 599
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}/listener/listener-[0-9a-z]{17}"
+        }
+      },
+      "id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "listener-[0-9a-z]{17}"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!listener-)(?![-])(?!.*[-]$)(?!.*[-]{2})[a-z0-9-]+"
+        }
+      },
+      "protocol": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HTTP",
+            "HTTPS",
+            "TLS_PASSTHROUGH"
+          ]
+        }
+      },
+      "port": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 65535
+        }
+      },
+      "serviceArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}"
+        }
+      },
+      "serviceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "svc-[0-9a-z]{17}"
+        }
+      },
+      "defaultAction": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "forward": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "targetGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "targetGroupIdentifier": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "weight": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fixedResponse": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "statusCode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 100,
+                      "$max": 599
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException"
+  ]
+}

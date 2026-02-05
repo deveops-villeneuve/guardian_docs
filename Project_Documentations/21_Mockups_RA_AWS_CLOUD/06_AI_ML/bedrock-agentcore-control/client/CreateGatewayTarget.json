@@ -1,0 +1,709 @@
+{
+  "operation": "CreateGatewayTarget",
+  "service": "bedrock-agentcore-control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/gateways/{gatewayIdentifier}/targets/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "gatewayIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-z][-]?){1,100}-[0-9a-z]{10}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][-]?){1,100}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "targetConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "mcp": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "openApiSchema": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "uri": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "bucketOwnerAccountId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "inlinePayload": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "smithyModel": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "uri": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "bucketOwnerAccountId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "inlinePayload": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "lambda": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "lambdaArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:([a-z]{2}(-gov)?-[a-z]+-\\d{1}):(\\d{12}):function:([a-zA-Z0-9-_.]+)(:(\\$LATEST|[a-zA-Z0-9-]+))?"
+                          }
+                        },
+                        "toolSchema": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "s3": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "inlinePayload": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mcpServer": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "endpoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "https://.*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "apiGateway": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "restApiId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "stage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "apiGatewayToolConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "toolOverrides": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "toolFilters": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "credentialProviderConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "credentialProviderType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "GATEWAY_IAM_ROLE",
+                    "OAUTH",
+                    "API_KEY"
+                  ]
+                }
+              },
+              "credentialProvider": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "oauthCredentialProvider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "providerArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "scopes": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "customParameters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "grantType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "defaultReturnUrl": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "apiKeyCredentialProvider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "providerArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "credentialParameterName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "credentialPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "credentialLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "metadataConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "allowedRequestHeaders": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            },
+            "allowedQueryParameters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 40
+                }
+              }
+            },
+            "allowedResponseHeaders": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "gatewayArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-us-gov):bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/[0-9a-zA-Z]{10}"
+        }
+      },
+      "targetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z]{10}"
+        }
+      },
+      "createdAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "updatedAt": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "UPDATING",
+            "UPDATE_UNSUCCESSFUL",
+            "DELETING",
+            "READY",
+            "FAILED",
+            "SYNCHRONIZING",
+            "SYNCHRONIZE_UNSUCCESSFUL"
+          ]
+        }
+      },
+      "statusReasons": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 0,
+            "$max": 2048
+          }
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][-]?){1,100}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "targetConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "mcp": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "openApiSchema": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "uri": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "bucketOwnerAccountId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "inlinePayload": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "smithyModel": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "uri": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "bucketOwnerAccountId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "inlinePayload": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "lambda": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "lambdaArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:(aws[a-zA-Z-]*)?:lambda:([a-z]{2}(-gov)?-[a-z]+-\\d{1}):(\\d{12}):function:([a-zA-Z0-9-_.]+)(:(\\$LATEST|[a-zA-Z0-9-]+))?"
+                          }
+                        },
+                        "toolSchema": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "s3": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "inlinePayload": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mcpServer": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "endpoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "https://.*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "apiGateway": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "restApiId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "stage": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "apiGatewayToolConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "toolOverrides": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "toolFilters": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "credentialProviderConfigurations": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "credentialProviderType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "GATEWAY_IAM_ROLE",
+                    "OAUTH",
+                    "API_KEY"
+                  ]
+                }
+              },
+              "credentialProvider": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "oauthCredentialProvider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "providerArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "scopes": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "customParameters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "grantType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "defaultReturnUrl": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "apiKeyCredentialProvider": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "providerArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "credentialParameterName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "credentialPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "credentialLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "lastSynchronizedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "metadataConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "allowedRequestHeaders": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            },
+            "allowedQueryParameters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 40
+                }
+              }
+            },
+            "allowedResponseHeaders": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

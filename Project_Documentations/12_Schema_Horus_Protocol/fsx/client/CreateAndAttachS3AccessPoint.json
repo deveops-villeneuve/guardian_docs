@@ -1,0 +1,417 @@
+{
+  "operation": "CreateAndAttachS3AccessPoint",
+  "service": "fsx",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-za-z0-9_.-]{0,63}$"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?=[a-z0-9])[a-z0-9-]{1,48}[a-z0-9]$"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OPENZFS",
+            "ONTAP"
+          ]
+        }
+      },
+      "OpenZFSConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VolumeId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+              }
+            },
+            "FileSystemIdentity": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "POSIX"
+                      ]
+                    }
+                  },
+                  "PosixUser": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Uid": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        },
+                        "Gid": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 4294967295
+                          }
+                        },
+                        "SecondaryGids": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OntapConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VolumeId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+              }
+            },
+            "FileSystemIdentity": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "UNIX",
+                        "WINDOWS"
+                      ]
+                    }
+                  },
+                  "UnixUser": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,256}$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "WindowsUser": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,256}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "S3AccessPoint": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VpcConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VpcId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(vpc-[0-9a-f]{8,})$"
+                    }
+                  }
+                }
+              }
+            },
+            "Policy": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "S3AccessPointAttachment": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Lifecycle": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AVAILABLE",
+                  "CREATING",
+                  "DELETING",
+                  "UPDATING",
+                  "FAILED",
+                  "MISCONFIGURED"
+                ]
+              }
+            },
+            "LifecycleTransitionReason": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?=[a-z0-9])[a-z0-9-]{1,48}[a-z0-9]$"
+              }
+            },
+            "Type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OPENZFS",
+                  "ONTAP"
+                ]
+              }
+            },
+            "OpenZFSConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VolumeId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+                    }
+                  },
+                  "FileSystemIdentity": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "POSIX"
+                            ]
+                          }
+                        },
+                        "PosixUser": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Uid": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Gid": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "SecondaryGids": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "OntapConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VolumeId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+                    }
+                  },
+                  "FileSystemIdentity": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "UNIX",
+                              "WINDOWS"
+                            ]
+                          }
+                        },
+                        "UnixUser": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "WindowsUser": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "S3AccessPoint": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ResourceARN": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:[^:]{1,63}:[^:]{0,63}:[^:]{0,63}:(?:|\\d{12}):[^/].{0,1023}$"
+                    }
+                  },
+                  "Alias": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9a-z\\\\-]{1,63}"
+                    }
+                  },
+                  "VpcConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "VpcId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(vpc-[0-9a-f]{8,})$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequest",
+    "IncompatibleParameterError",
+    "InternalServerError",
+    "UnsupportedOperation",
+    "VolumeNotFound",
+    "InvalidAccessPoint",
+    "InvalidRequest",
+    "AccessPointAlreadyOwnedByYou",
+    "TooManyAccessPoints"
+  ]
+}

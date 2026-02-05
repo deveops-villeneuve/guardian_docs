@@ -1,0 +1,488 @@
+{
+  "operation": "UpdateAssessment",
+  "service": "auditmanager",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/assessments/{assessmentId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "assessmentName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[^\\\\]*$"
+        }
+      },
+      "assessmentDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w\\W\\s\\S]*$"
+        }
+      },
+      "scope": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "awsAccounts": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]{12}$"
+                      }
+                    },
+                    "emailAddress": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^.*@.*$"
+                      }
+                    },
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[\\u0020-\\u007E]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "awsServices": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "serviceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9-\\s().]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "assessmentReportsDestination": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "destinationType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "S3"
+                ]
+              }
+            },
+            "destination": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)\\'\\*\\_\\!\\=\\+\\@\\:\\s\\,\\?\\/]+$"
+              }
+            }
+          }
+        }
+      },
+      "roles": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "roleType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PROCESS_OWNER",
+                    "RESOURCE_OWNER"
+                  ]
+                }
+              },
+              "roleArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:.*:iam:.*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "assessment": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.*:auditmanager:.*"
+              }
+            },
+            "awsAccount": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "id": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9]{12}$"
+                    }
+                  },
+                  "emailAddress": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^.*@.*$"
+                    }
+                  },
+                  "name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\u0020-\\u007E]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "metadata": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[^\\\\]*$"
+                    }
+                  },
+                  "id": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    }
+                  },
+                  "description": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\w\\W\\s\\S]*$"
+                    }
+                  },
+                  "complianceType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\w\\W\\s\\S]*$"
+                    }
+                  },
+                  "status": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ACTIVE",
+                        "INACTIVE"
+                      ]
+                    }
+                  },
+                  "assessmentReportsDestination": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "destinationType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "S3"
+                            ]
+                          }
+                        },
+                        "destination": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(S|s)3:\\/\\/[a-zA-Z0-9\\-\\.\\(\\)\\'\\*\\_\\!\\=\\+\\@\\:\\s\\,\\?\\/]+$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "scope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "awsAccounts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "awsServices": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "roles": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "roleType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "delegations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "assessmentName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "assessmentId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "status": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roleArn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roleType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "creationTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lastUpdated": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "controlSetId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "comment": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "createdBy": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "creationTime": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  },
+                  "lastUpdated": {
+                    "required": false,
+                    "shape": {
+                      "$type": "timestamp"
+                    }
+                  }
+                }
+              }
+            },
+            "framework": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "id": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    }
+                  },
+                  "arn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:.*:auditmanager:.*"
+                    }
+                  },
+                  "metadata": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "name": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[^\\\\]*$"
+                          }
+                        },
+                        "description": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\w\\W\\s\\S]*$"
+                          }
+                        },
+                        "logo": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\w,\\s-]+\\.[A-Za-z]+$"
+                          }
+                        },
+                        "complianceType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\w\\W\\s\\S]*$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "controlSets": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "status": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "roles": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "controls": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "delegations": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "systemEvidenceCount": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "manualEvidenceCount": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException"
+  ]
+}

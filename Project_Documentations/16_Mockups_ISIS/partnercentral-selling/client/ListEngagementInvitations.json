@@ -1,0 +1,270 @@
+{
+  "operation": "ListEngagementInvitations",
+  "service": "partnercentral-selling",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Catalog": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z]+"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SortOrder": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            },
+            "SortBy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "InvitationDate"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "PayloadType": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "OpportunityInvitation",
+              "LeadInvitation"
+            ]
+          }
+        }
+      },
+      "ParticipantType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SENDER",
+            "RECEIVER"
+          ]
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "ACCEPTED",
+              "PENDING",
+              "REJECTED",
+              "EXPIRED"
+            ]
+          }
+        }
+      },
+      "EngagementIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(arn:.*|eng-[0-9a-z]{14})"
+          }
+        }
+      },
+      "SenderAwsAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "([0-9]{12}|\\w{1,12})"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "EngagementInvitationSummaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "PayloadType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OpportunityInvitation",
+                    "LeadInvitation"
+                  ]
+                }
+              },
+              "Id": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?=.{1,255}$)(arn:.*|engi-[0-9a-z]{13})"
+                }
+              },
+              "EngagementId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "eng-[0-9a-z]{14}"
+                }
+              },
+              "EngagementTitle": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?s).{1,40}"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACCEPTED",
+                    "PENDING",
+                    "REJECTED",
+                    "EXPIRED"
+                  ]
+                }
+              },
+              "InvitationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ExpirationDate": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "SenderAwsAccountId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([0-9]{12}|\\w{1,12})"
+                }
+              },
+              "SenderCompanyName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?s).{0,120}"
+                }
+              },
+              "Receiver": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Account": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Alias": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AwsAccountId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Catalog": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z]+"
+                }
+              },
+              "ParticipantType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SENDER",
+                    "RECEIVER"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ResourceNotFoundException"
+  ]
+}

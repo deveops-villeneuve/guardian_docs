@@ -1,0 +1,215 @@
+{
+  "operation": "CreateJob",
+  "service": "deadline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "template": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1000000
+        }
+      },
+      "templateType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "JSON",
+            "YAML"
+          ]
+        }
+      },
+      "priority": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 100
+        }
+      },
+      "parameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "JobParametersKeyString",
+          "$value": "JobParameter"
+        }
+      },
+      "attachments": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "manifests": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "fileSystemLocationName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9A-Za-z ]*"
+                      }
+                    },
+                    "rootPath": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "rootPathFormat": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "windows",
+                          "posix"
+                        ]
+                      }
+                    },
+                    "outputRelativeDirectories": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "inputManifestPath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 512
+                      }
+                    },
+                    "inputManifestHash": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "fileSystem": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "COPIED",
+                  "VIRTUAL"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "storageProfileId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sp-[0-9a-f]{32}"
+        }
+      },
+      "targetTaskRunStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "READY",
+            "SUSPENDED"
+          ]
+        }
+      },
+      "maxFailedTasksCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "maxRetriesPerTask": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 2147483647
+        }
+      },
+      "maxWorkerCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": -1,
+          "$max": 2147483647
+        }
+      },
+      "sourceJobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

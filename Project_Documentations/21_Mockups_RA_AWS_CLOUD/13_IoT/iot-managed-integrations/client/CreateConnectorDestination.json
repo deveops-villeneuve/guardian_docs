@@ -1,0 +1,172 @@
+{
+  "operation": "CreateConnectorDestination",
+  "service": "iot-managed-integrations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/connector-destinations",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_ ]+"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z_\\- ]+"
+        }
+      },
+      "CloudConnectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_]+"
+        }
+      },
+      "AuthType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OAUTH"
+          ]
+        }
+      },
+      "AuthConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "oAuth": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "authUrl": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}([-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)"
+                    }
+                  },
+                  "tokenUrl": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}([-a-zA-Z0-9()@:%_\\+.~#?&\\/=]*)"
+                    }
+                  },
+                  "scope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "tokenEndpointAuthenticationScheme": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "HTTP_BASIC",
+                        "REQUEST_BODY_CREDENTIALS"
+                      ]
+                    }
+                  },
+                  "oAuthCompleteRedirectUrl": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "proactiveRefreshTokenRenewal": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "enabled": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "DaysBeforeRenewal": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 30,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "SecretsManager": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:secretsmanager:[0-9a-zA-Z-]{1,32}:\\d{12}:secret:[A-Za-z0-9/_+=.@-]{8,520}"
+              }
+            },
+            "versionId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-_]+"
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9=_-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "UnauthorizedException",
+    "ConflictException",
+    "ThrottlingException",
+    "ResourceNotFoundException"
+  ]
+}

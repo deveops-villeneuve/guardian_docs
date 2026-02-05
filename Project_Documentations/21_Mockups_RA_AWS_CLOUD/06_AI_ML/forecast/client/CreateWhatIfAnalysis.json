@@ -1,0 +1,137 @@
+{
+  "operation": "CreateWhatIfAnalysis",
+  "service": "forecast",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "WhatIfAnalysisName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z][a-zA-Z0-9_]*"
+        }
+      },
+      "ForecastArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      },
+      "TimeSeriesSelector": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TimeSeriesIdentifiers": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DataSource": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Config": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Path": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "RoleArn": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "KMSKeyArn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Schema": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Attributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Format": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^CSV|PARQUET$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "WhatIfAnalysisArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:([a-z\\d-]+):forecast:.*:.*:.+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotFoundException",
+    "ResourceInUseException",
+    "LimitExceededException"
+  ]
+}

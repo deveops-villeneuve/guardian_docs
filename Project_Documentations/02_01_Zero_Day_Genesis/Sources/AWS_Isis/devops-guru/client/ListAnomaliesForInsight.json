@@ -1,0 +1,546 @@
+{
+  "operation": "ListAnomaliesForInsight",
+  "service": "devops-guru",
+  "http": {
+    "method": "POST",
+    "requestUri": "/anomalies/insight/{InsightId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InsightId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w-]*$"
+        }
+      },
+      "StartTimeRange": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FromTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ToTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 500
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "AccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ServiceCollection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ServiceNames": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "API_GATEWAY",
+                          "APPLICATION_ELB",
+                          "AUTO_SCALING_GROUP",
+                          "CLOUD_FRONT",
+                          "DYNAMO_DB",
+                          "EC2",
+                          "ECS",
+                          "EKS",
+                          "ELASTIC_BEANSTALK",
+                          "ELASTI_CACHE",
+                          "ELB",
+                          "ES",
+                          "KINESIS",
+                          "LAMBDA",
+                          "NAT_GATEWAY",
+                          "NETWORK_ELB",
+                          "RDS",
+                          "REDSHIFT",
+                          "ROUTE_53",
+                          "S3",
+                          "SAGE_MAKER",
+                          "SNS",
+                          "SQS",
+                          "STEP_FUNCTIONS",
+                          "SWF"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ProactiveAnomalies": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w~.-]*$"
+                }
+              },
+              "Severity": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                  ]
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ONGOING",
+                    "CLOSED"
+                  ]
+                }
+              },
+              "UpdateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "AnomalyTimeRange": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "EndTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "AnomalyReportedTimeRange": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "OpenTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "CloseTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "PredictionTimeRange": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "EndTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "SourceDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudWatchMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "PerformanceInsightsMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "AssociatedInsightId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w-]*$"
+                }
+              },
+              "ResourceCollection": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudFormation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StackNames": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Limit": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "SourceMetadata": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Source": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SourceResourceName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SourceResourceType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z]+[a-zA-Z0-9-_:]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "AnomalyResources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "ReactiveAnomalies": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w~.-]*$"
+                }
+              },
+              "Severity": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH"
+                  ]
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ONGOING",
+                    "CLOSED"
+                  ]
+                }
+              },
+              "AnomalyTimeRange": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "StartTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "EndTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "AnomalyReportedTimeRange": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "OpenTime": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "CloseTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "SourceDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudWatchMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "PerformanceInsightsMetrics": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "AssociatedInsightId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w-]*$"
+                }
+              },
+              "ResourceCollection": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudFormation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StackNames": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CAUSAL",
+                    "CONTEXTUAL"
+                  ]
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "CausalAnomalyId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[\\w~.-]*$"
+                }
+              },
+              "AnomalyResources": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Name": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

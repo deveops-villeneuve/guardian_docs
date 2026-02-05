@@ -1,0 +1,328 @@
+{
+  "operation": "ListJobRuns",
+  "service": "emr-containers",
+  "http": {
+    "method": "GET",
+    "requestUri": "/virtualclusters/{virtualClusterId}/jobruns"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "virtualClusterId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      },
+      "createdBefore": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "createdAfter": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+        }
+      },
+      "states": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "PENDING",
+              "SUBMITTED",
+              "RUNNING",
+              "FAILED",
+              "CANCELLED",
+              "CANCEL_PENDING",
+              "COMPLETED"
+            ]
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobRuns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\.\\-_/#A-Za-z0-9]+"
+                }
+              },
+              "virtualClusterId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]+"
+                }
+              },
+              "arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws[a-zA-Z0-9-]*):emr-containers:.+:(\\d{12}):\\/virtualclusters\\/[0-9a-zA-Z]+\\/jobruns\\/[0-9a-zA-Z]+$"
+                }
+              },
+              "state": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "SUBMITTED",
+                    "RUNNING",
+                    "FAILED",
+                    "CANCELLED",
+                    "CANCEL_PENDING",
+                    "COMPLETED"
+                  ]
+                }
+              },
+              "clientToken": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "executionRoleArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws[a-zA-Z0-9-]*):iam::(\\d{12})?:(role((\\u002F)|(\\u002F[\\u0021-\\u007F]+\\u002F))[\\w+=,.@-]+)$"
+                }
+              },
+              "releaseLabel": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\.\\-_/A-Za-z0-9]+"
+                }
+              },
+              "configurationOverrides": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "applicationConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "monitoringConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "managedLogs": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "persistentAppUI": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "cloudWatchMonitoringConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "s3MonitoringConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "containerLogRotationConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "jobDriver": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "sparkSubmitJobDriver": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "entryPoint": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "entryPointArguments": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sparkSubmitParameters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "sparkSqlJobDriver": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "entryPoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sparkSqlParameters": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "createdBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:(aws[a-zA-Z0-9-]*):(iam|sts)::(\\d{12})?:[\\w/+=,.@-]+$"
+                }
+              },
+              "finishedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "stateDetails": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "failureReason": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INTERNAL_ERROR",
+                    "USER_ERROR",
+                    "VALIDATION_ERROR",
+                    "CLUSTER_UNAVAILABLE"
+                  ]
+                }
+              },
+              "tags": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String128",
+                  "$value": "StringEmpty256"
+                }
+              },
+              "retryPolicyConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "maxAttempts": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "retryPolicyExecution": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "currentAttemptCount": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

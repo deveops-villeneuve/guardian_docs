@@ -1,0 +1,228 @@
+{
+  "operation": "ListAutomatedReasoningPolicyTestResults",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-results",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "buildWorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-?[a-f0-9]{4}-?4[a-f0-9]{3}-?[89ab][a-f0-9]{3}-?[a-f0-9]{12}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "testResults": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "testCase": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "testCaseId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9A-Z]{12}"
+                      }
+                    },
+                    "guardContent": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    },
+                    "queryContent": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1024
+                      }
+                    },
+                    "expectedAggregatedFindingsResult": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VALID",
+                          "INVALID",
+                          "SATISFIABLE",
+                          "IMPOSSIBLE",
+                          "TRANSLATION_AMBIGUOUS",
+                          "TOO_COMPLEX",
+                          "NO_TRANSLATION"
+                        ]
+                      }
+                    },
+                    "createdAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "updatedAt": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "confidenceThreshold": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "policyArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+                }
+              },
+              "testRunStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NOT_STARTED",
+                    "SCHEDULED",
+                    "IN_PROGRESS",
+                    "COMPLETED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "testFindings": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "valid": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "invalid": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "satisfiable": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "impossible": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "translationAmbiguous": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "tooComplex": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "noTranslations": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "testRunResult": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PASSED",
+                    "FAILED"
+                  ]
+                }
+              },
+              "aggregatedTestFindingsResult": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VALID",
+                    "INVALID",
+                    "SATISFIABLE",
+                    "IMPOSSIBLE",
+                    "TRANSLATION_AMBIGUOUS",
+                    "TOO_COMPLEX",
+                    "NO_TRANSLATION"
+                  ]
+                }
+              },
+              "updatedAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "operation": "CreateIngressPoint",
+  "service": "mailmanager",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "IngressPointName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_\\-]+"
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OPEN",
+            "AUTH"
+          ]
+        }
+      },
+      "RuleSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "TrafficPolicyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "IngressPointConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SmtpPassword": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9!@#$%^&*()_+\\-=\\[\\]{}|.,?]+"
+              }
+            },
+            "SecretArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:(aws|aws-cn|aws-us-gov|aws-eusc):secretsmanager:[a-z0-9-]+:\\d{12}:secret:[a-zA-Z0-9/_+=,.@-]+"
+              }
+            }
+          }
+        }
+      },
+      "NetworkConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PublicNetworkConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IpType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "IPV4",
+                        "DUAL_STACK"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "PrivateNetworkConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VpcEndpointId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "vpce-[a-zA-Z0-9]{17}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9/_\\+=\\.:@\\-]+"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9/_\\+=\\.:@\\-]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "IngressPointId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ConflictException"
+  ]
+}

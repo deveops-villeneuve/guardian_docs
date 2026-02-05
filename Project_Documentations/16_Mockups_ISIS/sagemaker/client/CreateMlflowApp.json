@@ -1,0 +1,111 @@
+{
+  "operation": "CreateMlflowApp",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,255}"
+        }
+      },
+      "ArtifactStoreUri": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(https|s3)://([^/]+)/?(.*)"
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "ModelRegistrationMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AutoModelRegistrationEnabled",
+            "AutoModelRegistrationDisabled"
+          ]
+        }
+      },
+      "WeeklyMaintenanceWindowStart": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(Mon|Tue|Wed|Thu|Fri|Sat|Sun):([01]\\d|2[0-3]):([0-5]\\d)"
+        }
+      },
+      "AccountDefaultStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      },
+      "DefaultDomainIdList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "d-(-*[a-z0-9]){1,61}"
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:mlflow-app/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceLimitExceeded"
+  ]
+}

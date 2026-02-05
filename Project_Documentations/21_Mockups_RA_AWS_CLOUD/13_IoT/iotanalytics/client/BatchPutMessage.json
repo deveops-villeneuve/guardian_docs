@@ -1,0 +1,92 @@
+{
+  "operation": "BatchPutMessage",
+  "service": "iotanalytics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/messages/batch",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "channelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "messages": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "messageId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\p{ASCII}*"
+                }
+              },
+              "payload": {
+                "required": true,
+                "shape": {
+                  "$type": "blob",
+                  "$streaming": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "batchPutMessageErrorEntries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "messageId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\p{ASCII}*"
+                }
+              },
+              "errorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException"
+  ]
+}

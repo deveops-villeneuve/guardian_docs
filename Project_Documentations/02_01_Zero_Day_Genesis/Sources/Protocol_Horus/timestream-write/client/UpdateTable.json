@@ -1,0 +1,331 @@
+{
+  "operation": "UpdateTable",
+  "service": "timestream-write",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DatabaseName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "TableName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "RetentionProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MemoryStoreRetentionPeriodInHours": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 8766
+              }
+            },
+            "MagneticStoreRetentionPeriodInDays": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 73000
+              }
+            }
+          }
+        }
+      },
+      "MagneticStoreWriteProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EnableMagneticStoreWrites": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "MagneticStoreRejectedDataLocation": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Configuration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "BucketName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+                          }
+                        },
+                        "ObjectKeyPrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9|!\\-_*'\\(\\)]([a-zA-Z0-9]|[!\\-_*'\\(\\)\\/.])+"
+                          }
+                        },
+                        "EncryptionOption": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SSE_S3",
+                              "SSE_KMS"
+                            ]
+                          }
+                        },
+                        "KmsKeyId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2048
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Schema": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CompositePartitionKey": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DIMENSION",
+                          "MEASURE"
+                        ]
+                      }
+                    },
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    },
+                    "EnforcementInRecord": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "REQUIRED",
+                          "OPTIONAL"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Table": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "TableName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "DatabaseName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "TableStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "DELETING",
+                  "RESTORING"
+                ]
+              }
+            },
+            "RetentionProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MemoryStoreRetentionPeriodInHours": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 8766
+                    }
+                  },
+                  "MagneticStoreRetentionPeriodInDays": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 73000
+                    }
+                  }
+                }
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdatedTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "MagneticStoreWriteProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EnableMagneticStoreWrites": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "MagneticStoreRejectedDataLocation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Configuration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BucketName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ObjectKeyPrefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "EncryptionOption": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "KmsKeyId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Schema": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CompositePartitionKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "EnforcementInRecord": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InvalidEndpointException"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "operation": "UpdateCertificateAuthority",
+  "service": "acm-pca",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CertificateAuthorityArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*"
+        }
+      },
+      "RevocationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CrlConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ExpirationInDays": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 5000
+                    }
+                  },
+                  "CustomCname": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-a-zA-Z0-9;/?:@&=+$,%_.!~*()']*"
+                    }
+                  },
+                  "S3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-a-zA-Z0-9._/]+"
+                    }
+                  },
+                  "S3ObjectAcl": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PUBLIC_READ",
+                        "BUCKET_OWNER_FULL_CONTROL"
+                      ]
+                    }
+                  },
+                  "CrlDistributionPointExtensionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "OmitExtension": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "CrlType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "COMPLETE",
+                        "PARTITIONED"
+                      ]
+                    }
+                  },
+                  "CustomPath": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+(/[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+)*"
+                    }
+                  }
+                }
+              }
+            },
+            "OcspConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "OcspCustomCname": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[-a-zA-Z0-9;/?:@&=+$,%_.!~*()']*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "PENDING_CERTIFICATE",
+            "ACTIVE",
+            "DELETED",
+            "DISABLED",
+            "EXPIRED",
+            "FAILED"
+          ]
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgsException",
+    "InvalidArnException",
+    "InvalidStateException",
+    "ConcurrentModificationException",
+    "InvalidPolicyException"
+  ]
+}

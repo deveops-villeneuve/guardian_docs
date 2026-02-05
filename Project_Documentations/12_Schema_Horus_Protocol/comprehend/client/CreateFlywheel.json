@@ -1,0 +1,252 @@
+{
+  "operation": "CreateFlywheel",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FlywheelName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+        }
+      },
+      "ActiveModelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:(document-classifier|entity-recognizer)/[a-zA-Z0-9](-*[a-zA-Z0-9])*(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?"
+        }
+      },
+      "DataAccessRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      },
+      "TaskConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "LanguageCode": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "en",
+                  "es",
+                  "fr",
+                  "de",
+                  "it",
+                  "pt",
+                  "ar",
+                  "hi",
+                  "ja",
+                  "ko",
+                  "zh",
+                  "zh-TW"
+                ]
+              }
+            },
+            "DocumentClassificationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Mode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MULTI_CLASS",
+                        "MULTI_LABEL"
+                      ]
+                    }
+                  },
+                  "Labels": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "^\\P{C}*$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EntityRecognitionConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EntityTypes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ModelType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DOCUMENT_CLASSIFIER",
+            "ENTITY_RECOGNIZER"
+          ]
+        }
+      },
+      "DataLakeS3Uri": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+        }
+      },
+      "DataSecurityConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ModelKmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\p{ASCII}+$"
+              }
+            },
+            "VolumeKmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\p{ASCII}+$"
+              }
+            },
+            "DataLakeKmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^\\p{ASCII}+$"
+              }
+            },
+            "VpcConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SecurityGroupIds": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[-0-9a-zA-Z]+"
+                      }
+                    }
+                  },
+                  "Subnets": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[-0-9a-zA-Z]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "FlywheelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel/[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+        }
+      },
+      "ActiveModelArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:(document-classifier|entity-recognizer)/[a-zA-Z0-9](-*[a-zA-Z0-9])*(/version/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceInUseException",
+    "TooManyTagsException",
+    "TooManyRequestsException",
+    "ResourceLimitExceededException",
+    "UnsupportedLanguageException",
+    "KmsKeyValidationException",
+    "ResourceNotFoundException",
+    "ResourceUnavailableException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "operation": "ValidateSecurityProfileBehaviors",
+  "service": "iot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/security-profile-behaviors/validate"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "behaviors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9:_-]+"
+                }
+              },
+              "metric": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "metricDimension": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dimensionName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9:_-]+"
+                      }
+                    },
+                    "operator": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "IN",
+                          "NOT_IN"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "criteria": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "comparisonOperator": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "less-than",
+                          "less-than-equals",
+                          "greater-than",
+                          "greater-than-equals",
+                          "in-cidr-set",
+                          "not-in-cidr-set",
+                          "in-port-set",
+                          "not-in-port-set",
+                          "in-set",
+                          "not-in-set"
+                        ]
+                      }
+                    },
+                    "value": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "count": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "cidrs": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ports": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "number": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "numbers": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "strings": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "durationSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "consecutiveDatapointsToAlarm": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 10
+                      }
+                    },
+                    "consecutiveDatapointsToClear": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 10
+                      }
+                    },
+                    "statisticalThreshold": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "statistic": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "mlDetectionConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "confidenceLevel": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "suppressAlerts": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "exportMetric": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "valid": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "validationErrors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalFailureException"
+  ]
+}

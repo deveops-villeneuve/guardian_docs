@@ -1,0 +1,455 @@
+{
+  "operation": "GenerateMacEmvPinChange",
+  "service": "payment-cryptography-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/macemvpinchange/generate",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "NewPinPekIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "NewEncryptedPinBlock": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "PinBlockFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ISO_FORMAT_0",
+            "ISO_FORMAT_1",
+            "ISO_FORMAT_3"
+          ]
+        }
+      },
+      "SecureMessagingIntegrityKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "SecureMessagingConfidentialityKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "MessageData": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+        }
+      },
+      "DerivationMethodAttributes": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "EmvCommon": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationCryptogram": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "Mode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ECB",
+                        "CBC"
+                      ]
+                    }
+                  },
+                  "PinBlockPaddingType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NO_PADDING",
+                        "ISO_IEC_7816_4"
+                      ]
+                    }
+                  },
+                  "PinBlockLengthPosition": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NONE",
+                        "FRONT_OF_PIN_BLOCK"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "Amex": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "AuthorizationRequestKeyIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                    }
+                  },
+                  "CurrentPinAttributes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CurrentPinPekIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                          }
+                        },
+                        "CurrentEncryptedPinBlock": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[0-9a-fA-F]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Visa": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "AuthorizationRequestKeyIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                    }
+                  },
+                  "CurrentPinAttributes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CurrentPinPekIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                          }
+                        },
+                        "CurrentEncryptedPinBlock": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[0-9a-fA-F]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Emv2000": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationTransactionCounter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Mastercard": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MajorKeyDerivationMode": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "EMV_OPTION_A",
+                        "EMV_OPTION_B"
+                      ]
+                    }
+                  },
+                  "PrimaryAccountNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PanSequenceNumber": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "ApplicationCryptogram": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NewPinPekArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "SecureMessagingIntegrityKeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "SecureMessagingConfidentialityKeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "Mac": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "EncryptedPinBlock": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "NewPinPekKeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "SecureMessagingIntegrityKeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "SecureMessagingConfidentialityKeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "VisaAmexDerivationOutputs": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AuthorizationRequestKeyArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+              }
+            },
+            "AuthorizationRequestKeyCheckValue": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-fA-F]+"
+              }
+            },
+            "CurrentPinPekArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+              }
+            },
+            "CurrentPinPekKeyCheckValue": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-fA-F]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

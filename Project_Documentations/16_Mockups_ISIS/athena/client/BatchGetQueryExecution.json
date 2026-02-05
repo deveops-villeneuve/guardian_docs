@@ -1,0 +1,461 @@
+{
+  "operation": "BatchGetQueryExecution",
+  "service": "athena",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "QueryExecutionIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "\\S+"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "QueryExecutions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "QueryExecutionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\S+"
+                }
+              },
+              "Query": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 262144
+                }
+              },
+              "StatementType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "DDL",
+                    "DML",
+                    "UTILITY"
+                  ]
+                }
+              },
+              "ManagedQueryResultsConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Enabled": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "EncryptionConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "KmsKey": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ResultConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "OutputLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "EncryptionConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "EncryptionOption": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "KmsKey": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ExpectedBucketOwner": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9]+$"
+                      }
+                    },
+                    "AclConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3AclOption": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ResultReuseConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ResultReuseByAgeConfiguration": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Enabled": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "MaxAgeInMinutes": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "QueryExecutionContext": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Database": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 255
+                      }
+                    },
+                    "Catalog": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*"
+                      }
+                    }
+                  }
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "State": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "QUEUED",
+                          "RUNNING",
+                          "SUCCEEDED",
+                          "FAILED",
+                          "CANCELLED"
+                        ]
+                      }
+                    },
+                    "StateChangeReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "SubmissionDateTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "CompletionDateTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "AthenaError": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ErrorCategory": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ErrorType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Retryable": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ErrorMessage": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Statistics": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "EngineExecutionTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "DataScannedInBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "DataManifestLocation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "TotalExecutionTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "QueryQueueTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ServicePreProcessingTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "QueryPlanningTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ServiceProcessingTimeInMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ResultReuseInformation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ReusedPreviousResult": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "DpuCount": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "WorkGroup": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9._-]{1,128}"
+                }
+              },
+              "EngineVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "SelectedEngineVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "EffectiveEngineVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    }
+                  }
+                }
+              },
+              "ExecutionParameters": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 1024
+                  }
+                }
+              },
+              "SubstatementType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "QueryResultsS3AccessGrantsConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "EnableS3AccessGrants": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "CreateUserLevelPrefix": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "AuthenticationType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DIRECTORY_IDENTITY"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnprocessedQueryExecutionIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "QueryExecutionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\S+"
+                }
+              },
+              "ErrorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "ErrorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "InvalidRequestException"
+  ]
+}

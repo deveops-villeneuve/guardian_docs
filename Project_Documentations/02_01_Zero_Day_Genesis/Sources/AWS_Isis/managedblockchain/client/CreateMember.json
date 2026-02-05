@@ -1,0 +1,157 @@
+{
+  "operation": "CreateMember",
+  "service": "managedblockchain",
+  "http": {
+    "method": "POST",
+    "requestUri": "/networks/{networkId}/members"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "InvitationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      },
+      "NetworkId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      },
+      "MemberConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?!-|[0-9])(?!.*-$)(?!.*?--)[a-zA-Z0-9-]+$"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 128
+              }
+            },
+            "FrameworkConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Fabric": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AdminUsername": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+                          }
+                        },
+                        "AdminPassword": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?!.*[@'\\\\\"/])[a-zA-Z0-9\\S]*$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "LogPublishingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Fabric": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CaLogs": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Cloudwatch": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "KmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.+:.+:.+:.+:.+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MemberId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ResourceAlreadyExistsException",
+    "ResourceNotReadyException",
+    "ThrottlingException",
+    "ResourceLimitExceededException",
+    "InternalServiceErrorException",
+    "TooManyTagsException"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "operation": "ListMonitoredResources",
+  "service": "devops-guru",
+  "http": {
+    "method": "POST",
+    "requestUri": "/monitoredResources",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourcePermission": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FULL_PERMISSION",
+                  "MISSING_PERMISSION"
+                ]
+              }
+            },
+            "ResourceTypeFilters": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "LOG_GROUPS",
+                    "CLOUDFRONT_DISTRIBUTION",
+                    "DYNAMODB_TABLE",
+                    "EC2_NAT_GATEWAY",
+                    "ECS_CLUSTER",
+                    "ECS_SERVICE",
+                    "EKS_CLUSTER",
+                    "ELASTIC_BEANSTALK_ENVIRONMENT",
+                    "ELASTIC_LOAD_BALANCER_LOAD_BALANCER",
+                    "ELASTIC_LOAD_BALANCING_V2_LOAD_BALANCER",
+                    "ELASTIC_LOAD_BALANCING_V2_TARGET_GROUP",
+                    "ELASTICACHE_CACHE_CLUSTER",
+                    "ELASTICSEARCH_DOMAIN",
+                    "KINESIS_STREAM",
+                    "LAMBDA_FUNCTION",
+                    "OPEN_SEARCH_SERVICE_DOMAIN",
+                    "RDS_DB_INSTANCE",
+                    "RDS_DB_CLUSTER",
+                    "REDSHIFT_CLUSTER",
+                    "ROUTE53_HOSTED_ZONE",
+                    "ROUTE53_HEALTH_CHECK",
+                    "S3_BUCKET",
+                    "SAGEMAKER_ENDPOINT",
+                    "SNS_TOPIC",
+                    "SQS_QUEUE",
+                    "STEP_FUNCTIONS_ACTIVITY",
+                    "STEP_FUNCTIONS_STATE_MACHINE"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MonitoredResourceIdentifiers": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "MonitoredResourceName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\.\\-_\\/#A-Za-z0-9]+"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z]+[a-zA-Z0-9-_:]*$"
+                }
+              },
+              "ResourcePermission": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FULL_PERMISSION",
+                    "MISSING_PERMISSION"
+                  ]
+                }
+              },
+              "LastUpdated": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ResourceCollection": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudFormation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "StackNames": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Tags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

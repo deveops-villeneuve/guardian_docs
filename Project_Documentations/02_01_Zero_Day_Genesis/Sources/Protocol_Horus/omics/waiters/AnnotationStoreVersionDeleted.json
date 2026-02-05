@@ -1,0 +1,27 @@
+{
+  "waiter": "AnnotationStoreVersionDeleted",
+  "service": "omics",
+  "description": "Wait until an annotation store version is deleted.",
+  "delay": 30,
+  "maxAttempts": 20,
+  "operation": "GetAnnotationStoreVersion",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "argument": "status",
+      "state": "success",
+      "expected": "DELETED"
+    },
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "status",
+      "state": "retry",
+      "expected": "DELETING"
+    }
+  ]
+}

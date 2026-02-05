@@ -1,0 +1,101 @@
+{
+  "operation": "AddPolicyStatement",
+  "service": "entityresolution",
+  "http": {
+    "method": "POST",
+    "requestUri": "/policies/{arn}/{statementId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:((schemamapping|matchingworkflow|idmappingworkflow|idnamespace)/[a-zA-Z_0-9-]{1,255})"
+        }
+      },
+      "statementId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z]+"
+        }
+      },
+      "effect": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Allow",
+            "Deny"
+          ]
+        }
+      },
+      "action": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(entityresolution:[a-zA-Z0-9]+)"
+          }
+        }
+      },
+      "principal": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(\\d{12})|([a-z0-9\\.]+)"
+          }
+        }
+      },
+      "condition": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 40960
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws|aws-us-gov|aws-cn):entityresolution:[a-z]{2}-[a-z]{1,10}-[0-9]:[0-9]{12}:((schemamapping|matchingworkflow|idmappingworkflow|idnamespace)/[a-zA-Z_0-9-]{1,255})"
+        }
+      },
+      "token": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}"
+        }
+      },
+      "policy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 40960
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException"
+  ]
+}

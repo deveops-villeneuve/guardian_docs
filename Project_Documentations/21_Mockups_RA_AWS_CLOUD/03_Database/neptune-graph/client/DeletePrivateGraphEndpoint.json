@@ -1,0 +1,76 @@
+{
+  "operation": "DeletePrivateGraphEndpoint",
+  "service": "neptune-graph",
+  "http": {
+    "method": "DELETE",
+    "requestUri": "/graphs/{graphIdentifier}/endpoints/{vpcId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "graphIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "g-[a-z0-9]{10}"
+        }
+      },
+      "vpcId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vpc-[a-z0-9]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "vpcId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vpc-[a-z0-9]+"
+        }
+      },
+      "subnetIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "subnet-[a-z0-9]+"
+          }
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "AVAILABLE",
+            "DELETING",
+            "FAILED"
+          ]
+        }
+      },
+      "vpcEndpointId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "vpce-[0-9a-f]{17}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

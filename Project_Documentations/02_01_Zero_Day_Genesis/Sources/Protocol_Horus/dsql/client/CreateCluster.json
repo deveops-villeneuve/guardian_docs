@@ -1,0 +1,210 @@
+{
+  "operation": "CreateCluster",
+  "service": "dsql",
+  "http": {
+    "method": "POST",
+    "requestUri": "/cluster",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "deletionProtectionEnabled": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "kmsEncryptionKey": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/_-]+"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[!-~]+"
+        }
+      },
+      "multiRegionProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "witnessRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "clusters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "policy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 20480
+        }
+      },
+      "bypassPolicyLockoutSafetyCheck": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{26}"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATING",
+            "ACTIVE",
+            "IDLE",
+            "INACTIVE",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "FAILED",
+            "PENDING_SETUP",
+            "PENDING_DELETE"
+          ]
+        }
+      },
+      "creationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "multiRegionProperties": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "witnessRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 50
+              }
+            },
+            "clusters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "encryptionDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "encryptionType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS_OWNED_KMS_KEY",
+                  "CUSTOMER_MANAGED_KMS_KEY"
+                ]
+              }
+            },
+            "kmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "encryptionStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ENABLED",
+                  "UPDATING",
+                  "KMS_KEY_INACCESSIBLE",
+                  "ENABLING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "deletionProtectionEnabled": {
+        "required": true,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "endpoint": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9.-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

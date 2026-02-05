@@ -1,0 +1,352 @@
+{
+  "operation": "CreateJob",
+  "service": "braket",
+  "http": {
+    "method": "POST",
+    "requestUri": "/job",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "algorithmSpecification": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scriptModeConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "entryPoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "s3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                    }
+                  },
+                  "compressionType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NONE",
+                        "GZIP"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "containerImage": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "\\d{10,14}\\.dkr\\.ecr.[a-z0-9-]+\\.amazonaws\\.com\\/.+(@sha256)?:.+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "inputDataConfig": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "channelName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9\\.\\-_]+"
+                }
+              },
+              "contentType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "dataSource": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3DataSource": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "s3Uri": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "kmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 2048
+              }
+            },
+            "s3Path": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            }
+          }
+        }
+      },
+      "checkpointConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "localPath": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 4096
+              }
+            },
+            "s3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            }
+          }
+        }
+      },
+      "jobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,50}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "stoppingCondition": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "maxRuntimeInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 432000
+              }
+            }
+          }
+        }
+      },
+      "instanceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "instanceType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ml.m4.xlarge",
+                  "ml.m4.2xlarge",
+                  "ml.m4.4xlarge",
+                  "ml.m4.10xlarge",
+                  "ml.m4.16xlarge",
+                  "ml.g4dn.xlarge",
+                  "ml.g4dn.2xlarge",
+                  "ml.g4dn.4xlarge",
+                  "ml.g4dn.8xlarge",
+                  "ml.g4dn.12xlarge",
+                  "ml.g4dn.16xlarge",
+                  "ml.m5.large",
+                  "ml.m5.xlarge",
+                  "ml.m5.2xlarge",
+                  "ml.m5.4xlarge",
+                  "ml.m5.12xlarge",
+                  "ml.m5.24xlarge",
+                  "ml.c4.xlarge",
+                  "ml.c4.2xlarge",
+                  "ml.c4.4xlarge",
+                  "ml.c4.8xlarge",
+                  "ml.p2.xlarge",
+                  "ml.p2.8xlarge",
+                  "ml.p2.16xlarge",
+                  "ml.p3.2xlarge",
+                  "ml.p3.8xlarge",
+                  "ml.p3.16xlarge",
+                  "ml.p3dn.24xlarge",
+                  "ml.p4d.24xlarge",
+                  "ml.c5.xlarge",
+                  "ml.c5.2xlarge",
+                  "ml.c5.4xlarge",
+                  "ml.c5.9xlarge",
+                  "ml.c5.18xlarge",
+                  "ml.c5n.xlarge",
+                  "ml.c5n.2xlarge",
+                  "ml.c5n.4xlarge",
+                  "ml.c5n.9xlarge",
+                  "ml.c5n.18xlarge"
+                ]
+              }
+            },
+            "volumeSizeInGb": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "instanceCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "hyperParameters": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String256",
+          "$value": "HyperParametersValueString"
+        }
+      },
+      "deviceConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "device": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 256
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "String"
+        }
+      },
+      "associations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "arn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:braket:[a-z0-9\\-]*:[0-9]{12}:.*"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RESERVATION_TIME_WINDOW_ARN"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:braket:[a-z0-9\\-]+:[0-9]{12}:job/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "DeviceOfflineException",
+    "DeviceRetiredException",
+    "ServiceQuotaExceededException",
+    "InternalServiceException",
+    "ValidationException"
+  ]
+}

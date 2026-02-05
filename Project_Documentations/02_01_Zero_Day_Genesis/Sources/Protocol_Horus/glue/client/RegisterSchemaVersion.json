@@ -1,0 +1,89 @@
+{
+  "operation": "RegisterSchemaVersion",
+  "service": "glue",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SchemaId": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SchemaArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-(cn|us-gov|iso(-[bef])?))?:glue:.*"
+              }
+            },
+            "SchemaName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-_$#.]+"
+              }
+            },
+            "RegistryName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-_$#.]+"
+              }
+            }
+          }
+        }
+      },
+      "SchemaDefinition": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SchemaVersionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "VersionNumber": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100000
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AVAILABLE",
+            "PENDING",
+            "FAILURE",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "AccessDeniedException",
+    "EntityNotFoundException",
+    "ResourceNumberLimitExceededException",
+    "ConcurrentModificationException",
+    "InternalServiceException"
+  ]
+}

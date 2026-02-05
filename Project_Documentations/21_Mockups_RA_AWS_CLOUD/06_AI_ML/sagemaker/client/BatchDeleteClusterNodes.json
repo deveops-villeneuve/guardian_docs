@@ -1,0 +1,142 @@
+{
+  "operation": "BatchDeleteClusterNodes",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClusterName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:cluster/[a-z0-9]{12})|([a-zA-Z0-9](-*[a-zA-Z0-9]){0,62})"
+        }
+      },
+      "NodeIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "i-[a-f0-9]{8}(?:[a-f0-9]{9})?"
+          }
+        }
+      },
+      "NodeLogicalIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9]"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Failed": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Code": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NodeIdNotFound",
+                    "InvalidNodeStatus",
+                    "NodeIdInUse"
+                  ]
+                }
+              },
+              "Message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "NodeId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "i-[a-f0-9]{8}(?:[a-f0-9]{9})?"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Successful": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "i-[a-f0-9]{8}(?:[a-f0-9]{9})?"
+          }
+        }
+      },
+      "FailedNodeLogicalIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Code": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NodeIdNotFound",
+                    "InvalidNodeStatus",
+                    "NodeIdInUse"
+                  ]
+                }
+              },
+              "Message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "NodeLogicalId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9]"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SuccessfulNodeLogicalIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9]"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound"
+  ]
+}

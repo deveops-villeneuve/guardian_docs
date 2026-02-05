@@ -1,0 +1,162 @@
+{
+  "operation": "ImportCustomWorkspaceImage",
+  "service": "workspaces",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ImageName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_./()\\\\-]+$"
+        }
+      },
+      "ImageDescription": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_./() -]+$"
+        }
+      },
+      "ComputeType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BASE",
+            "GRAPHICS_G4DN"
+          ]
+        }
+      },
+      "Protocol": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PCOIP",
+            "DCV",
+            "BYOP"
+          ]
+        }
+      },
+      "ImageSource": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Ec2ImportTaskId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^import-ami\\-([a-zA-Z0-9]{8}|[a-zA-Z0-9]{17})$"
+              }
+            },
+            "ImageBuildVersionArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws(?:-[a-z-]+)?):image/[a-z0-9-_]+/(?:(?:([0-9]+|x)\\.([0-9]+|x)\\.([0-9]+|x))|(?:[0-9]+\\.[0-9]+\\.[0-9]+/[0-9]+))$"
+              }
+            },
+            "Ec2ImageId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^ami\\-([a-f0-9]{8}|[a-f0-9]{17})$"
+              }
+            }
+          }
+        }
+      },
+      "InfrastructureConfigurationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:]*:imagebuilder:[^:]+:(?:[0-9]{12}|aws):infrastructure-configuration/[a-z0-9-_]+$"
+        }
+      },
+      "Platform": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "WINDOWS"
+          ]
+        }
+      },
+      "OsVersion": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Windows_10",
+            "Windows_11"
+          ]
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 127
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": 255
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ImageId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "wsi-[0-9a-z]{9,63}$"
+        }
+      },
+      "State": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "ERROR"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InvalidParameterValuesException",
+    "OperationNotSupportedException",
+    "ResourceNotFoundException",
+    "ResourceAlreadyExistsException",
+    "ResourceLimitExceededException"
+  ]
+}

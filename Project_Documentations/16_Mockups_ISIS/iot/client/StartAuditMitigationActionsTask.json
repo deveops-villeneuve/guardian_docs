@@ -1,0 +1,87 @@
+{
+  "operation": "StartAuditMitigationActionsTask",
+  "service": "iot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/audit/mitigationactions/tasks/{taskId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "taskId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "target": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "auditTaskId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9\\-]+"
+              }
+            },
+            "findingIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_-]+"
+                }
+              }
+            },
+            "auditCheckToReasonCodeFilter": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "AuditCheckName",
+                "$value": "ReasonForNonComplianceCodes"
+              }
+            }
+          }
+        }
+      },
+      "auditCheckToActionsMapping": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "AuditCheckName",
+          "$value": "MitigationActionNameList"
+        }
+      },
+      "clientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "taskId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "TaskAlreadyExistsException",
+    "LimitExceededException",
+    "ThrottlingException",
+    "InternalFailureException"
+  ]
+}

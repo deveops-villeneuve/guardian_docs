@@ -1,0 +1,119 @@
+{
+  "operation": "CreateNotificationRule",
+  "service": "codestar-notifications",
+  "http": {
+    "method": "POST",
+    "requestUri": "/createNotificationRule"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9\\-_ ]+$"
+        }
+      },
+      "EventTypeIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 200
+          }
+        }
+      },
+      "Resource": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:\\s]*:[^:\\s]*:[^:\\s]*:[0-9]{12}:[^\\s]+$"
+        }
+      },
+      "Targets": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TargetType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[A-Za-z]+$"
+                }
+              },
+              "TargetAddress": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 320
+                }
+              }
+            }
+          }
+        }
+      },
+      "DetailType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BASIC",
+            "FULL"
+          ]
+        }
+      },
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\w:/-]+$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[^:\\s]*:codestar-notifications:[^:\\s]+:\\d{12}:notificationrule\\/(.*\\S)?$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceAlreadyExistsException",
+    "ValidationException",
+    "LimitExceededException",
+    "ConfigurationException",
+    "ConcurrentModificationException",
+    "AccessDeniedException"
+  ]
+}

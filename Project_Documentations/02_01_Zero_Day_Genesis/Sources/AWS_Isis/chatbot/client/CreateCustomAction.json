@@ -1,0 +1,152 @@
+{
+  "operation": "CreateCustomAction",
+  "service": "chatbot",
+  "http": {
+    "method": "POST",
+    "requestUri": "/create-custom-action",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Definition": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CommandText": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\S\\s]+"
+              }
+            }
+          }
+        }
+      },
+      "AliasName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_]+"
+        }
+      },
+      "Attachments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "NotificationType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9-]+"
+                }
+              },
+              "ButtonText": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\S\\s]+"
+                }
+              },
+              "Criteria": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Operator": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "VariableName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Variables": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "CustomActionAttachmentVariablesKeyString",
+                  "$value": "CustomActionAttachmentVariablesValueString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TagKey": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "TagValue": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\x21-\\x7F]+"
+        }
+      },
+      "ActionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,64}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "CustomActionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:chatbot:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:custom-action/[a-zA-Z0-9_-]{1,64}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "LimitExceededException",
+    "ConflictException",
+    "InternalServiceError",
+    "UnauthorizedException"
+  ]
+}

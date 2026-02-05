@@ -1,0 +1,127 @@
+{
+  "operation": "ListTestSetRecords",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/testsets/{testSetId}/records",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "testSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "testSetRecords": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "recordNumber": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 200000
+                }
+              },
+              "conversationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([0-9a-zA-Z][_-]?)+$"
+                }
+              },
+              "turnNumber": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 30
+                }
+              },
+              "turnSpecification": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "agentTurn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "agentPrompt": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "userTurn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "input": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "expected": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

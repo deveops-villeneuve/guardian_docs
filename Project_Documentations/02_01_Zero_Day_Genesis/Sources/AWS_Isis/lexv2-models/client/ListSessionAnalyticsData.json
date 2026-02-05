@@ -1,0 +1,278 @@
+{
+  "operation": "ListSessionAnalyticsData",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/bots/{botId}/analytics/sessions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "startDateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endDateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ConversationStartTime",
+                  "NumberOfTurns",
+                  "Duration"
+                ]
+              }
+            },
+            "order": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Ascending",
+                  "Descending"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "BotAliasId",
+                    "BotVersion",
+                    "LocaleId",
+                    "Modality",
+                    "Channel",
+                    "Duration",
+                    "ConversationEndState",
+                    "SessionId",
+                    "OriginatingRequestId",
+                    "IntentPath"
+                  ]
+                }
+              },
+              "operator": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EQ",
+                    "GT",
+                    "LT"
+                  ]
+                }
+              },
+              "values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "sessions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "botAliasId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(\\bTSTALIASID\\b|[0-9a-zA-Z]+)$"
+                }
+              },
+              "botVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "localeId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "channel": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              },
+              "sessionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z._:-]"
+                }
+              },
+              "conversationStartTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "conversationEndTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "conversationDurationSeconds": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "conversationEndState": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Success",
+                    "Failure",
+                    "Dropped"
+                  ]
+                }
+              },
+              "mode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Speech",
+                    "Text",
+                    "DTMF",
+                    "MultiMode"
+                  ]
+                }
+              },
+              "numberOfTurns": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "invokedIntentSamples": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "intentName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "originatingRequestId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "PreconditionFailedException",
+    "ServiceQuotaExceededException",
+    "InternalServerException"
+  ]
+}

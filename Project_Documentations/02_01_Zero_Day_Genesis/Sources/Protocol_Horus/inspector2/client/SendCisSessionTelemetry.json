@@ -1,0 +1,80 @@
+{
+  "operation": "SendCisSessionTelemetry",
+  "service": "inspector2",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/cissession/telemetry/send",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "scanJobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "sessionToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "messages": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ruleId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 500
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FAILED",
+                    "PASSED",
+                    "NOT_EVALUATED",
+                    "INFORMATIONAL",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "ERROR"
+                  ]
+                }
+              },
+              "cisRuleDetails": {
+                "required": true,
+                "shape": {
+                  "$type": "blob",
+                  "$streaming": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

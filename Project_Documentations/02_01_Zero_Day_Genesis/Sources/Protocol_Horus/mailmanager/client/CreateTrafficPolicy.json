@@ -1,0 +1,141 @@
+{
+  "operation": "CreateTrafficPolicy",
+  "service": "mailmanager",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 128
+        }
+      },
+      "TrafficPolicyName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_\\-]+"
+        }
+      },
+      "PolicyStatements": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Conditions": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "StringExpression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "IpExpression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Ipv6Expression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "TlsExpression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "BooleanExpression": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ALLOW",
+                    "DENY"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "DefaultAction": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ALLOW",
+            "DENY"
+          ]
+        }
+      },
+      "MaxMessageSizeBytes": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9/_\\+=\\.:@\\-]+"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9/_\\+=\\.:@\\-]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TrafficPolicyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ConflictException"
+  ]
+}

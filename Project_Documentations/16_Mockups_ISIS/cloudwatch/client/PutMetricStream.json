@@ -1,0 +1,200 @@
+{
+  "operation": "PutMetricStream",
+  "service": "cloudwatch",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "IncludeFilters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Namespace": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^:].*"
+                }
+              },
+              "MetricNames": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExcludeFilters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Namespace": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^:].*"
+                }
+              },
+              "MetricNames": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": 1,
+                    "$max": 255
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FirehoseArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "OutputFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "json",
+            "opentelemetry0.7",
+            "opentelemetry1.0"
+          ]
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "StatisticsConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "IncludeMetrics": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Namespace": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "MetricName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "AdditionalStatistics": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "IncludeLinkedAccountsMetrics": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConcurrentModificationException",
+    "InternalServiceFault",
+    "InvalidParameterValueException",
+    "MissingRequiredParameterException",
+    "InvalidParameterCombinationException"
+  ]
+}

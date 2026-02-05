@@ -1,0 +1,386 @@
+{
+  "operation": "GetAnalysisTemplate",
+  "service": "cleanrooms",
+  "http": {
+    "method": "GET",
+    "requestUri": "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "membershipIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "analysisTemplateIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "analysisTemplate": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+"
+              }
+            },
+            "collaborationId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "collaborationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:collaboration/[\\d\\w-]+"
+              }
+            },
+            "membershipId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "membershipArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDBFF-\\uDC00\\uDFFF\\t\\r\\n]*"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?"
+              }
+            },
+            "createTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "schema": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "referencedTables": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_](([a-zA-Z0-9_ ]+-)*([a-zA-Z0-9_ ]+))?"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "format": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SQL",
+                  "PYSPARK_1_0"
+                ]
+              }
+            },
+            "source": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "text": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 500000
+                    }
+                  },
+                  "artifacts": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "entryPoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "location": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "additionalArtifacts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "roleArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:iam::[\\w]+:role/[\\w+=./@-]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "sourceMetadata": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "artifacts": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "entryPointHash": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "sha256": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "additionalArtifactHashes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "analysisParameters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-zA-Z_]+"
+                      }
+                    },
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SMALLINT",
+                          "INTEGER",
+                          "BIGINT",
+                          "DECIMAL",
+                          "REAL",
+                          "DOUBLE_PRECISION",
+                          "BOOLEAN",
+                          "CHAR",
+                          "VARCHAR",
+                          "DATE",
+                          "TIMESTAMP",
+                          "TIMESTAMPTZ",
+                          "TIME",
+                          "TIMETZ",
+                          "VARBYTE",
+                          "BINARY",
+                          "BYTE",
+                          "CHARACTER",
+                          "DOUBLE",
+                          "FLOAT",
+                          "INT",
+                          "LONG",
+                          "NUMERIC",
+                          "SHORT",
+                          "STRING",
+                          "TIMESTAMP_LTZ",
+                          "TIMESTAMP_NTZ",
+                          "TINYINT"
+                        ]
+                      }
+                    },
+                    "defaultValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "validations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DIFFERENTIAL_PRIVACY"
+                        ]
+                      }
+                    },
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VALID",
+                          "INVALID",
+                          "UNABLE_TO_VALIDATE"
+                        ]
+                      }
+                    },
+                    "reasons": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "errorMessageConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DETAILED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "syntheticDataParameters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "mlSyntheticDataParameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "epsilon": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "maxMembershipInferenceAttackScore": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        },
+                        "columnClassification": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "columnMapping": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

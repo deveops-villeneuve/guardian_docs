@@ -1,0 +1,197 @@
+{
+  "operation": "GetConfiguredTableAnalysisRule",
+  "service": "cleanrooms",
+  "http": {
+    "method": "GET",
+    "requestUri": "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "configuredTableIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "analysisRuleType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AGGREGATION",
+            "LIST",
+            "CUSTOM"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "analysisRule": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "configuredTableId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "configuredTableArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:configuredtable/[\\d\\w-]+"
+              }
+            },
+            "policy": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "v1": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "list": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "joinColumns": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "allowedJoinOperators": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "listColumns": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "additionalAnalyses": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "aggregation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "aggregateColumns": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "joinColumns": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "joinRequired": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "allowedJoinOperators": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "dimensionColumns": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "scalarFunctions": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "outputConstraints": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "additionalAnalyses": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "custom": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "allowedAnalyses": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "allowedAnalysisProviders": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "additionalAnalyses": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "disallowedOutputColumns": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "differentialPrivacy": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AGGREGATION",
+                  "LIST",
+                  "CUSTOM"
+                ]
+              }
+            },
+            "createTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

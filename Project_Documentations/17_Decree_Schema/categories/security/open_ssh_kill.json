@@ -1,0 +1,50 @@
+{
+    "$schema": "../decree_base.schema.json",
+    "id": "DEC-003",
+    "name": "🚫 Open SSH Kill Switch",
+    "description": "EMERGENCY: Immediately revoke any security group rules allowing SSH (port 22) from 0.0.0.0/0. This is a zero-tolerance policy.",
+    "category": "SECURITY",
+    "issuer": "guardian_admin",
+    "target_resource": "security_group",
+    "trigger_condition": {
+        "SecurityIssues": {
+            "$in": [
+                "SSH_FROM_ANYWHERE",
+                "RDP_FROM_ANYWHERE"
+            ]
+        }
+    },
+    "action": "AUTO_REMEDIATE",
+    "priority": "EMERGENCY",
+    "status": "ACTIVE",
+    "tier_required": "STANDARD",
+    "remediation": {
+        "operation": "RevokeSecurityGroupIngress",
+        "parameters": {
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "notification": {
+        "enabled": true,
+        "channels": [
+            "email",
+            "slack",
+            "sns"
+        ],
+        "recipients": [
+            "security-emergency@company.com",
+            "soc@company.com"
+        ]
+    }
+}

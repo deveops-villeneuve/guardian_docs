@@ -1,0 +1,67 @@
+# 📂 Ssr
+
+> Location: `02_Testing/00_unit/src/guardian-panopticon/.next/dev/server/chunks/ssr`
+
+## 📄 Documents
+
+- [node_modules_d89eb3b0._.js.md](./node_modules_d89eb3b0._.js.md) - 🧪 Unit Test Shadow: node_modules_d89eb3b0._.js
+- [[root-of-the-server]__703ec861._.js.map.md](./[root-of-the-server]__703ec861._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__703ec861._.js.map
+- [node_modules_next_dist_fd438f70._.js.md](./node_modules_next_dist_fd438f70._.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_fd438f70._.js
+- [node_modules_next_f71b9665._.js.map.md](./node_modules_next_f71b9665._.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_f71b9665._.js.map
+- [node_modules_4c90c24b._.js.map.md](./node_modules_4c90c24b._.js.map.md) - 🧪 Unit Test Shadow: node_modules_4c90c24b._.js.map
+- [[root-of-the-server]__a9fea3fa._.js.md](./[root-of-the-server]__a9fea3fa._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__a9fea3fa._.js
+- [[root-of-the-server]__f910da47._.js.md](./[root-of-the-server]__f910da47._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__f910da47._.js
+- [node_modules_next_dist_client_components_builtin_forbidden_45780354.js.map.md](./node_modules_next_dist_client_components_builtin_forbidden_45780354.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_forbidde...
+- [_next-internal_server_app_login_page_actions_0e9aafc0.js.md](./_next-internal_server_app_login_page_actions_0e9aafc0.js.md) - 🧪 Unit Test Shadow: _next-internal_server_app_login_page_actions_0e9aafc0.js
+- [node_modules_next_f71b9665._.js.md](./node_modules_next_f71b9665._.js.md) - 🧪 Unit Test Shadow: node_modules_next_f71b9665._.js
+- [[turbopack]_runtime.js.md](./[turbopack]_runtime.js.md) - 🧪 Unit Test Shadow: [turbopack]_runtime.js
+- [[root-of-the-server]__c6440083._.js.map.md](./[root-of-the-server]__c6440083._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__c6440083._.js.map
+- [node_modules_d89eb3b0._.js.map.md](./node_modules_d89eb3b0._.js.map.md) - 🧪 Unit Test Shadow: node_modules_d89eb3b0._.js.map
+- [node_modules_next_dist_182e4756._.js.map.md](./node_modules_next_dist_182e4756._.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_182e4756._.js.map
+- [node_modules_e2d1c5df._.js.md](./node_modules_e2d1c5df._.js.md) - 🧪 Unit Test Shadow: node_modules_e2d1c5df._.js
+- [node_modules_next_dist_client_components_builtin_unauthorized_15817684.js.map.md](./node_modules_next_dist_client_components_builtin_unauthorized_15817684.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_unauthor...
+- [node_modules_next_dist_client_components_builtin_forbidden_45780354.js.md](./node_modules_next_dist_client_components_builtin_forbidden_45780354.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_forbidde...
+- [[root-of-the-server]__70a73b34._.js.map.md](./[root-of-the-server]__70a73b34._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__70a73b34._.js.map
+- [node_modules_186c80ea._.js.map.md](./node_modules_186c80ea._.js.map.md) - 🧪 Unit Test Shadow: node_modules_186c80ea._.js.map
+- [[root-of-the-server]__a9fea3fa._.js.map.md](./[root-of-the-server]__a9fea3fa._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__a9fea3fa._.js.map
+- [node_modules_next_dist_3e1f69b5._.js.map.md](./node_modules_next_dist_3e1f69b5._.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_3e1f69b5._.js.map
+- [node_modules_95d6d694._.js.map.md](./node_modules_95d6d694._.js.map.md) - 🧪 Unit Test Shadow: node_modules_95d6d694._.js.map
+- [node_modules_next_dist_client_components_9774470f._.js.map.md](./node_modules_next_dist_client_components_9774470f._.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_9774470f._.js.map
+- [node_modules_next_dist_client_components_9774470f._.js.md](./node_modules_next_dist_client_components_9774470f._.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_9774470f._.js
+- [node_modules_186c80ea._.js.md](./node_modules_186c80ea._.js.md) - 🧪 Unit Test Shadow: node_modules_186c80ea._.js
+- [[root-of-the-server]__f910da47._.js.map.md](./[root-of-the-server]__f910da47._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__f910da47._.js.map
+- [node_modules_next_dist_fd438f70._.js.map.md](./node_modules_next_dist_fd438f70._.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_fd438f70._.js.map
+- [[root-of-the-server]__703ec861._.js.md](./[root-of-the-server]__703ec861._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__703ec861._.js
+- [[root-of-the-server]__a8ab9a0d._.js.md](./[root-of-the-server]__a8ab9a0d._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__a8ab9a0d._.js
+- [node_modules_723e27a0._.js.md](./node_modules_723e27a0._.js.md) - 🧪 Unit Test Shadow: node_modules_723e27a0._.js
+- [[root-of-the-server]__a8ab9a0d._.js.map.md](./[root-of-the-server]__a8ab9a0d._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__a8ab9a0d._.js.map
+- [node_modules_next_dist_client_components_builtin_global-error_ece394eb.js.md](./node_modules_next_dist_client_components_builtin_global-error_ece394eb.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_global-e...
+- [[root-of-the-server]__c6440083._.js.md](./[root-of-the-server]__c6440083._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__c6440083._.js
+- [node_modules_e2d1c5df._.js.map.md](./node_modules_e2d1c5df._.js.map.md) - 🧪 Unit Test Shadow: node_modules_e2d1c5df._.js.map
+- [node_modules_4c90c24b._.js.md](./node_modules_4c90c24b._.js.md) - 🧪 Unit Test Shadow: node_modules_4c90c24b._.js
+- [node_modules_next_dist_3e1f69b5._.js.md](./node_modules_next_dist_3e1f69b5._.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_3e1f69b5._.js
+- [_next-internal_server_app_page_actions_39d4fc33.js.map.md](./_next-internal_server_app_page_actions_39d4fc33.js.map.md) - 🧪 Unit Test Shadow: _next-internal_server_app_page_actions_39d4fc33.js.map
+- [_next-internal_server_app_login_page_actions_0e9aafc0.js.map.md](./_next-internal_server_app_login_page_actions_0e9aafc0.js.map.md) - 🧪 Unit Test Shadow: _next-internal_server_app_login_page_actions_0e9aafc0.js.map
+- [node_modules_next_dist_client_components_builtin_global-error_ece394eb.js.map.md](./node_modules_next_dist_client_components_builtin_global-error_ece394eb.js.map.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_global-e...
+- [node_modules_95d6d694._.js.md](./node_modules_95d6d694._.js.md) - 🧪 Unit Test Shadow: node_modules_95d6d694._.js
+- [src_app_5b2047f8._.js.md](./src_app_5b2047f8._.js.md) - 🧪 Unit Test Shadow: src_app_5b2047f8._.js
+- [[root-of-the-server]__b56601ae._.js.map.md](./[root-of-the-server]__b56601ae._.js.map.md) - 🧪 Unit Test Shadow: [root-of-the-server]__b56601ae._.js.map
+- [node_modules_723e27a0._.js.map.md](./node_modules_723e27a0._.js.map.md) - 🧪 Unit Test Shadow: node_modules_723e27a0._.js.map
+- [[root-of-the-server]__70a73b34._.js.md](./[root-of-the-server]__70a73b34._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__70a73b34._.js
+- [[root-of-the-server]__b56601ae._.js.md](./[root-of-the-server]__b56601ae._.js.md) - 🧪 Unit Test Shadow: [root-of-the-server]__b56601ae._.js
+- [node_modules_next_dist_client_components_builtin_unauthorized_15817684.js.md](./node_modules_next_dist_client_components_builtin_unauthorized_15817684.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_client_components_builtin_unauthor...
+- [[turbopack]_runtime.js.map.md](./[turbopack]_runtime.js.map.md) - 🧪 Unit Test Shadow: [turbopack]_runtime.js.map
+- [node_modules_next_dist_182e4756._.js.md](./node_modules_next_dist_182e4756._.js.md) - 🧪 Unit Test Shadow: node_modules_next_dist_182e4756._.js
+- [src_app_5b2047f8._.js.map.md](./src_app_5b2047f8._.js.map.md) - 🧪 Unit Test Shadow: src_app_5b2047f8._.js.map
+- [_next-internal_server_app_page_actions_39d4fc33.js.md](./_next-internal_server_app_page_actions_39d4fc33.js.md) - 🧪 Unit Test Shadow: _next-internal_server_app_page_actions_39d4fc33.js
+- [[externals]__e6a4d965._.js.map.md](./[externals]__e6a4d965._.js.map.md)
+- [[externals]__e6a4d965._.js.md](./[externals]__e6a4d965._.js.md)
+- [[externals]__e8a2741f._.js.map.md](./[externals]__e8a2741f._.js.map.md)
+- [[externals]__e8a2741f._.js.md](./[externals]__e8a2741f._.js.md)
+- [[externals]_next_dist_c80f7c8f._.js.map.md](./[externals]_next_dist_c80f7c8f._.js.map.md)
+- [[externals]_next_dist_c80f7c8f._.js.md](./[externals]_next_dist_c80f7c8f._.js.md)
+- [[externals]_next_dist_shared_lib_no-fallback-error_external_59b92b38.js.map.md](./[externals]_next_dist_shared_lib_no-fallback-error_external_59b92b38.js.map.md)
+- [[externals]_next_dist_shared_lib_no-fallback-error_external_59b92b38.js.md](./[externals]_next_dist_shared_lib_no-fallback-error_external_59b92b38.js.md)
+- [[root-of-the-server]__1e1d6738._.js.map.md](./[root-of-the-server]__1e1d6738._.js.map.md)
+- [[root-of-the-server]__1e1d6738._.js.md](./[root-of-the-server]__1e1d6738._.js.md)
+- *...+50 more*

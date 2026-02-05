@@ -1,0 +1,153 @@
+{
+  "operation": "UpdateInferenceScheduler",
+  "service": "lookoutequipment",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InferenceSchedulerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z_-]{1,200}$"
+        }
+      },
+      "DataDelayOffsetInMinutes": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 60
+        }
+      },
+      "DataUploadFrequency": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PT5M",
+            "PT10M",
+            "PT15M",
+            "PT30M",
+            "PT1H"
+          ]
+        }
+      },
+      "DataInputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3InputConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  }
+                }
+              }
+            },
+            "InputTimeZoneOffset": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(\\+|\\-)[0-9]{2}\\:[0-9]{2}$"
+              }
+            },
+            "InferenceInputNameConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TimestampFormat": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^EPOCH|yyyy-MM-dd-HH-mm-ss|yyyyMMddHHmmss$"
+                    }
+                  },
+                  "ComponentTimestampDelimiter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(\\-|\\_|\\s)?$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DataOutputConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3OutputConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^$)|([\\u0009\\u000A\\u000D\\u0020-\\u00FF]{1,1023}/$)"
+                    }
+                  }
+                }
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2048}$"
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "ConflictException",
+    "ResourceNotFoundException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

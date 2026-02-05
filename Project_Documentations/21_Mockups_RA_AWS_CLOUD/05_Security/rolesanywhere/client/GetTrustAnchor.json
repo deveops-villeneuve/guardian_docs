@@ -1,0 +1,174 @@
+{
+  "operation": "GetTrustAnchor",
+  "service": "rolesanywhere",
+  "http": {
+    "method": "GET",
+    "requestUri": "/trustanchor/{trustAnchorId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "trustAnchorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "trustAnchor": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "trustAnchorId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*[a-f0-9]{8}-([a-z0-9]{4}-){3}[a-z0-9]{12}.*"
+              }
+            },
+            "trustAnchorArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[ a-zA-Z0-9-_]*"
+              }
+            },
+            "source": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sourceType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AWS_ACM_PCA",
+                        "CERTIFICATE_BUNDLE",
+                        "SELF_SIGNED_REPOSITORY"
+                      ]
+                    }
+                  },
+                  "sourceData": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "x509CertificateData": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 16000
+                          }
+                        },
+                        "acmPcaArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "enabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "createdAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "notificationSettings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "enabled": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "event": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CA_CERTIFICATE_EXPIRY",
+                          "END_ENTITY_CERTIFICATE_EXPIRY"
+                        ]
+                      }
+                    },
+                    "threshold": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 360
+                      }
+                    },
+                    "channel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "configuredBy": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 200
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

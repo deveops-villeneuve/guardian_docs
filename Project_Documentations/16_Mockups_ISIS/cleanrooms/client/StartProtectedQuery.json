@@ -1,0 +1,543 @@
+{
+  "operation": "StartProtectedQuery",
+  "service": "cleanrooms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/memberships/{membershipIdentifier}/protectedQueries",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SQL"
+          ]
+        }
+      },
+      "membershipIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "sqlParameters": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "queryString": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 500000
+              }
+            },
+            "analysisTemplateArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+"
+              }
+            },
+            "parameters": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ParameterName",
+                "$value": "ParameterValue"
+              }
+            }
+          }
+        }
+      },
+      "resultConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "outputConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "s3": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "resultFormat": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CSV",
+                              "PARQUET"
+                            ]
+                          }
+                        },
+                        "bucket": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*(?!^(\\d+\\.)+\\d+$)(^(([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])\\.)*([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$).*"
+                          }
+                        },
+                        "keyPrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\w!.=*/-]*"
+                          }
+                        },
+                        "singleFileOutput": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "member": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "accountId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "\\d+"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "distribute": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "locations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "computeConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "worker": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CR.1X",
+                        "CR.4X"
+                      ]
+                    }
+                  },
+                  "number": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 2,
+                      "$max": 400
+                    }
+                  },
+                  "properties": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "spark": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "SparkPropertyKey",
+                            "$value": "SparkPropertyValue"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "protectedQuery": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "id": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "membershipId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "membershipArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:[\\w]+:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+"
+              }
+            },
+            "createTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "sqlParameters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "queryString": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 500000
+                    }
+                  },
+                  "analysisTemplateArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+"
+                    }
+                  },
+                  "parameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "ParameterName",
+                      "$value": "ParameterValue"
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SUBMITTED",
+                  "STARTED",
+                  "CANCELLED",
+                  "CANCELLING",
+                  "FAILED",
+                  "SUCCESS",
+                  "TIMED_OUT"
+                ]
+              }
+            },
+            "resultConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "outputConfiguration": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "resultFormat": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "bucket": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "keyPrefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "singleFileOutput": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "member": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "accountId": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "distribute": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "locations": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "statistics": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "totalDurationInMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "billedResourceUtilization": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "units": {
+                          "required": true,
+                          "shape": {
+                            "$type": "float"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "result": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "output": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "s3": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "location": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "memberList": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "distribute": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "s3": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "memberList": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "error": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "code": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "differentialPrivacy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sensitivityParameters": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "aggregationType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "aggregationExpression": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "userContributionLimit": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "minColumnValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "maxColumnValue": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "computeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "worker": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CR.1X",
+                              "CR.4X"
+                            ]
+                          }
+                        },
+                        "number": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 2,
+                            "$max": 400
+                          }
+                        },
+                        "properties": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "spark": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException"
+  ]
+}

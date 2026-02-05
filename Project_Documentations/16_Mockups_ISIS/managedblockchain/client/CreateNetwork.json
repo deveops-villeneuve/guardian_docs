@@ -1,0 +1,256 @@
+{
+  "operation": "CreateNetwork",
+  "service": "managedblockchain",
+  "http": {
+    "method": "POST",
+    "requestUri": "/networks"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientRequestToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 128
+        }
+      },
+      "Framework": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HYPERLEDGER_FABRIC",
+            "ETHEREUM"
+          ]
+        }
+      },
+      "FrameworkVersion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 8
+        }
+      },
+      "FrameworkConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Fabric": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Edition": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "STARTER",
+                        "STANDARD"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "VotingPolicy": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ApprovalThresholdPolicy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ThresholdPercentage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 100
+                    }
+                  },
+                  "ProposalDurationInHours": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 168
+                    }
+                  },
+                  "ThresholdComparator": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "GREATER_THAN",
+                        "GREATER_THAN_OR_EQUAL_TO"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MemberConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?!-|[0-9])(?!.*-$)(?!.*?--)[a-zA-Z0-9-]+$"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 128
+              }
+            },
+            "FrameworkConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Fabric": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AdminUsername": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+                          }
+                        },
+                        "AdminPassword": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?!.*[@'\\\\\"/])[a-zA-Z0-9\\S]*$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "LogPublishingConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Fabric": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CaLogs": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Cloudwatch": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "KmsKeyArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:.+:.+:.+:.+:.+"
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NetworkId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      },
+      "MemberId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 32
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "AccessDeniedException",
+    "ResourceAlreadyExistsException",
+    "ThrottlingException",
+    "ResourceLimitExceededException",
+    "InternalServiceErrorException",
+    "TooManyTagsException"
+  ]
+}

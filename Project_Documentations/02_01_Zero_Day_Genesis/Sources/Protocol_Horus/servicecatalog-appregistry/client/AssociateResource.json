@@ -1,0 +1,90 @@
+{
+  "operation": "AssociateResource",
+  "service": "servicecatalog-appregistry",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/applications/{application}/resources/{resourceType}/{resource}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "application": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([-.\\w]+)|(arn:aws[-a-z]*:servicecatalog:[a-z]{2}(-gov)?-[a-z]+-\\d:\\d{12}:/applications/[-.\\w]+)"
+        }
+      },
+      "resourceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CFN_STACK",
+            "RESOURCE_TAG_VALUE"
+          ]
+        }
+      },
+      "resource": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\S+"
+        }
+      },
+      "options": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "APPLY_APPLICATION_TAG",
+              "SKIP_APPLICATION_TAG"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "applicationArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z]*:servicecatalog:[a-z]{2}(-gov)?-[a-z]+-\\d:\\d{12}:/applications/[a-z0-9]+"
+        }
+      },
+      "resourceArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\\-])+:([a-z]{2}(-gov)?-[a-z]+-\\d{1})?:(\\d{12})?:(.*)"
+        }
+      },
+      "options": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "APPLY_APPLICATION_TAG",
+              "SKIP_APPLICATION_TAG"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ServiceQuotaExceededException",
+    "ConflictException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

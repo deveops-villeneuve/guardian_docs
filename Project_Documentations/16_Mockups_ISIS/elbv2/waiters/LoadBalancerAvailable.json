@@ -1,0 +1,26 @@
+{
+  "waiter": "LoadBalancerAvailable",
+  "service": "elbv2",
+  "delay": 15,
+  "operation": "DescribeLoadBalancers",
+  "maxAttempts": 40,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "pathAll",
+      "argument": "LoadBalancers[].State.Code",
+      "expected": "active"
+    },
+    {
+      "state": "retry",
+      "matcher": "pathAny",
+      "argument": "LoadBalancers[].State.Code",
+      "expected": "provisioning"
+    },
+    {
+      "state": "retry",
+      "matcher": "error",
+      "expected": "LoadBalancerNotFound"
+    }
+  ]
+}

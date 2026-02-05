@@ -1,0 +1,63 @@
+{
+  "waiter": "StackDeleteComplete",
+  "service": "cloudformation",
+  "delay": 30,
+  "operation": "DescribeStacks",
+  "maxAttempts": 120,
+  "description": "Wait until stack status is DELETE_COMPLETE.",
+  "acceptors": [
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "DELETE_COMPLETE",
+      "matcher": "pathAll",
+      "state": "success"
+    },
+    {
+      "expected": "ValidationError",
+      "matcher": "error",
+      "state": "success"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "DELETE_FAILED",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "CREATE_FAILED",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "ROLLBACK_FAILED",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_ROLLBACK_IN_PROGRESS",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_ROLLBACK_FAILED",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_ROLLBACK_COMPLETE",
+      "matcher": "pathAny",
+      "state": "failure"
+    },
+    {
+      "argument": "Stacks[].StackStatus",
+      "expected": "UPDATE_COMPLETE",
+      "matcher": "pathAny",
+      "state": "failure"
+    }
+  ]
+}

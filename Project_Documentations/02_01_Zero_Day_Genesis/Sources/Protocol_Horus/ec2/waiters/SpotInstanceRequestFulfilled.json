@@ -1,0 +1,50 @@
+{
+  "waiter": "SpotInstanceRequestFulfilled",
+  "service": "ec2",
+  "operation": "DescribeSpotInstanceRequests",
+  "maxAttempts": 40,
+  "delay": 15,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "pathAll",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "fulfilled"
+    },
+    {
+      "state": "success",
+      "matcher": "pathAll",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "request-canceled-and-instance-running"
+    },
+    {
+      "state": "failure",
+      "matcher": "pathAny",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "schedule-expired"
+    },
+    {
+      "state": "failure",
+      "matcher": "pathAny",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "canceled-before-fulfillment"
+    },
+    {
+      "state": "failure",
+      "matcher": "pathAny",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "bad-parameters"
+    },
+    {
+      "state": "failure",
+      "matcher": "pathAny",
+      "argument": "SpotInstanceRequests[].Status.Code",
+      "expected": "system-error"
+    },
+    {
+      "state": "retry",
+      "matcher": "error",
+      "expected": "InvalidSpotInstanceRequestID.NotFound"
+    }
+  ]
+}

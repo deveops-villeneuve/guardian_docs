@@ -1,0 +1,27 @@
+{
+  "waiter": "WaitForReplicationSetDeleted",
+  "service": "ssm-incidents",
+  "description": "Wait for a replication set to be deleted",
+  "delay": 30,
+  "maxAttempts": 5,
+  "operation": "GetReplicationSet",
+  "acceptors": [
+    {
+      "matcher": "error",
+      "state": "success",
+      "expected": "ResourceNotFoundException"
+    },
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "retry",
+      "expected": "DELETING"
+    },
+    {
+      "matcher": "path",
+      "argument": "replicationSet.status",
+      "state": "failure",
+      "expected": "FAILED"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "operation": "ListProtections",
+  "service": "shield",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^.*$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 10000
+        }
+      },
+      "InclusionFilters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourceArns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws.*"
+                }
+              }
+            },
+            "ProtectionNames": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_\\\\.\\\\-]*"
+                }
+              }
+            },
+            "ResourceTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "CLOUDFRONT_DISTRIBUTION",
+                    "ROUTE_53_HOSTED_ZONE",
+                    "ELASTIC_IP_ALLOCATION",
+                    "CLASSIC_LOAD_BALANCER",
+                    "APPLICATION_LOAD_BALANCER",
+                    "GLOBAL_ACCELERATOR"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Protections": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9\\\\-]*"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_\\\\.\\\\-]*"
+                }
+              },
+              "ResourceArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws.*"
+                }
+              },
+              "HealthCheckIds": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "ProtectionArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws.*"
+                }
+              },
+              "ApplicationLayerAutomaticResponseConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLED",
+                          "DISABLED"
+                        ]
+                      }
+                    },
+                    "Action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Block": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Count": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^.*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalErrorException",
+    "ResourceNotFoundException",
+    "InvalidPaginationTokenException"
+  ]
+}

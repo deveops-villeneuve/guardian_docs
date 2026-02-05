@@ -1,0 +1,93 @@
+{
+  "operation": "UpdateJobStatus",
+  "service": "s3control",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v20180820/jobs/{id}/status"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      },
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\-\\_]+"
+        }
+      },
+      "RequestedJobStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Cancelled",
+            "Ready"
+          ]
+        }
+      },
+      "StatusUpdateReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\-\\_]+"
+        }
+      },
+      "Status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Active",
+            "Cancelled",
+            "Cancelling",
+            "Complete",
+            "Completing",
+            "Failed",
+            "Failing",
+            "New",
+            "Paused",
+            "Pausing",
+            "Preparing",
+            "Ready",
+            "Suspended"
+          ]
+        }
+      },
+      "StatusUpdateReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "TooManyRequestsException",
+    "NotFoundException",
+    "JobStatusException",
+    "InternalServiceException"
+  ]
+}

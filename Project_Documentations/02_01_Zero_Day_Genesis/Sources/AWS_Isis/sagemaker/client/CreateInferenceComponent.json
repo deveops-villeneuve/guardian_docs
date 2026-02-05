@@ -1,0 +1,217 @@
+{
+  "operation": "CreateInferenceComponent",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InferenceComponentName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+        }
+      },
+      "EndpointName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "VariantName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "Specification": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ModelName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+              }
+            },
+            "Container": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Image": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\S]+"
+                    }
+                  },
+                  "ArtifactUrl": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                    }
+                  },
+                  "Environment": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "EnvironmentKey",
+                      "$value": "EnvironmentValue"
+                    }
+                  }
+                }
+              }
+            },
+            "StartupParameters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ModelDataDownloadTimeoutInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 60,
+                      "$max": 3600
+                    }
+                  },
+                  "ContainerStartupHealthCheckTimeoutInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 60,
+                      "$max": 3600
+                    }
+                  }
+                }
+              }
+            },
+            "ComputeResourceRequirements": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "NumberOfCpuCoresRequired": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "NumberOfAcceleratorDevicesRequired": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "MinMemoryRequiredInMb": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 128,
+                      "$max": null
+                    }
+                  },
+                  "MaxMemoryRequiredInMb": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 128,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "BaseInferenceComponentName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9]([\\-a-zA-Z0-9]*[a-zA-Z0-9])?"
+              }
+            },
+            "DataCacheConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EnableCaching": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RuntimeConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CopyCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InferenceComponentArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 20,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceLimitExceeded"
+  ]
+}

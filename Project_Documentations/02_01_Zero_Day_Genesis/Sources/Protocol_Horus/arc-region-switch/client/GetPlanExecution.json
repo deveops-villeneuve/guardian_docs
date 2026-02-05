@@ -1,0 +1,415 @@
+{
+  "operation": "GetPlanExecution",
+  "service": "arc-region-switch",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "planArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})"
+        }
+      },
+      "executionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "planArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})"
+        }
+      },
+      "executionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "version": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "updatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "comment": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "startTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "mode": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "graceful",
+            "ungraceful"
+          ]
+        }
+      },
+      "executionState": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "inProgress",
+            "pausedByFailedStep",
+            "pausedByOperator",
+            "completed",
+            "completedWithExceptions",
+            "canceled",
+            "planExecutionTimedOut",
+            "pendingManualApproval",
+            "failed",
+            "pending",
+            "completedMonitoringApplicationHealth"
+          ]
+        }
+      },
+      "executionAction": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "activate",
+            "deactivate"
+          ]
+        }
+      },
+      "executionRegion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "stepStates": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "notStarted",
+                    "running",
+                    "failed",
+                    "completed",
+                    "canceled",
+                    "skipped",
+                    "pendingApproval"
+                  ]
+                }
+              },
+              "startTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "stepMode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "graceful",
+                    "ungraceful"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "plan": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-zA-Z-]*:arc-region-switch::[0-9]{12}:plan/([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?):([a-z0-9]{6})"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "workflows": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "steps": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "workflowTargetAction": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "activate",
+                          "deactivate"
+                        ]
+                      }
+                    },
+                    "workflowTargetRegion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-z]{2}-[a-z-]+-\\d+"
+                      }
+                    },
+                    "workflowDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "executionRole": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+"
+              }
+            },
+            "recoveryTimeObjectiveMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 10080
+              }
+            },
+            "associatedAlarms": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "String",
+                "$value": "AssociatedAlarm"
+              }
+            },
+            "triggers": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "targetRegion": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-z]{2}-[a-z-]+-\\d+"
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "activate",
+                          "deactivate"
+                        ]
+                      }
+                    },
+                    "conditions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "minDelayMinutesBetweenExecutions": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,30}[a-zA-Z0-9])?"
+              }
+            },
+            "regions": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[a-z]{2}-[a-z-]+-\\d+"
+                }
+              }
+            },
+            "recoveryApproach": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "activeActive",
+                  "activePassive"
+                ]
+              }
+            },
+            "primaryRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z]{2}-[a-z-]+-\\d+"
+              }
+            },
+            "owner": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "\\d{12}"
+              }
+            },
+            "version": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "updatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "actualRecoveryTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "P(?!$)(\\d+Y)?(\\d+M)?(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

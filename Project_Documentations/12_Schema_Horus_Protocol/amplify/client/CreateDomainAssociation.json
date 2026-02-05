@@ -1,0 +1,282 @@
+{
+  "operation": "CreateDomainAssociation",
+  "service": "amplify",
+  "http": {
+    "method": "POST",
+    "requestUri": "/apps/{appId}/domains"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "appId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "d[a-z0-9]+"
+        }
+      },
+      "domainName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])(\\.)?$"
+        }
+      },
+      "enableAutoSubDomain": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "subDomainSettings": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "prefix": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?s).*"
+                }
+              },
+              "branchName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?s).+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "autoSubDomainCreationPatterns": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "(?s).+"
+          }
+        }
+      },
+      "autoSubDomainIAMRole": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^$|^arn:aws:iam::\\d{12}:role.+"
+        }
+      },
+      "certificateSettings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AMPLIFY_MANAGED",
+                  "CUSTOM"
+                ]
+              }
+            },
+            "customCertificateArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws:acm:[a-z0-9-]+:\\d{12}:certificate\\/.+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "domainAssociation": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "domainAssociationArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "domainName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])(\\.)?$"
+              }
+            },
+            "enableAutoSubDomain": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "autoSubDomainCreationPatterns": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "(?s).+"
+                }
+              }
+            },
+            "autoSubDomainIAMRole": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^$|^arn:aws:iam::\\d{12}:role.+"
+              }
+            },
+            "domainStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING_VERIFICATION",
+                  "IN_PROGRESS",
+                  "AVAILABLE",
+                  "IMPORTING_CUSTOM_CERTIFICATE",
+                  "PENDING_DEPLOYMENT",
+                  "AWAITING_APP_CNAME",
+                  "FAILED",
+                  "CREATING",
+                  "REQUESTING_CERTIFICATE",
+                  "UPDATING"
+                ]
+              }
+            },
+            "updateStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "REQUESTING_CERTIFICATE",
+                  "PENDING_VERIFICATION",
+                  "IMPORTING_CUSTOM_CERTIFICATE",
+                  "PENDING_DEPLOYMENT",
+                  "AWAITING_APP_CNAME",
+                  "UPDATE_COMPLETE",
+                  "UPDATE_FAILED"
+                ]
+              }
+            },
+            "statusReason": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "certificateVerificationDNSRecord": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 1000
+              }
+            },
+            "subDomains": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "subDomainSetting": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "prefix": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "branchName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "verified": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "dnsRecord": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "certificate": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AMPLIFY_MANAGED",
+                        "CUSTOM"
+                      ]
+                    }
+                  },
+                  "customCertificateArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws:acm:[a-z0-9-]+:\\d{12}:certificate\\/.+$"
+                    }
+                  },
+                  "certificateVerificationDNSRecord": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": 1000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "UnauthorizedException",
+    "NotFoundException",
+    "InternalFailureException",
+    "LimitExceededException",
+    "DependentServiceFailureException"
+  ]
+}

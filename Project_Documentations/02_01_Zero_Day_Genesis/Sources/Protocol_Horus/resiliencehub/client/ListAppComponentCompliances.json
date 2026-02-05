@@ -1,0 +1,165 @@
+{
+  "operation": "ListAppComponentCompliances",
+  "service": "resiliencehub",
+  "http": {
+    "method": "POST",
+    "requestUri": "/list-app-component-compliances",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assessmentArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "componentCompliances": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "appComponentName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^\\S{1,255}$"
+                }
+              },
+              "compliance": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "DisruptionType",
+                  "$value": "DisruptionCompliance"
+                }
+              },
+              "cost": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "amount": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "currency": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 0,
+                        "$max": 3
+                      }
+                    },
+                    "frequency": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "Hourly",
+                          "Daily",
+                          "Monthly",
+                          "Yearly"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 500
+                }
+              },
+              "resiliencyScore": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "componentScore": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "ResiliencyScoreType",
+                        "$value": "ScoringComponentResiliencyScore"
+                      }
+                    },
+                    "disruptionScore": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "DisruptionType",
+                        "$value": "Double"
+                      }
+                    },
+                    "score": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PolicyBreached",
+                    "PolicyMet",
+                    "NotApplicable",
+                    "MissingPolicy"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\S{1,2000}$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

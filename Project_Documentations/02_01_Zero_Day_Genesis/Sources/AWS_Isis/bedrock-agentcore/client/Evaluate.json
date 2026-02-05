@@ -1,0 +1,215 @@
+{
+  "operation": "Evaluate",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/evaluations/evaluate/{evaluatorId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "evaluatorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(Builtin.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10})"
+        }
+      },
+      "evaluationInput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sessionSpans": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "evaluationTarget": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "spanIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 16,
+                  "$max": 16
+                }
+              }
+            },
+            "traceIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 32,
+                  "$max": 32
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "evaluationResults": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "evaluatorArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:evaluator\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$|^arn:aws:bedrock-agentcore:::evaluator/Builtin.[a-zA-Z0-9_-]+"
+                }
+              },
+              "evaluatorId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(Builtin.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10})"
+                }
+              },
+              "evaluatorName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(Builtin.[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9_]{0,47})"
+                }
+              },
+              "explanation": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              },
+              "context": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "spanContext": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "sessionId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "traceId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "spanId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "label": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "tokenUsage": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "inputTokens": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "outputTokens": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "totalTokens": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "errorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              },
+              "errorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "UnauthorizedException",
+    "DuplicateIdException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

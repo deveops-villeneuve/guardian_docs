@@ -1,0 +1,122 @@
+{
+  "operation": "GetDICOMImportJob",
+  "service": "medical-imaging",
+  "http": {
+    "method": "GET",
+    "requestUri": "/getDICOMImportJob/datastore/{datastoreId}/job/{jobId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobProperties": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jobId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-z]+"
+              }
+            },
+            "jobName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9._/#-]+"
+              }
+            },
+            "jobStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SUBMITTED",
+                  "IN_PROGRESS",
+                  "COMPLETED",
+                  "FAILED"
+                ]
+              }
+            },
+            "datastoreId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-z]{32}"
+              }
+            },
+            "dataAccessRoleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[^:]+)?:iam::[0-9]{12}:role/.+"
+              }
+            },
+            "endedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "submittedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "inputS3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "outputS3Uri": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+              }
+            },
+            "message": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w -:]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

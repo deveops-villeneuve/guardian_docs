@@ -1,0 +1,104 @@
+{
+  "operation": "UpdateSubscriberNotification",
+  "service": "securitylake",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/v1/subscribers/{subscriberId}/notification",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "httpsNotificationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "authorizationApiKeyName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "authorizationApiKeyValue": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "endpoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^https?://.+$"
+                    }
+                  },
+                  "httpMethod": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "POST",
+                        "PUT"
+                      ]
+                    }
+                  },
+                  "targetRoleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "sqsNotificationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {}
+              }
+            }
+          }
+        }
+      },
+      "subscriberId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "subscriberEndpoint": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\\\\\w\\-_:/.@=+]*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

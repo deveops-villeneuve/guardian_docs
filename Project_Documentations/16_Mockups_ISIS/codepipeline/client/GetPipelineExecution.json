@@ -1,0 +1,242 @@
+{
+  "operation": "GetPipelineExecution",
+  "service": "codepipeline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "pipelineName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9.@\\-_]+"
+        }
+      },
+      "pipelineExecutionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "pipelineExecution": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "pipelineName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9.@\\-_]+"
+              }
+            },
+            "pipelineVersion": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "pipelineExecutionId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Cancelled",
+                  "InProgress",
+                  "Stopped",
+                  "Stopping",
+                  "Succeeded",
+                  "Superseded",
+                  "Failed"
+                ]
+              }
+            },
+            "statusSummary": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "artifactRevisions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_\\-]+"
+                      }
+                    },
+                    "revisionId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1500
+                      }
+                    },
+                    "revisionChangeIdentifier": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 100
+                      }
+                    },
+                    "revisionSummary": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2048
+                      }
+                    },
+                    "created": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "revisionUrl": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 2048
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "variables": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "resolvedValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "trigger": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "triggerType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CreatePipeline",
+                        "StartPipelineExecution",
+                        "PollForSourceChanges",
+                        "Webhook",
+                        "CloudWatchEvent",
+                        "PutActionRevision",
+                        "WebhookV2",
+                        "ManualRollback",
+                        "AutomatedRollback"
+                      ]
+                    }
+                  },
+                  "triggerDetail": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "executionMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "QUEUED",
+                  "SUPERSEDED",
+                  "PARALLEL"
+                ]
+              }
+            },
+            "executionType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STANDARD",
+                  "ROLLBACK"
+                ]
+              }
+            },
+            "rollbackMetadata": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "rollbackTargetPipelineExecutionId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "PipelineNotFoundException",
+    "PipelineExecutionNotFoundException"
+  ]
+}

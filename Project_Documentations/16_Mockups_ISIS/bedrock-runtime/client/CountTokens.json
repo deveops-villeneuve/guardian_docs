@@ -1,0 +1,157 @@
+{
+  "operation": "CountTokens",
+  "service": "bedrock-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/model/{modelId}/count-tokens",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "modelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_\\.\\-/0-9:]+"
+        }
+      },
+      "input": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "invokeModel": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "body": {
+                    "required": true,
+                    "shape": {
+                      "$type": "blob",
+                      "$streaming": false
+                    }
+                  }
+                }
+              }
+            },
+            "converse": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "messages": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "role": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "content": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "system": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "guardContent": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "cachePoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "toolConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "tools": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "toolChoice": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "auto": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "any": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "tool": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "additionalModelRequestFields": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "inputTokens": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException",
+    "ServiceUnavailableException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "operation": "CreateUser",
+  "service": "transfer",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "HomeDirectory": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(|/.*)"
+        }
+      },
+      "HomeDirectoryType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PATH",
+            "LOGICAL"
+          ]
+        }
+      },
+      "HomeDirectoryMappings": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Entry": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "/.*"
+                }
+              },
+              "Target": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "/.*"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "FILE",
+                    "DIRECTORY"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Policy": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2048
+        }
+      },
+      "PosixProfile": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Uid": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "Gid": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 4294967295
+              }
+            },
+            "SecondaryGids": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 4294967295
+                }
+              }
+            }
+          }
+        }
+      },
+      "Role": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*role/\\S+"
+        }
+      },
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      },
+      "SshPublicKeyBody": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\s*(ssh|ecdsa)-[a-z0-9-]+[ \\t]+(([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{1,3})?(={0,3})?)(\\s*|[ \\t]+[\\S \\t]*\\s*)"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "UserName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w][\\w@.-]{2,99}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ServerId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "s-([0-9a-f]{17})"
+        }
+      },
+      "UserName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w][\\w@.-]{2,99}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InternalServiceError",
+    "ServiceUnavailableException",
+    "ResourceExistsException"
+  ]
+}

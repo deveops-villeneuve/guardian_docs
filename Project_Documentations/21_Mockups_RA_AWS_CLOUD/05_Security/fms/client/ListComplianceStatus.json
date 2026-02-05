@@ -1,0 +1,127 @@
+{
+  "operation": "ListComplianceStatus",
+  "service": "fms",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PolicyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9A-Z-]{36}$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PolicyComplianceStatusList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PolicyOwner": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "PolicyId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-z0-9A-Z-]{36}$"
+                }
+              },
+              "PolicyName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "MemberAccount": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9]+$"
+                }
+              },
+              "EvaluationResults": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ComplianceStatus": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ViolatorCount": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EvaluationLimitExceeded": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "LastUpdated": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "IssueInfoMap": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "DependentServiceName",
+                  "$value": "DetailedInfo"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalErrorException"
+  ]
+}

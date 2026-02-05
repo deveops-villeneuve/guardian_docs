@@ -1,0 +1,428 @@
+{
+  "operation": "CreateApi",
+  "service": "appsync",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v2/apis"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9_\\-\\ ]+"
+        }
+      },
+      "ownerContact": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "eventConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "authProviders": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "authType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "API_KEY",
+                          "AWS_IAM",
+                          "AMAZON_COGNITO_USER_POOLS",
+                          "OPENID_CONNECT",
+                          "AWS_LAMBDA"
+                        ]
+                      }
+                    },
+                    "cognitoConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "userPoolId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "awsRegion": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "appIdClientRegex": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "openIDConnectConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "issuer": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "clientId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "iatTTL": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "authTTL": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "lambdaAuthorizerConfig": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "authorizerResultTtlInSeconds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "authorizerUri": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "identityValidationExpression": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "connectionAuthModes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "authType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "API_KEY",
+                          "AWS_IAM",
+                          "AMAZON_COGNITO_USER_POOLS",
+                          "OPENID_CONNECT",
+                          "AWS_LAMBDA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "defaultPublishAuthModes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "authType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "API_KEY",
+                          "AWS_IAM",
+                          "AMAZON_COGNITO_USER_POOLS",
+                          "OPENID_CONNECT",
+                          "AWS_LAMBDA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "defaultSubscribeAuthModes": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "authType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "API_KEY",
+                          "AWS_IAM",
+                          "AMAZON_COGNITO_USER_POOLS",
+                          "OPENID_CONNECT",
+                          "AWS_LAMBDA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "logConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "logLevel": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "NONE",
+                        "ERROR",
+                        "ALL",
+                        "INFO",
+                        "DEBUG"
+                      ]
+                    }
+                  },
+                  "cloudWatchLogsRoleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "api": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "apiId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9_\\-\\ ]+"
+              }
+            },
+            "ownerContact": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9_\\-\\ \\.]+"
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            },
+            "dns": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "String",
+                "$value": "String"
+              }
+            },
+            "apiArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "created": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "xrayEnabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "wafWebAclArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "eventConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "authProviders": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "authType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "cognitoConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "openIDConnectConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "lambdaAuthorizerConfig": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "connectionAuthModes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "authType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultPublishAuthModes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "authType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "defaultSubscribeAuthModes": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "authType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "logConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "logLevel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "NONE",
+                              "ERROR",
+                              "ALL",
+                              "INFO",
+                              "DEBUG"
+                            ]
+                          }
+                        },
+                        "cloudWatchLogsRoleArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ConcurrentModificationException",
+    "UnauthorizedException",
+    "InternalFailureException",
+    "ServiceQuotaExceededException"
+  ]
+}

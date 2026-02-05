@@ -1,0 +1,222 @@
+{
+  "operation": "RemovePolicyGrant",
+  "service": "datazone",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v2/domains/{domainIdentifier}/policies/managed/{entityType}/{entityIdentifier}/removeGrant",
+    "responseCode": 204
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\x21-\\x7E]+$"
+        }
+      },
+      "domainIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^dzd[-_][a-zA-Z0-9_-]{1,36}$"
+        }
+      },
+      "entityIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "entityType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "DOMAIN_UNIT",
+            "ENVIRONMENT_BLUEPRINT_CONFIGURATION",
+            "ENVIRONMENT_PROFILE",
+            "ASSET_TYPE"
+          ]
+        }
+      },
+      "grantIdentifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[A-Za-z0-9+/]{10}$"
+        }
+      },
+      "policyType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATE_DOMAIN_UNIT",
+            "OVERRIDE_DOMAIN_UNIT_OWNERS",
+            "ADD_TO_PROJECT_MEMBER_POOL",
+            "OVERRIDE_PROJECT_OWNERS",
+            "CREATE_GLOSSARY",
+            "CREATE_FORM_TYPE",
+            "CREATE_ASSET_TYPE",
+            "CREATE_PROJECT",
+            "CREATE_ENVIRONMENT_PROFILE",
+            "DELEGATE_CREATE_ENVIRONMENT_PROFILE",
+            "CREATE_ENVIRONMENT",
+            "CREATE_ENVIRONMENT_FROM_BLUEPRINT",
+            "CREATE_PROJECT_FROM_PROJECT_PROFILE",
+            "USE_ASSET_TYPE"
+          ]
+        }
+      },
+      "principal": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "domainUnit": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "domainUnitDesignation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "OWNER"
+                      ]
+                    }
+                  },
+                  "domainUnitGrantFilter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "allDomainUnitsGrantFilter": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {}
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "domainUnitIdentifier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-z0-9_\\-]+$"
+                    }
+                  }
+                }
+              }
+            },
+            "group": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "groupIdentifier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}\\t\\n\\r  ]+)"
+                    }
+                  }
+                }
+              }
+            },
+            "project": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "projectDesignation": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "OWNER",
+                        "CONTRIBUTOR",
+                        "PROJECT_CATALOG_STEWARD"
+                      ]
+                    }
+                  },
+                  "projectGrantFilter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "domainUnitFilter": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "domainUnit": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "includeChildDomainUnits": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "projectIdentifier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9_-]{1,36}$"
+                    }
+                  }
+                }
+              }
+            },
+            "user": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "allUsersGrantFilter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "userIdentifier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$|^[a-zA-Z_0-9+=,.@-]+$|^arn:aws:iam::\\d{12}:.+$)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ValidationException",
+    "UnauthorizedException"
+  ]
+}

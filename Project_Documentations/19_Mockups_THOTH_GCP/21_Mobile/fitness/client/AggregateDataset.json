@@ -1,0 +1,412 @@
+{
+  "operation": "AggregateDataset",
+  "service": "fitness",
+  "http": {
+    "method": "POST",
+    "requestUri": "{userId}/dataset:aggregate"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "userId": {
+        "required": true,
+        "location": "path",
+        "shape": {
+          "$type": "string"
+        }
+      },
+      "startTimeMillis": {
+        "required": false,
+        "shape": {
+          "$type": "long"
+        }
+      },
+      "endTimeMillis": {
+        "required": false,
+        "shape": {
+          "$type": "long"
+        }
+      },
+      "aggregateBy": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "dataTypeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string"
+                }
+              },
+              "dataSourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "filteredDataQualityStandard": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "enum": [
+              "dataQualityUnknown",
+              "dataQualityBloodPressureEsh2002",
+              "dataQualityBloodPressureEsh2010",
+              "dataQualityBloodPressureAami",
+              "dataQualityBloodPressureBhsAA",
+              "dataQualityBloodPressureBhsAB",
+              "dataQualityBloodPressureBhsBA",
+              "dataQualityBloodPressureBhsBB",
+              "dataQualityBloodGlucoseIso151972003",
+              "dataQualityBloodGlucoseIso151972013"
+            ]
+          }
+        }
+      },
+      "bucketByTime": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "durationMillis": {
+              "required": false,
+              "shape": {
+                "$type": "long"
+              }
+            },
+            "period": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month"
+                      ]
+                    }
+                  },
+                  "value": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer"
+                    }
+                  },
+                  "timeZoneId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "bucketBySession": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minDurationMillis": {
+              "required": false,
+              "shape": {
+                "$type": "long"
+              }
+            }
+          }
+        }
+      },
+      "bucketByActivityType": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minDurationMillis": {
+              "required": false,
+              "shape": {
+                "$type": "long"
+              }
+            },
+            "activityDataSourceId": {
+              "required": false,
+              "shape": {
+                "$type": "string"
+              }
+            }
+          }
+        }
+      },
+      "bucketByActivitySegment": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minDurationMillis": {
+              "required": false,
+              "shape": {
+                "$type": "long"
+              }
+            },
+            "activityDataSourceId": {
+              "required": false,
+              "shape": {
+                "$type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "bucket": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "enum": [
+                    "unknown",
+                    "time",
+                    "session",
+                    "activityType",
+                    "activitySegment"
+                  ]
+                }
+              },
+              "startTimeMillis": {
+                "required": false,
+                "shape": {
+                  "$type": "long"
+                }
+              },
+              "endTimeMillis": {
+                "required": false,
+                "shape": {
+                  "$type": "long"
+                }
+              },
+              "dataset": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "minStartTimeNs": {
+                        "required": false,
+                        "shape": {
+                          "$type": "long"
+                        }
+                      },
+                      "maxEndTimeNs": {
+                        "required": false,
+                        "shape": {
+                          "$type": "long"
+                        }
+                      },
+                      "dataSourceId": {
+                        "required": false,
+                        "shape": {
+                          "$type": "string"
+                        }
+                      },
+                      "point": {
+                        "required": false,
+                        "shape": {
+                          "$type": "list",
+                          "$member": {
+                            "$type": "structure",
+                            "$members": {
+                              "startTimeNanos": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "endTimeNanos": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "dataTypeName": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "originDataSourceId": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "value": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "modifiedTimeMillis": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "rawTimestampNanos": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              },
+                              "computationTimeMillis": {
+                                "required": false,
+                                "shape": {
+                                  "$type": "string",
+                                  "comment": "Circular Ref or Max Depth Reached"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "nextPageToken": {
+                        "required": false,
+                        "shape": {
+                          "$type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "session": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string"
+                      }
+                    },
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string"
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string"
+                      }
+                    },
+                    "startTimeMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "long"
+                      }
+                    },
+                    "endTimeMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "long"
+                      }
+                    },
+                    "modifiedTimeMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "long"
+                      }
+                    },
+                    "application": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "packageName": {
+                            "required": false,
+                            "shape": {
+                              "$type": "string"
+                            }
+                          },
+                          "version": {
+                            "required": false,
+                            "shape": {
+                              "$type": "string"
+                            }
+                          },
+                          "detailsUrl": {
+                            "required": false,
+                            "shape": {
+                              "$type": "string"
+                            }
+                          },
+                          "name": {
+                            "required": false,
+                            "shape": {
+                              "$type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "activityType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer"
+                      }
+                    },
+                    "activeTimeMillis": {
+                      "required": false,
+                      "shape": {
+                        "$type": "long"
+                      }
+                    }
+                  }
+                }
+              },
+              "activity": {
+                "required": false,
+                "shape": {
+                  "$type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

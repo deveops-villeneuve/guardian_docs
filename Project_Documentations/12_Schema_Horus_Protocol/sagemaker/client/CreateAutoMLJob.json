@@ -1,0 +1,376 @@
+{
+  "operation": "CreateAutoMLJob",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AutoMLJobName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,31}"
+        }
+      },
+      "InputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DataSource": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "S3DataSource": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "S3DataType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "S3Uri": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "CompressionType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "None",
+                    "Gzip"
+                  ]
+                }
+              },
+              "TargetAttributeName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "ContentType": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "ChannelType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "training",
+                    "validation"
+                  ]
+                }
+              },
+              "SampleWeightAttributeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_-]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutputDataConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            },
+            "S3OutputPath": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            }
+          }
+        }
+      },
+      "ProblemType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "BinaryClassification",
+            "MulticlassClassification",
+            "Regression"
+          ]
+        }
+      },
+      "AutoMLJobObjective": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "MetricName": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Accuracy",
+                  "MSE",
+                  "F1",
+                  "F1macro",
+                  "AUC",
+                  "RMSE",
+                  "BalancedAccuracy",
+                  "R2",
+                  "Recall",
+                  "RecallMacro",
+                  "Precision",
+                  "PrecisionMacro",
+                  "MAE",
+                  "MAPE",
+                  "MASE",
+                  "WAPE",
+                  "AverageWeightedQuantileLoss"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AutoMLJobConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CompletionCriteria": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MaxCandidates": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 750
+                    }
+                  },
+                  "MaxRuntimePerTrainingJobInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "MaxAutoMLJobRuntimeInSeconds": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "SecurityConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "VolumeKmsKeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9:/_-]*"
+                    }
+                  },
+                  "EnableInterContainerTrafficEncryption": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "VpcConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SecurityGroupIds": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "Subnets": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "CandidateGenerationConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "FeatureSpecificationS3Uri": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(https|s3)://([^/]+)/?(.*)"
+                    }
+                  },
+                  "AlgorithmsConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "AutoMLAlgorithms": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DataSplitConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ValidationFraction": {
+                    "required": false,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "Mode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AUTO",
+                  "ENSEMBLING",
+                  "HYPERPARAMETER_TUNING"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "GenerateCandidateDefinitionsOnly": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ModelDeployConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AutoGenerateEndpointName": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EndpointName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AutoMLJobArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:automl-job/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceInUse",
+    "ResourceLimitExceeded"
+  ]
+}

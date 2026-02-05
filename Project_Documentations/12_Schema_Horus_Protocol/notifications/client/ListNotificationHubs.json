@@ -1,0 +1,105 @@
+{
+  "operation": "ListNotificationHubs",
+  "service": "notifications",
+  "http": {
+    "method": "GET",
+    "requestUri": "/notification-hubs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 3,
+          "$max": 3
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+-/=]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "notificationHubs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "notificationHubRegion": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([a-z]{1,2})-([a-z]{1,15}-)+([0-9])"
+                }
+              },
+              "statusSummary": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ACTIVE",
+                          "REGISTERING",
+                          "DEREGISTERING",
+                          "INACTIVE"
+                        ]
+                      }
+                    },
+                    "reason": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "creationTime": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastActivationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+-/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

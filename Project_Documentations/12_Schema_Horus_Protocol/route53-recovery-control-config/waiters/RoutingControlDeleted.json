@@ -1,0 +1,26 @@
+{
+  "waiter": "RoutingControlDeleted",
+  "service": "route53-recovery-control-config",
+  "description": "Wait for a routing control to be deleted",
+  "operation": "DescribeRoutingControl",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "status",
+      "expected": 404
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "RoutingControl.Status",
+      "expected": "PENDING_DELETION"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

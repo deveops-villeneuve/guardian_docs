@@ -1,0 +1,621 @@
+{
+  "operation": "CreateLifecyclePolicy",
+  "service": "dlm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/policies"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ExecutionRoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[a-z]{1,3}){0,2}:iam::\\d+:role/.*"
+        }
+      },
+      "Description": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z _-]+"
+        }
+      },
+      "State": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      },
+      "PolicyDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PolicyType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "EBS_SNAPSHOT_MANAGEMENT",
+                  "IMAGE_MANAGEMENT",
+                  "EVENT_BASED_POLICY"
+                ]
+              }
+            },
+            "ResourceTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "VOLUME",
+                    "INSTANCE"
+                  ]
+                }
+              }
+            },
+            "ResourceLocations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "CLOUD",
+                    "OUTPOST",
+                    "LOCAL_ZONE"
+                  ]
+                }
+              }
+            },
+            "TargetTags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\p{all}]*"
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\p{all}]*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Schedules": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9A-Za-z _-]+"
+                      }
+                    },
+                    "CopyTags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "TagsToAdd": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "VariableTags": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "CreateRule": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Location": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Interval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IntervalUnit": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Times": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CronExpression": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Scripts": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RetainRule": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Count": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Interval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IntervalUnit": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "FastRestoreRule": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Count": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Interval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IntervalUnit": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AvailabilityZones": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "CrossRegionCopyRules": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ShareRules": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "DeprecateRule": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Count": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Interval": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IntervalUnit": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ArchiveRule": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RetainRule": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Parameters": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ExcludeBootVolume": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "NoReboot": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ExcludeDataVolumeTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EventSource": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MANAGED_CWE"
+                      ]
+                    }
+                  },
+                  "Parameters": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EventType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "shareSnapshot"
+                            ]
+                          }
+                        },
+                        "SnapshotOwner": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "DescriptionRegex": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\p{all}]*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Actions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9A-Za-z _-]+"
+                      }
+                    },
+                    "CrossRegionCopy": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "PolicyLanguage": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SIMPLIFIED",
+                  "STANDARD"
+                ]
+              }
+            },
+            "ResourceType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "VOLUME",
+                  "INSTANCE"
+                ]
+              }
+            },
+            "CreateInterval": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "RetainInterval": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "CopyTags": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "CrossRegionCopyTargets": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "TargetRegion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([a-z]+-){2,3}\\d"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ExtendDeletion": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Exclusions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ExcludeBootVolumes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ExcludeVolumeTypes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "ExcludeTags": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "DefaultPolicy": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "VOLUME",
+            "INSTANCE"
+          ]
+        }
+      },
+      "CreateInterval": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "RetainInterval": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "CopyTags": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "ExtendDeletion": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "CrossRegionCopyTargets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TargetRegion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([a-z]+-){2,3}\\d"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Exclusions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ExcludeBootVolumes": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "ExcludeVolumeTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "ExcludeTags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\p{all}]*"
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\p{all}]*"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PolicyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "policy-[a-f0-9]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "LimitExceededException",
+    "InternalServerException"
+  ]
+}

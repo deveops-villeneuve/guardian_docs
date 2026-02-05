@@ -1,0 +1,1204 @@
+{
+	"info": {
+		"_postman_id": "guardian-agent-enterprise-api",
+		"name": "Guardian Agent Enterprise API",
+		"description": "Coleção completa para testar a API Guardian Agent Enterprise v3.5.0\n\n## Características:\n- **17 Scanners AWS** implementados (EC2, S3, IAM, Lambda, RDS, KMS, CloudTrail, GuardDuty, ConfigService, DynamoDB, APIGateway, Route53, ELB, AutoScaling, Backup, FSx, EFS, ElastiCache, Redshift)\n- **API Assíncrona** com Celery + Redis\n- **Autenticação** JWT + API Key\n- **Compliance** frameworks integrados\n- **Acesso direto ao MongoDB** para dados reais\n- **Análise de recursos em tempo real** para todos os 17 serviços\n\n## Endpoints disponíveis:\n- Scans (POST/GET) - suporte para todos os 17 scanners\n- Resources (análise tempo real) - endpoints para cada serviço AWS\n- Findings (relatórios de segurança)\n- Compliance (scores e frameworks)\n- Reports (PDF/Excel/CSV)\n- **Account Data (dados reais MongoDB)**\n\n## 🔍 Resources Endpoints (17 serviços):\n- `/v1/resources/aws/{service}` - Lista recursos por serviço\n- `/v1/resources/aws/{service}/{resource_type}/{resource_id}` - Análise específica\n- Serviços: ec2, s3, iam, lambda, rds, kms, cloudtrail, guardduty, configservice, dynamodb, apigateway, route53, elasticloadbalancing, autoscaling, backup, fsx, efs, elasticache, redshift\n\n## 📊 Account Data Endpoints:\n- `/v1/account/846547320482/state` - Estado completo da conta\n- `/v1/account/846547320482/services` - Lista serviços disponíveis\n- `/v1/account/846547320482/service/{service}` - Dados específicos por serviço\n- `/v1/account/846547320482/scan-history` - Histórico de scans\n\n## Configuração:\n1. Configure as variáveis de ambiente no Postman\n2. Use o token de autenticação Bearer\n3. Teste todos os endpoints da API\n4. **Novo**: Teste os endpoints Account Data para dados reais do MongoDB\n5. **Novo**: Teste análise de recursos para todos os 17 serviços AWS implementados",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔧 Environment Variables",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Configurar variáveis automáticas se necessário",
+							"if (!pm.environment.get('base_url')) {",
+							"    pm.environment.set('base_url', 'http://localhost:8000');",
+							"}",
+							"",
+							"if (!pm.environment.get('api_key')) {",
+							"    pm.environment.set('api_key', 'local-api-key-1');",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"item": []
+		},
+		{
+			"name": "🏥 Health & Info",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "API Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OpenAPI Spec",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/openapi.json",
+							"host": ["{{base_url}}"],
+							"path": ["openapi.json"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🔍 Scans",
+			"item": [
+				{
+					"name": "List Scans",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/scans",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Scan - EC2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Extrair job_id da resposta e salvar na variável de ambiente",
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.job_id) {",
+									"        pm.environment.set('last_job_id', response.job_id);",
+									"        console.log('Job ID salvo:', response.job_id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": \"123456789012\",\n  \"services\": [\"ec2\"],\n  \"regions\": [\"us-east-1\"],\n  \"scan_type\": \"full_discovery\",\n  \"compliance_framework\": \"cis\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/scans",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Scan - Multiple Services",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Extrair job_id da resposta",
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.job_id) {",
+									"        pm.environment.set('last_job_id', response.job_id);",
+									"        console.log('Multi-service Job ID salvo:', response.job_id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"account_id\": \"123456789012\",\n  \"services\": [\"ec2\", \"s3\", \"iam\", \"lambda\", \"rds\", \"kms\", \"cloudtrail\", \"guardduty\", \"dynamodb\", \"apigateway\", \"route53\"],\n  \"regions\": [\"us-east-1\", \"us-west-2\"],\n  \"scan_type\": \"full_discovery\",\n  \"compliance_framework\": \"cis\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/scans",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Scan Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/scans/{{last_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans", "{{last_job_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📊 Resources",
+			"item": [
+				{
+					"name": "List EC2 Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/ec2",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "ec2"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze EC2 Instance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/ec2/instance/i-0123456789abcdef0",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "ec2", "instance", "i-0123456789abcdef0"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze VPC",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/ec2/vpc/vpc-12345678",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "ec2", "vpc", "vpc-12345678"]
+						},
+						"description": "Análise detalhada de VPC específica incluindo subnets e security groups associados"
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze Subnet",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/ec2/subnet/subnet-12345678",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "ec2", "subnet", "subnet-12345678"]
+						},
+						"description": "Análise de subnet específica incluindo verificação se é pública/privada"
+					},
+					"response": []
+				},
+				{
+					"name": "Analyze Security Group",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/ec2/security-group/sg-12345678",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "ec2", "security-group", "sg-12345678"]
+						},
+						"description": "Análise de Security Group com verificação de regras de segurança"
+					},
+					"response": []
+				},
+				{
+					"name": "List S3 Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/s3",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "s3"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List IAM Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/iam",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "iam"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Lambda Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/lambda",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "lambda"]
+						},
+						"description": "Lista recursos Lambda disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List RDS Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/rds",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "rds"]
+						},
+						"description": "Lista recursos RDS disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List KMS Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/kms",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "kms"]
+						},
+						"description": "Lista recursos KMS disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List CloudTrail Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/cloudtrail",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "cloudtrail"]
+						},
+						"description": "Lista recursos CloudTrail disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List GuardDuty Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/guardduty",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "guardduty"]
+						},
+						"description": "Lista recursos GuardDuty disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List ConfigService Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/configservice",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "configservice"]
+						},
+						"description": "Lista recursos ConfigService disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List DynamoDB Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/dynamodb",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "dynamodb"]
+						},
+						"description": "Lista recursos DynamoDB disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List APIGateway Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/apigateway",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "apigateway"]
+						},
+						"description": "Lista recursos APIGateway disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List Route53 Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/route53",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "route53"]
+						},
+						"description": "Lista recursos Route53 disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List ELB Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/elasticloadbalancing",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "elasticloadbalancing"]
+						},
+						"description": "Lista recursos Elastic Load Balancing disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List AutoScaling Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/autoscaling",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "autoscaling"]
+						},
+						"description": "Lista recursos AutoScaling disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List Backup Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/backup",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "backup"]
+						},
+						"description": "Lista recursos Backup disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List FSx Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/fsx",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "fsx"]
+						},
+						"description": "Lista recursos FSx disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List EFS Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/efs",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "efs"]
+						},
+						"description": "Lista recursos EFS disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List ElastiCache Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/elasticache",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "elasticache"]
+						},
+						"description": "Lista recursos ElastiCache disponíveis para análise"
+					},
+					"response": []
+				},
+				{
+					"name": "List Redshift Resources",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/resources/aws/redshift",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "resources", "aws", "redshift"]
+						},
+						"description": "Lista recursos Redshift disponíveis para análise"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🔍 Findings",
+			"item": [
+				{
+					"name": "List All Findings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/findings",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "findings"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Findings by Service",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/findings?service=ec2",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "findings"],
+							"query": [
+								{
+									"key": "service",
+									"value": "ec2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Findings by Severity",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/findings?severity=HIGH",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "findings"],
+							"query": [
+								{
+									"key": "severity",
+									"value": "HIGH"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Findings Summary by Severity",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/findings/summary/by-severity",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "findings", "summary", "by-severity"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Findings Summary by Service",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/findings/summary/by-service",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "findings", "summary", "by-service"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📋 Compliance",
+			"item": [
+				{
+					"name": "Compliance Summary",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/compliance/summary",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "compliance", "summary"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Compliance Scores",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/compliance/scores",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "compliance", "scores"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Available Frameworks",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/compliance/frameworks",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "compliance", "frameworks"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📄 Reports",
+			"item": [
+				{
+					"name": "Compliance Summary Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/reports/compliance-summary",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "reports", "compliance-summary"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download CSV Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/reports/download/csv",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "reports", "download", "csv"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download Excel Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/reports/download/excel",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "reports", "download", "excel"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Scan Report by Job ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/reports/scan/{{last_job_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "reports", "scan", "{{last_job_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📊 Account Data (Real MongoDB)",
+			"item": [
+				{
+					"name": "Get Account State - 846547320482",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/state",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "state"]
+						},
+						"description": "Busca dados reais do MongoDB da collection account_846547320482_state - estado completo escaneado da conta AWS"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account State - EC2 Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/state?service=ec2",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "state"],
+							"query": [
+								{
+									"key": "service",
+									"value": "ec2"
+								}
+							]
+						},
+						"description": "Filtra dados apenas do serviço EC2 da conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account State - S3 Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/state?service=s3",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "state"],
+							"query": [
+								{
+									"key": "service",
+									"value": "s3"
+								}
+							]
+						},
+						"description": "Filtra dados apenas do serviço S3 da conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Account Services",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/services",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "services"]
+						},
+						"description": "Lista todos os serviços AWS escaneados disponíveis para a conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get EC2 Service Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/service/ec2",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "service", "ec2"]
+						},
+						"description": "Busca dados específicos do serviço EC2 da conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get S3 Service Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/service/s3",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "service", "s3"]
+						},
+						"description": "Busca dados específicos do serviço S3 da conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get IAM Service Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/service/iam",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "service", "iam"]
+						},
+						"description": "Busca dados específicos do serviço IAM da conta 846547320482"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Scan History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/account/846547320482/scan-history?limit=5",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "account", "846547320482", "scan-history"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						},
+						"description": "Lista o histórico de scans para a conta 846547320482"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🔐 Authentication Tests",
+			"item": [
+				{
+					"name": "Test with Bearer Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/v1/scans",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Test without Auth (should fail)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Este teste deve falhar (401 Unauthorized)",
+									"pm.test('Should return 401 without auth', function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/scans",
+							"host": ["{{base_url}}"],
+							"path": ["v1", "scans"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Script global executado antes de cada request",
+					"console.log('Executando request para:', pm.request.url);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Testes globais executados após cada request",
+					"pm.test('Response time is less than 5000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"pm.test('Status code is not 500', function () {",
+					"    pm.expect(pm.response.code).to.not.equal(500);",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "local-api-key-1",
+			"type": "string"
+		},
+		{
+			"key": "last_job_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

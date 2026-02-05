@@ -1,0 +1,123 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "codecommit",
+    "resource": "getcommentreactions",
+    "cantor_set": "codecommit",
+    "generated_at": "2026-01-02T01:26:58.599596",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getcommentreactionsId": "{{random_id:cod-}}",
+    "Arn": "arn:aws:codecommit:{{region}}:{{account}}:getcommentreactions/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/codecommit/getcommentreactions",
+    "title": "GetCommentReactions",
+    "type": "object",
+    "properties": {
+      "reactionsForComment": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "reaction": {
+              "type": "object",
+              "properties": {
+                "emoji": {
+                  "type": "string"
+                },
+                "shortCode": {
+                  "type": "string"
+                },
+                "unicode": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "reactionUsers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reactionsFromDeletedUsersCount": {
+              "type": "integer"
+            }
+          },
+          "required": []
+        }
+      },
+      "nextToken": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "reactionsForComment"
+    ]
+  },
+  "response_templates": {
+    "describe": {
+      "getcommentreactionss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getcommentreactions": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

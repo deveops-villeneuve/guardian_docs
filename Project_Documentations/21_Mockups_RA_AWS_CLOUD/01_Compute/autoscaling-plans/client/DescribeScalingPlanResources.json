@@ -1,0 +1,166 @@
+{
+  "operation": "DescribeScalingPlanResources",
+  "service": "autoscaling-plans",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ScalingPlanName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{Print}&&[^|:/]]+"
+        }
+      },
+      "ScalingPlanVersion": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ScalingPlanResources": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ScalingPlanName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{Print}&&[^|:/]]+"
+                }
+              },
+              "ScalingPlanVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ServiceNamespace": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "autoscaling",
+                    "ecs",
+                    "ec2",
+                    "rds",
+                    "dynamodb"
+                  ]
+                }
+              },
+              "ResourceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                }
+              },
+              "ScalableDimension": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "autoscaling:autoScalingGroup:DesiredCapacity",
+                    "ecs:service:DesiredCount",
+                    "ec2:spot-fleet-request:TargetCapacity",
+                    "rds:cluster:ReadReplicaCount",
+                    "dynamodb:table:ReadCapacityUnits",
+                    "dynamodb:table:WriteCapacityUnits",
+                    "dynamodb:index:ReadCapacityUnits",
+                    "dynamodb:index:WriteCapacityUnits"
+                  ]
+                }
+              },
+              "ScalingPolicies": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "PolicyName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "PolicyType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "TargetTrackingConfiguration": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ScalingStatusCode": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Inactive",
+                    "PartiallyActive",
+                    "Active"
+                  ]
+                }
+              },
+              "ScalingStatusMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "InvalidNextTokenException",
+    "ConcurrentUpdateException",
+    "InternalServiceException"
+  ]
+}

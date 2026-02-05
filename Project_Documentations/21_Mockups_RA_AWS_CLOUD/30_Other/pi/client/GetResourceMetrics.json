@@ -1,0 +1,220 @@
+{
+  "operation": "GetResourceMetrics",
+  "service": "pi",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ServiceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RDS",
+            "DOCDB"
+          ]
+        }
+      },
+      "Identifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "MetricQueries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Metric": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9-_\\.:/*)( ]+$"
+                }
+              },
+              "GroupBy": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Group": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9-_\\.:/*)( ]+$"
+                      }
+                    },
+                    "Dimensions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Limit": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 25
+                      }
+                    }
+                  }
+                }
+              },
+              "Filter": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "SanitizedString",
+                  "$value": "RequestString"
+                }
+              }
+            }
+          }
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "PeriodInSeconds": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 25
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_=-]+$"
+        }
+      },
+      "PeriodAlignment": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "END_TIME",
+            "START_TIME"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AlignedStartTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "AlignedEndTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Identifier": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "MetricList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Metric": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*\\S.*"
+                      }
+                    },
+                    "Dimensions": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "RequestString",
+                        "$value": "RequestString"
+                      }
+                    }
+                  }
+                }
+              },
+              "DataPoints": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Timestamp": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_=-]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidArgumentException",
+    "InternalServiceError",
+    "NotAuthorizedException"
+  ]
+}

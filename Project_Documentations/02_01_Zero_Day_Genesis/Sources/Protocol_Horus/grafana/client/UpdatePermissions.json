@@ -1,0 +1,147 @@
+{
+  "operation": "UpdatePermissions",
+  "service": "grafana",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/workspaces/{workspaceId}/permissions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "updateInstructionBatch": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "action": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ADD",
+                    "REVOKE"
+                  ]
+                }
+              },
+              "role": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ADMIN",
+                    "EDITOR",
+                    "VIEWER"
+                  ]
+                }
+              },
+              "users": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "id": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "type": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^g-[0-9a-f]{10}$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "errors": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "causedBy": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ADD",
+                          "REVOKE"
+                        ]
+                      }
+                    },
+                    "role": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ADMIN",
+                          "EDITOR",
+                          "VIEWER"
+                        ]
+                      }
+                    },
+                    "users": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "code": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 100,
+                  "$max": 999
+                }
+              },
+              "message": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "InternalServerException"
+  ]
+}

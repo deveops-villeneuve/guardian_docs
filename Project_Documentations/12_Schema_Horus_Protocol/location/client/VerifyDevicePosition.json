@@ -1,0 +1,251 @@
+{
+  "operation": "VerifyDevicePosition",
+  "service": "location",
+  "http": {
+    "method": "POST",
+    "requestUri": "/tracking/v0/trackers/{TrackerName}/positions/verify",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TrackerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\w]+"
+        }
+      },
+      "DeviceState": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DeviceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[-._\\p{L}\\p{N}]+"
+              }
+            },
+            "SampleTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Position": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "float"
+                }
+              }
+            },
+            "Accuracy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Horizontal": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "Ipv4Address": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(?:(?:25[0-5]|(?:2[0-4]|1\\d|[0-9]|)\\d)\\.?\\b){4}"
+              }
+            },
+            "WiFiAccessPoints": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "MacAddress": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})"
+                      }
+                    },
+                    "Rss": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": -128,
+                        "$max": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "CellSignals": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LteCellDetails": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "CellId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Mcc": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Mnc": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "LocalId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NetworkMeasurements": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TimingAdvance": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NrCapable": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Rsrp": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Rsrq": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Tac": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DistanceUnit": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Kilometers",
+            "Miles"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "InferredState": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Position": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "float"
+                }
+              }
+            },
+            "Accuracy": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Horizontal": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  }
+                }
+              }
+            },
+            "DeviationDistance": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "ProxyDetected": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "DeviceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[-._\\p{L}\\p{N}]+"
+        }
+      },
+      "SampleTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ReceivedTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "DistanceUnit": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Kilometers",
+            "Miles"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

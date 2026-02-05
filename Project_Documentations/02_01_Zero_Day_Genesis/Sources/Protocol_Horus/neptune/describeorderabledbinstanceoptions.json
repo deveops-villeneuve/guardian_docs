@@ -1,0 +1,184 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "neptune",
+    "resource": "describeorderabledbinstanceoptions",
+    "cantor_set": "neptune",
+    "generated_at": "2026-01-02T01:26:58.640349",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "pending",
+    "transitions": [
+      {
+        "from": "pending",
+        "to": "running",
+        "after": "30s"
+      },
+      {
+        "from": "running",
+        "to": "stopping",
+        "trigger": "stop"
+      },
+      {
+        "from": "stopping",
+        "to": "stopped",
+        "after": "15s"
+      },
+      {
+        "from": "stopped",
+        "to": "pending",
+        "trigger": "start"
+      },
+      {
+        "from": "running",
+        "to": "shutting-down",
+        "trigger": "terminate"
+      },
+      {
+        "from": "shutting-down",
+        "to": "terminated",
+        "after": "30s"
+      }
+    ]
+  },
+  "template": {
+    "describeorderabledbinstanceoptionsId": "{{random_id:nep-}}",
+    "Arn": "arn:aws:neptune:{{region}}:{{account}}:describeorderabledbinstanceoptions/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/neptune/describeorderabledbinstanceoptions",
+    "title": "DescribeOrderableDBInstanceOptions",
+    "type": "object",
+    "properties": {
+      "OrderableDBInstanceOptions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "Engine": {
+              "type": "string"
+            },
+            "EngineVersion": {
+              "type": "string"
+            },
+            "DBInstanceClass": {
+              "type": "string"
+            },
+            "LicenseModel": {
+              "type": "string"
+            },
+            "AvailabilityZones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Name": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            },
+            "MultiAZCapable": {
+              "type": "boolean"
+            },
+            "ReadReplicaCapable": {
+              "type": "boolean"
+            },
+            "Vpc": {
+              "type": "boolean"
+            },
+            "SupportsStorageEncryption": {
+              "type": "boolean"
+            },
+            "StorageType": {
+              "type": "string"
+            },
+            "SupportsIops": {
+              "type": "boolean"
+            },
+            "SupportsEnhancedMonitoring": {
+              "type": "boolean"
+            },
+            "SupportsIAMDatabaseAuthentication": {
+              "type": "boolean"
+            },
+            "SupportsPerformanceInsights": {
+              "type": "boolean"
+            },
+            "MinStorageSize": {
+              "type": "integer"
+            },
+            "MaxStorageSize": {
+              "type": "integer"
+            },
+            "MinIopsPerDbInstance": {
+              "type": "integer"
+            },
+            "MaxIopsPerDbInstance": {
+              "type": "integer"
+            },
+            "MinIopsPerGib": {
+              "type": "number"
+            },
+            "MaxIopsPerGib": {
+              "type": "number"
+            },
+            "SupportsGlobalDatabases": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "Marker": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describeorderabledbinstanceoptionss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describeorderabledbinstanceoptions": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

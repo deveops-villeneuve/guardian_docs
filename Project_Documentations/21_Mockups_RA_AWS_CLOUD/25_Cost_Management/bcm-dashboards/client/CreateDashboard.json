@@ -1,0 +1,139 @@
+{
+  "operation": "CreateDashboard",
+  "service": "bcm-dashboards",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!.* {2})[a-zA-Z][a-zA-Z0-9 _-]{0,48}[a-zA-Z0-9_-]"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?!.* {2})[ a-zA-Z0-9.,!?;:@#$%&\\-_/\\\\]*"
+        }
+      },
+      "widgets": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "title": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.* {2})[a-zA-Z0-9_-][ a-zA-Z0-9_-]*[a-zA-Z0-9_-]"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.* {2})[ a-zA-Z0-9.,!?;:@#$%&\\-_/\\\\]*"
+                }
+              },
+              "width": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 2,
+                  "$max": 6
+                }
+              },
+              "height": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 4,
+                  "$max": 10
+                }
+              },
+              "horizontalOffset": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "configs": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "queryParameters": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "displayConfig": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "resourceTags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\S\\s]*"
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\S\\s]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z0-9]*:bcm-dashboards::[0-9]{12}:dashboard/(\\*|[-a-z0-9]+)"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "ServiceQuotaExceededException"
+  ]
+}

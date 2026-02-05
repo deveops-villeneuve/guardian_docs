@@ -1,0 +1,146 @@
+{
+  "operation": "ListInventoryEntries",
+  "service": "ssm",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "TypeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(AWS|Custom):.*$"
+        }
+      },
+      "Filters": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 200
+                }
+              },
+              "Values": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Equal",
+                    "NotEqual",
+                    "BeginWith",
+                    "LessThan",
+                    "GreaterThan",
+                    "Exists"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TypeName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(AWS|Custom):.*$"
+        }
+      },
+      "InstanceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^i-(\\w{8}|\\w{17})$)|(^mi-\\w{17}$)"
+        }
+      },
+      "SchemaVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([0-9]{1,6})(\\.[0-9]{1,6})$"
+        }
+      },
+      "CaptureTime": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(20)[0-9][0-9]-(0[1-9]|1[012])-([12][0-9]|3[01]|0[1-9])(T)(2[0-3]|[0-1][0-9])(:[0-5][0-9])(:[0-5][0-9])(Z)$"
+        }
+      },
+      "Entries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "map",
+            "$key": "AttributeName",
+            "$value": "AttributeValue"
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerError",
+    "InvalidInstanceId",
+    "InvalidTypeNameException",
+    "InvalidFilter",
+    "InvalidNextToken"
+  ]
+}

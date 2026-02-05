@@ -1,0 +1,93 @@
+{
+  "operation": "GetSqlInjectionMatchSet",
+  "service": "waf-regional",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "SqlInjectionMatchSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "SqlInjectionMatchSet": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SqlInjectionMatchSetId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "SqlInjectionMatchTuples": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "FieldToMatch": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Data": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TextTransformation": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "NONE",
+                          "COMPRESS_WHITE_SPACE",
+                          "HTML_ENTITY_DECODE",
+                          "LOWERCASE",
+                          "CMD_LINE",
+                          "URL_DECODE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "WAFInternalErrorException",
+    "WAFInvalidAccountException",
+    "WAFNonexistentItemException"
+  ]
+}

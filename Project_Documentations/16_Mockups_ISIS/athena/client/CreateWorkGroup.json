@@ -1,0 +1,463 @@
+{
+  "operation": "CreateWorkGroup",
+  "service": "athena",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9._-]{1,128}"
+        }
+      },
+      "Configuration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResultConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "OutputLocation": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "EncryptionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "EncryptionOption": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SSE_S3",
+                              "SSE_KMS",
+                              "CSE_KMS"
+                            ]
+                          }
+                        },
+                        "KmsKey": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ExpectedBucketOwner": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[0-9]+$"
+                    }
+                  },
+                  "AclConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3AclOption": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "BUCKET_OWNER_FULL_CONTROL"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ManagedQueryResultsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "EncryptionConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KmsKey": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EnforceWorkGroupConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "PublishCloudWatchMetricsEnabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "BytesScannedCutoffPerQuery": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 10000000,
+                "$max": null
+              }
+            },
+            "RequesterPaysEnabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EngineVersion": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SelectedEngineVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  },
+                  "EffectiveEngineVersion": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 128
+                    }
+                  }
+                }
+              }
+            },
+            "AdditionalConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 128
+              }
+            },
+            "ExecutionRole": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$"
+              }
+            },
+            "MonitoringConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CloudWatchLoggingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "LogGroup": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z0-9._/-]+$"
+                          }
+                        },
+                        "LogStreamNamePrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[^:*]*$"
+                          }
+                        },
+                        "LogTypes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "LogTypeKey",
+                            "$value": "LogTypeValuesList"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ManagedLoggingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "KmsKey": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3LoggingConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Enabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "KmsKey": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                          }
+                        },
+                        "LogLocation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^s3://[a-z0-9][a-z0-9\\-]*[a-z0-9](/.*)?$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EngineConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CoordinatorDpuSize": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1
+                    }
+                  },
+                  "MaxConcurrentDpus": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 2,
+                      "$max": 5000
+                    }
+                  },
+                  "DefaultExecutorDpuSize": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1
+                    }
+                  },
+                  "AdditionalConfigs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "KeyString",
+                      "$value": "ParametersMapValue"
+                    }
+                  },
+                  "SparkProperties": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "KeyString",
+                      "$value": "ParametersMapValue"
+                    }
+                  },
+                  "Classifications": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Properties": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "CustomerContentEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KmsKey": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                    }
+                  }
+                }
+              }
+            },
+            "EnableMinimumEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "IdentityCenterConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EnableIdentityCenter": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "IdentityCenterInstanceArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance/(sso)?ins-[a-zA-Z0-9-.]{16}$"
+                    }
+                  }
+                }
+              }
+            },
+            "QueryResultsS3AccessGrantsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EnableS3AccessGrants": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "CreateUserLevelPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "AuthenticationType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DIRECTORY_IDENTITY"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerException",
+    "InvalidRequestException"
+  ]
+}

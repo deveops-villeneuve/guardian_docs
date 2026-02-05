@@ -1,0 +1,832 @@
+{
+  "operation": "StartConversation",
+  "service": "lexv2-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/bots/{botId}/botAliases/{botAliasId}/botLocales/{localeId}/sessions/{sessionId}/conversation"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "botId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-zA-Z]+$"
+        }
+      },
+      "botAliasId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "localeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-zA-Z._:-]+"
+        }
+      },
+      "conversationMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AUDIO",
+            "TEXT"
+          ]
+        }
+      },
+      "requestEventStream": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ConfigurationEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "requestAttributes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "NonEmptyString",
+                      "$value": "String"
+                    }
+                  },
+                  "responseContentType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "sessionState": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "dialogAction": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "slotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "slotElicitationStyle": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "subSlotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "intent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "slots": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "state": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "confirmationState": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "activeContexts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "sessionAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "NonEmptyString",
+                            "$value": "String"
+                          }
+                        },
+                        "originatingRequestId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "runtimeHints": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "slotHints": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "welcomeMessages": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "content": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "imageResponseCard": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "disablePlayback": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "AudioInputEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "audioChunk": {
+                    "required": false,
+                    "shape": {
+                      "$type": "blob",
+                      "$streaming": false
+                    }
+                  },
+                  "contentType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "DTMFInputEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inputCharacter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[A-D0-9#*]{1}$"
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "TextInputEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "text": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "PlaybackCompletionEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "DisconnectionEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "clientTimestampMillis": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "responseEventStream": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PlaybackInterruptionEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eventReason": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DTMF_START_DETECTED",
+                        "TEXT_DETECTED",
+                        "VOICE_START_DETECTED"
+                      ]
+                    }
+                  },
+                  "causedByEventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "TranscriptEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "transcript": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "IntentResultEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "inputMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Text",
+                        "Speech",
+                        "DTMF"
+                      ]
+                    }
+                  },
+                  "interpretations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "nluConfidence": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sentimentResponse": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "intent": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "interpretationSource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "sessionState": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "dialogAction": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "slotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "slotElicitationStyle": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "subSlotToElicit": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "intent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "slots": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "state": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "confirmationState": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "activeContexts": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "sessionAttributes": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "NonEmptyString",
+                            "$value": "String"
+                          }
+                        },
+                        "originatingRequestId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "runtimeHints": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "slotHints": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "requestAttributes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "NonEmptyString",
+                      "$value": "String"
+                    }
+                  },
+                  "sessionId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  },
+                  "recognizedBotMember": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "botId": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[0-9a-zA-Z]+$"
+                          }
+                        },
+                        "botName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^([0-9a-zA-Z][_-]?)+$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TextResponseEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "messages": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "content": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "contentType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "imageResponseCard": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "AudioResponseEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "audioChunk": {
+                    "required": false,
+                    "shape": {
+                      "$type": "blob",
+                      "$streaming": false
+                    }
+                  },
+                  "contentType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "HeartbeatEvent": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "eventId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z._:-]+"
+                    }
+                  }
+                }
+              }
+            },
+            "AccessDeniedException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ResourceNotFoundException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ValidationException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ThrottlingException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "InternalServerException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "ConflictException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "DependencyFailedException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "BadGatewayException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

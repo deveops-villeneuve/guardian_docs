@@ -1,0 +1,132 @@
+{
+  "operation": "StartSessionsStatisticsAggregation",
+  "service": "deadline",
+  "http": {
+    "method": "POST",
+    "requestUri": "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "resourceIds": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "queueIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "queue-[0-9a-f]{32}"
+                }
+              }
+            },
+            "fleetIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "fleet-[0-9a-f]{32}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "startTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "timezone": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "UTC[-+][01][0-9]:(30|00)"
+        }
+      },
+      "period": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HOURLY",
+            "DAILY",
+            "WEEKLY",
+            "MONTHLY"
+          ]
+        }
+      },
+      "groupBy": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "QUEUE_ID",
+              "FLEET_ID",
+              "JOB_ID",
+              "USER_ID",
+              "USAGE_TYPE",
+              "INSTANCE_TYPE",
+              "LICENSE_PRODUCT"
+            ]
+          }
+        }
+      },
+      "statistics": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "SUM",
+              "MIN",
+              "MAX",
+              "AVG"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "aggregationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

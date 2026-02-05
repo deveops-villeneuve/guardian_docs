@@ -1,0 +1,99 @@
+{
+  "operation": "CreateWorkflowRun",
+  "service": "nova-act",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/workflow-definitions/{workflowDefinitionName}/workflow-runs",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workflowDefinitionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]{1,40}"
+        }
+      },
+      "modelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "logGroupName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_/.-]+"
+        }
+      },
+      "clientInfo": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "compatibilityVersion": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "sdkVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\s\\S]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "workflowRunId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "TIMED_OUT",
+            "DELETING"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "operation": "GetRepositorySyncStatus",
+  "service": "codeconnections",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Branch": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^.*$"
+        }
+      },
+      "RepositoryLinkId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-fA-F]{8}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{4}\\b-[0-9a-fA-F]{12}$"
+        }
+      },
+      "SyncType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CFN_STACK_SYNC"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "LatestSync": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "StartedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "FAILED",
+                  "INITIATED",
+                  "IN_PROGRESS",
+                  "SUCCEEDED",
+                  "QUEUED"
+                ]
+              }
+            },
+            "Events": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Event": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "ExternalId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Time": {
+                      "required": true,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerException",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

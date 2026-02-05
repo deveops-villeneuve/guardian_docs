@@ -1,0 +1,49 @@
+{
+    "rules": [
+        {
+            "id": "latency_us_east_1",
+            "description": "Inject 500ms latency for 5% of requests in us-east-1",
+            "condition": {
+                "region": "us-east-1",
+                "probability": 0.05
+            },
+            "effect": {
+                "type": "latency",
+                "params": {
+                    "duration_ms": 500
+                }
+            }
+        },
+        {
+            "id": "throttle_ec2_run_instances",
+            "description": "Throttle RunInstances if probability hit (simulating high traffic)",
+            "condition": {
+                "action": "RunInstances",
+                "probability": 0.10
+            },
+            "effect": {
+                "type": "error",
+                "params": {
+                    "code": "ThrottlingException",
+                    "status_code": 400,
+                    "message": "Request limit exceeded."
+                }
+            }
+        },
+        {
+            "id": "random_service_unavailable",
+            "description": "Random 503 for any service",
+            "condition": {
+                "probability": 0.01
+            },
+            "effect": {
+                "type": "error",
+                "params": {
+                    "code": "ServiceUnavailable",
+                    "status_code": 503,
+                    "message": "The service is currently unavailable."
+                }
+            }
+        }
+    ]
+}

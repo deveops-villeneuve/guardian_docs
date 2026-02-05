@@ -1,0 +1,241 @@
+{
+  "operation": "GetEventPrediction",
+  "service": "frauddetector",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "detectorId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "detectorVersionId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([1-9][0-9]*)$"
+        }
+      },
+      "eventId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "eventTypeName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "entities": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entityType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "entityId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9A-Za-z_.@+-]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "eventTimestamp": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 10,
+          "$max": 30
+        }
+      },
+      "eventVariables": {
+        "required": true,
+        "shape": {
+          "$type": "map",
+          "$key": "variableName",
+          "$value": "variableValue"
+        }
+      },
+      "externalModelEndpointDataBlobs": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "sageMakerEndpointIdentifier",
+          "$value": "ModelEndpointDataBlob"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "modelScores": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "modelVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "modelId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[0-9a-z_]+$"
+                      }
+                    },
+                    "modelType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ONLINE_FRAUD_INSIGHTS",
+                          "TRANSACTION_FRAUD_INSIGHTS",
+                          "ACCOUNT_TAKEOVER_INSIGHTS"
+                        ]
+                      }
+                    },
+                    "modelVersionNumber": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[1-9][0-9]{0,3}\\.[0-9]{1,2}$"
+                      }
+                    },
+                    "arn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^arn\\:aws[a-z-]{0,15}\\:frauddetector\\:[a-z0-9-]{3,20}\\:[0-9]{12}\\:[^\\s]{2,128}$"
+                      }
+                    }
+                  }
+                }
+              },
+              "scores": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "string",
+                  "$value": "float"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ruleResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ruleId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "outcomes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "externalModelOutputs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "externalModel": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "modelEndpoint": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "modelSource": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "SAGEMAKER"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "outputs": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "string",
+                  "$value": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ResourceUnavailableException"
+  ]
+}

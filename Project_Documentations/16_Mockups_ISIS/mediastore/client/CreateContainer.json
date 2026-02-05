@@ -1,0 +1,107 @@
+{
+  "operation": "CreateContainer",
+  "service": "mediastore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ContainerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*"
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Container": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Endpoint": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws:mediastore:[a-z]+-[a-z]+-\\d:\\d{12}:container/[\\w-]{1,255}"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\w-]+"
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "CREATING",
+                  "DELETING"
+                ]
+              }
+            },
+            "AccessLoggingEnabled": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ContainerInUseException",
+    "LimitExceededException",
+    "InternalServerError"
+  ]
+}

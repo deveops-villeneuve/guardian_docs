@@ -1,0 +1,176 @@
+{
+  "operation": "CreateEnvironment",
+  "service": "finspace",
+  "http": {
+    "method": "POST",
+    "requestUri": "/environment"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]$"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9. ]{1,1000}$"
+        }
+      },
+      "kmsKeyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z-0-9-:\\/]*$"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "federationMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FEDERATED",
+            "LOCAL"
+          ]
+        }
+      },
+      "federationParameters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "samlMetadataDocument": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*"
+              }
+            },
+            "samlMetadataURL": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^https?://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]"
+              }
+            },
+            "applicationCallBackURL": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^https?://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]"
+              }
+            },
+            "federationURN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[A-Za-z0-9._\\-:\\/#\\+]+$"
+              }
+            },
+            "federationProviderName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[^_\\p{Z}][\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}][^_\\p{Z}]+"
+              }
+            },
+            "attributeMap": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "FederationAttributeKey",
+                "$value": "FederationAttributeValue"
+              }
+            }
+          }
+        }
+      },
+      "superuserParameters": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "emailAddress": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+[.]+[A-Za-z]+"
+              }
+            },
+            "firstName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9]{1,50}$"
+              }
+            },
+            "lastName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9]{1,50}$"
+              }
+            }
+          }
+        }
+      },
+      "dataBundles": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:aws:finspace:[A-Za-z0-9_/.-]{0,63}:\\d*:data-bundle/[0-9A-Za-z_-]{1,128}$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "environmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9]{1,26}$"
+        }
+      },
+      "environmentArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws:finspace:[A-Za-z0-9_/.-]{0,63}:\\d+:environment/[0-9A-Za-z_-]{1,128}$"
+        }
+      },
+      "environmentUrl": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^https?://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "LimitExceededException"
+  ]
+}

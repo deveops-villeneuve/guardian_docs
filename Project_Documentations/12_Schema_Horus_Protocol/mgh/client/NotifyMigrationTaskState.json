@@ -1,0 +1,97 @@
+{
+  "operation": "NotifyMigrationTaskState",
+  "service": "mgh",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ProgressUpdateStream": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^/:|\\000-\\037]+"
+        }
+      },
+      "MigrationTaskName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^:|]+"
+        }
+      },
+      "Task": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NOT_STARTED",
+                  "IN_PROGRESS",
+                  "FAILED",
+                  "COMPLETED"
+                ]
+              }
+            },
+            "StatusDetail": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^.{0,2500}$"
+              }
+            },
+            "ProgressPercent": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 100
+              }
+            }
+          }
+        }
+      },
+      "UpdateDateTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "NextUpdateSeconds": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": null
+        }
+      },
+      "DryRun": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "InternalServerError",
+    "ServiceUnavailableException",
+    "DryRunOperation",
+    "UnauthorizedOperation",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "HomeRegionNotSetException"
+  ]
+}

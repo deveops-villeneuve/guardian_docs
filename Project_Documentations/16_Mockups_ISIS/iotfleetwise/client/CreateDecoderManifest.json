@@ -1,0 +1,510 @@
+{
+  "operation": "CreateDecoderManifest",
+  "service": "iotfleetwise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z\\d\\-_:]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "modelManifestArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iotfleetwise:[a-z0-9-]+:[0-9]{12}:model-manifest/[a-zA-Z\\d\\-_:]{1,100}"
+        }
+      },
+      "signalDecoders": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "fullyQualifiedName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9_.]+"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CAN_SIGNAL",
+                    "OBD_SIGNAL",
+                    "MESSAGE_SIGNAL",
+                    "CUSTOM_DECODING_SIGNAL"
+                  ]
+                }
+              },
+              "interfaceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-a-zA-Z0-9_.]+"
+                }
+              },
+              "canSignal": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "messageId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "isBigEndian": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "isSigned": {
+                      "required": true,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "startBit": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "offset": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "factor": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "length": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.]+"
+                      }
+                    },
+                    "signalValueType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "INTEGER",
+                          "FLOATING_POINT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "obdSignal": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "pidResponseLength": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 2147483647
+                      }
+                    },
+                    "serviceMode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "pid": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "scaling": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "offset": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "startByte": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "byteLength": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 8
+                      }
+                    },
+                    "bitRightShift": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "bitMaskLength": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 8
+                      }
+                    },
+                    "isSigned": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "signalValueType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "INTEGER",
+                          "FLOATING_POINT"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "messageSignal": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "topicName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_\\-#:./]+"
+                      }
+                    },
+                    "structuredMessage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "primitiveMessageDefinition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "structuredMessageListDefinition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "structuredMessageDefinition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "customDecodingSignal": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(?!.*\\.\\.)[a-zA-Z0-9_\\-#:.]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "networkInterfaces": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "interfaceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[-a-zA-Z0-9_.]+"
+                }
+              },
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CAN_INTERFACE",
+                    "OBD_INTERFACE",
+                    "VEHICLE_MIDDLEWARE",
+                    "CUSTOM_DECODING_INTERFACE"
+                  ]
+                }
+              },
+              "canInterface": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.]+"
+                      }
+                    },
+                    "protocolName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.]+"
+                      }
+                    },
+                    "protocolVersion": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "obdInterface": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.]+"
+                      }
+                    },
+                    "requestMessageId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "obdStandard": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 50
+                      }
+                    },
+                    "pidRequestIntervalSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "dtcRequestIntervalSeconds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 2147483647
+                      }
+                    },
+                    "useExtendedIds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "hasTransmissionEcu": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "vehicleMiddleware": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 100
+                      }
+                    },
+                    "protocolName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ROS_2"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "customDecodingInterface": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z\\d\\-_:]+"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "defaultForUnmappedSignals": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CUSTOM_DECODING"
+          ]
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z\\d\\-_:]+"
+        }
+      },
+      "arn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "ConflictException",
+    "LimitExceededException",
+    "DecoderManifestValidationException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException"
+  ]
+}

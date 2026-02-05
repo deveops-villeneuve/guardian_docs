@@ -1,0 +1,413 @@
+{
+  "operation": "DetectEntities",
+  "service": "comprehend",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Text": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "LanguageCode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "en",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pt",
+            "ar",
+            "hi",
+            "ja",
+            "ko",
+            "zh",
+            "zh-TW"
+          ]
+        }
+      },
+      "EndpointArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer-endpoint/[a-zA-Z0-9](-*[a-zA-Z0-9])*"
+        }
+      },
+      "Bytes": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": false
+        }
+      },
+      "DocumentReaderConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DocumentReadAction": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TEXTRACT_DETECT_DOCUMENT_TEXT",
+                  "TEXTRACT_ANALYZE_DOCUMENT"
+                ]
+              }
+            },
+            "DocumentReadMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SERVICE_DEFAULT",
+                  "FORCE_DOCUMENT_READ_ACTION"
+                ]
+              }
+            },
+            "FeatureTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "TABLES",
+                    "FORMS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Entities": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Score": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PERSON",
+                    "LOCATION",
+                    "ORGANIZATION",
+                    "COMMERCIAL_ITEM",
+                    "EVENT",
+                    "DATE",
+                    "QUANTITY",
+                    "TITLE",
+                    "OTHER"
+                  ]
+                }
+              },
+              "Text": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "BeginOffset": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "EndOffset": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "BlockReferences": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "BlockId": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "BeginOffset": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "EndOffset": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "ChildBlocks": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DocumentMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Pages": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ExtractedCharacters": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Page": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "Count": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DocumentType": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NATIVE_PDF",
+                    "SCANNED_PDF",
+                    "MS_WORD",
+                    "IMAGE",
+                    "PLAIN_TEXT",
+                    "TEXTRACT_DETECT_DOCUMENT_TEXT_JSON",
+                    "TEXTRACT_ANALYZE_DOCUMENT_JSON"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Blocks": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "BlockType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "LINE",
+                    "WORD"
+                  ]
+                }
+              },
+              "Text": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Geometry": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Relationships": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Ids": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Errors": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "ErrorCode": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TEXTRACT_BAD_PAGE",
+                    "TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED",
+                    "PAGE_CHARACTERS_EXCEEDED",
+                    "PAGE_SIZE_EXCEEDED",
+                    "INTERNAL_SERVER_ERROR"
+                  ]
+                }
+              },
+              "ErrorMessage": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceUnavailableException",
+    "TextSizeLimitExceededException",
+    "UnsupportedLanguageException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "operation": "DescribeJobTemplate",
+  "service": "iot",
+  "http": {
+    "method": "GET",
+    "requestUri": "/job-templates/{jobTemplateId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "jobTemplateId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "jobTemplateArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:[!-~]+$"
+        }
+      },
+      "jobTemplateId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_-]+"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\p{C}]+"
+        }
+      },
+      "documentSource": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1350
+        }
+      },
+      "document": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": 32768
+        }
+      },
+      "createdAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "presignedUrlConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "roleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 20,
+                "$max": 2048
+              }
+            },
+            "expiresInSec": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 60,
+                "$max": 3600
+              }
+            }
+          }
+        }
+      },
+      "jobExecutionsRolloutConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "maximumPerMinute": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "exponentialRate": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "baseRatePerMinute": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 1,
+                      "$max": 1000
+                    }
+                  },
+                  "incrementFactor": {
+                    "required": true,
+                    "shape": {
+                      "$type": "float"
+                    }
+                  },
+                  "rateIncreaseCriteria": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "numberOfNotifiedThings": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "numberOfSucceededThings": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "abortConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "criteriaList": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "failureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "REJECTED",
+                          "TIMED_OUT",
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "CANCEL"
+                        ]
+                      }
+                    },
+                    "thresholdPercentage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "minNumberOfExecutedThings": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "timeoutConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "inProgressTimeoutInMinutes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "jobExecutionsRetryConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "criteriaList": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "failureType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "TIMED_OUT",
+                          "ALL"
+                        ]
+                      }
+                    },
+                    "numberOfRetries": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 10
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "maintenanceWindows": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "startTime": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "durationInMinutes": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 1430
+                }
+              }
+            }
+          }
+        }
+      },
+      "destinationPackageVersions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^arn:[!-~]+$"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalFailureException"
+  ]
+}

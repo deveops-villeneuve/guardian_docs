@@ -1,0 +1,403 @@
+{
+  "operation": "GeneratePinData",
+  "service": "payment-cryptography-data",
+  "http": {
+    "method": "POST",
+    "requestUri": "/pindata/generate",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "GenerationKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "EncryptionKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+        }
+      },
+      "GenerationAttributes": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "VisaPin": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PinVerificationKeyIndex": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 6
+                    }
+                  }
+                }
+              }
+            },
+            "VisaPinVerificationValue": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EncryptedPinBlock": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "PinVerificationKeyIndex": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 6
+                    }
+                  }
+                }
+              }
+            },
+            "Ibm3624PinOffset": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EncryptedPinBlock": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-fA-F]+"
+                    }
+                  },
+                  "DecimalizationTable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PinValidationDataPadCharacter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-F]+"
+                    }
+                  },
+                  "PinValidationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Ibm3624NaturalPin": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DecimalizationTable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PinValidationDataPadCharacter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-F]+"
+                    }
+                  },
+                  "PinValidationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Ibm3624RandomPin": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DecimalizationTable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PinValidationDataPadCharacter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-F]+"
+                    }
+                  },
+                  "PinValidationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            },
+            "Ibm3624PinFromOffset": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DecimalizationTable": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PinValidationDataPadCharacter": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-F]+"
+                    }
+                  },
+                  "PinValidationData": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  },
+                  "PinOffset": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PinDataLength": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 4,
+          "$max": 12
+        }
+      },
+      "PrimaryAccountNumber": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]+"
+        }
+      },
+      "PinBlockFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ISO_FORMAT_0",
+            "ISO_FORMAT_1",
+            "ISO_FORMAT_3",
+            "ISO_FORMAT_4"
+          ]
+        }
+      },
+      "EncryptionWrappedKey": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WrappedKeyMaterial": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Tr31KeyBlock": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9a-zA-Z]+"
+                    }
+                  },
+                  "DiffieHellmanSymmetricKey": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CertificateAuthorityPublicKeyIdentifier": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+"
+                          }
+                        },
+                        "PublicKeyCertificate": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[^\\[;\\]<>]+"
+                          }
+                        },
+                        "KeyAlgorithm": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "TDES_2KEY",
+                              "TDES_3KEY",
+                              "AES_128",
+                              "AES_192",
+                              "AES_256",
+                              "HMAC_SHA256",
+                              "HMAC_SHA384",
+                              "HMAC_SHA512",
+                              "HMAC_SHA224"
+                            ]
+                          }
+                        },
+                        "KeyDerivationFunction": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "NIST_SP800",
+                              "ANSI_X963"
+                            ]
+                          }
+                        },
+                        "KeyDerivationHashAlgorithm": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SHA_256",
+                              "SHA_384",
+                              "SHA_512"
+                            ]
+                          }
+                        },
+                        "SharedInformation": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(?:[0-9a-fA-F][0-9a-fA-F])+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "KeyCheckValueAlgorithm": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CMAC",
+                  "ANSI_X9_24",
+                  "HMAC",
+                  "SHA_1"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "GenerationKeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "GenerationKeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "EncryptionKeyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}"
+        }
+      },
+      "EncryptionKeyCheckValue": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "EncryptedPinBlock": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]+"
+        }
+      },
+      "PinData": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "PinOffset": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+"
+              }
+            },
+            "VerificationValue": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

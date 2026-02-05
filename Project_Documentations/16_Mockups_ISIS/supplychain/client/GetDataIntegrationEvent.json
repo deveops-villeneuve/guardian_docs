@@ -1,0 +1,155 @@
+{
+  "operation": "GetDataIntegrationEvent",
+  "service": "supplychain",
+  "http": {
+    "method": "GET",
+    "requestUri": "/api-data/data-integration/instance/{instanceId}/data-integration-events/{eventId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "instanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "eventId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "event": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "instanceId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "eventId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+              }
+            },
+            "eventType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "scn.data.forecast",
+                  "scn.data.inventorylevel",
+                  "scn.data.inboundorder",
+                  "scn.data.inboundorderline",
+                  "scn.data.inboundorderlineschedule",
+                  "scn.data.outboundorderline",
+                  "scn.data.outboundshipment",
+                  "scn.data.processheader",
+                  "scn.data.processoperation",
+                  "scn.data.processproduct",
+                  "scn.data.reservation",
+                  "scn.data.shipment",
+                  "scn.data.shipmentstop",
+                  "scn.data.shipmentstoporder",
+                  "scn.data.supplyplan",
+                  "scn.data.dataset"
+                ]
+              }
+            },
+            "eventGroupId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 255
+              }
+            },
+            "eventTimestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "datasetTargetDetails": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "datasetIdentifier": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:scn:([a-z0-9-]+):([0-9]+):instance/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})/namespaces/[^/]+/datasets/[^/]+"
+                    }
+                  },
+                  "operationType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "APPEND",
+                        "UPSERT",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  "datasetLoadExecution": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "status": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "SUCCEEDED",
+                              "IN_PROGRESS",
+                              "FAILED"
+                            ]
+                          }
+                        },
+                        "message": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

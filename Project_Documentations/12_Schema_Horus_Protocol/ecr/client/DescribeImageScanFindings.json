@@ -1,0 +1,429 @@
+{
+  "operation": "DescribeImageScanFindings",
+  "service": "ecr",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "registryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repositoryName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+        }
+      },
+      "imageId": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageDigest": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "imageTag": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 300
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "registryId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9]{12}"
+        }
+      },
+      "repositoryName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*"
+        }
+      },
+      "imageId": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageDigest": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "imageTag": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 300
+              }
+            }
+          }
+        }
+      },
+      "imageScanStatus": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IN_PROGRESS",
+                  "COMPLETE",
+                  "FAILED",
+                  "UNSUPPORTED_IMAGE",
+                  "ACTIVE",
+                  "PENDING",
+                  "SCAN_ELIGIBILITY_EXPIRED",
+                  "FINDINGS_UNAVAILABLE",
+                  "LIMIT_EXCEEDED",
+                  "IMAGE_ARCHIVED"
+                ]
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "imageScanFindings": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageScanCompletedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "vulnerabilitySourceUpdatedAt": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "findingSeverityCounts": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "FindingSeverity",
+                "$value": "SeverityCount"
+              }
+            },
+            "findings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "name": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "uri": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "severity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "INFORMATIONAL",
+                          "LOW",
+                          "MEDIUM",
+                          "HIGH",
+                          "CRITICAL",
+                          "UNDEFINED"
+                        ]
+                      }
+                    },
+                    "attributes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "enhancedFindings": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "awsAccountId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9]{12}"
+                      }
+                    },
+                    "description": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "findingArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "firstObservedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "lastObservedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "packageVulnerabilityDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "cvss": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "referenceUrls": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "relatedVulnerabilities": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "source": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "sourceUrl": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "vendorCreatedAt": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "vendorSeverity": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "vendorUpdatedAt": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "vulnerabilityId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "vulnerablePackages": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "remediation": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "recommendation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "resources": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "score": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "scoreDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "cvss": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "severity": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "title": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "updatedAt": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "fixAvailable": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "exploitAvailable": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServerException",
+    "InvalidParameterException",
+    "RepositoryNotFoundException",
+    "ImageNotFoundException",
+    "ScanNotFoundException",
+    "ValidationException"
+  ]
+}

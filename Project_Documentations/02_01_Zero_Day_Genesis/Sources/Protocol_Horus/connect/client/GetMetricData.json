@@ -1,0 +1,347 @@
+{
+  "operation": "GetMetricData",
+  "service": "connect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/metrics/historical/{InstanceId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "StartTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EndTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "Filters": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Queues": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "Channels": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "VOICE",
+                    "CHAT",
+                    "TASK",
+                    "EMAIL"
+                  ]
+                }
+              }
+            },
+            "RoutingProfiles": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "RoutingStepExpressions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 3000
+                }
+              }
+            },
+            "AgentStatuses": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "Groupings": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "QUEUE",
+              "CHANNEL",
+              "ROUTING_PROFILE",
+              "ROUTING_STEP_EXPRESSION",
+              "AGENT_STATUS"
+            ]
+          }
+        }
+      },
+      "HistoricalMetrics": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CONTACTS_QUEUED",
+                    "CONTACTS_HANDLED",
+                    "CONTACTS_ABANDONED",
+                    "CONTACTS_CONSULTED",
+                    "CONTACTS_AGENT_HUNG_UP_FIRST",
+                    "CONTACTS_HANDLED_INCOMING",
+                    "CONTACTS_HANDLED_OUTBOUND",
+                    "CONTACTS_HOLD_ABANDONS",
+                    "CONTACTS_TRANSFERRED_IN",
+                    "CONTACTS_TRANSFERRED_OUT",
+                    "CONTACTS_TRANSFERRED_IN_FROM_QUEUE",
+                    "CONTACTS_TRANSFERRED_OUT_FROM_QUEUE",
+                    "CONTACTS_MISSED",
+                    "CALLBACK_CONTACTS_HANDLED",
+                    "API_CONTACTS_HANDLED",
+                    "OCCUPANCY",
+                    "HANDLE_TIME",
+                    "AFTER_CONTACT_WORK_TIME",
+                    "QUEUED_TIME",
+                    "ABANDON_TIME",
+                    "QUEUE_ANSWER_TIME",
+                    "HOLD_TIME",
+                    "INTERACTION_TIME",
+                    "INTERACTION_AND_HOLD_TIME",
+                    "SERVICE_LEVEL"
+                  ]
+                }
+              },
+              "Threshold": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Comparison": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "LT"
+                        ]
+                      }
+                    },
+                    "ThresholdValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "Statistic": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SUM",
+                    "MAX",
+                    "AVG"
+                  ]
+                }
+              },
+              "Unit": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SECONDS",
+                    "COUNT",
+                    "PERCENT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "MetricResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Dimensions": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Queue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Channel": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "VOICE",
+                          "CHAT",
+                          "TASK",
+                          "EMAIL"
+                        ]
+                      }
+                    },
+                    "RoutingProfile": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RoutingStepExpression": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 3000
+                      }
+                    },
+                    "AgentStatus": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Arn": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Id": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Collections": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Metric": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InvalidParameterException",
+    "InternalServiceException",
+    "ThrottlingException",
+    "ResourceNotFoundException"
+  ]
+}

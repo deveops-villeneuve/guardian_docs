@@ -1,0 +1,218 @@
+{
+  "operation": "GetLifecyclePolicy",
+  "service": "imagebuilder",
+  "http": {
+    "method": "GET",
+    "requestUri": "/GetLifecyclePolicy"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "lifecyclePolicyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws(?:-[a-z]+)*:imagebuilder:[a-z]{2,}(?:-[a-z]+)+-[0-9]+:(?:[0-9]{12}|aws):lifecycle-policy/[a-z0-9-_]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "lifecyclePolicy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws(?:-[a-z]+)*:imagebuilder:[a-z]{2,}(?:-[a-z]+)+-[0-9]+:(?:[0-9]{12}|aws):lifecycle-policy/[a-z0-9-_]+$"
+              }
+            },
+            "name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[-_A-Za-z-0-9][-_A-Za-z0-9 ]{1,126}[-_A-Za-z-0-9]$"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DISABLED",
+                  "ENABLED"
+                ]
+              }
+            },
+            "executionRole": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?:arn:aws(?:-[a-z]+)*:iam::[0-9]{12}:role/)?[a-zA-Z_0-9+=,.@\\-_/]+$"
+              }
+            },
+            "resourceType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AMI_IMAGE",
+                  "CONTAINER_IMAGE"
+                ]
+              }
+            },
+            "policyDetails": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "includeResources": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "filter": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "unit": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "retainAtLeast": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "exclusionRules": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "tagMap": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "amis": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resourceSelection": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "recipes": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "semanticVersion": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tagMap": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TagKey",
+                      "$value": "TagValue"
+                    }
+                  }
+                }
+              }
+            },
+            "dateCreated": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "dateUpdated": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "dateLastRun": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "tags": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "TagKey",
+                "$value": "TagValue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceException",
+    "ClientException",
+    "ServiceUnavailableException",
+    "InvalidRequestException",
+    "ForbiddenException",
+    "CallRateLimitExceededException"
+  ]
+}

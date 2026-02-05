@@ -1,0 +1,181 @@
+{
+  "operation": "GetImportJob",
+  "service": "sesv2",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v2/email/import-jobs/{JobId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "ImportDestination": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SuppressionListDestination": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SuppressionListImportAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DELETE",
+                        "PUT"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ContactListDestination": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ContactListName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "ContactListImportAction": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DELETE",
+                        "PUT"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ImportDataSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Url": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^s3:\\/\\/([^\\/]+)\\/(.*?([^\\/]+)\\/?)$"
+              }
+            },
+            "DataFormat": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CSV",
+                  "JSON"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "FailureInfo": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FailedRecordsS3Url": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "ErrorMessage": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "JobStatus": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CREATED",
+            "PROCESSING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        }
+      },
+      "CreatedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "CompletedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "ProcessedRecordsCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "FailedRecordsCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "NotFoundException",
+    "TooManyRequestsException"
+  ]
+}

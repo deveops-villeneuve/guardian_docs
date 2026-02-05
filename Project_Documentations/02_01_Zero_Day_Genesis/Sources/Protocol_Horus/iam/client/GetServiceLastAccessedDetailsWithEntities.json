@@ -1,0 +1,178 @@
+{
+  "operation": "GetServiceLastAccessedDetailsWithEntities",
+  "service": "iam",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 36,
+          "$max": 36
+        }
+      },
+      "ServiceNamespace": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w-]*"
+        }
+      },
+      "MaxItems": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\u0020-\\u00FF]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "JobStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "COMPLETED",
+            "FAILED"
+          ]
+        }
+      },
+      "JobCreationDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "JobCompletionDate": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "EntityDetailsList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "EntityInfo": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Arn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 20,
+                        "$max": 2048
+                      }
+                    },
+                    "Name": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w+=,.@-]+"
+                      }
+                    },
+                    "Type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "USER",
+                          "ROLE",
+                          "GROUP"
+                        ]
+                      }
+                    },
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\w]+"
+                      }
+                    },
+                    "Path": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "(\\u002F)|(\\u002F[\\u0021-\\u007E]+\\u002F)"
+                      }
+                    }
+                  }
+                }
+              },
+              "LastAuthenticated": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "IsTruncated": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Marker": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Error": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Message": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "Code": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "NoSuchEntityException",
+    "InvalidInputException"
+  ]
+}

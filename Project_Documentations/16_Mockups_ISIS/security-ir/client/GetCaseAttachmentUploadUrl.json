@@ -1,0 +1,67 @@
+{
+  "operation": "GetCaseAttachmentUploadUrl",
+  "service": "security-ir",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/cases/{caseId}/get-presigned-url",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "caseId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{10,32}.*"
+        }
+      },
+      "fileName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9._-]+"
+        }
+      },
+      "contentLength": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 104857600
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "attachmentPresignedUrl": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "https?://(?:www.)?[a-zA-Z0-9@:._+~#=-]{2,256}\\.[a-z]{2,6}\\b(?:[-a-zA-Z0-9@:%_+.~#?&/=]{0,2048})"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

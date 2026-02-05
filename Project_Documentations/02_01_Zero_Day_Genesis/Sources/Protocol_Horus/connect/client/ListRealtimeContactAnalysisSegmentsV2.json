@@ -1,0 +1,420 @@
+{
+  "operation": "ListRealtimeContactAnalysisSegmentsV2",
+  "service": "connect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/contact/list-real-time-analysis-segments-v2/{InstanceId}/{ContactId}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "ContactId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 256
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100000
+        }
+      },
+      "OutputType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Raw",
+            "Redacted"
+          ]
+        }
+      },
+      "SegmentTypes": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "Transcript",
+              "Categories",
+              "Issues",
+              "Event",
+              "Attachments",
+              "PostContactSummary"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Channel": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "VOICE",
+            "CHAT"
+          ]
+        }
+      },
+      "Status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "IN_PROGRESS",
+            "FAILED",
+            "COMPLETED"
+          ]
+        }
+      },
+      "Segments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Transcript": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantRole": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AGENT",
+                          "CUSTOMER",
+                          "SYSTEM",
+                          "CUSTOM_BOT",
+                          "SUPERVISOR"
+                        ]
+                      }
+                    },
+                    "DisplayName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "Content": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 16384
+                      }
+                    },
+                    "ContentType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "Time": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AbsoluteTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Redaction": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CharacterOffsets": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Sentiment": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "POSITIVE",
+                          "NEGATIVE",
+                          "NEUTRAL"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "Categories": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "MatchedDetails": {
+                      "required": true,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "RealTimeContactAnalysisCategoryName",
+                        "$value": "RealTimeContactAnalysisCategoryDetails"
+                      }
+                    }
+                  }
+                }
+              },
+              "Issues": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "IssuesDetected": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "Event": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantRole": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AGENT",
+                          "CUSTOMER",
+                          "SYSTEM",
+                          "CUSTOM_BOT",
+                          "SUPERVISOR"
+                        ]
+                      }
+                    },
+                    "DisplayName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "EventType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 128
+                      }
+                    },
+                    "Time": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AbsoluteTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Attachments": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ParticipantRole": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "AGENT",
+                          "CUSTOMER",
+                          "SYSTEM",
+                          "CUSTOM_BOT",
+                          "SUPERVISOR"
+                        ]
+                      }
+                    },
+                    "DisplayName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "Attachments": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "Time": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AbsoluteTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "PostContactSummary": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Content": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1270
+                      }
+                    },
+                    "Status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "COMPLETED"
+                        ]
+                      }
+                    },
+                    "FailureCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "QUOTA_EXCEEDED",
+                          "INSUFFICIENT_CONVERSATION_CONTENT",
+                          "FAILED_SAFETY_GUIDELINES",
+                          "INVALID_ANALYSIS_CONFIGURATION",
+                          "INTERNAL_ERROR"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100000
+        }
+      }
+    }
+  },
+  "errors": [
+    "OutputTypeNotFoundException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InvalidRequestException",
+    "InternalServiceException",
+    "ThrottlingException"
+  ]
+}

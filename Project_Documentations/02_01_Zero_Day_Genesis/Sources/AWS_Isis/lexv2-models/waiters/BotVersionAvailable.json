@@ -1,0 +1,33 @@
+{
+  "waiter": "BotVersionAvailable",
+  "service": "lexv2-models",
+  "delay": 10,
+  "operation": "DescribeBotVersion",
+  "maxAttempts": 35,
+  "description": "Wait until a bot version is available",
+  "acceptors": [
+    {
+      "expected": "Available",
+      "matcher": "path",
+      "state": "success",
+      "argument": "botStatus"
+    },
+    {
+      "expected": "Deleting",
+      "matcher": "path",
+      "state": "failure",
+      "argument": "botStatus"
+    },
+    {
+      "expected": "Failed",
+      "matcher": "path",
+      "state": "failure",
+      "argument": "botStatus"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 404
+    }
+  ]
+}

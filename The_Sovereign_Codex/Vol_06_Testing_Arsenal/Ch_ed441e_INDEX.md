@@ -1,0 +1,22 @@
+---
+codex: Guardian Agent Enterprise
+volume: "Vol_06_Testing_Arsenal"
+volume_title: "Arsenal de Testes"
+chapter_id: "Ch_ed441e_INDEX"
+original_path: "Project_Documentations/03_Testing/00_unit/src/guardian_agent/scanner/compute/ec2/C01_Addressing/INDEX.md"
+migration_date: "2026-01-31"
+---
+
+# Index
+
+> *From 🧪 Arsenal de Testes | Source: `Project_Documentations/03_Testing/00_unit/src/guardian_agent/scanner/compute/ec2/C01_Addressing/INDEX.md`*
+
+---
+
+# 📂 C01 Addressing
+
+> Location: `02_Testing/00_unit/src/guardian_agent/scanner/compute/ec2/C01_Addressing`
+
+## 📄 Documents
+
+- [ipam.py.md](./ipam.py.md) - 🧪 Unit Test Shadow: ipam.py

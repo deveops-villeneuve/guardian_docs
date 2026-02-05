@@ -1,0 +1,230 @@
+{
+  "operation": "GetCentralizationRuleForOrganization",
+  "service": "observabilityadmin",
+  "http": {
+    "method": "POST",
+    "requestUri": "/GetCentralizationRuleForOrganization",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "RuleIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1011
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "RuleName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z-_.#/]+"
+        }
+      },
+      "RuleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws([a-z0-9\\-]+)?:([a-zA-Z0-9\\-]+):([a-z0-9\\-]+)?:([0-9]{12})?:(.+)"
+        }
+      },
+      "CreatorAccountId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "CreatedTimeStamp": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "CreatedRegion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": null
+        }
+      },
+      "LastUpdateTimeStamp": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "RuleHealth": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Healthy",
+            "Unhealthy",
+            "Provisioning"
+          ]
+        }
+      },
+      "FailureReason": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TRUSTED_ACCESS_NOT_ENABLED",
+            "DESTINATION_ACCOUNT_NOT_IN_ORGANIZATION",
+            "INTERNAL_SERVER_ERROR"
+          ]
+        }
+      },
+      "CentralizationRule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Source": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Regions": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "Scope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2000
+                    }
+                  },
+                  "SourceLogsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "LogGroupSelectionCriteria": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2000
+                          }
+                        },
+                        "EncryptedLogGroupStrategy": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ALLOW",
+                              "SKIP"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Destination": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Region": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": null
+                    }
+                  },
+                  "Account": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]{12}"
+                    }
+                  },
+                  "DestinationLogsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "LogsEncryptionConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "EncryptionStrategy": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "KmsKeyArn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "EncryptionConflictResolutionStrategy": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "BackupConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Region": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "KmsKeyArn": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "InternalServerException",
+    "ValidationException",
+    "TooManyRequestsException"
+  ]
+}

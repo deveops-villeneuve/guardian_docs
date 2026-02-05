@@ -1,0 +1,151 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "apigatewayv2",
+    "resource": "getauthorizers",
+    "cantor_set": "apigatewayv2",
+    "generated_at": "2026-01-02T01:26:58.539200",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getauthorizersId": "{{random_id:api-}}",
+    "Arn": "arn:aws:apigatewayv2:{{region}}:{{account}}:getauthorizers/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/apigatewayv2/getauthorizers",
+    "title": "GetAuthorizers",
+    "type": "object",
+    "properties": {
+      "Items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "AuthorizerCredentialsArn": {
+              "type": "string"
+            },
+            "AuthorizerId": {
+              "type": "string"
+            },
+            "AuthorizerPayloadFormatVersion": {
+              "type": "string"
+            },
+            "AuthorizerResultTtlInSeconds": {
+              "type": "integer"
+            },
+            "AuthorizerType": {
+              "type": "string",
+              "enum": [
+                "REQUEST",
+                "JWT"
+              ]
+            },
+            "AuthorizerUri": {
+              "type": "string"
+            },
+            "EnableSimpleResponses": {
+              "type": "boolean"
+            },
+            "IdentitySource": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "IdentityValidationExpression": {
+              "type": "string"
+            },
+            "JwtConfiguration": {
+              "type": "object",
+              "properties": {
+                "Audience": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "Issuer": {
+                  "type": "string"
+                }
+              },
+              "required": []
+            },
+            "Name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Name"
+          ]
+        }
+      },
+      "NextToken": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "getauthorizerss": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getauthorizers": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

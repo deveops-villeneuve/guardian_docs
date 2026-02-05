@@ -1,0 +1,334 @@
+{
+  "operation": "DetectDocumentText",
+  "service": "textract",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Document": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Bytes": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "S3Object": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9A-Za-z\\.\\-_]*"
+                    }
+                  },
+                  "Name": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  },
+                  "Version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DocumentMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Pages": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "Blocks": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BlockType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "KEY_VALUE_SET",
+                    "PAGE",
+                    "LINE",
+                    "WORD",
+                    "TABLE",
+                    "CELL",
+                    "SELECTION_ELEMENT",
+                    "MERGED_CELL",
+                    "TITLE",
+                    "QUERY",
+                    "QUERY_RESULT",
+                    "SIGNATURE",
+                    "TABLE_TITLE",
+                    "TABLE_FOOTER",
+                    "LAYOUT_TEXT",
+                    "LAYOUT_TITLE",
+                    "LAYOUT_HEADER",
+                    "LAYOUT_FOOTER",
+                    "LAYOUT_SECTION_HEADER",
+                    "LAYOUT_PAGE_NUMBER",
+                    "LAYOUT_LIST",
+                    "LAYOUT_FIGURE",
+                    "LAYOUT_TABLE",
+                    "LAYOUT_KEY_VALUE"
+                  ]
+                }
+              },
+              "Confidence": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Text": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "TextType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "HANDWRITING",
+                    "PRINTED"
+                  ]
+                }
+              },
+              "RowIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "ColumnIndex": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "RowSpan": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "ColumnSpan": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Geometry": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "BoundingBox": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Width": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Height": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Left": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Top": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "Polygon": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "RotationAngle": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    }
+                  }
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*\\S.*"
+                }
+              },
+              "Relationships": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Type": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "Ids": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "EntityTypes": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "KEY",
+                      "VALUE",
+                      "COLUMN_HEADER",
+                      "TABLE_TITLE",
+                      "TABLE_FOOTER",
+                      "TABLE_SECTION_TITLE",
+                      "TABLE_SUMMARY",
+                      "STRUCTURED_TABLE",
+                      "SEMI_STRUCTURED_TABLE"
+                    ]
+                  }
+                }
+              },
+              "SelectionStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SELECTED",
+                    "NOT_SELECTED"
+                  ]
+                }
+              },
+              "Page": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": null
+                }
+              },
+              "Query": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Text": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$"
+                      }
+                    },
+                    "Alias": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><]+$"
+                      }
+                    },
+                    "Pages": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DetectDocumentTextModelVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "InvalidS3ObjectException",
+    "UnsupportedDocumentException",
+    "DocumentTooLargeException",
+    "BadDocumentException",
+    "AccessDeniedException",
+    "ProvisionedThroughputExceededException",
+    "InternalServerError",
+    "ThrottlingException"
+  ]
+}

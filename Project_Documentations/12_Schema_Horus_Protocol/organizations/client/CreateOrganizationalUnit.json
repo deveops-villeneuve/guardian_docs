@@ -1,0 +1,97 @@
+{
+  "operation": "CreateOrganizationalUnit",
+  "service": "organizations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ParentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(r-[0-9a-z]{4,32})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationalUnit": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Id": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$"
+              }
+            },
+            "Arn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws:organizations::\\d{12}:ou\\/o-[a-z0-9]{10,32}\\/ou-[0-9a-z]{4,32}-[0-9a-z]{8,32}"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\s\\S]*"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "AWSOrganizationsNotInUseException",
+    "ConcurrentModificationException",
+    "ConstraintViolationException",
+    "DuplicateOrganizationalUnitException",
+    "InvalidInputException",
+    "ParentNotFoundException",
+    "ServiceException",
+    "TooManyRequestsException"
+  ]
+}

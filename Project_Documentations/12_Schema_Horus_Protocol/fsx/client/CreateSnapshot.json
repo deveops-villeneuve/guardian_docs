@@ -1,0 +1,461 @@
+{
+  "operation": "CreateSnapshot",
+  "service": "fsx",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ClientRequestToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-za-z0-9_.-]{0,63}$"
+        }
+      },
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_:.-]{1,203}$"
+        }
+      },
+      "VolumeId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Snapshot": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourceARN": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:(?=[^:]+:fsx:[^:]+:\\d{12}:)((|(?=[a-z0-9-.]{1,63})(?!\\d{1,3}(\\.\\d{1,3}){3})(?![^:]*-{2})(?![^:]*-\\.)(?![^:]*\\.-)[a-z0-9].*(?<!-)):){4}(?!/).{0,1024}$"
+              }
+            },
+            "SnapshotId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^((fs)?volsnap-[0-9a-f]{8,})$"
+              }
+            },
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9_:.-]{1,203}$"
+              }
+            },
+            "VolumeId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(fsvol-[0-9a-f]{17,})$"
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Lifecycle": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "PENDING",
+                  "CREATING",
+                  "DELETING",
+                  "AVAILABLE"
+                ]
+              }
+            },
+            "LifecycleTransitionReason": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AdministrativeActions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "AdministrativeActionType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FILE_SYSTEM_UPDATE",
+                          "STORAGE_OPTIMIZATION",
+                          "FILE_SYSTEM_ALIAS_ASSOCIATION",
+                          "FILE_SYSTEM_ALIAS_DISASSOCIATION",
+                          "VOLUME_UPDATE",
+                          "SNAPSHOT_UPDATE",
+                          "RELEASE_NFS_V3_LOCKS",
+                          "VOLUME_RESTORE",
+                          "THROUGHPUT_OPTIMIZATION",
+                          "IOPS_OPTIMIZATION",
+                          "STORAGE_TYPE_OPTIMIZATION",
+                          "MISCONFIGURED_STATE_RECOVERY",
+                          "VOLUME_UPDATE_WITH_SNAPSHOT",
+                          "VOLUME_INITIALIZE_WITH_SNAPSHOT",
+                          "DOWNLOAD_DATA_FROM_BACKUP"
+                        ]
+                      }
+                    },
+                    "ProgressPercent": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 100
+                      }
+                    },
+                    "RequestTime": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Status": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "FAILED",
+                          "IN_PROGRESS",
+                          "PENDING",
+                          "COMPLETED",
+                          "UPDATED_OPTIMIZING",
+                          "OPTIMIZING",
+                          "PAUSED",
+                          "CANCELLED"
+                        ]
+                      }
+                    },
+                    "TargetFileSystemValues": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "OwnerId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CreationTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FileSystemId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FileSystemType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Lifecycle": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FailureDetails": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "StorageCapacity": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "StorageType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VpcId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SubnetIds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NetworkInterfaceIds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DNSName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "KmsKeyId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Tags": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "WindowsConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "LustreConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AdministrativeActions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OntapConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FileSystemTypeVersion": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OpenZFSConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "NetworkType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "FailureDetails": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "Message": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TargetVolumeValues": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "CreationTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FileSystemId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Lifecycle": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OntapConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ResourceARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Tags": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VolumeId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VolumeType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "LifecycleTransitionReason": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AdministrativeActions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OpenZFSConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TargetSnapshotValues": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ResourceARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SnapshotId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Name": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VolumeId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CreationTime": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Lifecycle": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "LifecycleTransitionReason": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Tags": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AdministrativeActions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "TotalTransferBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "RemainingTransferBytes": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": null
+                      }
+                    },
+                    "Message": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequest",
+    "VolumeNotFound",
+    "ServiceLimitExceeded",
+    "InternalServerError"
+  ]
+}

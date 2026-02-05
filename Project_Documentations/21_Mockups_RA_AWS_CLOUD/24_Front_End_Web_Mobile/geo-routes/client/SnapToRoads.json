@@ -1,0 +1,322 @@
+{
+  "operation": "SnapToRoads",
+  "service": "geo-routes",
+  "http": {
+    "method": "POST",
+    "requestUri": "/snap-to-roads",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Key": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1000
+        }
+      },
+      "SnappedGeometryFormat": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FlexiblePolyline",
+            "Simple"
+          ]
+        }
+      },
+      "SnapRadius": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 10000
+        }
+      },
+      "TracePoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Heading": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Position": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "Speed": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "Timestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "([1-2][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]|60)(\\.[0-9]{0,9})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TravelMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Car",
+            "Pedestrian",
+            "Scooter",
+            "Truck"
+          ]
+        }
+      },
+      "TravelModeOptions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Truck": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "GrossWeight": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 4294967295
+                    }
+                  },
+                  "HazardousCargos": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "Combustible",
+                          "Corrosive",
+                          "Explosive",
+                          "Flammable",
+                          "Gas",
+                          "HarmfulToWater",
+                          "Organic",
+                          "Other",
+                          "Poison",
+                          "PoisonousInhalation",
+                          "Radioactive"
+                        ]
+                      }
+                    }
+                  },
+                  "Height": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 5000
+                    }
+                  },
+                  "Length": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 30000
+                    }
+                  },
+                  "Trailer": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TrailerCount": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 255
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "TunnelRestrictionCode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1
+                    }
+                  },
+                  "Width": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 5000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Notices": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Code": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TracePointsHeadingIgnored",
+                    "TracePointsIgnored",
+                    "TracePointsMovedByLargeDistance",
+                    "TracePointsNotMatched",
+                    "TracePointsOutOfSequence",
+                    "TracePointsSpeedEstimated",
+                    "TracePointsSpeedIgnored"
+                  ]
+                }
+              },
+              "Title": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "TracePointIndexes": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "integer",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PricingBucket": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "SnappedGeometry": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "LineString": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            },
+            "Polyline": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "SnappedGeometryFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "FlexiblePolyline",
+            "Simple"
+          ]
+        }
+      },
+      "SnappedTracePoints": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Confidence": {
+                "required": true,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "OriginalPosition": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              },
+              "SnappedPosition": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException"
+  ]
+}

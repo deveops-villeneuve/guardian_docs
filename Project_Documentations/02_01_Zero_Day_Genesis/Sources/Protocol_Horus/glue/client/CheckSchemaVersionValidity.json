@@ -1,0 +1,55 @@
+{
+  "operation": "CheckSchemaVersionValidity",
+  "service": "glue",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DataFormat": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AVRO",
+            "JSON",
+            "PROTOBUF"
+          ]
+        }
+      },
+      "SchemaDefinition": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Valid": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "Error": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 5000
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidInputException",
+    "AccessDeniedException",
+    "InternalServiceException"
+  ]
+}

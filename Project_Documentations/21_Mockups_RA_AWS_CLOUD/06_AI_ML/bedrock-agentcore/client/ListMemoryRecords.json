@@ -1,0 +1,144 @@
+{
+  "operation": "ListMemoryRecords",
+  "service": "bedrock-agentcore",
+  "http": {
+    "method": "POST",
+    "requestUri": "/memories/{memoryId}/memoryRecords",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "memoryId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}"
+        }
+      },
+      "namespace": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9/*][a-zA-Z0-9-_/*]*(?::[a-zA-Z0-9-_/*]+)*[a-zA-Z0-9-_/*]*"
+        }
+      },
+      "memoryStrategyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "memoryRecordSummaries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "memoryRecordId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "mem-[a-zA-Z0-9-_]*"
+                }
+              },
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "text": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 16000
+                      }
+                    }
+                  }
+                }
+              },
+              "memoryStrategyId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-_]*"
+                }
+              },
+              "namespaces": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "[a-zA-Z0-9/*][a-zA-Z0-9-_/*]*(?::[a-zA-Z0-9-_/*]+)*[a-zA-Z0-9-_/*]*"
+                  }
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "score": {
+                "required": false,
+                "shape": {
+                  "$type": "float"
+                }
+              },
+              "metadata": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "MetadataKey",
+                  "$value": "MetadataValue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InvalidInputException",
+    "ResourceNotFoundException",
+    "ThrottledException",
+    "ServiceException"
+  ]
+}

@@ -1,0 +1,1023 @@
+{
+  "operation": "CreateKxCluster",
+  "service": "finspace",
+  "http": {
+    "method": "POST",
+    "requestUri": "/kx/environments/{environmentId}/clusters"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*\\S.*"
+        }
+      },
+      "environmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9]+$"
+        }
+      },
+      "clusterName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "clusterType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HDB",
+            "RDB",
+            "GATEWAY",
+            "GP",
+            "TICKERPLANT"
+          ]
+        }
+      },
+      "tickerplantLogConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tickerplantLogVolumes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "databases": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "databaseName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              },
+              "cacheConfigurations": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "cacheType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "dbPaths": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "dataviewName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "changesetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9]+$"
+                }
+              },
+              "dataviewName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              },
+              "dataviewConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataviewName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                      }
+                    },
+                    "dataviewVersionId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 26
+                      }
+                    },
+                    "changesetId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9]+$"
+                      }
+                    },
+                    "segmentConfigurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cacheStorageConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 8,
+                  "$max": 10
+                }
+              },
+              "size": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "autoScalingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minNodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "maxNodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "autoScalingMetric": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CPU_UTILIZATION_PERCENTAGE"
+                ]
+              }
+            },
+            "metricTarget": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "scaleInCooldownSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "scaleOutCooldownSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      },
+      "clusterDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\s]+$"
+        }
+      },
+      "capacityConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "nodeType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9._]+$"
+              }
+            },
+            "nodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "releaseLabel": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9._-]+$"
+        }
+      },
+      "vpcConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vpcId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^vpc-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+              }
+            },
+            "securityGroupIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^sg-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+                }
+              }
+            },
+            "subnetIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^subnet-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+                }
+              }
+            },
+            "ipAddressType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IP_V4"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "initializationScript": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\/\\\\]+$"
+        }
+      },
+      "commandLineArguments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![Aa][Ww][Ss])(s|([a-zA-Z][a-zA-Z0-9_]+))|(AWS_ZIP_DEFAULT)"
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_:./,; ]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "code": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z0-9][a-z0-9\\.\\-]*[a-z0-9]$"
+              }
+            },
+            "s3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\/\\!\\-_\\.\\*'\\(\\)]+$"
+              }
+            },
+            "s3ObjectVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "executionRole": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w-\\/.@+=,]{1,1017}$"
+        }
+      },
+      "savedownStorageConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SDS01"
+                ]
+              }
+            },
+            "size": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 10,
+                "$max": 16000
+              }
+            },
+            "volumeName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+              }
+            }
+          }
+        }
+      },
+      "azMode": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SINGLE",
+            "MULTI"
+          ]
+        }
+      },
+      "availabilityZoneId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "scalingGroupConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scalingGroupName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+              }
+            },
+            "memoryLimit": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 6,
+                "$max": null
+              }
+            },
+            "memoryReservation": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 6,
+                "$max": null
+              }
+            },
+            "nodeCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "cpu": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "environmentId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9]+$"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PENDING",
+            "CREATING",
+            "CREATE_FAILED",
+            "RUNNING",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "DELETE_FAILED"
+          ]
+        }
+      },
+      "statusReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\s]+$"
+        }
+      },
+      "clusterName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "clusterType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "HDB",
+            "RDB",
+            "GATEWAY",
+            "GP",
+            "TICKERPLANT"
+          ]
+        }
+      },
+      "tickerplantLogConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tickerplantLogVolumes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "volumes": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "volumeName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              },
+              "volumeType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "NAS_1"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "databases": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "databaseName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              },
+              "cacheConfigurations": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "cacheType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "dbPaths": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "dataviewName": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "changesetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9]+$"
+                }
+              },
+              "dataviewName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                }
+              },
+              "dataviewConfiguration": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "dataviewName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+                      }
+                    },
+                    "dataviewVersionId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 26
+                      }
+                    },
+                    "changesetId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9]+$"
+                      }
+                    },
+                    "segmentConfigurations": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "cacheStorageConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "type": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 8,
+                  "$max": 10
+                }
+              },
+              "size": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "autoScalingConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "minNodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "maxNodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "autoScalingMetric": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CPU_UTILIZATION_PERCENTAGE"
+                ]
+              }
+            },
+            "metricTarget": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "scaleInCooldownSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "scaleOutCooldownSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      },
+      "clusterDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\s]+$"
+        }
+      },
+      "capacityConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "nodeType": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9._]+$"
+              }
+            },
+            "nodeCount": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "releaseLabel": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9._-]+$"
+        }
+      },
+      "vpcConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vpcId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^vpc-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+              }
+            },
+            "securityGroupIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^sg-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+                }
+              }
+            },
+            "subnetIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "^subnet-([a-z0-9]{8}$|[a-z0-9]{17}$)"
+                }
+              }
+            },
+            "ipAddressType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "IP_V4"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "initializationScript": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\/\\\\]+$"
+        }
+      },
+      "commandLineArguments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![Aa][Ww][Ss])(s|([a-zA-Z][a-zA-Z0-9_]+))|(AWS_ZIP_DEFAULT)"
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_:./,; ]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "code": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z0-9][a-z0-9\\.\\-]*[a-z0-9]$"
+              }
+            },
+            "s3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\/\\!\\-_\\.\\*'\\(\\)]+$"
+              }
+            },
+            "s3ObjectVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "executionRole": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[a-z0-9-]*:iam::\\d{12}:role\\/[\\w-\\/.@+=,]{1,1017}$"
+        }
+      },
+      "lastModifiedTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "savedownStorageConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SDS01"
+                ]
+              }
+            },
+            "size": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 10,
+                "$max": 16000
+              }
+            },
+            "volumeName": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+              }
+            }
+          }
+        }
+      },
+      "azMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SINGLE",
+            "MULTI"
+          ]
+        }
+      },
+      "availabilityZoneId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "createdTimestamp": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "scalingGroupConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "scalingGroupName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+              }
+            },
+            "memoryLimit": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 6,
+                "$max": null
+              }
+            },
+            "memoryReservation": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 6,
+                "$max": null
+              }
+            },
+            "nodeCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "cpu": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "LimitExceededException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

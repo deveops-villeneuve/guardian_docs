@@ -1,0 +1,1062 @@
+{
+  "operation": "DescribeDeliveryStream",
+  "service": "firehose",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DeliveryStreamName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "Limit": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 10000
+        }
+      },
+      "ExclusiveStartDestinationId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DeliveryStreamDescription": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DeliveryStreamName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "DeliveryStreamARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*:firehose:[a-zA-Z0-9\\-]+:\\d{12}:deliverystream/[a-zA-Z0-9._-]+"
+              }
+            },
+            "DeliveryStreamStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "CREATING_FAILED",
+                  "DELETING",
+                  "DELETING_FAILED",
+                  "ACTIVE"
+                ]
+              }
+            },
+            "FailureDescription": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND",
+                        "VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED",
+                        "RETIRE_KMS_GRANT_FAILED",
+                        "CREATE_KMS_GRANT_FAILED",
+                        "KMS_ACCESS_DENIED",
+                        "DISABLED_KMS_KEY",
+                        "INVALID_KMS_KEY",
+                        "KMS_KEY_NOT_FOUND",
+                        "KMS_OPT_IN_REQUIRED",
+                        "CREATE_ENI_FAILED",
+                        "DELETE_ENI_FAILED",
+                        "SUBNET_NOT_FOUND",
+                        "SECURITY_GROUP_NOT_FOUND",
+                        "ENI_ACCESS_DENIED",
+                        "SUBNET_ACCESS_DENIED",
+                        "SECURITY_GROUP_ACCESS_DENIED",
+                        "UNKNOWN_ERROR"
+                      ]
+                    }
+                  },
+                  "Details": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^(?!\\s*$).+"
+                    }
+                  }
+                }
+              }
+            },
+            "DeliveryStreamEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KeyARN": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:.*:kms:[a-zA-Z0-9\\-]+:\\d{12}:(key|alias)/[a-zA-Z_0-9+=,.@\\-_/]+"
+                    }
+                  },
+                  "KeyType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AWS_OWNED_CMK",
+                        "CUSTOMER_MANAGED_CMK"
+                      ]
+                    }
+                  },
+                  "Status": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "ENABLING",
+                        "ENABLING_FAILED",
+                        "DISABLED",
+                        "DISABLING",
+                        "DISABLING_FAILED"
+                      ]
+                    }
+                  },
+                  "FailureDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "VPC_ENDPOINT_SERVICE_NAME_NOT_FOUND",
+                              "VPC_INTERFACE_ENDPOINT_SERVICE_ACCESS_DENIED",
+                              "RETIRE_KMS_GRANT_FAILED",
+                              "CREATE_KMS_GRANT_FAILED",
+                              "KMS_ACCESS_DENIED",
+                              "DISABLED_KMS_KEY",
+                              "INVALID_KMS_KEY",
+                              "KMS_KEY_NOT_FOUND",
+                              "KMS_OPT_IN_REQUIRED",
+                              "CREATE_ENI_FAILED",
+                              "DELETE_ENI_FAILED",
+                              "SUBNET_NOT_FOUND",
+                              "SECURITY_GROUP_NOT_FOUND",
+                              "ENI_ACCESS_DENIED",
+                              "SUBNET_ACCESS_DENIED",
+                              "SECURITY_GROUP_ACCESS_DENIED",
+                              "UNKNOWN_ERROR"
+                            ]
+                          }
+                        },
+                        "Details": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(?!\\s*$).+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "DeliveryStreamType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DirectPut",
+                  "KinesisStreamAsSource",
+                  "MSKAsSource",
+                  "DatabaseAsSource"
+                ]
+              }
+            },
+            "VersionId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9]+"
+              }
+            },
+            "CreateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "Source": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "DirectPutSourceDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ThroughputHintInMBs": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": 100
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "KinesisStreamSourceDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KinesisStreamARN": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:.*:kinesis:[a-zA-Z0-9\\-]+:\\d{12}:stream/[a-zA-Z0-9_.-]+"
+                          }
+                        },
+                        "RoleARN": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:.*:iam::\\d{12}:role/[a-zA-Z_0-9+=,.@\\-_/]+"
+                          }
+                        },
+                        "DeliveryStartTimestamp": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MSKSourceDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MSKClusterARN": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:.*"
+                          }
+                        },
+                        "TopicName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9\\\\._\\\\-]+"
+                          }
+                        },
+                        "AuthenticationConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RoleARN": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Connectivity": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "DeliveryStartTimestamp": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "ReadFromTimestamp": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DatabaseSourceDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Type": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "MySQL",
+                              "PostgreSQL"
+                            ]
+                          }
+                        },
+                        "Endpoint": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^(?!\\s*$).+"
+                          }
+                        },
+                        "Port": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 65535
+                          }
+                        },
+                        "SSLMode": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "Disabled",
+                              "Enabled"
+                            ]
+                          }
+                        },
+                        "Databases": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Include": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Exclude": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Tables": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Include": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Exclude": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Columns": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Include": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Exclude": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "SurrogateKeys": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "SnapshotWatermarkTable": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[\\u0001-\\uFFFF]*"
+                          }
+                        },
+                        "SnapshotInfo": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "DatabaseSourceAuthenticationConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "SecretsManagerConfiguration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "DatabaseSourceVPCConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "VpcEndpointServiceName": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Destinations": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "DestinationId": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9-]+"
+                      }
+                    },
+                    "S3DestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "BucketARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Prefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ErrorOutputPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "CompressionFormat": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EncryptionConfiguration": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ExtendedS3DestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "BucketARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Prefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ErrorOutputPrefix": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "CompressionFormat": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "EncryptionConfiguration": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DataFormatConversionConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DynamicPartitioningConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "FileExtension": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CustomTimeZone": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "RedshiftDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ClusterJDBCURL": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "CopyCommand": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Username": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SecretsManagerConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ElasticsearchDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DomainARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ClusterEndpoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IndexName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TypeName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IndexRotationPeriod": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VpcConfigurationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DocumentIdOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AmazonopensearchserviceDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DomainARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ClusterEndpoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IndexName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TypeName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IndexRotationPeriod": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VpcConfigurationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DocumentIdOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SplunkDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "HECEndpoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "HECEndpointType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "HECToken": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "HECAcknowledgmentTimeoutInSeconds": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SecretsManagerConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "HttpEndpointDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "EndpointConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RequestConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SecretsManagerConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "SnowflakeDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "AccountUrl": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "User": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Database": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Schema": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Table": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SnowflakeRoleConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DataLoadingOption": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MetaDataColumnName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ContentColumnName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SnowflakeVpcConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SecretsManagerConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "AmazonOpenSearchServerlessDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CollectionEndpoint": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "IndexName": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "VpcConfigurationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "IcebergDestinationDescription": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "DestinationTableConfigurationList": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SchemaEvolutionConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TableCreationConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "BufferingHints": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CloudWatchLoggingOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3BackupMode": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RetryOptions": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "RoleARN": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "AppendOnly": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "CatalogConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "S3DestinationDescription": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "HasMoreDestinations": {
+              "required": true,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException"
+  ]
+}

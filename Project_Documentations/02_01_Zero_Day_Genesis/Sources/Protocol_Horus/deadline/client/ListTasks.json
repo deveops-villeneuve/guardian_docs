@@ -1,0 +1,193 @@
+{
+  "operation": "ListTasks",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      },
+      "stepId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "step-[0-9a-f]{32}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "tasks": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "taskId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "task-[0-9a-f]{32}-(0|([1-9][0-9]{0,9}))"
+                }
+              },
+              "createdAt": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "createdBy": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "runStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "PENDING",
+                    "READY",
+                    "ASSIGNED",
+                    "STARTING",
+                    "SCHEDULED",
+                    "INTERRUPTING",
+                    "RUNNING",
+                    "SUSPENDED",
+                    "CANCELED",
+                    "FAILED",
+                    "SUCCEEDED",
+                    "NOT_COMPATIBLE"
+                  ]
+                }
+              },
+              "targetRunStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "READY",
+                    "FAILED",
+                    "SUCCEEDED",
+                    "CANCELED",
+                    "SUSPENDED",
+                    "PENDING"
+                  ]
+                }
+              },
+              "failureRetryCount": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 2147483647
+                }
+              },
+              "parameters": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "String",
+                  "$value": "TaskParameterValue"
+                }
+              },
+              "startedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "endedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedBy": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "latestSessionActionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "sessionaction-[0-9a-f]{32}-(0|([1-9][0-9]{0,9}))"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

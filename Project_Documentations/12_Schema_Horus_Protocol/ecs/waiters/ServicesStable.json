@@ -1,0 +1,33 @@
+{
+  "waiter": "ServicesStable",
+  "service": "ecs",
+  "delay": 15,
+  "operation": "DescribeServices",
+  "maxAttempts": 40,
+  "acceptors": [
+    {
+      "expected": "MISSING",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "failures[].reason"
+    },
+    {
+      "expected": "DRAINING",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "services[].status"
+    },
+    {
+      "expected": "INACTIVE",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "services[].status"
+    },
+    {
+      "expected": true,
+      "matcher": "path",
+      "state": "success",
+      "argument": "length(services[?!(length(deployments) == `1` && runningCount == desiredCount)]) == `0`"
+    }
+  ]
+}

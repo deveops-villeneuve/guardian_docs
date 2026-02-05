@@ -1,0 +1,136 @@
+{
+  "operation": "BatchPutAssetPropertyValue",
+  "service": "iotsitewise",
+  "http": {
+    "method": "POST",
+    "requestUri": "/properties"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "enablePartialEntryProcessing": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "entries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entryId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "assetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "propertyId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                }
+              },
+              "propertyAlias": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+                }
+              },
+              "propertyValues": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "timestamp": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "quality": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "errorEntries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entryId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "errors": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "errorCode": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "errorMessage": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "timestamps": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "LimitExceededException",
+    "ServiceUnavailableException",
+    "ConflictingOperationException"
+  ]
+}

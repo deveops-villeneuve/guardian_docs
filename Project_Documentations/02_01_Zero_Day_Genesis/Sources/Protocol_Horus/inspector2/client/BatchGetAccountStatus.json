@@ -1,0 +1,360 @@
+{
+  "operation": "BatchGetAccountStatus",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/status/batch/get",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accountIds": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "\\d{12}"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "accounts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "state": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "status": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    },
+                    "errorCode": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ALREADY_ENABLED",
+                          "ENABLE_IN_PROGRESS",
+                          "DISABLE_IN_PROGRESS",
+                          "SUSPEND_IN_PROGRESS",
+                          "RESOURCE_NOT_FOUND",
+                          "ACCESS_DENIED",
+                          "INTERNAL_ERROR",
+                          "SSM_UNAVAILABLE",
+                          "SSM_THROTTLED",
+                          "EVENTBRIDGE_UNAVAILABLE",
+                          "EVENTBRIDGE_THROTTLED",
+                          "RESOURCE_SCAN_NOT_DISABLED",
+                          "DISASSOCIATE_ALL_MEMBERS",
+                          "ACCOUNT_IS_ISOLATED",
+                          "EC2_SSM_RESOURCE_DATA_SYNC_LIMIT_EXCEEDED",
+                          "EC2_SSM_ASSOCIATION_VERSION_LIMIT_EXCEEDED",
+                          "BLOCKED_BY_ORGANIZATION_POLICY"
+                        ]
+                      }
+                    },
+                    "errorMessage": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              },
+              "resourceState": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ec2": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorCode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorMessage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "ecr": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorCode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorMessage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "lambda": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorCode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorMessage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "lambdaCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorCode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorMessage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "codeRepository": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorCode": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "errorMessage": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "failedAccounts": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ENABLING",
+                    "ENABLED",
+                    "DISABLING",
+                    "DISABLED",
+                    "SUSPENDING",
+                    "SUSPENDED"
+                  ]
+                }
+              },
+              "resourceStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "ec2": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    },
+                    "ecr": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    },
+                    "lambda": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    },
+                    "lambdaCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    },
+                    "codeRepository": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ENABLING",
+                          "ENABLED",
+                          "DISABLING",
+                          "DISABLED",
+                          "SUSPENDING",
+                          "SUSPENDED"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "errorCode": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ALREADY_ENABLED",
+                    "ENABLE_IN_PROGRESS",
+                    "DISABLE_IN_PROGRESS",
+                    "SUSPEND_IN_PROGRESS",
+                    "RESOURCE_NOT_FOUND",
+                    "ACCESS_DENIED",
+                    "INTERNAL_ERROR",
+                    "SSM_UNAVAILABLE",
+                    "SSM_THROTTLED",
+                    "EVENTBRIDGE_UNAVAILABLE",
+                    "EVENTBRIDGE_THROTTLED",
+                    "RESOURCE_SCAN_NOT_DISABLED",
+                    "DISASSOCIATE_ALL_MEMBERS",
+                    "ACCOUNT_IS_ISOLATED",
+                    "EC2_SSM_RESOURCE_DATA_SYNC_LIMIT_EXCEEDED",
+                    "EC2_SSM_ASSOCIATION_VERSION_LIMIT_EXCEEDED",
+                    "BLOCKED_BY_ORGANIZATION_POLICY"
+                  ]
+                }
+              },
+              "errorMessage": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "InternalServerException"
+  ]
+}

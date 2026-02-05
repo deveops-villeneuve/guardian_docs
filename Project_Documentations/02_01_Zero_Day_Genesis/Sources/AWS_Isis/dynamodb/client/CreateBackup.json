@@ -1,0 +1,106 @@
+{
+  "operation": "CreateBackup",
+  "service": "dynamodb",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TableName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "BackupName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "BackupDetails": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "BackupArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 37,
+                "$max": 1024
+              }
+            },
+            "BackupName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "BackupSizeBytes": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": null
+              }
+            },
+            "BackupStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "DELETED",
+                  "AVAILABLE"
+                ]
+              }
+            },
+            "BackupType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "USER",
+                  "SYSTEM",
+                  "AWS_BACKUP"
+                ]
+              }
+            },
+            "BackupCreationDateTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "BackupExpiryDateTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "TableNotFoundException",
+    "TableInUseException",
+    "ContinuousBackupsUnavailableException",
+    "BackupInUseException",
+    "LimitExceededException",
+    "InternalServerError"
+  ]
+}

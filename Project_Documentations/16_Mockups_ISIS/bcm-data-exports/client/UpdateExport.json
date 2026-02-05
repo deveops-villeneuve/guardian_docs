@@ -1,0 +1,168 @@
+{
+  "operation": "UpdateExport",
+  "service": "bcm-data-exports",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Export": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "DataQuery": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "QueryStatement": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[\\S\\s]*$"
+                    }
+                  },
+                  "TableConfigurations": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "TableName",
+                      "$value": "TableProperties"
+                    }
+                  }
+                }
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[\\S\\s]*$"
+              }
+            },
+            "DestinationConfigurations": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3Destination": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3Bucket": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\S\\s]*$"
+                          }
+                        },
+                        "S3OutputConfigurations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Compression": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Format": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "OutputType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "Overwrite": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "S3Prefix": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\S\\s]*$"
+                          }
+                        },
+                        "S3Region": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[\\S\\s]*$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ExportArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws[-a-z0-9]*:[-a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+              }
+            },
+            "Name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[0-9A-Za-z!\\-_.*\\'()]+$"
+              }
+            },
+            "RefreshCadence": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Frequency": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SYNCHRONOUS"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExportArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[-a-z0-9]*:[-a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ExportArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^arn:aws[-a-z0-9]*:[-a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "operation": "GetMediaForFragmentList",
+  "service": "kinesis-video-archived-media",
+  "http": {
+    "method": "POST",
+    "requestUri": "/getMediaForFragmentList"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z\\d-]+:kinesisvideo:[a-z0-9-]+:[0-9]+:[a-z]+/[a-zA-Z0-9_.-]+/[0-9]+"
+        }
+      },
+      "Fragments": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[0-9]+$"
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ContentType": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_\\.\\-]+$"
+        }
+      },
+      "Payload": {
+        "required": false,
+        "shape": {
+          "$type": "blob",
+          "$streaming": true
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InvalidArgumentException",
+    "ClientLimitExceededException",
+    "NotAuthorizedException"
+  ]
+}

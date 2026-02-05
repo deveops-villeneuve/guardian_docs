@@ -1,0 +1,1308 @@
+{
+  "operation": "CreateKnowledgeBase",
+  "service": "bedrock-agent",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/knowledgebases/",
+    "responseCode": 202
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}"
+        }
+      },
+      "name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 200
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+        }
+      },
+      "knowledgeBaseConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "VECTOR",
+                  "KENDRA",
+                  "SQL"
+                ]
+              }
+            },
+            "vectorKnowledgeBaseConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "embeddingModelArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:aws(-[^:]{1,12})?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?"
+                    }
+                  },
+                  "embeddingModelConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bedrockEmbeddingModelConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "dimensions": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "embeddingDataType": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "audio": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "video": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "supplementalDataStorageConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "storageLocations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "kendraKnowledgeBaseConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "kendraIndexArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):kendra:[a-z0-9-]{1,20}:([0-9]{12}|):index/([a-zA-Z0-9][a-zA-Z0-9-]{35}|[a-zA-Z0-9][a-zA-Z0-9-]{35}-[a-zA-Z0-9][a-zA-Z0-9-]{35})"
+                    }
+                  }
+                }
+              }
+            },
+            "sqlKnowledgeBaseConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "REDSHIFT"
+                      ]
+                    }
+                  },
+                  "redshiftConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "storageConfigurations": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "queryEngineConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "type": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "serverlessConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "provisionedConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "queryGenerationConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "executionTimeoutSeconds": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "generationContext": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "storageConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "OPENSEARCH_SERVERLESS",
+                  "PINECONE",
+                  "REDIS_ENTERPRISE_CLOUD",
+                  "RDS",
+                  "MONGO_DB_ATLAS",
+                  "NEPTUNE_ANALYTICS",
+                  "OPENSEARCH_MANAGED_CLUSTER",
+                  "S3_VECTORS"
+                ]
+              }
+            },
+            "opensearchServerlessConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "collectionArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws:aoss:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:collection/[a-z0-9-]{3,32}"
+                    }
+                  },
+                  "vectorIndexName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vectorField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "opensearchManagedClusterConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "domainEndpoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "https://.*"
+                    }
+                  },
+                  "domainArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov|-iso):es:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:domain/[a-z][a-z0-9-]{3,28}"
+                    }
+                  },
+                  "vectorIndexName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?![\\-_+.])[a-z0-9][a-z0-9\\-_\\.]*"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vectorField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "pineconeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "connectionString": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "credentialsSecretArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                    }
+                  },
+                  "namespace": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "redisEnterpriseCloudConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "endpoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "vectorIndexName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "credentialsSecretArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vectorField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "rdsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "resourceArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):rds:[a-zA-Z0-9-]*:[0-9]{12}:cluster:[a-zA-Z0-9-]{1,63}"
+                    }
+                  },
+                  "credentialsSecretArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                    }
+                  },
+                  "databaseName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9_\\-]+"
+                    }
+                  },
+                  "tableName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-zA-Z0-9_\\.\\-]+"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "primaryKeyField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        },
+                        "vectorField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        },
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        },
+                        "customMetadataField": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "mongoDbAtlasConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "endpoint": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "databaseName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "collectionName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "vectorIndexName": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  },
+                  "credentialsSecretArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vectorField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "endpointServiceName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(?:arn:aws(?:-us-gov|-cn|-iso|-iso-[a-z])*:.+:.*:\\d+:.+/.+$|[a-zA-Z0-9*]+[a-zA-Z0-9._-]*)"
+                    }
+                  },
+                  "textIndexName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*"
+                    }
+                  }
+                }
+              }
+            },
+            "neptuneAnalyticsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "graphArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws(|-cn|-us-gov):neptune-graph:[a-zA-Z0-9-]*:[0-9]{12}:graph/g-[a-zA-Z0-9]{10}"
+                    }
+                  },
+                  "fieldMapping": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "textField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "metadataField": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "s3VectorsConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "vectorBucketArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "indexArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": null,
+                      "$max": null
+                    }
+                  },
+                  "indexName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 3,
+                      "$max": 63
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "knowledgeBase": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "knowledgeBaseId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[0-9a-zA-Z]{10}"
+              }
+            },
+            "name": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "([0-9a-zA-Z][_-]?){1,100}"
+              }
+            },
+            "knowledgeBaseArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-us-gov):bedrock:[a-zA-Z0-9-]*:[0-9]{12}:knowledge-base/[0-9a-zA-Z]+"
+              }
+            },
+            "description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 200
+              }
+            },
+            "roleArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+"
+              }
+            },
+            "knowledgeBaseConfiguration": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "VECTOR",
+                        "KENDRA",
+                        "SQL"
+                      ]
+                    }
+                  },
+                  "vectorKnowledgeBaseConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "embeddingModelArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:aws(-[^:]{1,12})?:(bedrock|sagemaker):[a-z0-9-]{1,20}:([0-9]{12})?:([a-z-]+/)?)?([a-zA-Z0-9.-]{1,63}){0,2}(([:][a-z0-9-]{1,63}){0,2})?(/[a-z0-9]{1,12})?"
+                          }
+                        },
+                        "embeddingModelConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "bedrockEmbeddingModelConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "supplementalDataStorageConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "storageLocations": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "kendraKnowledgeBaseConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "kendraIndexArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):kendra:[a-z0-9-]{1,20}:([0-9]{12}|):index/([a-zA-Z0-9][a-zA-Z0-9-]{35}|[a-zA-Z0-9][a-zA-Z0-9-]{35}-[a-zA-Z0-9][a-zA-Z0-9-]{35})"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "sqlKnowledgeBaseConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "REDSHIFT"
+                            ]
+                          }
+                        },
+                        "redshiftConfiguration": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "storageConfigurations": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "queryEngineConfiguration": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "queryGenerationConfiguration": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "storageConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "OPENSEARCH_SERVERLESS",
+                        "PINECONE",
+                        "REDIS_ENTERPRISE_CLOUD",
+                        "RDS",
+                        "MONGO_DB_ATLAS",
+                        "NEPTUNE_ANALYTICS",
+                        "OPENSEARCH_MANAGED_CLUSTER",
+                        "S3_VECTORS"
+                      ]
+                    }
+                  },
+                  "opensearchServerlessConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "collectionArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws:aoss:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:collection/[a-z0-9-]{3,32}"
+                          }
+                        },
+                        "vectorIndexName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "vectorField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "opensearchManagedClusterConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "domainEndpoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "https://.*"
+                          }
+                        },
+                        "domainArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov|-iso):es:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:domain/[a-z][a-z0-9-]{3,28}"
+                          }
+                        },
+                        "vectorIndexName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(?![\\-_+.])[a-z0-9][a-z0-9\\-_\\.]*"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "vectorField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pineconeConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "connectionString": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        },
+                        "namespace": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "redisEnterpriseCloudConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "endpoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "vectorIndexName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "vectorField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "rdsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "resourceArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):rds:[a-zA-Z0-9-]*:[0-9]{12}:cluster:[a-zA-Z0-9-]{1,63}"
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        },
+                        "databaseName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\-]+"
+                          }
+                        },
+                        "tableName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_\\.\\-]+"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "primaryKeyField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "vectorField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "customMetadataField": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "mongoDbAtlasConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "endpoint": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "databaseName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "collectionName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "vectorIndexName": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        },
+                        "credentialsSecretArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):secretsmanager:[a-z0-9-]{1,20}:([0-9]{12}|):secret:[a-zA-Z0-9!/_+=.@-]{1,512}"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "vectorField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "endpointServiceName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(?:arn:aws(?:-us-gov|-cn|-iso|-iso-[a-z])*:.+:.*:\\d+:.+/.+$|[a-zA-Z0-9*]+[a-zA-Z0-9._-]*)"
+                          }
+                        },
+                        "textIndexName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": ".*"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "neptuneAnalyticsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "graphArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:aws(|-cn|-us-gov):neptune-graph:[a-zA-Z0-9-]*:[0-9]{12}:graph/g-[a-zA-Z0-9]{10}"
+                          }
+                        },
+                        "fieldMapping": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "textField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "metadataField": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "s3VectorsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "vectorBucketArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "indexArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "indexName": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 3,
+                            "$max": 63
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "status": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "ACTIVE",
+                  "DELETING",
+                  "UPDATING",
+                  "FAILED",
+                  "DELETE_UNSUCCESSFUL"
+                ]
+              }
+            },
+            "createdAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "updatedAt": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "failureReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ConflictException",
+    "ServiceQuotaExceededException"
+  ]
+}

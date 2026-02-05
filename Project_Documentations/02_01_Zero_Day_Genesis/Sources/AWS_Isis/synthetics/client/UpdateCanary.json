@@ -1,0 +1,448 @@
+{
+  "operation": "UpdateCanary",
+  "service": "synthetics",
+  "http": {
+    "method": "PATCH",
+    "requestUri": "/canary/{name}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Name": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9a-z_\\-]+$"
+        }
+      },
+      "Code": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "S3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "S3Version": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "ZipFile": {
+              "required": false,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "Handler": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(([0-9a-zA-Z_-]+(\\/|\\.))*[0-9A-Za-z_\\\\-]+(\\.|::)[A-Za-z_][A-Za-z0-9_]*)?$"
+              }
+            },
+            "BlueprintTypes": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-zA-Z_\\-\\.]+"
+                }
+              }
+            },
+            "Dependencies": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Type": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "LambdaLayer"
+                        ]
+                      }
+                    },
+                    "Reference": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ExecutionRoleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "RuntimeVersion": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "Schedule": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Expression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "DurationInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 31622400
+              }
+            },
+            "RetryConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MaxRetries": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "RunConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "TimeoutInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 3,
+                "$max": 840
+              }
+            },
+            "MemoryInMB": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 960,
+                "$max": 3008
+              }
+            },
+            "ActiveTracing": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "EnvironmentVariables": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "EnvironmentVariableName",
+                "$value": "EnvironmentVariableValue"
+              }
+            },
+            "EphemeralStorage": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1024,
+                "$max": 10240
+              }
+            }
+          }
+        }
+      },
+      "SuccessRetentionPeriodInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "FailureRetentionPeriodInDays": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "VpcConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SubnetIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "SecurityGroupIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "Ipv6AllowedForDualStack": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "VisualReference": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "BaseScreenshots": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "ScreenshotName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    },
+                    "IgnoreCoordinates": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "BaseCanaryRunId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "BrowserType": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CHROME",
+                  "FIREFOX"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ArtifactS3Location": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "ArtifactConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3Encryption": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "EncryptionMode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "SSE_S3",
+                        "SSE_KMS"
+                      ]
+                    }
+                  },
+                  "KmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:(aws[a-zA-Z-]*)?:kms:[a-z]{2,4}(-[a-z]{2,4})?-[a-z]+-\\d{1}:\\d{12}:key/[\\w\\-\\/]+"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ProvisionedResourceCleanup": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "AUTOMATIC",
+            "OFF"
+          ]
+        }
+      },
+      "DryRunId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "VisualReferences": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BaseScreenshots": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "ScreenshotName": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "IgnoreCoordinates": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "BaseCanaryRunId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "BrowserType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CHROME",
+                    "FIREFOX"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "BrowserConfigs": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "BrowserType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CHROME",
+                    "FIREFOX"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerException",
+    "ValidationException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "RequestEntityTooLargeException",
+    "AccessDeniedException"
+  ]
+}

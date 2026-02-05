@@ -1,0 +1,180 @@
+{
+  "operation": "CreateDevEnvironment",
+  "service": "codecatalyst",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "spaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "projectName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "repositories": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "repositoryName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(?!.*[.]git$)[\\w\\-.]*"
+                }
+              },
+              "branchName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 100
+                }
+              }
+            }
+          }
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "alias": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "ides": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "runtime": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 400
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              }
+            }
+          }
+        }
+      },
+      "instanceType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "dev.standard1.small",
+            "dev.standard1.medium",
+            "dev.standard1.large",
+            "dev.standard1.xlarge"
+          ]
+        }
+      },
+      "inactivityTimeoutMinutes": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 0,
+          "$max": 1200
+        }
+      },
+      "persistentStorage": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "sizeInGiB": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 64
+              }
+            }
+          }
+        }
+      },
+      "vpcConnectionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "spaceName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "projectName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      },
+      "id": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+        }
+      },
+      "vpcConnectionName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]+(?:[-_\\.][a-zA-Z0-9]+)*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "ValidationException",
+    "ServiceQuotaExceededException",
+    "ResourceNotFoundException",
+    "AccessDeniedException"
+  ]
+}

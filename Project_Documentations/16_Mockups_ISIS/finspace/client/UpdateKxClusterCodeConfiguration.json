@@ -1,0 +1,128 @@
+{
+  "operation": "UpdateKxClusterCodeConfiguration",
+  "service": "finspace",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/kx/environments/{environmentId}/clusters/{clusterName}/configuration/code"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "environmentId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9]+$"
+        }
+      },
+      "clusterName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9][a-zA-Z0-9-_]*[a-zA-Z0-9]$"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "code": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Bucket": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-z0-9][a-z0-9\\.\\-]*[a-z0-9]$"
+              }
+            },
+            "s3Key": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9\\/\\!\\-_\\.\\*'\\(\\)]+$"
+              }
+            },
+            "s3ObjectVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1000
+              }
+            }
+          }
+        }
+      },
+      "initializationScript": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9\\_\\-\\.\\/\\\\]+$"
+        }
+      },
+      "commandLineArguments": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(?![Aa][Ww][Ss])(s|([a-zA-Z][a-zA-Z0-9_]+))|(AWS_ZIP_DEFAULT)"
+                }
+              },
+              "value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9_:./,; ]+$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "deploymentConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "deploymentStrategy": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "NO_RESTART",
+                  "ROLLING",
+                  "FORCE"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {}
+  },
+  "errors": [
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "LimitExceededException",
+    "ValidationException",
+    "ConflictException",
+    "ResourceNotFoundException"
+  ]
+}

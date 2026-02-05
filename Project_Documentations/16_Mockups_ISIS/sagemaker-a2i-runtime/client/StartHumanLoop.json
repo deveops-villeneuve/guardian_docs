@@ -1,0 +1,83 @@
+{
+  "operation": "StartHumanLoop",
+  "service": "sagemaker-a2i-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/human-loops"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "HumanLoopName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-z0-9](-*[a-z0-9])*$"
+        }
+      },
+      "FlowDefinitionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:flow-definition/.*"
+        }
+      },
+      "HumanLoopInput": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "InputContent": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": null,
+                "$max": 3145728
+              }
+            }
+          }
+        }
+      },
+      "DataAttributes": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ContentClassifiers": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "FreeOfPersonallyIdentifiableInformation",
+                    "FreeOfAdultContent"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "HumanLoopArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:human-loop/.*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "InternalServerException",
+    "ConflictException"
+  ]
+}

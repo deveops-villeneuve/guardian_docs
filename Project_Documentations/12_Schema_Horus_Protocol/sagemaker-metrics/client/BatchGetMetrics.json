@@ -1,0 +1,146 @@
+{
+  "operation": "BatchGetMetrics",
+  "service": "sagemaker-metrics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/BatchGetMetrics"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "MetricQueries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "MetricName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".+"
+                }
+              },
+              "ResourceArn": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:[a-z\\-].*/.*"
+                }
+              },
+              "MetricStat": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Min",
+                    "Max",
+                    "Avg",
+                    "Count",
+                    "StdDev",
+                    "Last"
+                  ]
+                }
+              },
+              "Period": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "OneMinute",
+                    "FiveMinute",
+                    "OneHour",
+                    "IterationNumber"
+                  ]
+                }
+              },
+              "XAxisType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IterationNumber",
+                    "Timestamp"
+                  ]
+                }
+              },
+              "Start": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "End": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "MetricQueryResults": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Complete",
+                    "Truncated",
+                    "InternalError",
+                    "ValidationError"
+                  ]
+                }
+              },
+              "Message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": ".*"
+                }
+              },
+              "XAxisValues": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "integer",
+                    "$min": null,
+                    "$max": null
+                  }
+                }
+              },
+              "MetricValues": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "float"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

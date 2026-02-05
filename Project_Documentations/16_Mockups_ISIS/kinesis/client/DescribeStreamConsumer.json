@@ -1,0 +1,90 @@
+{
+  "operation": "DescribeStreamConsumer",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      },
+      "ConsumerName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "ConsumerARN": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ConsumerDescription": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ConsumerName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "ConsumerARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+"
+              }
+            },
+            "ConsumerStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "DELETING",
+                  "ACTIVE"
+                ]
+              }
+            },
+            "ConsumerCreationTimestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "StreamARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "ResourceNotFoundException",
+    "InvalidArgumentException"
+  ]
+}

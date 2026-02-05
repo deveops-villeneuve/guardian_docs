@@ -1,0 +1,129 @@
+{
+  "operation": "ListAvailabilityConfigurations",
+  "service": "workmail",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "OrganizationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^m-[0-9a-f]{32}$"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*|[a-zA-Z0-9/+=]{1,1024}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AvailabilityConfigurations": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DomainName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.-]+"
+                }
+              },
+              "ProviderType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "EWS",
+                    "LAMBDA"
+                  ]
+                }
+              },
+              "EwsProvider": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "EwsEndpoint": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "https?://[A-Za-z0-9.-]+(:[0-9]+)?/.*"
+                      }
+                    },
+                    "EwsUsername": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\u0020-\\u00FF]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "LambdaProvider": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "LambdaArn": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:aws:lambda:[a-z]{2}-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9\\-_\\.]+(:(\\$LATEST|[a-zA-Z0-9\\-_]+))?"
+                      }
+                    }
+                  }
+                }
+              },
+              "DateCreated": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DateModified": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\S\\s]*|[a-zA-Z0-9/+=]{1,1024}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "OrganizationNotFoundException",
+    "OrganizationStateException",
+    "InvalidParameterException"
+  ]
+}

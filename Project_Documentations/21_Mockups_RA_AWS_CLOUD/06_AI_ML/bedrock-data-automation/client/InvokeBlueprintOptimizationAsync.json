@@ -1,0 +1,204 @@
+{
+  "operation": "InvokeBlueprintOptimizationAsync",
+  "service": "bedrock-data-automation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/invokeBlueprintOptimizationAsync",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "blueprint": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "blueprintArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws(|-cn|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(bedrock-data-automation-public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})"
+              }
+            },
+            "stage": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DEVELOPMENT",
+                  "LIVE"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "samples": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "assetS3Object": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "version": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              },
+              "groundTruthS3Object": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3Uri": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                      }
+                    },
+                    "version": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 1024
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "s3Object": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "s3Uri": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?"
+                    }
+                  },
+                  "version": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 1024
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataAutomationProfileArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-us-gov):bedrock:[a-zA-Z0-9-]*:(aws|[0-9]{12}):data-automation-profile/[a-zA-Z0-9-_.]+"
+        }
+      },
+      "encryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "kmsKeyId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[A-Za-z0-9][A-Za-z0-9:_/+=,@.-]+"
+              }
+            },
+            "kmsEncryptionContext": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "EncryptionContextKey",
+                "$value": "EncryptionContextValue"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "invocationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):bedrock:[a-zA-Z0-9-]*:[0-9]{12}:blueprint-optimization-invocation/[a-zA-Z0-9-_]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "AccessDeniedException",
+    "ResourceNotFoundException"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "operation": "GetAutomatedReasoningPolicyNextScenario",
+  "service": "bedrock",
+  "http": {
+    "method": "GET",
+    "requestUri": "/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/scenarios",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "buildWorkflowId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-?[a-f0-9]{4}-?4[a-f0-9]{3}-?[89ab][a-f0-9]{3}-?[a-f0-9]{12}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "policyArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?"
+        }
+      },
+      "scenario": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "expression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            },
+            "alternateExpression": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            },
+            "expectedResult": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "VALID",
+                  "INVALID",
+                  "SATISFIABLE",
+                  "IMPOSSIBLE",
+                  "TRANSLATION_AMBIGUOUS",
+                  "TOO_COMPLEX",
+                  "NO_TRANSLATION"
+                ]
+              }
+            },
+            "ruleIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[A-Z][0-9A-Z]{11}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException"
+  ]
+}

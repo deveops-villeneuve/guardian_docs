@@ -1,0 +1,101 @@
+{
+  "operation": "CreateEdgeDeploymentStage",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "EdgeDeploymentPlanName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+        }
+      },
+      "Stages": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "StageName": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+                }
+              },
+              "DeviceSelectionConfig": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "DeviceSubsetType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "PERCENTAGE",
+                          "SELECTION",
+                          "NAMECONTAINS"
+                        ]
+                      }
+                    },
+                    "Percentage": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": 100
+                      }
+                    },
+                    "DeviceNames": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "DeviceNameContains": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}"
+                      }
+                    }
+                  }
+                }
+              },
+              "DeploymentConfig": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "FailureHandlingPolicy": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "ROLLBACK_ON_FAILURE",
+                          "DO_NOTHING"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": null,
+  "errors": [
+    "ResourceLimitExceeded"
+  ]
+}

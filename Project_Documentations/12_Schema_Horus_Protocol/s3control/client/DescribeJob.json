@@ -1,0 +1,902 @@
+{
+  "operation": "DescribeJob",
+  "service": "s3control",
+  "http": {
+    "method": "GET",
+    "requestUri": "/v20180820/jobs/{id}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{12}$"
+        }
+      },
+      "JobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\-\\_]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Job": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "JobId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9\\-\\_]+"
+              }
+            },
+            "ConfirmationRequired": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 256
+              }
+            },
+            "JobArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]+:s3:[a-zA-Z0-9\\-]+:\\d{12}:job\\/.*"
+              }
+            },
+            "Status": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Active",
+                  "Cancelled",
+                  "Cancelling",
+                  "Complete",
+                  "Completing",
+                  "Failed",
+                  "Failing",
+                  "New",
+                  "Paused",
+                  "Pausing",
+                  "Preparing",
+                  "Ready",
+                  "Suspended"
+                ]
+              }
+            },
+            "Manifest": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Spec": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Format": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "S3BatchOperations_CSV_20180820",
+                              "S3InventoryReport_CSV_20161130"
+                            ]
+                          }
+                        },
+                        "Fields": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Location": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ObjectArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[^:]+:s3:.*"
+                          }
+                        },
+                        "ObjectVersionId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2000
+                          }
+                        },
+                        "ETag": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1024
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Operation": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "LambdaInvoke": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "FunctionArn": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST|[a-zA-Z0-9-_]+))?"
+                          }
+                        },
+                        "InvocationSchemaVersion": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 64
+                          }
+                        },
+                        "UserArguments": {
+                          "required": false,
+                          "shape": {
+                            "$type": "map",
+                            "$key": "NonEmptyMaxLength64String",
+                            "$value": "MaxLength1024String"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3PutObjectCopy": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TargetResource": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[^:]+:(s3|s3express):.*"
+                          }
+                        },
+                        "CannedAccessControlList": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "private",
+                              "public-read",
+                              "public-read-write",
+                              "aws-exec-read",
+                              "authenticated-read",
+                              "bucket-owner-read",
+                              "bucket-owner-full-control"
+                            ]
+                          }
+                        },
+                        "AccessControlGrants": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "MetadataDirective": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "COPY",
+                              "REPLACE"
+                            ]
+                          }
+                        },
+                        "ModifiedSinceConstraint": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "NewObjectMetadata": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "CacheControl": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentDisposition": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentEncoding": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentLanguage": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "UserMetadata": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentLength": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentMD5": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ContentType": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "HttpExpiresDate": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "RequesterCharged": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "SSEAlgorithm": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "NewObjectTagging": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "RedirectLocation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2048
+                          }
+                        },
+                        "RequesterPays": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "StorageClass": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "STANDARD",
+                              "STANDARD_IA",
+                              "ONEZONE_IA",
+                              "GLACIER",
+                              "INTELLIGENT_TIERING",
+                              "DEEP_ARCHIVE",
+                              "GLACIER_IR"
+                            ]
+                          }
+                        },
+                        "UnModifiedSinceConstraint": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "SSEAwsKmsKeyId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2000
+                          }
+                        },
+                        "TargetKeyPrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1024
+                          }
+                        },
+                        "ObjectLockLegalHoldStatus": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "OFF",
+                              "ON"
+                            ]
+                          }
+                        },
+                        "ObjectLockMode": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "COMPLIANCE",
+                              "GOVERNANCE"
+                            ]
+                          }
+                        },
+                        "ObjectLockRetainUntilDate": {
+                          "required": false,
+                          "shape": {
+                            "$type": "timestamp"
+                          }
+                        },
+                        "BucketKeyEnabled": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "ChecksumAlgorithm": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CRC32",
+                              "CRC32C",
+                              "SHA1",
+                              "SHA256",
+                              "CRC64NVME"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3PutObjectAcl": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "AccessControlPolicy": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "AccessControlList": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CannedAccessControlList": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3PutObjectTagging": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TagSet": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3DeleteObjectTagging": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "S3InitiateRestoreObject": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ExpirationInDays": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "GlacierJobTier": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "BULK",
+                              "STANDARD"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3PutObjectLegalHold": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "LegalHold": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "Status": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3PutObjectRetention": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "BypassGovernanceRetention": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "Retention": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "RetainUntilDate": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Mode": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "S3ReplicateObject": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "S3ComputeObjectChecksum": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ChecksumAlgorithm": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "CRC32",
+                              "CRC32C",
+                              "CRC64NVME",
+                              "MD5",
+                              "SHA1",
+                              "SHA256"
+                            ]
+                          }
+                        },
+                        "ChecksumType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "FULL_OBJECT",
+                              "COMPOSITE"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Priority": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 0,
+                "$max": 2147483647
+              }
+            },
+            "ProgressSummary": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "TotalNumberOfTasks": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "NumberOfTasksSucceeded": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "NumberOfTasksFailed": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  },
+                  "Timers": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ElapsedTimeInActiveSeconds": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "StatusUpdateReason": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 256
+              }
+            },
+            "FailureReasons": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "FailureCode": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 64
+                      }
+                    },
+                    "FailureReason": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Report": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Bucket": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[^:]+:s3:.*"
+                    }
+                  },
+                  "Format": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "Report_CSV_20180820"
+                      ]
+                    }
+                  },
+                  "Enabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "Prefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 512
+                    }
+                  },
+                  "ReportScope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AllTasks",
+                        "FailedTasksOnly"
+                      ]
+                    }
+                  },
+                  "ExpectedBucketOwner": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^\\d{12}$"
+                    }
+                  }
+                }
+              }
+            },
+            "CreationTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "TerminationDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "RoleArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:[^:]+:iam::\\d{12}:role/.*"
+              }
+            },
+            "SuspendedDate": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "SuspendedCause": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 1,
+                "$max": 1024
+              }
+            },
+            "ManifestGenerator": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "S3JobManifestGenerator": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ExpectedBucketOwner": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^\\d{12}$"
+                          }
+                        },
+                        "SourceBucket": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[^:]+:s3:.*"
+                          }
+                        },
+                        "ManifestOutputLocation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ExpectedManifestBucketOwner": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Bucket": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "ManifestPrefix": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ManifestEncryption": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ManifestFormat": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "Filter": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "EligibleForReplication": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CreatedAfter": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CreatedBefore": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ObjectReplicationStatuses": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "KeyNameConstraint": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ObjectSizeGreaterThanBytes": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ObjectSizeLessThanBytes": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "MatchAnyStorageClass": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "MatchAnyObjectEncryption": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "EnableManifestOutput": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "GeneratedManifestDescriptor": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Format": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "S3InventoryReport_CSV_20211130"
+                      ]
+                    }
+                  },
+                  "Location": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ObjectArn": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "arn:[^:]+:s3:.*"
+                          }
+                        },
+                        "ObjectVersionId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2000
+                          }
+                        },
+                        "ETag": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 1024
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "TooManyRequestsException",
+    "NotFoundException",
+    "InternalServiceException"
+  ]
+}

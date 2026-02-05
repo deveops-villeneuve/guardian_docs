@@ -1,0 +1,85 @@
+{
+  "operation": "RegisterStreamConsumer",
+  "service": "kinesis",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StreamARN": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+"
+        }
+      },
+      "ConsumerName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Consumer": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ConsumerName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "ConsumerARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+"
+              }
+            },
+            "ConsumerStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CREATING",
+                  "DELETING",
+                  "ACTIVE"
+                ]
+              }
+            },
+            "ConsumerCreationTimestamp": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidArgumentException",
+    "LimitExceededException",
+    "ResourceInUseException",
+    "ResourceNotFoundException"
+  ]
+}

@@ -1,0 +1,650 @@
+{
+  "operation": "SearchContacts",
+  "service": "connect",
+  "http": {
+    "method": "POST",
+    "requestUri": "/search-contacts"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "InstanceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "TimeRange": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "INITIATION_TIMESTAMP",
+                  "SCHEDULED_TIMESTAMP",
+                  "CONNECTED_TO_AGENT_TIMESTAMP",
+                  "DISCONNECT_TIMESTAMP",
+                  "ENQUEUE_TIMESTAMP"
+                ]
+              }
+            },
+            "StartTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "EndTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "SearchCriteria": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Name": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SearchText": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": 128
+                      }
+                    }
+                  },
+                  "MatchType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MATCH_ALL",
+                        "MATCH_ANY",
+                        "MATCH_EXACT",
+                        "MATCH_NONE"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "AgentIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              }
+            },
+            "AgentHierarchyGroups": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "L1Ids": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "L2Ids": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "L3Ids": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "L4Ids": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  },
+                  "L5Ids": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Channels": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "VOICE",
+                    "CHAT",
+                    "TASK",
+                    "EMAIL"
+                  ]
+                }
+              }
+            },
+            "ContactAnalysis": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Transcript": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Criteria": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "MatchType": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "MATCH_ALL",
+                              "MATCH_ANY",
+                              "MATCH_EXACT",
+                              "MATCH_NONE"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "InitiationMethods": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "INBOUND",
+                    "OUTBOUND",
+                    "TRANSFER",
+                    "QUEUE_TRANSFER",
+                    "CALLBACK",
+                    "API",
+                    "DISCONNECT",
+                    "MONITOR",
+                    "EXTERNAL_OUTBOUND",
+                    "WEBRTC_API",
+                    "AGENT_REPLY",
+                    "FLOW"
+                  ]
+                }
+              }
+            },
+            "QueueIds": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            },
+            "RoutingCriteria": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Steps": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "AgentCriteria": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "AdditionalTimeRange": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Criteria": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "TimeRange": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TimestampCondition": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MatchType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MATCH_ALL",
+                        "MATCH_ANY",
+                        "MATCH_EXACT",
+                        "MATCH_NONE"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "SearchableContactAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Criteria": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MatchType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MATCH_ALL",
+                        "MATCH_ANY",
+                        "MATCH_EXACT",
+                        "MATCH_NONE"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "SearchableSegmentAttributes": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Criteria": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Values": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MatchType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MATCH_ALL",
+                        "MATCH_ANY",
+                        "MATCH_EXACT",
+                        "MATCH_NONE"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100000
+        }
+      },
+      "Sort": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "FieldName": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "INITIATION_TIMESTAMP",
+                  "SCHEDULED_TIMESTAMP",
+                  "CONNECTED_TO_AGENT_TIMESTAMP",
+                  "DISCONNECT_TIMESTAMP",
+                  "INITIATION_METHOD",
+                  "CHANNEL",
+                  "EXPIRY_TIMESTAMP"
+                ]
+              }
+            },
+            "Order": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ASCENDING",
+                  "DESCENDING"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Contacts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "InitialContactId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "PreviousContactId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "InitiationMethod": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "INBOUND",
+                    "OUTBOUND",
+                    "TRANSFER",
+                    "QUEUE_TRANSFER",
+                    "CALLBACK",
+                    "API",
+                    "DISCONNECT",
+                    "MONITOR",
+                    "EXTERNAL_OUTBOUND",
+                    "WEBRTC_API",
+                    "AGENT_REPLY",
+                    "FLOW"
+                  ]
+                }
+              },
+              "Channel": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VOICE",
+                    "CHAT",
+                    "TASK",
+                    "EMAIL"
+                  ]
+                }
+              },
+              "QueueInfo": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "EnqueueTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "AgentInfo": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Id": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 256
+                      }
+                    },
+                    "ConnectedToAgentTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    }
+                  }
+                }
+              },
+              "InitiationTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "DisconnectTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "ScheduledTimestamp": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "SegmentAttributes": {
+                "required": false,
+                "shape": {
+                  "$type": "map",
+                  "$key": "SegmentAttributeName",
+                  "$value": "ContactSearchSummarySegmentAttributeValue"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "RoutingCriteria": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Steps": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "ActivationTimestamp": {
+                      "required": false,
+                      "shape": {
+                        "$type": "timestamp"
+                      }
+                    },
+                    "Index": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100000
+        }
+      },
+      "TotalCount": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "InvalidParameterException",
+    "ResourceNotFoundException",
+    "InternalServiceException",
+    "ThrottlingException"
+  ]
+}

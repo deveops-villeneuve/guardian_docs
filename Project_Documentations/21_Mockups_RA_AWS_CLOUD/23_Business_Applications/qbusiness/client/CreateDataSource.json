@@ -1,0 +1,458 @@
+{
+  "operation": "CreateDataSource",
+  "service": "qbusiness",
+  "http": {
+    "method": "POST",
+    "requestUri": "/applications/{applicationId}/indices/{indexId}/datasources",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "applicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "indexId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "displayName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9_-]*"
+        }
+      },
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {}
+        }
+      },
+      "vpcConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "subnetIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            },
+            "securityGroupIds": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[-0-9a-zA-Z]+"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "syncSchedule": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "roleArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+        }
+      },
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "documentEnrichmentConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "inlineConfigurations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "condition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "operator": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "target": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "key": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "value": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "attributeValueOperator": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "documentContentOperator": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "DELETE"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "preExtractionHookConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "invocationCondition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "key": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_][a-zA-Z0-9_-]*"
+                          }
+                        },
+                        "operator": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "GREATER_THAN",
+                              "GREATER_THAN_OR_EQUALS",
+                              "LESS_THAN",
+                              "LESS_THAN_OR_EQUALS",
+                              "EQUALS",
+                              "NOT_EQUALS",
+                              "CONTAINS",
+                              "NOT_CONTAINS",
+                              "EXISTS",
+                              "NOT_EXISTS",
+                              "BEGINS_WITH"
+                            ]
+                          }
+                        },
+                        "value": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "stringValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "stringListValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "longValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "dateValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "lambdaArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[a-zA-Z-]*:lambda:[a-z-]*-[0-9]:[0-9]{12}:function:[a-zA-Z0-9-_]+(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?(:[a-zA-Z0-9-_]+)?"
+                    }
+                  },
+                  "s3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+                    }
+                  },
+                  "roleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+                    }
+                  }
+                }
+              }
+            },
+            "postExtractionHookConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "invocationCondition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "key": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_][a-zA-Z0-9_-]*"
+                          }
+                        },
+                        "operator": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "GREATER_THAN",
+                              "GREATER_THAN_OR_EQUALS",
+                              "LESS_THAN",
+                              "LESS_THAN_OR_EQUALS",
+                              "EQUALS",
+                              "NOT_EQUALS",
+                              "CONTAINS",
+                              "NOT_CONTAINS",
+                              "EXISTS",
+                              "NOT_EXISTS",
+                              "BEGINS_WITH"
+                            ]
+                          }
+                        },
+                        "value": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "stringValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "stringListValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "longValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "dateValue": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "lambdaArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:aws[a-zA-Z-]*:lambda:[a-z-]*-[0-9]:[0-9]{12}:function:[a-zA-Z0-9-_]+(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?(:[a-zA-Z0-9-_]+)?"
+                    }
+                  },
+                  "s3BucketName": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]"
+                    }
+                  },
+                  "roleArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "mediaExtractionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "imageExtractionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "imageExtractionStatus": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "audioExtractionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "audioExtractionStatus": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "videoExtractionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "videoExtractionStatus": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "ENABLED",
+                        "DISABLED"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "dataSourceId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][a-zA-Z0-9-]{35}"
+        }
+      },
+      "dataSourceArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:[a-z0-9-\\.]{1,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[a-z0-9-\\.]{0,63}:[^/].{0,1023}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ConflictException",
+    "ThrottlingException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ServiceQuotaExceededException"
+  ]
+}

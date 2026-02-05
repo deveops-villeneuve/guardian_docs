@@ -1,0 +1,100 @@
+{
+  "operation": "CopyBackupToRegion",
+  "service": "cloudhsmv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DestinationRegion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z]{2}(-(gov))?-(east|west|north|south|central){1,2}-\\d"
+        }
+      },
+      "BackupId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "backup-[2-7a-zA-Z]{11,16}"
+        }
+      },
+      "TagList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "DestinationBackup": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "CreateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "SourceRegion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-z]{2}(-(gov))?-(east|west|north|south|central){1,2}-\\d"
+              }
+            },
+            "SourceBackup": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "backup-[2-7a-zA-Z]{11,16}"
+              }
+            },
+            "SourceCluster": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "cluster-[2-7a-zA-Z]{11,16}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "CloudHsmAccessDeniedException",
+    "CloudHsmInternalFailureException",
+    "CloudHsmInvalidRequestException",
+    "CloudHsmResourceNotFoundException",
+    "CloudHsmServiceException",
+    "CloudHsmTagException"
+  ]
+}

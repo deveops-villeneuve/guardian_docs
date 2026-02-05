@@ -1,0 +1,100 @@
+{
+  "operation": "CreateJobForDevices",
+  "service": "panorama",
+  "http": {
+    "method": "POST",
+    "requestUri": "/jobs",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "DeviceIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+          }
+        }
+      },
+      "DeviceJobConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "OTAJobConfig": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AllowMajorVersionUpdate": {
+                    "required": false,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  },
+                  "ImageVersion": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^.+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "JobType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "OTA",
+            "REBOOT"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Jobs": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "DeviceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+                }
+              },
+              "JobId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-zA-Z0-9\\-\\_]+$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "ValidationException",
+    "AccessDeniedException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

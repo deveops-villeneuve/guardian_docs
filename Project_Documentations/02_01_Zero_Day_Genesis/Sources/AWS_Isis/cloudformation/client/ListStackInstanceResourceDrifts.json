@@ -1,0 +1,211 @@
+{
+  "operation": "ListStackInstanceResourceDrifts",
+  "service": "cloudformation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "StackSetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z][-a-zA-Z0-9]*(?::[a-zA-Z0-9]{8}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{12})?"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "StackInstanceResourceDriftStatuses": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "IN_SYNC",
+              "MODIFIED",
+              "DELETED",
+              "NOT_CHECKED",
+              "UNKNOWN",
+              "UNSUPPORTED"
+            ]
+          }
+        }
+      },
+      "StackInstanceAccount": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[0-9]{12}$"
+        }
+      },
+      "StackInstanceRegion": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]{1,128}$"
+        }
+      },
+      "OperationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9][-a-zA-Z0-9]*"
+        }
+      },
+      "CallAs": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SELF",
+            "DELEGATED_ADMIN"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Summaries": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "StackId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "LogicalResourceId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "PhysicalResourceId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "PhysicalResourceIdContext": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "Key": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "Value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "ResourceType": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "PropertyDifferences": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "PropertyPath": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "ExpectedValue": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "ActualValue": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "DifferenceType": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              },
+              "StackResourceDriftStatus": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "IN_SYNC",
+                    "MODIFIED",
+                    "DELETED",
+                    "NOT_CHECKED",
+                    "UNKNOWN",
+                    "UNSUPPORTED"
+                  ]
+                }
+              },
+              "Timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "StackSetNotFoundException",
+    "StackInstanceNotFoundException",
+    "OperationNotFoundException"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "operation": "StartCommitmentPurchaseAnalysis",
+  "service": "ce",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "CommitmentPurchaseAnalysisConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SavingsPlansPurchaseAnalysisConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AccountScope": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PAYER",
+                        "LINKED"
+                      ]
+                    }
+                  },
+                  "AccountId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[0-9]{12}"
+                    }
+                  },
+                  "AnalysisType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "MAX_SAVINGS",
+                        "CUSTOM_COMMITMENT"
+                      ]
+                    }
+                  },
+                  "SavingsPlansToAdd": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "PaymentOption": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SavingsPlansType": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "Region": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "InstanceFamily": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "TermInYears": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "SavingsPlansCommitment": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "OfferingId": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "SavingsPlansToExclude": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$pattern": "^[\\S\\s]{8}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{12}$"
+                      }
+                    }
+                  },
+                  "LookBackTimePeriod": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Start": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(\\d{4}-\\d{2}-\\d{2})(T\\d{2}:\\d{2}:\\d{2}Z)?"
+                          }
+                        },
+                        "End": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "(\\d{4}-\\d{2}-\\d{2})(T\\d{2}:\\d{2}:\\d{2}Z)?"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "AnalysisId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\S\\s]{8}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{4}-[\\S\\s]{12}$"
+        }
+      },
+      "AnalysisStartedTime": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(([+-]\\d\\d:\\d\\d)|Z)$"
+        }
+      },
+      "EstimatedCompletionTime": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(([+-]\\d\\d:\\d\\d)|Z)$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "ServiceQuotaExceededException",
+    "DataUnavailableException",
+    "GenerationExistsException"
+  ]
+}

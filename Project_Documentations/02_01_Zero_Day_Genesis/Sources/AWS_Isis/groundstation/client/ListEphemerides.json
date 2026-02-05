@@ -1,0 +1,194 @@
+{
+  "operation": "ListEphemerides",
+  "service": "groundstation",
+  "http": {
+    "method": "POST",
+    "requestUri": "/ephemerides",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "satelliteId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+        }
+      },
+      "ephemerisType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "TLE",
+            "OEM",
+            "AZ_EL",
+            "SERVICE_MANAGED"
+          ]
+        }
+      },
+      "startTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "statusList": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "VALIDATING",
+              "INVALID",
+              "ERROR",
+              "ENABLED",
+              "DISABLED",
+              "EXPIRED"
+            ]
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-/+_.=]+"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-/+_.=]+"
+        }
+      },
+      "ephemerides": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ephemerisId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+                }
+              },
+              "ephemerisType": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "TLE",
+                    "OEM",
+                    "AZ_EL",
+                    "SERVICE_MANAGED"
+                  ]
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "VALIDATING",
+                    "INVALID",
+                    "ERROR",
+                    "ENABLED",
+                    "DISABLED",
+                    "EXPIRED"
+                  ]
+                }
+              },
+              "priority": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 0,
+                  "$max": 99999
+                }
+              },
+              "enabled": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              },
+              "creationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[ a-zA-Z0-9_:-]{1,256}"
+                }
+              },
+              "sourceS3Object": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "bucket": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-z0-9.-]{3,63}"
+                      }
+                    },
+                    "key": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9!*'\\)\\(./_-]{1,1024}"
+                      }
+                    },
+                    "version": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\s\\S]{1,1024}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidParameterException",
+    "DependencyException",
+    "ResourceNotFoundException"
+  ]
+}

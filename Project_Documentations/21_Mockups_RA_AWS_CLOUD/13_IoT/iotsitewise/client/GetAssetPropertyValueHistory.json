@@ -1,0 +1,198 @@
+{
+  "operation": "GetAssetPropertyValueHistory",
+  "service": "iotsitewise",
+  "http": {
+    "method": "GET",
+    "requestUri": "/properties/history"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "assetId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "propertyId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "propertyAlias": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[^\\u0000-\\u001F\\u007F]+"
+        }
+      },
+      "startDate": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endDate": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "qualities": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "enum",
+            "$values": [
+              "GOOD",
+              "BAD",
+              "UNCERTAIN"
+            ]
+          }
+        }
+      },
+      "timeOrdering": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASCENDING",
+            "DESCENDING"
+          ]
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "assetPropertyValueHistory": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "stringValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "integerValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": null,
+                        "$max": null
+                      }
+                    },
+                    "doubleValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "float"
+                      }
+                    },
+                    "booleanValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    },
+                    "nullValue": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "valueType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "timeInSeconds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 1,
+                        "$max": 9223372036854774
+                      }
+                    },
+                    "offsetInNanos": {
+                      "required": false,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 0,
+                        "$max": 999999999
+                      }
+                    }
+                  }
+                }
+              },
+              "quality": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "GOOD",
+                    "BAD",
+                    "UNCERTAIN"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9+/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceNotFoundException",
+    "InternalFailureException",
+    "ThrottlingException",
+    "ServiceUnavailableException"
+  ]
+}

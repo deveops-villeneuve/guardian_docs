@@ -1,0 +1,156 @@
+{
+  "operation": "CreatePlayerSessions",
+  "service": "gamelift",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "GameSessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:/-]+"
+        }
+      },
+      "PlayerIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 1024
+          }
+        }
+      },
+      "PlayerDataMap": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "NonZeroAndMaxString",
+          "$value": "PlayerData"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "PlayerSessions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "PlayerSessionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^psess-\\S+"
+                }
+              },
+              "PlayerId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "GameSessionId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 1024
+                }
+              },
+              "FleetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[a-z]*fleet-[a-zA-Z0-9\\-]+"
+                }
+              },
+              "FleetArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:.*:[a-z]*fleet\\/[a-z]*fleet-[a-zA-Z0-9\\-]+$"
+                }
+              },
+              "CreationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "TerminationTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "RESERVED",
+                    "ACTIVE",
+                    "COMPLETED",
+                    "TIMEDOUT"
+                  ]
+                }
+              },
+              "IpAddress": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9A-Fa-f\\:\\.]+"
+                }
+              },
+              "DnsName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "Port": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 60000
+                }
+              },
+              "PlayerData": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServiceException",
+    "UnauthorizedException",
+    "InvalidGameSessionStatusException",
+    "GameSessionFullException",
+    "TerminalRoutingStrategyException",
+    "InvalidRequestException",
+    "NotFoundException"
+  ]
+}

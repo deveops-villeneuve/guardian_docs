@@ -1,0 +1,1169 @@
+{
+  "operation": "CreateApplication",
+  "service": "kinesisanalyticsv2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.-]+"
+        }
+      },
+      "ApplicationDescription": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      },
+      "RuntimeEnvironment": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "SQL-1_0",
+            "FLINK-1_6",
+            "FLINK-1_8",
+            "ZEPPELIN-FLINK-1_0",
+            "FLINK-1_11",
+            "FLINK-1_13",
+            "ZEPPELIN-FLINK-2_0",
+            "FLINK-1_15",
+            "ZEPPELIN-FLINK-3_0",
+            "FLINK-1_18",
+            "FLINK-1_19",
+            "FLINK-1_20"
+          ]
+        }
+      },
+      "ServiceExecutionRole": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:.*"
+        }
+      },
+      "ApplicationConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SqlApplicationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "Inputs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "NamePrefix": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "InputProcessingConfiguration": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "KinesisStreamsInput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "KinesisFirehoseInput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "InputParallelism": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "InputSchema": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Outputs": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "KinesisStreamsOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "KinesisFirehoseOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "LambdaOutput": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "DestinationSchema": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ReferenceDataSources": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "TableName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "S3ReferenceDataSource": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "ReferenceSchema": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "FlinkApplicationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CheckpointConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConfigurationType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DEFAULT",
+                              "CUSTOM"
+                            ]
+                          }
+                        },
+                        "CheckpointingEnabled": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        },
+                        "CheckpointInterval": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "MinPauseBetweenCheckpoints": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "MonitoringConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConfigurationType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DEFAULT",
+                              "CUSTOM"
+                            ]
+                          }
+                        },
+                        "MetricsLevel": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "APPLICATION",
+                              "TASK",
+                              "OPERATOR",
+                              "PARALLELISM"
+                            ]
+                          }
+                        },
+                        "LogLevel": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "INFO",
+                              "WARN",
+                              "ERROR",
+                              "DEBUG"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ParallelismConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ConfigurationType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "DEFAULT",
+                              "CUSTOM"
+                            ]
+                          }
+                        },
+                        "Parallelism": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "ParallelismPerKPU": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 1,
+                            "$max": null
+                          }
+                        },
+                        "AutoScalingEnabled": {
+                          "required": false,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "EnvironmentProperties": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "PropertyGroups": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "PropertyGroupId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "PropertyMap": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationCodeConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "CodeContent": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "TextContent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 0,
+                            "$max": 102400
+                          }
+                        },
+                        "ZipFileContent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "blob",
+                            "$streaming": false
+                          }
+                        },
+                        "S3ContentLocation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BucketARN": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "FileKey": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "ObjectVersion": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "CodeContentType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "PLAINTEXT",
+                        "ZIPFILE"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationSnapshotConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SnapshotsEnabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationSystemRollbackConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RollbackEnabled": {
+                    "required": true,
+                    "shape": {
+                      "$type": "boolean"
+                    }
+                  }
+                }
+              }
+            },
+            "VpcConfigurations": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "SubnetIds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "SecurityGroupIds": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ZeppelinApplicationConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "MonitoringConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "LogLevel": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "INFO",
+                              "WARN",
+                              "ERROR",
+                              "DEBUG"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "CatalogConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "GlueDataCatalogConfiguration": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "DatabaseARN": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "DeployAsApplicationConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "S3ContentLocation": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "BucketARN": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "BasePath": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "CustomArtifactsConfiguration": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "ArtifactType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "S3ContentLocation": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "MavenReference": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationEncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 2048
+                    }
+                  },
+                  "KeyType": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AWS_OWNED_KEY",
+                        "CUSTOMER_MANAGED_KEY"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CloudWatchLoggingOptions": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "LogStreamARN": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:.*"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Value": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "ApplicationMode": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "STREAMING",
+            "INTERACTIVE"
+          ]
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationDetail": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ApplicationARN": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*"
+              }
+            },
+            "ApplicationDescription": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$min": 0,
+                "$max": 1024
+              }
+            },
+            "ApplicationName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9_.-]+"
+              }
+            },
+            "RuntimeEnvironment": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "SQL-1_0",
+                  "FLINK-1_6",
+                  "FLINK-1_8",
+                  "ZEPPELIN-FLINK-1_0",
+                  "FLINK-1_11",
+                  "FLINK-1_13",
+                  "ZEPPELIN-FLINK-2_0",
+                  "FLINK-1_15",
+                  "ZEPPELIN-FLINK-3_0",
+                  "FLINK-1_18",
+                  "FLINK-1_19",
+                  "FLINK-1_20"
+                ]
+              }
+            },
+            "ServiceExecutionRole": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:.*"
+              }
+            },
+            "ApplicationStatus": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "DELETING",
+                  "STARTING",
+                  "STOPPING",
+                  "READY",
+                  "RUNNING",
+                  "UPDATING",
+                  "AUTOSCALING",
+                  "FORCE_STOPPING",
+                  "ROLLING_BACK",
+                  "MAINTENANCE",
+                  "ROLLED_BACK"
+                ]
+              }
+            },
+            "ApplicationVersionId": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 999999999
+              }
+            },
+            "CreateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "LastUpdateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ApplicationConfigurationDescription": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SqlApplicationConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "InputDescriptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "OutputDescriptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "ReferenceDataSourceDescriptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ApplicationCodeConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CodeContentType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "PLAINTEXT",
+                              "ZIPFILE"
+                            ]
+                          }
+                        },
+                        "CodeContentDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "TextContent": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CodeMD5": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CodeSize": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "S3ApplicationCodeLocationDescription": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "RunConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "ApplicationRestoreConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ApplicationRestoreType": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "SnapshotName": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "FlinkRunConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "AllowNonRestoredState": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "FlinkApplicationConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "CheckpointConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ConfigurationType": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CheckpointingEnabled": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CheckpointInterval": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "MinPauseBetweenCheckpoints": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "MonitoringConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ConfigurationType": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "MetricsLevel": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "LogLevel": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "ParallelismConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "ConfigurationType": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "Parallelism": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "ParallelismPerKPU": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "CurrentParallelism": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "AutoScalingEnabled": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "JobPlanDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "EnvironmentPropertyDescriptions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "PropertyGroupDescriptions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ApplicationSnapshotConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "SnapshotsEnabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ApplicationSystemRollbackConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "RollbackEnabled": {
+                          "required": true,
+                          "shape": {
+                            "$type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "VpcConfigurationDescriptions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "VpcConfigurationId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "VpcId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "SubnetIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "SecurityGroupIds": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ZeppelinApplicationConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "MonitoringConfigurationDescription": {
+                          "required": true,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "LogLevel": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "CatalogConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "GlueDataCatalogConfigurationDescription": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "DeployAsApplicationConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "S3ContentLocationDescription": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "CustomArtifactsConfigurationDescription": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ApplicationEncryptionConfigurationDescription": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "KeyId": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": 1,
+                            "$max": 2048
+                          }
+                        },
+                        "KeyType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "AWS_OWNED_KEY",
+                              "CUSTOMER_MANAGED_KEY"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "CloudWatchLoggingOptionDescriptions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "CloudWatchLoggingOptionId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z0-9_.-]+"
+                      }
+                    },
+                    "LogStreamARN": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:.*"
+                      }
+                    },
+                    "RoleARN": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "arn:.*"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationMaintenanceConfigurationDescription": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "ApplicationMaintenanceWindowStartTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "([01][0-9]|2[0-3]):[0-5][0-9]"
+                    }
+                  },
+                  "ApplicationMaintenanceWindowEndTime": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "([01][0-9]|2[0-3]):[0-5][0-9]"
+                    }
+                  }
+                }
+              }
+            },
+            "ApplicationVersionUpdatedFrom": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 999999999
+              }
+            },
+            "ApplicationVersionRolledBackFrom": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 999999999
+              }
+            },
+            "ApplicationVersionCreateTimestamp": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "ConditionalToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9-_+/=]+"
+              }
+            },
+            "ApplicationVersionRolledBackTo": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 999999999
+              }
+            },
+            "ApplicationMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STREAMING",
+                  "INTERACTIVE"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "CodeValidationException",
+    "ResourceInUseException",
+    "LimitExceededException",
+    "InvalidArgumentException",
+    "InvalidRequestException",
+    "TooManyTagsException",
+    "ConcurrentModificationException",
+    "UnsupportedOperationException"
+  ]
+}

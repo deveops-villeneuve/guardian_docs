@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardian Agent - Scan Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;family=Share+Tech+Mono&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f0ff","secondary": "#ffe600","alert": "#ff003c","warning": "#ff9e00","success": "#39ff14","background-dark": "#050505",
+                        "surface-dark": "#0a0f14", 
+                        "border-blade": "#2a2f35",
+                        "text-primary": "#e0e0e0",
+                        "text-secondary": "#85929e"
+                    },
+                    fontFamily: {
+                        "display": ["Rajdhani", "sans-serif"],
+                        "mono": ["Share Tech Mono", "monospace"],
+                        "body": ["Rajdhani", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "neon-blue": "0 0 10px rgba(0, 240, 255, 0.3), 0 0 20px rgba(0, 240, 255, 0.1)",
+                        "neon-pink": "0 0 10px rgba(255, 0, 60, 0.3), 0 0 20px rgba(255, 0, 60, 0.1)",
+                        "neon-yellow": "0 0 10px rgba(255, 230, 0, 0.3), 0 0 20px rgba(255, 230, 0, 0.1)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #050505;
+            background-image: linear-gradient(0deg, transparent 24%, rgba(32, 255, 77, .03) 25%, rgba(32, 255, 77, .03) 26%, transparent 27%, transparent 74%, rgba(32, 255, 77, .03) 75%, rgba(32, 255, 77, .03) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(32, 255, 77, .03) 25%, rgba(32, 255, 77, .03) 26%, transparent 27%, transparent 74%, rgba(32, 255, 77, .03) 75%, rgba(32, 255, 77, .03) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+        }::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f14; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2f35; 
+            border: 1px solid #00f0ff;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff; 
+            box-shadow: 0 0 10px #00f0ff;
+        }.panel-blade {
+            background: rgba(10, 15, 20, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            position: relative;
+            backdrop-filter: blur(5px);
+            clip-path: polygon(
+                0 0, 
+                100% 0, 
+                100% calc(100% - 20px), 
+                calc(100% - 20px) 100%, 
+                0 100%
+            );
+        }
+        .panel-blade::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: #00f0ff;
+            box-shadow: 0 0 10px #00f0ff;
+        }
+        .panel-blade::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 2px;
+            background: #00f0ff;
+        }
+        .panel-blade-alert {
+            border-color: rgba(255, 0, 60, 0.3);
+        }
+        .panel-blade-alert::before, .panel-blade-alert::after {
+            background: #ff003c;
+            box-shadow: 0 0 10px #ff003c;
+        }
+        .panel-blade-warning {
+            border-color: rgba(255, 158, 0, 0.3);
+        }
+        .panel-blade-warning::before, .panel-blade-warning::after {
+            background: #ff9e00;
+            box-shadow: 0 0 10px #ff9e00;
+        }.btn-blade {
+            position: relative;
+            background: transparent;
+            border: 1px solid #00f0ff;
+            color: #00f0ff;
+            text-transform: uppercase;
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
+        }
+        .btn-blade:hover {
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            text-shadow: 0 0 5px #00f0ff;
+        }
+        .btn-blade-fill {
+            background: #00f0ff;
+            color: #050505;
+            font-weight: 700;
+        }
+        .btn-blade-fill:hover {
+            background: #7df9ff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+        }
+        .btn-blade-alert {
+            border-color: #ff003c;
+            color: #ff003c;
+        }
+        .btn-blade-alert:hover {
+            background: rgba(255, 0, 60, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+            text-shadow: 0 0 5px #ff003c;
+        }@keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .glitch-hover:hover .glitch-target {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #ff003c;
+        }.scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+        .text-neon-blue {
+            color: #00f0ff;
+            text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+        }
+        .text-neon-pink {
+            color: #ff003c;
+            text-shadow: 0 0 5px rgba(255, 0, 60, 0.5);
+        }
+        .bg-pattern-grid {
+            background-image: radial-gradient(#00f0ff 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-text-primary overflow-hidden font-display antialiased selection:bg-primary selection:text-black">
+<div class="scanlines"></div>
+<div class="flex h-screen w-full relative z-10">
+<aside class="w-20 lg:w-64 flex-shrink-0 flex flex-col border-r border-border-blade bg-[#080c10] relative">
+<div class="absolute inset-y-0 right-0 w-[1px] bg-gradient-to-b from-transparent via-primary/50 to-transparent"></div>
+<div class="p-6 flex items-center gap-3 border-b border-border-blade/50">
+<div class="size-10 relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 blur-md rounded-full"></div>
+<svg class="relative z-10 text-primary drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]" fill="none" height="32" viewBox="0 0 48 48" width="32" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4L6 12V22C6 33 13 43 24 46C35 43 42 33 42 22V12L24 4Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="24" cy="24" fill="currentColor" r="6"></circle>
+</svg>
+</div>
+<div class="hidden lg:flex flex-col">
+<h1 class="text-white text-lg font-bold tracking-widest uppercase" style="text-shadow: 0 0 10px rgba(255,255,255,0.3);">Guardian</h1>
+<p class="text-primary text-[10px] font-mono tracking-[0.2em] uppercase">Enterprise_v9</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4 py-8 overflow-y-auto">
+<a class="group flex items-center gap-4 px-3 py-3 rounded-none text-text-secondary hover:text-primary transition-all relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom"></div>
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">grid_view</span>
+<span class="hidden lg:block text-sm font-medium tracking-wider uppercase">Dashboard</span>
+</a>
+<a class="group flex items-center gap-4 px-3 py-3 rounded-none bg-primary/10 text-primary border-r-2 border-primary" href="#">
+<span class="material-symbols-outlined icon-fill drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">radar</span>
+<span class="hidden lg:block text-sm font-bold tracking-wider uppercase text-shadow-sm">Scans</span>
+</a>
+<a class="group flex items-center gap-4 px-3 py-3 rounded-none text-text-secondary hover:text-primary transition-all relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom"></div>
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">settings</span>
+<span class="hidden lg:block text-sm font-medium tracking-wider uppercase">System</span>
+</a>
+<a class="group flex items-center gap-4 px-3 py-3 rounded-none text-text-secondary hover:text-primary transition-all relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom"></div>
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">description</span>
+<span class="hidden lg:block text-sm font-medium tracking-wider uppercase">Logs</span>
+</a>
+<a class="group flex items-center gap-4 px-3 py-3 rounded-none text-text-secondary hover:text-primary transition-all relative overflow-hidden" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom"></div>
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">support_agent</span>
+<span class="hidden lg:block text-sm font-medium tracking-wider uppercase">Net_Ops</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-blade/50 bg-[#080c10]/50 backdrop-blur-sm">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="relative">
+<div class="bg-center bg-no-repeat bg-cover size-10 border border-primary/50 shadow-[0_0_10px_rgba(0,240,255,0.2)]" style="clip-path: polygon(20% 0, 100% 0, 100% 80%, 80% 100%, 0 100%, 0 20%); background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhdfr-stLF_nhJIAaf9KbxbbxgLxRWEVaynIPZuHb95COB2ThdvG4FW3AyIgrajAJaBZRTjL85sdKpQOKgVn32v_JzNwveyM0Yagzdtcse-dFRorU-Mm0I74U_G7qxoyS2F6wbShfBmAn9UlL13-gs6r--YtwKdQbOnU_EnQQ0KbA5DJzY2AZMwIZGO0NVA1DxO_1iyRHS7mFdGg2rzkfG39Ka_0CPb1mSrdtWIz4oYaTSoXb70sHWT5AyERD5k2aGHcaw5udWpmMa');"></div>
+<div class="absolute -bottom-1 -right-1 size-3 bg-success rounded-sm border border-black shadow-[0_0_5px_#39ff14]"></div>
+</div>
+<div class="hidden lg:flex flex-col overflow-hidden">
+<p class="text-white text-sm font-bold truncate tracking-wide">A. MORGAN</p>
+<p class="text-text-secondary text-[10px] font-mono truncate">ID: 994-2049-X</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-[#050505] relative">
+<div class="absolute inset-0 bg-pattern-grid pointer-events-none"></div>
+<header class="h-20 flex items-center justify-between px-8 border-b border-border-blade bg-[#080c10]/80 backdrop-blur-md flex-shrink-0 z-20">
+<div class="flex items-center gap-6">
+<div>
+<h2 class="text-2xl font-bold text-white tracking-widest uppercase">Scan Results</h2>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary animate-pulse rounded-full shadow-[0_0_8px_#00f0ff]"></span>
+<span class="text-xs font-mono text-primary">SYS.ONLINE</span>
+</div>
+</div>
+<span class="px-3 py-1 bg-blue-900/20 text-blue-400 border border-blue-500/30 text-[10px] font-mono tracking-wider">ID: SCN-2948-ALPHA</span>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 px-4 py-2 bg-yellow-900/10 border border-secondary/30 clip-path-slant">
+<span class="material-symbols-outlined text-secondary text-[18px] animate-pulse">science</span>
+<span class="text-secondary text-xs font-bold uppercase tracking-widest font-mono">Sim_Mode_Active</span>
+</div>
+<button class="relative p-2 text-text-secondary hover:text-primary transition-colors group">
+<span class="material-symbols-outlined group-hover:drop-shadow-[0_0_5px_rgba(0,240,255,0.8)]">notifications</span>
+<span class="absolute top-2 right-2 size-1.5 bg-alert shadow-[0_0_8px_#ff003c]"></span>
+</button>
+<button class="btn-blade btn-blade-fill px-6 py-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">upgrade</span>
+<span>Upgrade_OS</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="max-w-7xl mx-auto flex flex-col gap-10 pb-20">
+<div class="flex flex-wrap items-end justify-between gap-4 border-b border-border-blade/30 pb-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-bold text-white tracking-wide uppercase drop-shadow-md">
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Demo Environment</span>
+<span class="text-primary text-2xl align-top ml-2 font-mono">[SCAN_COMPLETE]</span>
+</h1>
+<div class="flex items-center gap-4 text-text-secondary text-sm font-mono">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> T-MINUS 2M</span>
+<span class="text-border-blade">|</span>
+<span>DURATION: 45.023s</span>
+<span class="text-border-blade">|</span>
+<span class="text-success">INTEGRITY: 98%</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="btn-blade px-5 py-2 text-sm flex items-center gap-2 hover:bg-white/5">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+                                DATA_EXPORT
+                            </button>
+<button class="btn-blade px-5 py-2 text-sm flex items-center gap-2 hover:bg-white/5">
+<span class="material-symbols-outlined text-[18px] animate-spin-slow">refresh</span>
+                                RE-INIT
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="panel-blade panel-blade-alert p-6 group transition-all hover:bg-red-950/20">
+<div class="absolute -right-6 -top-6 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-alert text-9xl">gpp_maybe</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-alert font-bold tracking-widest uppercase">
+<span class="size-2 bg-alert shadow-[0_0_8px_#ff003c]"></span>
+                                    Critical_Vector
+                                </div>
+<div class="flex items-end gap-3">
+<span class="text-6xl font-mono font-bold text-white text-shadow-neon-pink">12</span>
+<div class="flex items-center text-alert font-mono mb-2 bg-alert/10 px-1 border border-alert/20">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+<span class="text-sm font-bold">2</span>
+</div>
+</div>
+<p class="text-text-secondary text-sm font-mono border-l-2 border-alert/30 pl-3">
+                                    IMMEDIATE ACTION REQUIRED. <br/>SYSTEM COMPROMISE IMMINENT.
+                                </p>
+</div>
+</div>
+<div class="panel-blade panel-blade-warning p-6 group transition-all hover:bg-orange-950/20">
+<div class="absolute -right-6 -top-6 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-warning text-9xl">warning</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-warning font-bold tracking-widest uppercase">
+<span class="size-2 bg-warning shadow-[0_0_8px_#ff9e00]"></span>
+                                    High_Risk
+                                </div>
+<div class="flex items-end gap-3">
+<span class="text-6xl font-mono font-bold text-white text-shadow-neon-yellow">24</span>
+<div class="flex items-center text-warning font-mono mb-2 bg-warning/10 px-1 border border-warning/20">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+<span class="text-sm font-bold">5</span>
+</div>
+</div>
+<p class="text-text-secondary text-sm font-mono border-l-2 border-warning/30 pl-3">
+                                    SIGNIFICANT VULNERABILITIES DETECTED. <br/>PATCH SEQUENCE ADVISED.
+                                </p>
+</div>
+</div>
+<div class="panel-blade p-6 group transition-all hover:bg-cyan-950/20">
+<div class="absolute -right-6 -top-6 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-primary text-9xl">info</span>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<div class="flex items-center gap-2 text-primary font-bold tracking-widest uppercase">
+<span class="size-2 bg-primary shadow-[0_0_8px_#00f0ff]"></span>
+                                    Medium_Risk
+                                </div>
+<div class="flex items-end gap-3">
+<span class="text-6xl font-mono font-bold text-white text-shadow-neon-blue">05</span>
+<div class="flex items-center text-success font-mono mb-2 bg-success/10 px-1 border border-success/20">
+<span class="material-symbols-outlined text-sm">arrow_downward</span>
+<span class="text-sm font-bold">1</span>
+</div>
+</div>
+<p class="text-text-secondary text-sm font-mono border-l-2 border-primary/30 pl-3">
+                                    CONFIGURATION ANOMALIES. <br/>OPTIMIZATION RECOMMENDED.
+                                </p>
+</div>
+</div>
+</div>
+<div class="relative overflow-hidden border border-primary/40 bg-gradient-to-r from-[#0a0f14] via-[#05181a] to-[#0a0f14] p-1 clip-path-banner">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-30"></div>
+<div class="absolute left-0 top-0 h-full w-1 bg-primary shadow-[0_0_15px_#00f0ff]"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 p-8 bg-black/40 backdrop-blur-sm">
+<div class="flex flex-col gap-4 max-w-2xl">
+<h2 class="text-3xl font-bold text-white leading-tight uppercase tracking-widest">
+<span class="text-primary text-shadow-neon-blue">Initialize</span> Real-Time Defense Protocols
+                                </h2>
+<p class="text-text-secondary text-lg leading-relaxed font-mono">
+                                    // DEMO_DATA_ONLY <br/>
+                                    Link actual AWS mainframe to visualize attack vectors and enable <span class="text-white bg-primary/20 px-1">automated countermeasures</span>.
+                                </p>
+</div>
+<div class="flex flex-col gap-4 min-w-[240px]">
+<button class="btn-blade btn-blade-fill py-4 text-lg flex items-center justify-center gap-3 w-full group">
+<span>LINK_AWS_ACCOUNT</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-xs text-center text-primary font-mono tracking-widest">[ 14_DAY_PRO_TRIAL_AVAILABLE ]</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<h3 class="text-xl font-bold text-white uppercase tracking-widest border-l-4 border-primary pl-3">
+                                Detected Findings
+                            </h3>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/60 group-focus-within:text-primary">search</span>
+<input class="h-10 pl-10 pr-4 bg-[#0a0f14] border border-border-blade text-white placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-72 text-sm transition-all font-mono uppercase" placeholder="SEARCH_RESOURCES..." type="text"/>
+</div>
+<button class="btn-blade px-4 py-2 flex items-center gap-2 text-sm font-bold bg-[#0a0f14]">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    FILTER
+                                </button>
+</div>
+</div>
+<div class="overflow-hidden border border-border-blade bg-[#0a0f14]/80 backdrop-blur-md shadow-2xl">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#050505] border-b border-border-blade text-text-secondary text-xs uppercase font-mono tracking-widest">
+<tr>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Resource_ID</th>
+<th class="px-6 py-4">Threat_Vector</th>
+<th class="px-6 py-4">Timestamp</th>
+<th class="px-6 py-4 text-right">Operations</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-blade/30 text-sm font-mono">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-red-950/40 text-alert border border-alert/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(255,0,60,0.2)]">
+<span class="size-1.5 bg-alert shadow-[0_0_5px_#ff003c] animate-pulse"></span>
+                                                CRITICAL
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">PROD-DB-CLUSTER</td>
+<td class="px-6 py-5 text-gray-300">RDS instance publicly accessible (0.0.0.0/0)</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.14 // 14:02</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></span>
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-red-950/40 text-alert border border-alert/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(255,0,60,0.2)]">
+<span class="size-1.5 bg-alert shadow-[0_0_5px_#ff003c] animate-pulse"></span>
+                                                CRITICAL
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">IAM-ADMIN-ROLE</td>
+<td class="px-6 py-5 text-gray-300">Role allows full administrative privileges</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.14 // 13:45</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></span>
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-yellow-900/20 text-warning border border-warning/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(255,158,0,0.2)]">
+<span class="size-1.5 bg-warning shadow-[0_0_5px_#ff9e00]"></span>
+                                                HIGH
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">FINANCE-S3-BACKUP</td>
+<td class="px-6 py-5 text-gray-300">Bucket is missing default encryption</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.14 // 10:12</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-yellow-900/20 text-warning border border-warning/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(255,158,0,0.2)]">
+<span class="size-1.5 bg-warning shadow-[0_0_5px_#ff9e00]"></span>
+                                                HIGH
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">APP-SERVER-GROUP</td>
+<td class="px-6 py-5 text-gray-300">Security Group allows all traffic on port 22</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.13 // 22:00</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-900/20 text-primary border border-primary/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(0,240,255,0.2)]">
+<span class="size-1.5 bg-primary shadow-[0_0_5px_#00f0ff]"></span>
+                                                MEDIUM
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">BASTION-HOST-01</td>
+<td class="px-6 py-5 text-gray-300">Unpatched AMI version in use</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.12 // 09:30</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-900/20 text-primary border border-primary/30 tracking-widest text-xs font-bold shadow-[0_0_5px_rgba(0,240,255,0.2)]">
+<span class="size-1.5 bg-primary shadow-[0_0_5px_#00f0ff]"></span>
+                                                MEDIUM
+                                            </span>
+</td>
+<td class="px-6 py-5 font-bold text-white tracking-wide">VPC-FLOW-LOGS</td>
+<td class="px-6 py-5 text-gray-300">VPC Flow Logs are disabled in us-east-1</td>
+<td class="px-6 py-5 text-text-secondary">2024.05.10 // 16:20</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-3">
+<button class="text-primary hover:text-white hover:underline underline-offset-4 font-bold text-xs uppercase tracking-wider">Details</button>
+<button class="glitch-hover flex items-center gap-2 px-4 py-1.5 bg-black border border-border-blade text-text-secondary font-bold text-xs cursor-not-allowed opacity-80 group/btn relative overflow-hidden">
+<span class="material-symbols-outlined text-[14px] text-alert glitch-target">lock</span>
+<span class="tracking-widest glitch-target">REMEDIATE</span>
+<span class="absolute -right-3 -top-3 text-[9px] bg-primary text-black px-1 transform rotate-12 font-bold border border-white">PRO</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="flex items-center justify-between px-6 py-4 bg-[#050505] border-t border-border-blade">
+<span class="text-xs text-text-secondary font-mono tracking-wider">DISPLAYING 1-6 OF 41 RECORDS</span>
+<div class="flex items-center gap-2">
+<button class="size-8 flex items-center justify-center btn-blade p-0 border-border-blade text-text-secondary hover:text-primary transition-colors disabled:opacity-50">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center btn-blade btn-blade-fill p-0 font-bold text-sm">1</button>
+<button class="size-8 flex items-center justify-center btn-blade p-0 border-border-blade text-text-secondary hover:text-primary transition-colors">2</button>
+<button class="size-8 flex items-center justify-center btn-blade p-0 border-border-blade text-text-secondary hover:text-primary transition-colors">3</button>
+<span class="text-text-secondary">...</span>
+<button class="size-8 flex items-center justify-center btn-blade p-0 border-border-blade text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

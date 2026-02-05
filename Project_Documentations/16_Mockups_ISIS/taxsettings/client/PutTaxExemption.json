@@ -1,0 +1,95 @@
+{
+  "operation": "PutTaxExemption",
+  "service": "taxsettings",
+  "http": {
+    "method": "POST",
+    "requestUri": "/PutTaxExemption",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "accountIds": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^\\d+$"
+          }
+        }
+      },
+      "authority": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "country": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z]+$"
+              }
+            },
+            "state": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(?!\\s*$)[\\s\\S]+$"
+              }
+            }
+          }
+        }
+      },
+      "exemptionCertificate": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "documentFile": {
+              "required": true,
+              "shape": {
+                "$type": "blob",
+                "$streaming": false
+              }
+            },
+            "documentName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([A-Za-z0-9-_.]+).(pdf|jpg|png)$"
+              }
+            }
+          }
+        }
+      },
+      "exemptionType": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\s\\S]*$"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "caseId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[\\s\\S]*$"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "AccessDeniedException",
+    "CaseCreationLimitExceededException",
+    "ResourceNotFoundException",
+    "AttachmentUploadException",
+    "InternalServerException"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "operation": "DescribeBudgetActionHistories",
+  "service": "budgets",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "AccountId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "BudgetName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$"
+        }
+      },
+      "ActionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+        }
+      },
+      "TimePeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "Start": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "End": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            }
+          }
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "ActionHistories": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Timestamp": {
+                "required": true,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "Status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "STANDBY",
+                    "PENDING",
+                    "EXECUTION_IN_PROGRESS",
+                    "EXECUTION_SUCCESS",
+                    "EXECUTION_FAILURE",
+                    "REVERSE_IN_PROGRESS",
+                    "REVERSE_SUCCESS",
+                    "REVERSE_FAILURE",
+                    "RESET_IN_PROGRESS",
+                    "RESET_FAILURE"
+                  ]
+                }
+              },
+              "EventType": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "SYSTEM",
+                    "CREATE_ACTION",
+                    "DELETE_ACTION",
+                    "UPDATE_ACTION",
+                    "EXECUTE_ACTION"
+                  ]
+                }
+              },
+              "ActionHistoryDetails": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "Message": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": ".*"
+                      }
+                    },
+                    "Action": {
+                      "required": true,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "ActionId": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "BudgetName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "NotificationType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ActionType": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ActionThreshold": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Definition": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ExecutionRoleArn": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "ApprovalModel": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Status": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Subscribers": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": ".*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalErrorException",
+    "InvalidParameterException",
+    "NotFoundException",
+    "AccessDeniedException",
+    "InvalidNextTokenException",
+    "ThrottlingException"
+  ]
+}

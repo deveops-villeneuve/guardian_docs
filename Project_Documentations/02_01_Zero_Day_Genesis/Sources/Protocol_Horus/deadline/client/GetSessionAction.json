@@ -1,0 +1,263 @@
+{
+  "operation": "GetSessionAction",
+  "service": "deadline",
+  "http": {
+    "method": "GET",
+    "requestUri": "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions/{sessionActionId}",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "farmId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "farm-[0-9a-f]{32}"
+        }
+      },
+      "queueId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "queue-[0-9a-f]{32}"
+        }
+      },
+      "jobId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "job-[0-9a-f]{32}"
+        }
+      },
+      "sessionActionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sessionaction-[0-9a-f]{32}-(0|([1-9][0-9]{0,9}))"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "sessionActionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "sessionaction-[0-9a-f]{32}-(0|([1-9][0-9]{0,9}))"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ASSIGNED",
+            "RUNNING",
+            "CANCELING",
+            "SUCCEEDED",
+            "FAILED",
+            "INTERRUPTED",
+            "CANCELED",
+            "NEVER_ATTEMPTED",
+            "SCHEDULED",
+            "RECLAIMING",
+            "RECLAIMED"
+          ]
+        }
+      },
+      "startedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "endedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "workerUpdatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "progressPercent": {
+        "required": false,
+        "shape": {
+          "$type": "float"
+        }
+      },
+      "sessionId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "session-[0-9a-f]{32}"
+        }
+      },
+      "processExitCode": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": -2147483648,
+          "$max": 2147483647
+        }
+      },
+      "progressMessage": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 4096
+        }
+      },
+      "definition": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "envEnter": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "environmentId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(STEP:step-[0-9a-f]{32}:.*)|(JOB:job-[0-9a-f]{32}:.*)"
+                    }
+                  }
+                }
+              }
+            },
+            "envExit": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "environmentId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(STEP:step-[0-9a-f]{32}:.*)|(JOB:job-[0-9a-f]{32}:.*)"
+                    }
+                  }
+                }
+              }
+            },
+            "taskRun": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "taskId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "task-[0-9a-f]{32}-(0|([1-9][0-9]{0,9}))"
+                    }
+                  },
+                  "stepId": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "step-[0-9a-f]{32}"
+                    }
+                  },
+                  "parameters": {
+                    "required": true,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "String",
+                      "$value": "TaskParameterValue"
+                    }
+                  }
+                }
+              }
+            },
+            "syncInputJobAttachments": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "stepId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "step-[0-9a-f]{32}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "acquiredLimits": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "limitId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "limit-[0-9a-f]{32}"
+                }
+              },
+              "count": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 2147483647
+                }
+              }
+            }
+          }
+        }
+      },
+      "manifests": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "outputManifestPath": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "outputManifestHash": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "InternalServerErrorException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

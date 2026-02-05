@@ -1,0 +1,27 @@
+{
+  "waiter": "RoutingControlCreated",
+  "service": "route53-recovery-control-config",
+  "description": "Wait until a routing control is created",
+  "operation": "DescribeRoutingControl",
+  "delay": 5,
+  "maxAttempts": 26,
+  "acceptors": [
+    {
+      "state": "success",
+      "matcher": "path",
+      "argument": "RoutingControl.Status",
+      "expected": "DEPLOYED"
+    },
+    {
+      "state": "retry",
+      "matcher": "path",
+      "argument": "RoutingControl.Status",
+      "expected": "PENDING"
+    },
+    {
+      "state": "retry",
+      "matcher": "status",
+      "expected": 500
+    }
+  ]
+}

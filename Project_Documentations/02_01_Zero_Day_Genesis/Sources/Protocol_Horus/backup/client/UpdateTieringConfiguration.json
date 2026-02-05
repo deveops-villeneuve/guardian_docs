@@ -1,0 +1,109 @@
+{
+  "operation": "UpdateTieringConfiguration",
+  "service": "backup",
+  "http": {
+    "method": "PUT",
+    "requestUri": "/tiering-configurations/{tieringConfigurationName}"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "TieringConfigurationName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_]{1,200}$"
+        }
+      },
+      "TieringConfiguration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "ResourceSelection": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Resources": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "TieringDownSettingsInDays": {
+                      "required": true,
+                      "shape": {
+                        "$type": "integer",
+                        "$min": 60,
+                        "$max": 36500
+                      }
+                    },
+                    "ResourceType": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-zA-Z0-9\\-\\_\\.]{1,50}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "BackupVaultName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^(\\*|[a-zA-Z0-9\\-\\_]{2,50})$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "TieringConfigurationArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "TieringConfigurationName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9_]{1,200}$"
+        }
+      },
+      "CreationTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "LastUpdatedTime": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AlreadyExistsException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidParameterValueException",
+    "LimitExceededException",
+    "MissingParameterValueException",
+    "ServiceUnavailableException"
+  ]
+}

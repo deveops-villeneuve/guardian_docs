@@ -1,0 +1,135 @@
+{
+  "operation": "ListMemberAccounts",
+  "service": "notifications",
+  "http": {
+    "method": "GET",
+    "requestUri": "/list-member-accounts",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "notificationConfigurationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:notifications::[0-9]{12}:configuration/[a-z0-9]{27}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 100
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+-/=]+"
+        }
+      },
+      "memberAccount": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\d{12}"
+        }
+      },
+      "status": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "ACTIVE",
+            "PENDING",
+            "INACTIVE",
+            "CREATING",
+            "DELETING"
+          ]
+        }
+      },
+      "organizationalUnitId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(Root|r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "memberAccounts": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "notificationConfigurationArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "arn:aws:notifications::[0-9]{12}:configuration/[a-z0-9]{27}"
+                }
+              },
+              "accountId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d{12}"
+                }
+              },
+              "status": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "PENDING",
+                    "INACTIVE",
+                    "CREATING",
+                    "DELETING"
+                  ]
+                }
+              },
+              "statusReason": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "organizationalUnitId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "(Root|r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\w+-/=]+"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ResourceNotFoundException"
+  ]
+}

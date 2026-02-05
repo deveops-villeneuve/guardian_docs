@@ -1,0 +1,111 @@
+{
+  "operation": "UpdateCodeSecurityScanConfiguration",
+  "service": "inspector2",
+  "http": {
+    "method": "POST",
+    "requestUri": "/codesecurity/scan-configuration/update",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "scanConfigurationArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:owner/(\\d{12}|o-[a-z0-9]{10,32})/codesecurity-configuration/[a-f0-9-]{36}"
+        }
+      },
+      "configuration": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "periodicScanConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "frequency": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "WEEKLY",
+                        "MONTHLY",
+                        "NEVER"
+                      ]
+                    }
+                  },
+                  "frequencyExpression": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 1,
+                      "$max": 256
+                    }
+                  }
+                }
+              }
+            },
+            "continuousIntegrationScanConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "supportedEvents": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "PULL_REQUEST",
+                          "PUSH"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ruleSetCategories": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "SAST",
+                    "IAC",
+                    "SCA"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "scanConfigurationArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:(aws[a-zA-Z-]*)?:inspector2:[a-z]{2}(-gov)?-[a-z]+-\\d{1}:\\d{12}:owner/(\\d{12}|o-[a-z0-9]{10,32})/codesecurity-configuration/[a-f0-9-]{36}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "InternalServerException"
+  ]
+}

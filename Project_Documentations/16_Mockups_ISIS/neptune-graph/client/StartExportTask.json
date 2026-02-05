@@ -1,0 +1,208 @@
+{
+  "operation": "StartExportTask",
+  "service": "neptune-graph",
+  "http": {
+    "method": "POST",
+    "requestUri": "/exporttasks",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "graphIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "g-[a-z0-9]{10}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)(/[\\w+=,.@-]+)+"
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PARQUET",
+            "CSV"
+          ]
+        }
+      },
+      "destination": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "kmsKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+        }
+      },
+      "parquetType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COLUMNAR"
+          ]
+        }
+      },
+      "exportFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vertexFilter": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExportFilterLabel",
+                "$value": "ExportFilterElement"
+              }
+            },
+            "edgeFilter": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExportFilterLabel",
+                "$value": "ExportFilterElement"
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "graphId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "g-[a-z0-9]{10}"
+        }
+      },
+      "roleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[^:]*:iam::\\d{12}:(role|role/service-role)(/[\\w+=,.@-]+)+"
+        }
+      },
+      "taskId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "t-[a-z0-9]{10}"
+        }
+      },
+      "status": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "INITIALIZING",
+            "EXPORTING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLING",
+            "CANCELLED",
+            "DELETED"
+          ]
+        }
+      },
+      "format": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "PARQUET",
+            "CSV"
+          ]
+        }
+      },
+      "destination": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 1024
+        }
+      },
+      "kmsKeyIdentifier": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+        }
+      },
+      "parquetType": {
+        "required": false,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "COLUMNAR"
+          ]
+        }
+      },
+      "statusReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "exportFilter": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vertexFilter": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExportFilterLabel",
+                "$value": "ExportFilterElement"
+              }
+            },
+            "edgeFilter": {
+              "required": false,
+              "shape": {
+                "$type": "map",
+                "$key": "ExportFilterLabel",
+                "$value": "ExportFilterElement"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ValidationException",
+    "ConflictException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

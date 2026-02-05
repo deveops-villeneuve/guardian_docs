@@ -1,0 +1,159 @@
+{
+  "operation": "GetIndex",
+  "service": "s3vectors",
+  "http": {
+    "method": "POST",
+    "requestUri": "/GetIndex",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "vectorBucketName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 63
+        }
+      },
+      "indexName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 63
+        }
+      },
+      "indexArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]/index/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "index": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "vectorBucketName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 3,
+                "$max": 63
+              }
+            },
+            "indexName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$min": 3,
+                "$max": 63
+              }
+            },
+            "indexArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[-a-z0-9]*:s3vectors:[a-z0-9-]+:[0-9]{12}:bucket/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]/index/[a-z0-9][a-z0-9-.]{1,61}[a-z0-9]"
+              }
+            },
+            "creationTime": {
+              "required": true,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "dataType": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "float32"
+                ]
+              }
+            },
+            "dimension": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 4096
+              }
+            },
+            "distanceMetric": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "euclidean",
+                  "cosine"
+                ]
+              }
+            },
+            "metadataConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "nonFilterableMetadataKeys": {
+                    "required": true,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "string",
+                        "$min": 1,
+                        "$max": 63
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "encryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "sseType": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "AES256",
+                        "aws:kms"
+                      ]
+                    }
+                  },
+                  "kmsKeyArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "(arn:aws[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "ValidationException",
+    "ServiceUnavailableException",
+    "TooManyRequestsException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "RequestTimeoutException",
+    "NotFoundException"
+  ]
+}

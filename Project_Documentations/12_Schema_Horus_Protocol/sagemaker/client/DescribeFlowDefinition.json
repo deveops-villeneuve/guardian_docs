@@ -1,0 +1,249 @@
+{
+  "operation": "DescribeFlowDefinition",
+  "service": "sagemaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "FlowDefinitionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9](-*[a-z0-9]){0,62}"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "FlowDefinitionArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:flow-definition/.*"
+        }
+      },
+      "FlowDefinitionName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9](-*[a-z0-9]){0,62}"
+        }
+      },
+      "FlowDefinitionStatus": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "Initializing",
+            "Active",
+            "Failed",
+            "Deleting"
+          ]
+        }
+      },
+      "CreationTime": {
+        "required": true,
+        "shape": {
+          "$type": "timestamp"
+        }
+      },
+      "HumanLoopRequestSource": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "AwsManagedHumanLoopRequestSource": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "AWS/Rekognition/DetectModerationLabels/Image/V3",
+                  "AWS/Textract/AnalyzeDocument/Forms/V1"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "HumanLoopActivationConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "HumanLoopActivationConditionsConfig": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "HumanLoopActivationConditions": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 10240
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "HumanLoopConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "WorkteamArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:workteam/.*"
+              }
+            },
+            "HumanTaskUiArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:human-task-ui/.*"
+              }
+            },
+            "TaskTitle": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[\\t\\n\\r -\\uD7FF\\uE000-\\uFFFD]*"
+              }
+            },
+            "TaskDescription": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".+"
+              }
+            },
+            "TaskCount": {
+              "required": true,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": 3
+              }
+            },
+            "TaskAvailabilityLifetimeInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "TaskTimeLimitInSeconds": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 30,
+                "$max": null
+              }
+            },
+            "TaskKeywords": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$pattern": "[A-Za-z0-9]+( [A-Za-z0-9]+)*"
+                }
+              }
+            },
+            "PublicWorkforceTaskPrice": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "AmountInUsd": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Dollars": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 2
+                          }
+                        },
+                        "Cents": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 99
+                          }
+                        },
+                        "TenthFractionsOfACent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": 9
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "OutputConfig": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "S3OutputPath": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(https|s3)://([^/]+)/?(.*)"
+              }
+            },
+            "KmsKeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9:/_-]*"
+              }
+            }
+          }
+        }
+      },
+      "RoleArn": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws[a-z\\-]*:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+"
+        }
+      },
+      "FailureReason": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 1024
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFound"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "operation": "ListTargetsForPolicy",
+  "service": "organizations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "PolicyId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^p-[0-9a-zA-Z_]{8,128}$"
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 20
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Targets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "TargetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(r-[0-9a-z]{4,32})|(\\d{12})|(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$"
+                }
+              },
+              "Arn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws:organizations::.+:.+"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 128
+                }
+              },
+              "Type": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACCOUNT",
+                    "ORGANIZATIONAL_UNIT",
+                    "ROOT"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\s\\S]*"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "AWSOrganizationsNotInUseException",
+    "InvalidInputException",
+    "PolicyNotFoundException",
+    "ServiceException",
+    "TooManyRequestsException",
+    "UnsupportedAPIEndpointException"
+  ]
+}

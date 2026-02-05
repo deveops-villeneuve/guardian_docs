@@ -1,0 +1,264 @@
+{
+  "operation": "CreateManagedThing",
+  "service": "iot-managed-integrations",
+  "http": {
+    "method": "POST",
+    "requestUri": "/managed-things",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "Role": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CONTROLLER",
+            "DEVICE"
+          ]
+        }
+      },
+      "Owner": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9_.,@-]+"
+        }
+      },
+      "CredentialLockerId": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9]*"
+        }
+      },
+      "AuthenticationMaterial": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9A-Za-z!#$%&()*\\+\\-;<=>?@^_`{|}~\\/: {},\\\\\"]+"
+        }
+      },
+      "AuthenticationMaterialType": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "CUSTOM_PROTOCOL_QR_BAR_CODE",
+            "WIFI_SETUP_QR_BAR_CODE",
+            "ZWAVE_QR_BAR_CODE",
+            "ZIGBEE_QR_BAR_CODE",
+            "DISCOVERED_DEVICE"
+          ]
+        }
+      },
+      "SerialNumber": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_ ]+"
+        }
+      },
+      "Brand": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_ ]+"
+        }
+      },
+      "Model": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[A-Za-z0-9-_ ]+"
+        }
+      },
+      "Name": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[\\p{L}\\p{N} ._-]+"
+        }
+      },
+      "CapabilityReport": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "version": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "1\\.0\\.0"
+              }
+            },
+            "nodeId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "[a-zA-Z0-9=_.,@\\+\\-/]+"
+              }
+            },
+            "endpoints": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "id": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-zA-Z]+"
+                      }
+                    },
+                    "deviceTypes": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "capabilities": {
+                      "required": true,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CapabilitySchemas": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Format": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "AWS",
+                    "ZCL",
+                    "CONNECTOR"
+                  ]
+                }
+              },
+              "CapabilityId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.]+@(\\d+\\.\\d+(\\.\\d+)?|\\$latest)"
+                }
+              },
+              "ExtrinsicId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "0[xX][0-9a-fA-F]+$|^[0-9]+"
+                }
+              },
+              "ExtrinsicVersion": {
+                "required": true,
+                "shape": {
+                  "$type": "integer",
+                  "$min": 1,
+                  "$max": 10
+                }
+              },
+              "Schema": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "Capabilities": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9\\s'\\x{0022},.:\\\\\\/{$}\\[\\]=_\\-\\+]+"
+        }
+      },
+      "ClientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9=_-]+"
+        }
+      },
+      "Classification": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 64
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "MetaData": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "AttributeName",
+          "$value": "AttributeValue"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Id": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z0-9:_-]*"
+        }
+      },
+      "Arn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "arn:aws:iotmanagedintegrations:[0-9a-zA-Z-]+:[0-9]+:managed-thing/([0-9a-zA-Z:_-])+"
+        }
+      },
+      "CreatedAt": {
+        "required": false,
+        "shape": {
+          "$type": "timestamp"
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "UnauthorizedException",
+    "ConflictException",
+    "ServiceUnavailableException",
+    "ResourceNotFoundException",
+    "ThrottlingException"
+  ]
+}

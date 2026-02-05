@@ -1,0 +1,171 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "apigatewayv2",
+    "resource": "getproductrestendpointpage",
+    "cantor_set": "apigatewayv2",
+    "generated_at": "2026-01-02T01:26:58.518295",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "getproductrestendpointpageId": "{{random_id:api-}}",
+    "Arn": "arn:aws:apigatewayv2:{{region}}:{{account}}:getproductrestendpointpage/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/apigatewayv2/getproductrestendpointpage",
+    "title": "GetProductRestEndpointPage",
+    "type": "object",
+    "properties": {
+      "DisplayContent": {
+        "type": "object",
+        "properties": {
+          "Body": {
+            "type": "string"
+          },
+          "Endpoint": {
+            "type": "string"
+          },
+          "OperationName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "Endpoint"
+        ]
+      },
+      "LastModified": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ProductRestEndpointPageArn": {
+        "type": "string"
+      },
+      "ProductRestEndpointPageId": {
+        "type": "string"
+      },
+      "RawDisplayContent": {
+        "type": "string"
+      },
+      "RestEndpointIdentifier": {
+        "type": "object",
+        "properties": {
+          "IdentifierParts": {
+            "type": "object",
+            "properties": {
+              "Method": {
+                "type": "string"
+              },
+              "Path": {
+                "type": "string"
+              },
+              "RestApiId": {
+                "type": "string"
+              },
+              "Stage": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "Path",
+              "RestApiId",
+              "Stage",
+              "Method"
+            ]
+          }
+        },
+        "required": []
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "AVAILABLE",
+          "IN_PROGRESS",
+          "FAILED"
+        ]
+      },
+      "StatusException": {
+        "type": "object",
+        "properties": {
+          "Exception": {
+            "type": "string"
+          },
+          "Message": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "TryItState": {
+        "type": "string",
+        "enum": [
+          "ENABLED",
+          "DISABLED"
+        ]
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "getproductrestendpointpages": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "getproductrestendpointpage": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

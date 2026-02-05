@@ -1,0 +1,128 @@
+{
+  "operation": "ListEnvironments",
+  "service": "appconfig",
+  "http": {
+    "method": "GET",
+    "requestUri": "/applications/{ApplicationId}/environments",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "ApplicationId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-z0-9]{4,7}"
+        }
+      },
+      "MaxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "Items": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "ApplicationId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-z0-9]{4,7}"
+                }
+              },
+              "Id": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-z0-9]{4,7}"
+                }
+              },
+              "Name": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 64
+                }
+              },
+              "Description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 1024
+                }
+              },
+              "State": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "READY_FOR_DEPLOYMENT",
+                    "DEPLOYING",
+                    "ROLLING_BACK",
+                    "ROLLED_BACK",
+                    "REVERTED"
+                  ]
+                }
+              },
+              "Monitors": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "AlarmArn": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "AlarmRoleArn": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "NextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 2048
+        }
+      }
+    }
+  },
+  "errors": [
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "BadRequestException"
+  ]
+}

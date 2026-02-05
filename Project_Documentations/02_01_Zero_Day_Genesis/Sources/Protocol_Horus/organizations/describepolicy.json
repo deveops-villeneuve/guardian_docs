@@ -1,0 +1,133 @@
+{
+  "$schema": "isis://mock-template/v1",
+  "meta": {
+    "service": "organizations",
+    "resource": "describepolicy",
+    "cantor_set": "organizations",
+    "generated_at": "2026-01-02T01:26:58.687832",
+    "classification": "C6-COMPLETE"
+  },
+  "mock_strategy": "stateful",
+  "state_machine": {
+    "initial": "creating",
+    "transitions": [
+      {
+        "from": "creating",
+        "to": "active",
+        "after": "5s"
+      },
+      {
+        "from": "active",
+        "to": "deleting",
+        "trigger": "delete"
+      },
+      {
+        "from": "deleting",
+        "to": "deleted",
+        "after": "5s"
+      }
+    ]
+  },
+  "template": {
+    "describepolicyId": "{{random_id:org-}}",
+    "Arn": "arn:aws:organizations:{{region}}:{{account}}:describepolicy/{{id}}",
+    "Name": "{{input:Name|isis-mock}}",
+    "CreatedAt": "{{timestamp:now}}",
+    "Tags": [
+      {
+        "Key": "isis:managed",
+        "Value": "true"
+      }
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "guardianagent://schemas/v1/other/organizations/describepolicy",
+    "title": "DescribePolicy",
+    "type": "object",
+    "properties": {
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "PolicySummary": {
+            "type": "object",
+            "properties": {
+              "Id": {
+                "type": "string"
+              },
+              "Arn": {
+                "type": "string"
+              },
+              "Name": {
+                "type": "string"
+              },
+              "Description": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "string",
+                "enum": [
+                  "SERVICE_CONTROL_POLICY",
+                  "RESOURCE_CONTROL_POLICY",
+                  "TAG_POLICY",
+                  "BACKUP_POLICY",
+                  "AISERVICES_OPT_OUT_POLICY",
+                  "CHATBOT_POLICY",
+                  "DECLARATIVE_POLICY_EC2",
+                  "SECURITYHUB_POLICY",
+                  "INSPECTOR_POLICY",
+                  "UPGRADE_ROLLOUT_POLICY",
+                  "BEDROCK_POLICY",
+                  "S3_POLICY",
+                  "NETWORK_SECURITY_DIRECTOR_POLICY"
+                ]
+              },
+              "AwsManaged": {
+                "type": "boolean"
+              }
+            },
+            "required": []
+          },
+          "Content": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    "required": []
+  },
+  "response_templates": {
+    "describe": {
+      "describepolicys": [
+        "{{template}}"
+      ]
+    },
+    "create": {
+      "describepolicy": "{{template}}"
+    },
+    "delete": {
+      "Return": true
+    }
+  },
+  "chaos_rules": {
+    "latency_ms": {
+      "min": 50,
+      "max": 500
+    },
+    "error_rate": 0.01,
+    "throttle_rate": 0.005,
+    "possible_errors": [
+      {
+        "code": "ServiceUnavailable",
+        "rate": 0.001
+      },
+      {
+        "code": "ThrottlingException",
+        "rate": 0.005
+      },
+      {
+        "code": "InternalError",
+        "rate": 0.001
+      }
+    ]
+  }
+}

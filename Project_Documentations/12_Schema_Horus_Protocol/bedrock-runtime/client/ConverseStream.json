@@ -1,0 +1,952 @@
+{
+  "operation": "ConverseStream",
+  "service": "bedrock-runtime",
+  "http": {
+    "method": "POST",
+    "requestUri": "/model/{modelId}/converse-stream",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "modelId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}/[a-z0-9]{12})|(:foundation-model/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model/[a-z0-9]{12})|([0-9]{12}:provisioned-model/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router/[a-zA-Z0-9-:.]+$)"
+        }
+      },
+      "messages": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "role": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "user",
+                    "assistant"
+                  ]
+                }
+              },
+              "content": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "text": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "image": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "document": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "video": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "audio": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "toolUse": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "toolResult": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "guardContent": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "cachePoint": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "reasoningContent": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "citationsContent": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "searchResult": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "text": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              },
+              "guardContent": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "text": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "text": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "qualifiers": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "image": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "format": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "source": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "cachePoint": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "type": {
+                      "required": true,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "default"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "inferenceConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "maxTokens": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            },
+            "temperature": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "topP": {
+              "required": false,
+              "shape": {
+                "$type": "float"
+              }
+            },
+            "stopSequences": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "toolConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "tools": {
+              "required": true,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "toolSpec": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "description": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          },
+                          "inputSchema": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "systemTool": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "name": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "cachePoint": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "type": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "toolChoice": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "auto": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "any": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  },
+                  "tool": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "name": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "[a-zA-Z0-9_-]+"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "guardrailConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "guardrailIdentifier": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(|([a-z0-9]+)|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail/[a-z0-9]+))"
+              }
+            },
+            "guardrailVersion": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "(|([1-9][0-9]{0,7})|(DRAFT))"
+              }
+            },
+            "trace": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "enabled",
+                  "disabled",
+                  "enabled_full"
+                ]
+              }
+            },
+            "streamProcessingMode": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "sync",
+                  "async"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "additionalModelRequestFields": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {}
+        }
+      },
+      "promptVariables": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "String",
+          "$value": "PromptVariableValues"
+        }
+      },
+      "additionalModelResponseFieldPaths": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$min": 1,
+            "$max": 256
+          }
+        }
+      },
+      "requestMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "RequestMetadataKeyString",
+          "$value": "RequestMetadataValueString"
+        }
+      },
+      "performanceConfig": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "latency": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "standard",
+                  "optimized"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "serviceTier": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "priority",
+                  "default",
+                  "flex",
+                  "reserved"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "stream": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "messageStart": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "role": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "user",
+                        "assistant"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "contentBlockStart": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "start": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "toolUse": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "toolUseId": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "name": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "type": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "toolResult": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "toolUseId": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              },
+                              "type": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "status": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "image": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "format": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "contentBlockIndex": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "contentBlockDelta": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "delta": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "text": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$min": null,
+                            "$max": null
+                          }
+                        },
+                        "toolUse": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "input": {
+                                "required": true,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "toolResult": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "reasoningContent": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "text": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "redactedContent": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "signature": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "citation": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "title": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "source": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "sourceContent": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "location": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "image": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "source": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "error": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "contentBlockIndex": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "contentBlockStop": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "contentBlockIndex": {
+                    "required": true,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 0,
+                      "$max": null
+                    }
+                  }
+                }
+              }
+            },
+            "messageStop": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "stopReason": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "end_turn",
+                        "tool_use",
+                        "max_tokens",
+                        "stop_sequence",
+                        "guardrail_intervened",
+                        "content_filtered",
+                        "malformed_model_output",
+                        "malformed_tool_use",
+                        "model_context_window_exceeded"
+                      ]
+                    }
+                  },
+                  "additionalModelResponseFields": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {}
+                    }
+                  }
+                }
+              }
+            },
+            "metadata": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "usage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "inputTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "outputTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "totalTokens": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "cacheReadInputTokens": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        },
+                        "cacheWriteInputTokens": {
+                          "required": false,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": 0,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "metrics": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "latencyMs": {
+                          "required": true,
+                          "shape": {
+                            "$type": "integer",
+                            "$min": null,
+                            "$max": null
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "trace": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "guardrail": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "modelOutput": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "inputAssessment": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "outputAssessments": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              },
+                              "actionReason": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        },
+                        "promptRouter": {
+                          "required": false,
+                          "shape": {
+                            "$type": "structure",
+                            "$members": {
+                              "invokedModelId": {
+                                "required": false,
+                                "shape": "{{...}}"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "performanceConfig": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "latency": {
+                          "required": false,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "standard",
+                              "optimized"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "serviceTier": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "type": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "priority",
+                              "default",
+                              "flex",
+                              "reserved"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "internalServerException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  }
+                }
+              }
+            },
+            "modelStreamErrorException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  },
+                  "originalStatusCode": {
+                    "required": false,
+                    "shape": {
+                      "$type": "integer",
+                      "$min": 100,
+                      "$max": 599
+                    }
+                  },
+                  "originalMessage": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  }
+                }
+              }
+            },
+            "validationException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  }
+                }
+              }
+            },
+            "throttlingException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  }
+                }
+              }
+            },
+            "serviceUnavailableException": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "message": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "[\\s\\S]*"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "AccessDeniedException",
+    "ThrottlingException",
+    "ResourceNotFoundException",
+    "ModelTimeoutException",
+    "InternalServerException",
+    "ServiceUnavailableException",
+    "ValidationException",
+    "ModelNotReadyException",
+    "ModelErrorException"
+  ]
+}

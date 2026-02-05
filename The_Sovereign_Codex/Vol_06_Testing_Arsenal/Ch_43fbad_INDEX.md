@@ -1,0 +1,23 @@
+---
+codex: Guardian Agent Enterprise
+volume: "Vol_06_Testing_Arsenal"
+volume_title: "Arsenal de Testes"
+chapter_id: "Ch_43fbad_INDEX"
+original_path: "Project_Documentations/03_Testing/00_unit/src/antigravity/internal/tui/views/INDEX.md"
+migration_date: "2026-01-31"
+---
+
+# Index
+
+> *From 🧪 Arsenal de Testes | Source: `Project_Documentations/03_Testing/00_unit/src/antigravity/internal/tui/views/INDEX.md`*
+
+---
+
+# 📂 Views
+
+> Location: `02_Testing/00_unit/src/antigravity/internal/tui/views`
+
+## 📄 Documents
+
+- [dashboard.go.md](./dashboard.go.md)
+- [dashboard_test.go.md](./dashboard_test.go.md) - 🧪 Unit Test Shadow: dashboard_test.go

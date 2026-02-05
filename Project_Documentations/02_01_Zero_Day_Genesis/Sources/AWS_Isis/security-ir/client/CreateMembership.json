@@ -1,0 +1,154 @@
+{
+  "operation": "CreateMembership",
+  "service": "security-ir",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/membership",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "clientToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 1,
+          "$max": 255
+        }
+      },
+      "membershipName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$min": 3,
+          "$max": 50
+        }
+      },
+      "incidentResponseTeam": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "name": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 3,
+                  "$max": 50
+                }
+              },
+              "jobTitle": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 50
+                }
+              },
+              "email": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*"
+                }
+              },
+              "communicationPreferences": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "enum",
+                    "$values": [
+                      "Case Created",
+                      "Case Updated",
+                      "Case Acknowledged",
+                      "Case Closed",
+                      "Case Updated To Service Managed",
+                      "Case Status Updated",
+                      "Case Pending Customer Action Reminder",
+                      "Case Attachment Url Uploaded",
+                      "Case Comment Added",
+                      "Case Comment Updated",
+                      "Membership Created",
+                      "Membership Updated",
+                      "Membership Cancelled",
+                      "Register Delegated Administrator",
+                      "Deregister Delegated Administrator",
+                      "Disable AWS Service Access"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "optInFeatures": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "featureName": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Triage"
+                  ]
+                }
+              },
+              "isEnabled": {
+                "required": true,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "map",
+          "$key": "TagKey",
+          "$value": "TagValue"
+        }
+      },
+      "coverEntireOrganization": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "membershipId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "m-[a-z0-9]{10,32}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ServiceQuotaExceededException",
+    "AccessDeniedException",
+    "ValidationException",
+    "SecurityIncidentResponseNotActiveException",
+    "InternalServerException",
+    "ThrottlingException",
+    "ConflictException",
+    "ResourceNotFoundException",
+    "InvalidTokenException"
+  ]
+}

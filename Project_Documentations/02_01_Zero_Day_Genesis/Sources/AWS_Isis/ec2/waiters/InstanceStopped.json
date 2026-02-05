@@ -1,0 +1,27 @@
+{
+  "waiter": "InstanceStopped",
+  "service": "ec2",
+  "delay": 15,
+  "operation": "DescribeInstances",
+  "maxAttempts": 40,
+  "acceptors": [
+    {
+      "expected": "stopped",
+      "matcher": "pathAll",
+      "state": "success",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "expected": "pending",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Reservations[].Instances[].State.Name"
+    },
+    {
+      "expected": "terminated",
+      "matcher": "pathAny",
+      "state": "failure",
+      "argument": "Reservations[].Instances[].State.Name"
+    }
+  ]
+}

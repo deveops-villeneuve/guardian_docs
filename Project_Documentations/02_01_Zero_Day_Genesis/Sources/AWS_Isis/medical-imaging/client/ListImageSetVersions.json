@@ -1,0 +1,165 @@
+{
+  "operation": "ListImageSetVersions",
+  "service": "medical-imaging",
+  "http": {
+    "method": "POST",
+    "requestUri": "/datastore/{datastoreId}/imageSet/{imageSetId}/listImageSetVersions",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "imageSetId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[0-9a-z]{32}"
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 50
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "imageSetPropertiesList": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "imageSetId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[0-9a-z]{32}"
+                }
+              },
+              "versionId": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "\\d+"
+                }
+              },
+              "imageSetState": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ACTIVE",
+                    "LOCKED",
+                    "DELETED"
+                  ]
+                }
+              },
+              "ImageSetWorkflowStatus": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "CREATED",
+                    "COPIED",
+                    "COPYING",
+                    "COPYING_WITH_READ_ONLY_ACCESS",
+                    "COPY_FAILED",
+                    "UPDATING",
+                    "UPDATED",
+                    "UPDATE_FAILED",
+                    "DELETING",
+                    "DELETED",
+                    "IMPORTING",
+                    "IMPORTED",
+                    "IMPORT_FAILED"
+                  ]
+                }
+              },
+              "createdAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "updatedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "deletedAt": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "message": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "[\\w -:]+"
+                }
+              },
+              "overrides": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "forced": {
+                      "required": false,
+                      "shape": {
+                        "$type": "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "isPrimary": {
+                "required": false,
+                "shape": {
+                  "$type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "\\p{ASCII}{0,8192}"
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ConflictException",
+    "AccessDeniedException",
+    "ValidationException",
+    "InternalServerException",
+    "ResourceNotFoundException"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "operation": "CreateAwsLogSource",
+  "service": "securitylake",
+  "http": {
+    "method": "POST",
+    "requestUri": "/v1/datalake/logsources/aws",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sources": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "accounts": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^[0-9]{12}$"
+                  }
+                }
+              },
+              "regions": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "string",
+                    "$pattern": "^(us(-gov)?|af|ap|ca|eu|me|sa)-(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-\\d+$"
+                  }
+                }
+              },
+              "sourceName": {
+                "required": true,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "ROUTE53",
+                    "VPC_FLOW",
+                    "SH_FINDINGS",
+                    "CLOUD_TRAIL_MGMT",
+                    "LAMBDA_EXECUTION",
+                    "S3_DATA",
+                    "EKS_AUDIT",
+                    "WAF"
+                  ]
+                }
+              },
+              "sourceVersion": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^(latest|[0-9]\\.[0-9])$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "failed": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "string",
+            "$pattern": "^[0-9]{12}$"
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "BadRequestException",
+    "ResourceNotFoundException",
+    "InternalServerException",
+    "AccessDeniedException",
+    "ConflictException",
+    "ThrottlingException"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "waiter": "InstanceExists",
+  "service": "ec2",
+  "delay": 5,
+  "maxAttempts": 40,
+  "operation": "DescribeInstances",
+  "acceptors": [
+    {
+      "matcher": "path",
+      "expected": true,
+      "argument": "length(Reservations[]) > `0`",
+      "state": "success"
+    },
+    {
+      "matcher": "error",
+      "expected": "InvalidInstanceID.NotFound",
+      "state": "retry"
+    }
+  ]
+}

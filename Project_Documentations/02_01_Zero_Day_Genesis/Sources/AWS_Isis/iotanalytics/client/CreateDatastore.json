@@ -1,0 +1,280 @@
+{
+  "operation": "CreateDatastore",
+  "service": "iotanalytics",
+  "http": {
+    "method": "POST",
+    "requestUri": "/datastores",
+    "responseCode": 201
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "datastoreName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "datastoreStorage": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "serviceManagedS3": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {}
+              }
+            },
+            "customerManagedS3": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "bucket": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9.\\-_]*$"
+                    }
+                  },
+                  "keyPrefix": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^[a-zA-Z0-9!_.*'()/{}:-]*/$"
+                    }
+                  },
+                  "roleArn": {
+                    "required": true,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 20,
+                      "$max": 2048
+                    }
+                  }
+                }
+              }
+            },
+            "iotSiteWiseMultiLayerStorage": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "customerManagedS3Storage": {
+                    "required": true,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "bucket": {
+                          "required": true,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z0-9.\\-_]*$"
+                          }
+                        },
+                        "keyPrefix": {
+                          "required": false,
+                          "shape": {
+                            "$type": "string",
+                            "$pattern": "^[a-zA-Z0-9!_.*'()/{}:-]*/$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      },
+      "tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              },
+              "value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$min": 1,
+                  "$max": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "fileFormatConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "jsonConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {}
+              }
+            },
+            "parquetConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "schemaDefinition": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "columns": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "datastorePartitions": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "partitions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "attributePartition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "attributeName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    },
+                    "timestampPartition": {
+                      "required": false,
+                      "shape": {
+                        "$type": "structure",
+                        "$members": {
+                          "attributeName": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "timestampFormat": {
+                            "required": false,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "datastoreName": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "(^(?!_{2}))(^[a-zA-Z0-9_]+$)"
+        }
+      },
+      "datastoreArn": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "retentionPeriod": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "unlimited": {
+              "required": false,
+              "shape": {
+                "$type": "boolean"
+              }
+            },
+            "numberOfDays": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": 1,
+                "$max": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InvalidRequestException",
+    "ResourceAlreadyExistsException",
+    "InternalFailureException",
+    "ServiceUnavailableException",
+    "ThrottlingException",
+    "LimitExceededException"
+  ]
+}

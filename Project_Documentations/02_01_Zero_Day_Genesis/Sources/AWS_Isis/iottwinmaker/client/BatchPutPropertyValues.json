@@ -1,0 +1,144 @@
+{
+  "operation": "BatchPutPropertyValues",
+  "service": "iottwinmaker",
+  "http": {
+    "method": "POST",
+    "requestUri": "/workspaces/{workspaceId}/entity-properties",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "workspaceId": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "[a-zA-Z_0-9][a-zA-Z_\\-0-9]*[a-zA-Z0-9]+"
+        }
+      },
+      "entries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "entityPropertyReference": {
+                "required": true,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "componentName": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9]+"
+                      }
+                    },
+                    "componentPath": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9/]+"
+                      }
+                    },
+                    "externalIdProperty": {
+                      "required": false,
+                      "shape": {
+                        "$type": "map",
+                        "$key": "String",
+                        "$value": "String"
+                      }
+                    },
+                    "entityId": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|^[a-zA-Z0-9][a-zA-Z_\\-0-9.:]*[a-zA-Z0-9]+"
+                      }
+                    },
+                    "propertyName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[a-zA-Z_\\-0-9]+"
+                      }
+                    }
+                  }
+                }
+              },
+              "propertyValues": {
+                "required": false,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "timestamp": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      },
+                      "value": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "time": {
+                        "required": false,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "errorEntries": {
+        "required": true,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "errors": {
+                "required": true,
+                "shape": {
+                  "$type": "list",
+                  "$member": {
+                    "$type": "structure",
+                    "$members": {
+                      "errorCode": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "errorMessage": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      },
+                      "entry": {
+                        "required": true,
+                        "shape": "{{...}}"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "InternalServerException",
+    "ResourceNotFoundException",
+    "ThrottlingException",
+    "ValidationException"
+  ]
+}

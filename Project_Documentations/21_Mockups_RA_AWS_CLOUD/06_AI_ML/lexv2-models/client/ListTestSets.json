@@ -1,0 +1,189 @@
+{
+  "operation": "ListTestSets",
+  "service": "lexv2-models",
+  "http": {
+    "method": "POST",
+    "requestUri": "/testsets",
+    "responseCode": 200
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "sortBy": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "attribute": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "TestSetName",
+                  "LastUpdatedDateTime"
+                ]
+              }
+            },
+            "order": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "Ascending",
+                  "Descending"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "maxResults": {
+        "required": false,
+        "shape": {
+          "$type": "integer",
+          "$min": 1,
+          "$max": 1000
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "testSets": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "testSetId": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^[0-9a-zA-Z]+$"
+                }
+              },
+              "testSetName": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^([0-9a-zA-Z][_-]?){1,100}$"
+                }
+              },
+              "description": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$min": 0,
+                  "$max": 2000
+                }
+              },
+              "modality": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Text",
+                    "Audio"
+                  ]
+                }
+              },
+              "status": {
+                "required": false,
+                "shape": {
+                  "$type": "enum",
+                  "$values": [
+                    "Importing",
+                    "PendingAnnotation",
+                    "Deleting",
+                    "ValidationError",
+                    "Ready"
+                  ]
+                }
+              },
+              "roleArn": {
+                "required": false,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^arn:aws:iam::[0-9]{12}:role/.*$"
+                }
+              },
+              "numTurns": {
+                "required": false,
+                "shape": {
+                  "$type": "integer",
+                  "$min": null,
+                  "$max": null
+                }
+              },
+              "storageLocation": {
+                "required": false,
+                "shape": {
+                  "$type": "structure",
+                  "$members": {
+                    "s3BucketName": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$"
+                      }
+                    },
+                    "s3Path": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "[\\.\\-\\!\\*\\_\\'\\(\\)a-zA-Z0-9][\\.\\-\\!\\*\\_\\'\\(\\)\\/a-zA-Z0-9]*$"
+                      }
+                    },
+                    "kmsKeyArn": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^arn:[\\w\\-]+:kms:[\\w\\-]+:[\\d]{12}:(?:key\\/[\\w\\-]+|alias\\/[a-zA-Z0-9:\\/_\\-]{1,256})$"
+                      }
+                    }
+                  }
+                }
+              },
+              "creationDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              },
+              "lastUpdatedDateTime": {
+                "required": false,
+                "shape": {
+                  "$type": "timestamp"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nextToken": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": null,
+          "$max": null
+        }
+      }
+    }
+  },
+  "errors": [
+    "ThrottlingException",
+    "ServiceQuotaExceededException",
+    "ValidationException",
+    "InternalServerException"
+  ]
+}

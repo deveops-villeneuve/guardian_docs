@@ -1,0 +1,563 @@
+{
+  "operation": "CreateRuleGroup",
+  "service": "network-firewall",
+  "http": {
+    "method": "POST",
+    "requestUri": "/"
+  },
+  "input": {
+    "$type": "structure",
+    "$members": {
+      "RuleGroupName": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^[a-zA-Z0-9-]+$"
+        }
+      },
+      "RuleGroup": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RuleVariables": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IPSets": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "RuleVariableName",
+                      "$value": "IPSet"
+                    }
+                  },
+                  "PortSets": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "RuleVariableName",
+                      "$value": "PortSet"
+                    }
+                  }
+                }
+              }
+            },
+            "ReferenceSets": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "IPSetReferences": {
+                    "required": false,
+                    "shape": {
+                      "$type": "map",
+                      "$key": "IPSetReferenceName",
+                      "$value": "IPSetReference"
+                    }
+                  }
+                }
+              }
+            },
+            "RulesSource": {
+              "required": true,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RulesString": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$min": 0,
+                      "$max": 2000000
+                    }
+                  },
+                  "RulesSourceList": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "Targets": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "TargetTypes": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "GeneratedRulesType": {
+                          "required": true,
+                          "shape": {
+                            "$type": "enum",
+                            "$values": [
+                              "ALLOWLIST",
+                              "DENYLIST",
+                              "REJECTLIST",
+                              "ALERTLIST"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "StatefulRules": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "structure",
+                        "$members": {
+                          "Action": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "Header": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          },
+                          "RuleOptions": {
+                            "required": true,
+                            "shape": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "StatelessRulesAndCustomActions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "structure",
+                      "$members": {
+                        "StatelessRules": {
+                          "required": true,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        },
+                        "CustomActions": {
+                          "required": false,
+                          "shape": {
+                            "$type": "list",
+                            "$member": "{{...}}"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "StatefulRuleOptions": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RuleOrder": {
+                    "required": false,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "DEFAULT_ACTION_ORDER",
+                        "STRICT_ORDER"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Rules": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$min": 0,
+          "$max": 2000000
+        }
+      },
+      "Type": {
+        "required": true,
+        "shape": {
+          "$type": "enum",
+          "$values": [
+            "STATELESS",
+            "STATEFUL"
+          ]
+        }
+      },
+      "Description": {
+        "required": false,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^.*$"
+        }
+      },
+      "Capacity": {
+        "required": true,
+        "shape": {
+          "$type": "integer",
+          "$min": null,
+          "$max": null
+        }
+      },
+      "Tags": {
+        "required": false,
+        "shape": {
+          "$type": "list",
+          "$member": {
+            "$type": "structure",
+            "$members": {
+              "Key": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^.*$"
+                }
+              },
+              "Value": {
+                "required": true,
+                "shape": {
+                  "$type": "string",
+                  "$pattern": "^.*$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DryRun": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "EncryptionConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "KeyId": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": ".*\\S.*"
+              }
+            },
+            "Type": {
+              "required": true,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "CUSTOMER_KMS",
+                  "AWS_OWNED_KMS_KEY"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SourceMetadata": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "SourceArn": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws.*"
+              }
+            },
+            "SourceUpdateToken": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})$"
+              }
+            }
+          }
+        }
+      },
+      "AnalyzeRuleGroup": {
+        "required": false,
+        "shape": {
+          "$type": "boolean"
+        }
+      },
+      "SummaryConfiguration": {
+        "required": false,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RuleOptions": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "enum",
+                  "$values": [
+                    "SID",
+                    "MSG",
+                    "METADATA"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "$type": "structure",
+    "$members": {
+      "UpdateToken": {
+        "required": true,
+        "shape": {
+          "$type": "string",
+          "$pattern": "^([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})$"
+        }
+      },
+      "RuleGroupResponse": {
+        "required": true,
+        "shape": {
+          "$type": "structure",
+          "$members": {
+            "RuleGroupArn": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws.*"
+              }
+            },
+            "RuleGroupName": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^[a-zA-Z0-9-]+$"
+              }
+            },
+            "RuleGroupId": {
+              "required": true,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})$"
+              }
+            },
+            "Description": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^.*$"
+              }
+            },
+            "Type": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "STATELESS",
+                  "STATEFUL"
+                ]
+              }
+            },
+            "Capacity": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "RuleGroupStatus": {
+              "required": false,
+              "shape": {
+                "$type": "enum",
+                "$values": [
+                  "ACTIVE",
+                  "DELETING",
+                  "ERROR"
+                ]
+              }
+            },
+            "Tags": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "Key": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^.*$"
+                      }
+                    },
+                    "Value": {
+                      "required": true,
+                      "shape": {
+                        "$type": "string",
+                        "$pattern": "^.*$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ConsumedCapacity": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "NumberOfAssociations": {
+              "required": false,
+              "shape": {
+                "$type": "integer",
+                "$min": null,
+                "$max": null
+              }
+            },
+            "EncryptionConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "KeyId": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": ".*\\S.*"
+                    }
+                  },
+                  "Type": {
+                    "required": true,
+                    "shape": {
+                      "$type": "enum",
+                      "$values": [
+                        "CUSTOMER_KMS",
+                        "AWS_OWNED_KMS_KEY"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "SourceMetadata": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "SourceArn": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^arn:aws.*"
+                    }
+                  },
+                  "SourceUpdateToken": {
+                    "required": false,
+                    "shape": {
+                      "$type": "string",
+                      "$pattern": "^([0-9a-f]{8})-([0-9a-f]{4}-){3}([0-9a-f]{12})$"
+                    }
+                  }
+                }
+              }
+            },
+            "SnsTopic": {
+              "required": false,
+              "shape": {
+                "$type": "string",
+                "$pattern": "^arn:aws.*"
+              }
+            },
+            "LastModifiedTime": {
+              "required": false,
+              "shape": {
+                "$type": "timestamp"
+              }
+            },
+            "AnalysisResults": {
+              "required": false,
+              "shape": {
+                "$type": "list",
+                "$member": {
+                  "$type": "structure",
+                  "$members": {
+                    "IdentifiedRuleIds": {
+                      "required": false,
+                      "shape": {
+                        "$type": "list",
+                        "$member": "{{...}}"
+                      }
+                    },
+                    "IdentifiedType": {
+                      "required": false,
+                      "shape": {
+                        "$type": "enum",
+                        "$values": [
+                          "STATELESS_RULE_FORWARDING_ASYMMETRICALLY",
+                          "STATELESS_RULE_CONTAINS_TCP_FLAGS"
+                        ]
+                      }
+                    },
+                    "AnalysisDetail": {
+                      "required": false,
+                      "shape": {
+                        "$type": "string",
+                        "$min": null,
+                        "$max": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "SummaryConfiguration": {
+              "required": false,
+              "shape": {
+                "$type": "structure",
+                "$members": {
+                  "RuleOptions": {
+                    "required": false,
+                    "shape": {
+                      "$type": "list",
+                      "$member": {
+                        "$type": "enum",
+                        "$values": [
+                          "SID",
+                          "MSG",
+                          "METADATA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [
+    "LimitExceededException",
+    "InvalidRequestException",
+    "ThrottlingException",
+    "InternalServerError",
+    "InsufficientCapacityException"
+  ]
+}
